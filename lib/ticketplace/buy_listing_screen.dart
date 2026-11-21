@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
-import 'cmi_payment_ticket.dart';          // ✅ relatif
-import 'wallet_service.dart';             // ✅ relatif
+import '/cmi_payment_ticket.dart';          // ✅ relatif
+import '/wallet/wallet_service.dart';             // ✅ relatif
 import 'ticketplace_service.dart';
-import 'l10n/app_localizations.dart';
+import '/l10n/app_localizations.dart';
 
 class BuyListingScreen extends StatefulWidget {
   final String token;

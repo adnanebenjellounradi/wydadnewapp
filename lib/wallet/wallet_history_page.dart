@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'wallet_service.dart';
-import 'l10n/app_localizations.dart';
+import '/l10n/app_localizations.dart';
 
 class WalletHistoryPage extends StatefulWidget {
   final String token;

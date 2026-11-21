@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:flutter/services.dart';
-import 'l10n/app_localizations.dart';
+import '/l10n/app_localizations.dart';
 
 class ForgotPasswordPage extends StatefulWidget {
   @override

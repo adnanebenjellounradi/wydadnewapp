@@ -9,7 +9,8 @@ import 'l10n/app_localizations.dart';
 import 'package:country_flags/country_flags.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'bottomnavigation.dart';
-import 'wallet_service.dart';
+import 'wallet/wallet_service.dart';
+import 'ordersOfOneEvent.dart'; // ⚠️ adapte au nom réel du fichier qui contient OrdersOfOneEventPage
 
 const String kMediaBase = 'https://quizzbackoff.ma';
 
@@ -284,6 +285,35 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     Navigator.pushNamed(context, '/acheterTicketInEvent', arguments: {
       'token': widget.token,
       'eventId': event['id'],
+      'organizationId': widget.organizationId,
+    });
+  }
+
+  /// "Mes billets" → billets de l'utilisateur pour cet event
+  void _openMyTickets(Map<String, dynamic> event) {
+    if (!isLoggedIn) {
+      _showLoginDialog(message: l10n.loginToAccess);
+      return;
+    }
+    final rawId = event['id'];
+    final eventId = rawId is int ? rawId : int.tryParse(rawId?.toString() ?? '') ?? 0;
+    if (eventId <= 0) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => OrdersOfOneEventPage(
+          token: widget.token,
+          eventId: eventId,
+          currentOrganizationId: widget.organizationId,
+        ),
+      ),
+    );
+  }
+
+  /// "Voir tout" → liste de tous les events
+  void _openAllEvents() {
+    Navigator.pushNamed(context, '/events', arguments: {
+      'token': widget.token,
       'organizationId': widget.organizationId,
     });
   }
@@ -1130,11 +1160,55 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
   // SLIDER EVENTS (2 derniers events)
   // ───────────────────────────────────────────────────────────
   Widget _buildEventSlider() {
-    return _EventSlider(
-      // La key force la reconstruction si la liste change
-      key: ValueKey(_homeEvents.map((e) => e['id']).join('-')),
-      events: _homeEvents,
-      onOpen: _openEvent,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // En-tête : titre + bouton "Voir tout" → /events
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 4, 0, 8),
+          child: Row(
+            children: [
+              const Expanded(
+                child: Text('MATCHS',
+                    style: TextStyle(
+                      fontFamily: 'urbanist', fontSize: 12, fontWeight: FontWeight.w800,
+                      letterSpacing: 1.4, color: Colors.white70,
+                    )),
+              ),
+              GestureDetector(
+                onTap: _openAllEvents,
+                child: Container(
+                  height: 30,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(9),
+                    border: Border.all(color: _yellow.withOpacity(0.45)),
+                    color: _yellow.withOpacity(0.10),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: const [
+                      Text('Voir tout',
+                          style: TextStyle(
+                            fontFamily: 'urbanist', fontSize: 12, fontWeight: FontWeight.w800, color: _yellow,
+                          )),
+                      SizedBox(width: 4),
+                      Icon(Icons.arrow_forward, color: _yellow, size: 14),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        _EventSlider(
+          // La key force la reconstruction si la liste change
+          key: ValueKey(_homeEvents.map((e) => e['id']).join('-')),
+          events: _homeEvents,
+          onOpen: _openEvent,
+          onMyTickets: _openMyTickets,
+        ),
+      ],
     );
   }
 
@@ -1598,8 +1672,14 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
 class _EventSlider extends StatefulWidget {
   final List<Map<String, dynamic>> events;
   final void Function(Map<String, dynamic> event) onOpen;
+  final void Function(Map<String, dynamic> event) onMyTickets;
 
-  const _EventSlider({Key? key, required this.events, required this.onOpen}) : super(key: key);
+  const _EventSlider({
+    Key? key,
+    required this.events,
+    required this.onOpen,
+    required this.onMyTickets,
+  }) : super(key: key);
 
   @override
   State<_EventSlider> createState() => _EventSliderState();
@@ -1658,6 +1738,7 @@ class _EventSliderState extends State<_EventSlider> {
                 itemBuilder: (_, i) => _EventSlide(
                   event: widget.events[i],
                   onOpen: widget.onOpen,
+                  onMyTickets: widget.onMyTickets,
                 ),
               ),
             ),
@@ -1691,8 +1772,9 @@ class _EventSliderState extends State<_EventSlider> {
 class _EventSlide extends StatelessWidget {
   final Map<String, dynamic> event;
   final void Function(Map<String, dynamic> event) onOpen;
+  final void Function(Map<String, dynamic> event) onMyTickets;
 
-  const _EventSlide({required this.event, required this.onOpen});
+  const _EventSlide({required this.event, required this.onOpen, required this.onMyTickets});
 
   @override
   Widget build(BuildContext context) {
@@ -1797,43 +1879,55 @@ class _EventSlide extends StatelessWidget {
                 Row(
                   children: [
                     // Réserver
-                    GestureDetector(
-                      onTap: () => onOpen(event),
-                      child: Container(
-                        height: 46,
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: const [
-                            Text('Réserver',
-                                style: TextStyle(fontFamily: 'urbanist', fontSize: 15, fontWeight: FontWeight.w800, color: _redAccent)),
-                            SizedBox(width: 8),
-                            Icon(Icons.arrow_forward, color: _redAccent, size: 18),
-                          ],
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => onOpen(event),
+                        child: Container(
+                          height: 46,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: const [
+                              Flexible(
+                                child: Text('Réserver',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(fontFamily: 'urbanist', fontSize: 15, fontWeight: FontWeight.w800, color: _redAccent)),
+                              ),
+                              SizedBox(width: 8),
+                              Icon(Icons.arrow_forward, color: _redAccent, size: 18),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                     const SizedBox(width: 10),
-                    // Acheter
-                    GestureDetector(
-                      onTap: () => onOpen(event),
-                      child: Container(
-                        height: 46,
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          gradient: const LinearGradient(colors: [Color(0xFFD11A2A), _redAccent]),
-                          border: Border.all(color: Colors.white.withOpacity(0.25)),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.confirmation_num, color: Colors.white, size: 16),
-                            const SizedBox(width: 8),
-                            Text(l10n.buy,
-                                style: const TextStyle(fontFamily: 'urbanist', fontSize: 15, fontWeight: FontWeight.w800, color: Colors.white)),
-                          ],
+                    // Mes billets → OrdersOfOneEventPage
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => onMyTickets(event),
+                        child: Container(
+                          height: 46,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            gradient: const LinearGradient(colors: [Color(0xFFD11A2A), _redAccent]),
+                            border: Border.all(color: Colors.white.withOpacity(0.25)),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(Icons.confirmation_num, color: Colors.white, size: 16),
+                              const SizedBox(width: 8),
+                              Flexible(
+                                child: Text(l10n.myTickets,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(fontFamily: 'urbanist', fontSize: 15, fontWeight: FontWeight.w800, color: Colors.white)),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -2222,22 +2316,50 @@ class _WacBrandWebViewPageState extends State<_WacBrandWebViewPage> {
       ..loadRequest(Uri.parse('https://wacofficialbrand.com'));
   }
 
+
+  /// Retour : page précédente du site si possible, sinon on quitte la WebView
+  Future<bool> _handleBack() async {
+    if (await _controller.canGoBack()) {
+      await _controller.goBack();
+      return false; // on reste dans la WebView
+    }
+    return true; // plus d'historique → on ferme
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: _bgBot,
-      appBar: AppBar(
-        backgroundColor: _bgMid,
-        foregroundColor: Colors.white,
-        title: const Text('WAC Brand',
-            style: TextStyle(fontFamily: 'urbanist', fontWeight: FontWeight.w900)),
-      ),
-      body: Stack(
-        children: [
-          WebViewWidget(controller: _controller),
-          if (_isLoading)
-            const Center(child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(_redAccent))),
-        ],
+    return WillPopScope(
+      onWillPop: _handleBack,
+      child: Scaffold(
+        backgroundColor: _bgBot,
+        appBar: AppBar(
+          backgroundColor: _bgMid,
+          foregroundColor: Colors.white,
+          // Flèche : même comportement que le bouton retour du téléphone
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () async {
+              if (await _handleBack() && mounted) Navigator.pop(context);
+            },
+          ),
+          title: const Text('WAC Brand',
+              style: TextStyle(fontFamily: 'urbanist', fontWeight: FontWeight.w900)),
+          actions: [
+            // Croix : quitter directement la WebView
+            IconButton(
+              icon: const Icon(Icons.close),
+              tooltip: 'Fermer',
+              onPressed: () => Navigator.pop(context),
+            ),
+          ],
+        ),
+        body: Stack(
+          children: [
+            WebViewWidget(controller: _controller),
+            if (_isLoading)
+              const Center(child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(_redAccent))),
+          ],
+        ),
       ),
     );
   }
@@ -2275,22 +2397,50 @@ class _UrlWebViewPageState extends State<_UrlWebViewPage> {
       ..loadRequest(Uri.parse(widget.url));
   }
 
+
+  /// Retour : page précédente du site si possible, sinon on quitte la WebView
+  Future<bool> _handleBack() async {
+    if (await _controller.canGoBack()) {
+      await _controller.goBack();
+      return false; // on reste dans la WebView
+    }
+    return true; // plus d'historique → on ferme
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: _bgBot,
-      appBar: AppBar(
-        backgroundColor: _bgMid,
-        foregroundColor: Colors.white,
-        title: Text(widget.title,
-            style: const TextStyle(fontFamily: 'urbanist', fontWeight: FontWeight.w900)),
-      ),
-      body: Stack(
-        children: [
-          WebViewWidget(controller: _controller),
-          if (_isLoading)
-            const Center(child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(_redAccent))),
-        ],
+    return WillPopScope(
+      onWillPop: _handleBack,
+      child: Scaffold(
+        backgroundColor: _bgBot,
+        appBar: AppBar(
+          backgroundColor: _bgMid,
+          foregroundColor: Colors.white,
+          // Flèche : même comportement que le bouton retour du téléphone
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () async {
+              if (await _handleBack() && mounted) Navigator.pop(context);
+            },
+          ),
+          title: Text(widget.title,
+              style: const TextStyle(fontFamily: 'urbanist', fontWeight: FontWeight.w900)),
+          actions: [
+            // Croix : quitter directement la WebView
+            IconButton(
+              icon: const Icon(Icons.close),
+              tooltip: 'Fermer',
+              onPressed: () => Navigator.pop(context),
+            ),
+          ],
+        ),
+        body: Stack(
+          children: [
+            WebViewWidget(controller: _controller),
+            if (_isLoading)
+              const Center(child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(_redAccent))),
+          ],
+        ),
       ),
     );
   }

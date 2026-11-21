@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'wallet_service.dart';
-import 'cmi_payment_wallet.dart';
-import 'l10n/app_localizations.dart';
+import '/cmi_payment_wallet.dart';
+import '/l10n/app_localizations.dart';
 
 class WalletRechargePage extends StatefulWidget {
   final String token;

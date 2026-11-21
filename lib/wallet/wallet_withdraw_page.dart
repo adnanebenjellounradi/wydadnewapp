@@ -1,36 +1,39 @@
 import 'package:flutter/material.dart';
+import '/l10n/app_localizations.dart';
 import 'wallet_service.dart';
-import 'l10n/app_localizations.dart';
 
-class WalletRechargeMethodPage extends StatefulWidget {
+class WalletWithdrawPage extends StatefulWidget {
   final String token;
-  const WalletRechargeMethodPage({Key? key, required this.token})
-      : super(key: key);
+
+  const WalletWithdrawPage({Key? key, required this.token}) : super(key: key);
 
   @override
-  State<WalletRechargeMethodPage> createState() =>
-      _WalletRechargeMethodPageState();
+  State<WalletWithdrawPage> createState() => _WalletWithdrawPageState();
 }
 
-class _WalletRechargeMethodPageState extends State<WalletRechargeMethodPage> {
+class _WalletWithdrawPageState extends State<WalletWithdrawPage> {
   final Color primary = const Color(0xFFA8161F);
+
+  AppLocalizations get l10n => AppLocalizations.of(context)!;
+
   bool _isLoading = true;
   double _balance = 0;
-
-  /// l10n helper
-  AppLocalizations get l10n => AppLocalizations.of(context)!;
 
   @override
   void initState() {
     super.initState();
-    _load();
+    _loadBalance();
   }
 
-  Future<void> _load() async {
-    final w = await WalletService.getWalletInfo(widget.token);
+  Future<void> _loadBalance() async {
+    setState(() => _isLoading = true);
+
+    final wallet = await WalletService.getWalletInfo(widget.token);
+
     if (!mounted) return;
+
     setState(() {
-      _balance = (w?['balance'] as num?)?.toDouble() ?? 0;
+      _balance = (wallet?['balance'] as num?)?.toDouble() ?? 0;
       _isLoading = false;
     });
   }
@@ -44,7 +47,11 @@ class _WalletRechargeMethodPageState extends State<WalletRechargeMethodPage> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF4A0710), Color(0xFF23030A), Color(0xFF120104)],
+            colors: [
+              Color(0xFF4A0710),
+              Color(0xFF23030A),
+              Color(0xFF120104),
+            ],
             stops: [0.0, 0.3, 1.0],
           ),
         ),
@@ -63,14 +70,37 @@ class _WalletRechargeMethodPageState extends State<WalletRechargeMethodPage> {
                   padding: const EdgeInsets.fromLTRB(16, 24, 16, 40),
                   child: Column(
                     children: [
-                      _buildIcon(),
+                      Container(
+                        width: 56,
+                        height: 56,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          gradient: const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              Color(0xFFD11A2A),
+                              Color(0xFFA8161F),
+                              Color(0xFF6E0B12),
+                            ],
+                          ),
+                          border: Border.all(
+                            color: Colors.white.withOpacity(0.2),
+                          ),
+                        ),
+                        child: const Icon(
+                          Icons.account_balance_outlined,
+                          color: Colors.white,
+                          size: 26,
+                        ),
+                      ),
                       const SizedBox(height: 16),
                       Text(
-                        l10n.howToTopUpQuestion,
+                        l10n.walletWithdrawChooseMethod,
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontFamily: 'urbanist',
-                          fontSize: 19,
+                          fontSize: 16,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.3,
                           color: Colors.white,
@@ -78,45 +108,44 @@ class _WalletRechargeMethodPageState extends State<WalletRechargeMethodPage> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        l10n.currentBalanceFormat(
-                            _balance
-                                .toStringAsFixed(2)
-                                .replaceAll('.', ',')),
+                        l10n.walletWithdrawAvailableBalance(
+                          _balance
+                              .toStringAsFixed(2)
+                              .replaceAll('.', ','),
+                        ),
                         style: TextStyle(
                           fontFamily: 'urbanist',
                           fontSize: 11,
                           color: Colors.white.withOpacity(0.6),
                         ),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 20),
                       _methodCard(
-                        icon: Icons.credit_card,
-                        title: l10n.bankCardMethod,
-                        subtitle: l10n.bankCardMethodSubtitle,
+                        icon: Icons.account_balance_outlined,
+                        title: l10n.walletWithdrawBankAccount,
+                        subtitle: l10n.walletWithdrawBankSubtitle,
                         onTap: () async {
                           await Navigator.pushNamed(
-                              context, '/walletRecharge',
-                              arguments: {'token': widget.token});
-                          _load();
+                            context,
+                            '/walletWithdrawBank',
+                            arguments: {'token': widget.token},
+                          );
+                          _loadBalance();
                         },
                       ),
                       const SizedBox(height: 10),
                       _methodCard(
-                        icon: Icons.account_balance_outlined,
-                        title: l10n.bankTransferMethod,
-                        subtitle: l10n.bankTransferMethodSubtitle,
-                        onTap: () => Navigator.pushNamed(
-                            context, '/walletRechargeRib',
-                            arguments: {'token': widget.token}),
-                      ),
-                      const SizedBox(height: 10),
-                      _methodCard(
                         icon: Icons.payments_outlined,
-                        title: l10n.cashAtAgency,
-                        subtitle: l10n.cashAgencyMethodSubtitle,
-                        onTap: () => Navigator.pushNamed(
-                            context, '/walletRechargeCash',
-                            arguments: {'token': widget.token}),
+                        title: l10n.walletWithdrawCashAgency,
+                        subtitle: l10n.walletWithdrawCashSubtitle,
+                        onTap: () async {
+                          await Navigator.pushNamed(
+                            context,
+                            '/walletWithdrawCash',
+                            arguments: {'token': widget.token},
+                          );
+                          _loadBalance();
+                        },
                       ),
                     ],
                   ),
@@ -131,54 +160,42 @@ class _WalletRechargeMethodPageState extends State<WalletRechargeMethodPage> {
 
   Widget _buildHeader() {
     return SizedBox(
-      height: 44,
+      height: 40,
       child: Row(
         children: [
           GestureDetector(
             onTap: () => Navigator.maybePop(context),
             child: Container(
-              width: 44,
-              height: 44,
+              width: 40,
+              height: 40,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(11),
                 color: Colors.white.withOpacity(0.08),
-                border: Border.all(color: Colors.white.withOpacity(0.14)),
+                border: Border.all(
+                  color: Colors.white.withOpacity(0.14),
+                ),
               ),
-              child: const Icon(Icons.chevron_left,
-                  color: Colors.white, size: 20),
+              child: const Icon(
+                Icons.chevron_left,
+                color: Colors.white,
+                size: 18,
+              ),
             ),
           ),
           const Spacer(),
           Text(
-            l10n.topUpMyAccount,
+            l10n.walletWithdrawTitle,
             style: const TextStyle(
-              fontSize: 17,
+              fontSize: 15,
               fontWeight: FontWeight.w600,
               color: Colors.white,
               fontFamily: 'urbanist',
             ),
           ),
           const Spacer(),
-          const SizedBox(width: 44),
+          const SizedBox(width: 40),
         ],
       ),
-    );
-  }
-
-  Widget _buildIcon() {
-    return Container(
-      width: 72,
-      height: 72,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFFD11A2A), Color(0xFFA8161F), Color(0xFF6E0B12)],
-        ),
-        border: Border.all(color: Colors.white.withOpacity(0.2)),
-      ),
-      child: const Icon(Icons.add_card, color: Colors.white, size: 32),
     );
   }
 
@@ -192,24 +209,30 @@ class _WalletRechargeMethodPageState extends State<WalletRechargeMethodPage> {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14),
-        constraints: const BoxConstraints(minHeight: 76),
+        constraints: const BoxConstraints(minHeight: 64),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(14),
           color: Colors.white.withOpacity(0.07),
-          border: Border.all(color: Colors.white.withOpacity(0.12)),
+          border: Border.all(
+            color: Colors.white.withOpacity(0.12),
+          ),
         ),
         child: Row(
           children: [
             Container(
-              width: 46,
-              height: 46,
+              width: 40,
+              height: 40,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
                 color: Colors.white.withOpacity(0.10),
               ),
-              child: Icon(icon, color: Colors.white, size: 22),
+              child: Icon(
+                icon,
+                color: Colors.white,
+                size: 19,
+              ),
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -219,25 +242,28 @@ class _WalletRechargeMethodPageState extends State<WalletRechargeMethodPage> {
                     title,
                     style: const TextStyle(
                       fontFamily: 'urbanist',
-                      fontSize: 15,
+                      fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 3),
+                  const SizedBox(height: 2),
                   Text(
                     subtitle,
                     style: TextStyle(
                       fontFamily: 'urbanist',
-                      fontSize: 12,
+                      fontSize: 10,
                       color: Colors.white.withOpacity(0.6),
                     ),
                   ),
                 ],
               ),
             ),
-            Icon(Icons.chevron_right,
-                color: Colors.white.withOpacity(0.5), size: 16),
+            Icon(
+              Icons.chevron_right,
+              color: Colors.white.withOpacity(0.5),
+              size: 14,
+            ),
           ],
         ),
       ),

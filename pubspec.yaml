@@ -116,6 +116,10 @@ flutter:
     - assets/secondimage.jpg
     - assets/thirdimage.jpg
     - assets/videolancement.mp4
+    - assets/wacbrandbanner.jpg
+    - assets/kappabanner.jpg
+    - assets/wacbrandlogo.png
+    - assets/kappabrandlogo.png
 
 
   # The following line ensures that the Material Icons font is

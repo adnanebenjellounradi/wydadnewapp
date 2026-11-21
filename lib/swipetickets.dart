@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:math' as math;
 import 'l10n/app_localizations.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'publish_resale_screen.dart';
+import 'ticketplace/publish_resale_screen.dart';
 
 class SwipeTicketsPage extends StatefulWidget {
   final String token;

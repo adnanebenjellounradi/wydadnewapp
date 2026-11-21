@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'l10n/app_localizations.dart';
+import '/l10n/app_localizations.dart';
 
 import 'forgotPassword.dart';
 import 'inscription.dart';

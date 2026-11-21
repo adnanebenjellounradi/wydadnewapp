@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'ticketplace_service.dart';
-import 'bottomnavigation.dart';
-import 'l10n/app_localizations.dart';
+import '/bottomnavigation.dart';
+import '/l10n/app_localizations.dart';
 
 class TicketplaceEventsScreen extends StatefulWidget {
   final String token;

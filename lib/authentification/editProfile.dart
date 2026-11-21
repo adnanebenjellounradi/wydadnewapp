@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:qr_flutter/qr_flutter.dart';
-import 'l10n/app_localizations.dart';
+import '/l10n/app_localizations.dart';
 import 'login.dart';
 import 'package:country_flags/country_flags.dart';
 

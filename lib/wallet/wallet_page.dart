@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'wallet_service.dart';
-import 'l10n/app_localizations.dart';
+import '/l10n/app_localizations.dart';
 
 class WalletPage extends StatefulWidget {
   final String token;

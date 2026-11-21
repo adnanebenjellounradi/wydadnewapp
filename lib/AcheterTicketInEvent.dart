@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:flutter/services.dart';
 import 'cmi_payment_ticket.dart';
-import 'wallet_service.dart';
+import 'wallet/wallet_service.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'l10n/app_localizations.dart';
 

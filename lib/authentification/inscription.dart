@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'login.dart';
 import '/l10n/app_localizations.dart';
+import '../ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpFs, tpTitleFs;
 
 class InscriptionPage extends StatefulWidget {
   @override
@@ -67,7 +68,7 @@ class _InscriptionPageState extends State<InscriptionPage> {
     }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(message, style: const TextStyle(color: Colors.white)),
+        content: Text(message, style: const TextStyle(fontFamily: tpFont, color: Colors.white)),
         backgroundColor: const Color(0xFFE41E26),
         duration: const Duration(seconds: 4),
         behavior: SnackBarBehavior.floating,
@@ -91,10 +92,10 @@ class _InscriptionPageState extends State<InscriptionPage> {
               Text(
                 l10n.registrationError,
                 style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 20 * tpTitleFs,
+                  fontWeight: FontWeight.w700,
                   color: Color(0xFFE41E26),
-                  fontFamily: 'urbanist',
+                  fontFamily: tpTitleFont,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -103,8 +104,8 @@ class _InscriptionPageState extends State<InscriptionPage> {
           content: Text(
             message,
             style: TextStyle(
-              fontSize: 16,
-              fontFamily: 'urbanist',
+              fontSize: 16 * tpFs,
+              fontFamily: tpFont,
               color: Colors.grey[700],
             ),
             textAlign: TextAlign.center,
@@ -126,9 +127,9 @@ class _InscriptionPageState extends State<InscriptionPage> {
                     l10n.close,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 16,
+                      fontSize: 16 * tpFs,
                       fontWeight: FontWeight.bold,
-                      fontFamily: 'urbanist',
+                      fontFamily: tpFont,
                     ),
                   ),
                 ),
@@ -157,10 +158,10 @@ class _InscriptionPageState extends State<InscriptionPage> {
               Text(
                 l10n.registrationSuccess,
                 style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 20 * tpTitleFs,
+                  fontWeight: FontWeight.w700,
                   color: Color(0xFFE41E26),
-                  fontFamily: 'urbanist',
+                  fontFamily: tpTitleFont,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -169,8 +170,8 @@ class _InscriptionPageState extends State<InscriptionPage> {
           content: Text(
             l10n.verifyEmailMessage,
             style: TextStyle(
-              fontSize: 16,
-              fontFamily: 'urbanist',
+              fontSize: 16 * tpFs,
+              fontFamily: tpFont,
               color: Colors.grey[700],
             ),
             textAlign: TextAlign.center,
@@ -198,9 +199,9 @@ class _InscriptionPageState extends State<InscriptionPage> {
                     l10n.close,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 16,
+                      fontSize: 16 * tpFs,
                       fontWeight: FontWeight.bold,
-                      fontFamily: 'urbanist',
+                      fontFamily: tpFont,
                     ),
                   ),
                 ),
@@ -370,7 +371,13 @@ class _InscriptionPageState extends State<InscriptionPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Theme(
+      // Même police que la Ticketplace (Inter) pour tous les textes hérités du thème
+      data: Theme.of(context).copyWith(
+        textTheme: Theme.of(context).textTheme.apply(fontFamily: tpFont),
+        primaryTextTheme: Theme.of(context).primaryTextTheme.apply(fontFamily: tpFont),
+      ),
+      child: Scaffold(
       backgroundColor: const Color(0xFF170205),
       resizeToAvoidBottomInset: true,
       body: Container(
@@ -452,10 +459,10 @@ class _InscriptionPageState extends State<InscriptionPage> {
                             child: Text(
                               l10n.later,
                               style: const TextStyle(
-                                fontSize: 14,
+                                fontSize: 14 * tpFs,
                                 fontWeight: FontWeight.w500,
                                 color: Color(0xC7FFFFFF),
-                                fontFamily: 'urbanist',
+                                fontFamily: tpFont,
                               ),
                             ),
                           ),
@@ -469,10 +476,10 @@ class _InscriptionPageState extends State<InscriptionPage> {
                       l10n.createYourAccount,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 28,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 28 * tpTitleFs,
+                        fontWeight: FontWeight.w700,
                         letterSpacing: -0.6,
-                        fontFamily: 'urbanist',
+                        fontFamily: tpTitleFont,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -480,8 +487,8 @@ class _InscriptionPageState extends State<InscriptionPage> {
                       l10n.registerSubtitle,
                       style: TextStyle(
                         color: Colors.white.withOpacity(0.72),
-                        fontSize: 15,
-                        fontFamily: 'urbanist',
+                        fontSize: 15 * tpFs,
+                        fontFamily: tpFont,
                         height: 1.4,
                       ),
                     ),
@@ -547,9 +554,9 @@ class _InscriptionPageState extends State<InscriptionPage> {
                     Text(
                       l10n.phoneVerificationNote,
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 11 * tpFs,
                         color: Colors.white.withOpacity(0.6),
-                        fontFamily: 'urbanist',
+                        fontFamily: tpFont,
                       ),
                     ),
 
@@ -582,9 +589,9 @@ class _InscriptionPageState extends State<InscriptionPage> {
                     Text(
                       l10n.passwordStrengthHint,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 12 * tpFs,
                         color: Colors.white.withOpacity(0.6),
-                        fontFamily: 'urbanist',
+                        fontFamily: tpFont,
                       ),
                     ),
 
@@ -636,10 +643,10 @@ class _InscriptionPageState extends State<InscriptionPage> {
                             child: RichText(
                               text: TextSpan(
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 13 * tpFs,
                                   height: 1.5,
                                   color: Colors.white.withOpacity(0.86),
-                                  fontFamily: 'urbanist',
+                                  fontFamily: tpFont,
                                 ),
                                 children: [
                                   TextSpan(text: l10n.acceptTermsText),
@@ -682,9 +689,9 @@ class _InscriptionPageState extends State<InscriptionPage> {
                             : Text(
                           l10n.createMyAccount,
                           style: const TextStyle(
-                            fontSize: 16,
+                            fontSize: 16 * tpFs,
                             fontWeight: FontWeight.w600,
-                            fontFamily: 'urbanist',
+                            fontFamily: tpFont,
                           ),
                         ),
                       ),
@@ -704,15 +711,15 @@ class _InscriptionPageState extends State<InscriptionPage> {
                         child: RichText(
                           text: TextSpan(
                             style: TextStyle(
-                              fontSize: 14,
-                              fontFamily: 'urbanist',
+                              fontSize: 14 * tpFs,
+                              fontFamily: tpFont,
                               color: Colors.white.withOpacity(0.72),
                             ),
                             children: [
                               TextSpan(text: l10n.alreadyRegistered),
                               TextSpan(
                                 text: l10n.loginLink,
-                                style: const TextStyle(
+                                style: const TextStyle(fontFamily: tpFont, 
                                   fontWeight: FontWeight.w600,
                                   color: Colors.white,
                                 ),
@@ -732,6 +739,7 @@ class _InscriptionPageState extends State<InscriptionPage> {
           ],
         ),
       ),
+    ),
     );
   }
 
@@ -741,10 +749,10 @@ class _InscriptionPageState extends State<InscriptionPage> {
     return Text(
       text,
       style: TextStyle(
-        fontSize: 12,
+        fontSize: 12 * tpFs,
         fontWeight: FontWeight.w500,
         color: Colors.white.withOpacity(0.72),
-        fontFamily: 'urbanist',
+        fontFamily: tpFont,
       ),
     );
   }
@@ -765,15 +773,15 @@ class _InscriptionPageState extends State<InscriptionPage> {
       onChanged: onChanged,
       style: const TextStyle(
         color: Colors.white,
-        fontSize: 15,
-        fontFamily: 'urbanist',
+        fontSize: 15 * tpFs,
+        fontFamily: tpFont,
       ),
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: TextStyle(
           color: Colors.white.withOpacity(0.5),
-          fontFamily: 'urbanist',
-          fontSize: 15,
+          fontFamily: tpFont,
+          fontSize: 15 * tpFs,
         ),
         filled: true,
         fillColor: Colors.white.withOpacity(0.06),
@@ -783,8 +791,8 @@ class _InscriptionPageState extends State<InscriptionPage> {
         errorText: errorText,
         errorStyle: const TextStyle(
           color: Color(0xFFE5484D),
-          fontSize: 11,
-          fontFamily: 'urbanist',
+          fontSize: 11 * tpFs,
+          fontFamily: tpFont,
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
@@ -819,9 +827,9 @@ class _InscriptionPageState extends State<InscriptionPage> {
             '+212',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 15,
+              fontSize: 15 * tpFs,
               fontWeight: FontWeight.w600,
-              fontFamily: 'urbanist',
+              fontFamily: tpFont,
             ),
           ),
         ),
@@ -856,15 +864,15 @@ class _InscriptionPageState extends State<InscriptionPage> {
           cursorColor: Colors.white,
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 15,
-            fontFamily: 'urbanist',
+            fontSize: 15 * tpFs,
+            fontFamily: tpFont,
           ),
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(
               color: Colors.white.withOpacity(0.5),
-              fontFamily: 'urbanist',
-              fontSize: 15,
+              fontFamily: tpFont,
+              fontSize: 15 * tpFs,
             ),
             filled: true,
             fillColor: Colors.white.withOpacity(0.06),

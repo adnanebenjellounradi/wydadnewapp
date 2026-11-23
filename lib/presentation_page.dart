@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'l10n/l10n_global.dart';
 
 // ---------------------------------------------------------------------------
 // Données des slides — reprises exactement de window.__C["d2"].renderVals()
@@ -21,30 +22,30 @@ class _SlideData {
   });
 }
 
-const List<_SlideData> _slidesData = [
+final List<_SlideData> _slidesData = [
   _SlideData(
     image: 'assets/firstimage.jpg',
     objectPosition: Alignment(0, 1),        // 50% 100%
     topFraction: -0.517,                    // top: -51.7%
     heightFactor: 1.53,                     // h: 153%
-    title: 'Vos matchs, en poche',
-    text: 'Billets, revente et QR code au même endroit.',
+    title: l10n.prSlide1Title,
+    text: l10n.prSlide1Text,
   ),
   _SlideData(
     image: 'assets/secondimage.jpg',
     objectPosition: Alignment(0.5, -0.4),   // 75% 30%
     topFraction: -0.047,                    // top: -4.7%
     heightFactor: 1.36,                     // h: 136%
-    title: 'Payez tout, partout',
-    text: 'Rechargez, transférez et payez en un geste.',
+    title: l10n.prSlide2Title,
+    text: l10n.prSlide2Text,
   ),
   _SlideData(
     image: 'assets/thirdimage.jpg',
     objectPosition: Alignment(-0.16, 0),    // 42% 50%
     topFraction: -0.355,                    // top: -35.5%
     heightFactor: 1.36,                     // h: 136%
-    title: 'Vivez chaque match',
-    text: 'Votez, jouez et gagnez des billets.',
+    title: l10n.prSlide3Title,
+    text: l10n.prSlide3Text,
   ),
 ];
 
@@ -140,8 +141,8 @@ class _PresentationPageState extends State<PresentationPage> {
                         minimumSize: const Size(0, 0),
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
-                      child: const Text(
-                        'Passer',
+                      child: Text(
+                        l10n.prSkip,
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
@@ -228,11 +229,11 @@ class _PresentationPageState extends State<PresentationPage> {
 
                     // CTA conditionnels (notLast vs isLast)
                     if (!_isLast) ...[
-                      _PrimaryButton(label: 'Suivant', onPressed: _next),
+                      _PrimaryButton(label: l10n.prNext, onPressed: _next),
                       const SizedBox(height: 63), // <span class="sp1">
                     ] else ...[
                       _PrimaryButton(
-                        label: 'Créer un compte',
+                        label: l10n.wpCreateAccount,
                         onPressed: _goHome,
                       ),
                       const SizedBox(height: 10),
@@ -249,8 +250,8 @@ class _PresentationPageState extends State<PresentationPage> {
                               borderRadius: BorderRadius.circular(14),
                             ),
                           ),
-                          child: const Text(
-                            "J'ai déjà un compte",
+                          child: Text(
+                            l10n.prHaveAccount,
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
@@ -268,7 +269,7 @@ class _PresentationPageState extends State<PresentationPage> {
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
                         child: Text(
-                          'Continuer sans compte',
+                          l10n.prContinueNoAccount,
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,

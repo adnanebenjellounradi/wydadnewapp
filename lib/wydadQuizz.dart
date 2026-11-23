@@ -5,6 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 import 'l10n/app_localizations.dart';
+import 'l10n/l10n_global.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 // ═══════════════════════════════════════════════════════════
 // MODÈLES (inchangés)
@@ -208,7 +210,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
   String? _errorMessage;
   Map<String, dynamic>? _apiResponse;
   Map<String, dynamic>? _currentQuiz;
-  String _organisationName = 'Quiz';
+  String _organisationName = l10n.qzQuiz;
   String _playerName = '';
 
   List<QuizWinner> _winners = [];
@@ -286,7 +288,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
         final validQuizzes = _apiService.getValidQuizzesForToday(response);
         setState(() {
           _apiResponse = response;
-          _organisationName = response['organisation']['name'] ?? 'Quiz';
+          _organisationName = response['organisation']['name'] ?? l10n.qzQuiz;
           if (validQuizzes.isNotEmpty) {
             _currentQuiz = validQuizzes.first;
             if (_currentQuiz!['rewards'] != null) {
@@ -367,7 +369,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
           question: q['question'],
           options: options,
           correctAnswerIndex: correctIndex,
-          explanation: 'Bonne réponse : ${q['correctAnswer']}',
+          explanation: l10n.qzCorrectAnswerX('${q['correctAnswer']}'),
           difficulty: (q['points'] / 30).ceil().clamp(1, 3),
         ));
       }
@@ -592,9 +594,9 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                 CircularProgressIndicator(color: primary),
                 const SizedBox(height: 20),
                 Text(
-                  'Chargement du quiz...',
+                  l10n.qzLoading,
                   style: TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: tpFont,
                     fontSize: 14,
                     color: Colors.white.withOpacity(0.7),
                   ),
@@ -641,7 +643,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                             _errorMessage!,
                             style: const TextStyle(
                               fontSize: 15,
-                              fontFamily: 'urbanist',
+                              fontFamily: tpFont,
                               color: Colors.white,
                             ),
                             textAlign: TextAlign.center,
@@ -661,7 +663,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                             child: Text(
                               l10n.retry,
                               style: const TextStyle(
-                                fontFamily: 'urbanist',
+                                fontFamily: tpFont,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -766,12 +768,12 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
               _glassBackButton(() => Navigator.pop(context)),
               const Spacer(),
               Text(
-                'Question ${_currentQuestionIndex + 1} / ${_questions.length}',
+                l10n.qzQuestionXofY('${_currentQuestionIndex + 1}', '${_questions.length}'),
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
-                  fontFamily: 'urbanist',
+                  fontFamily: tpFont,
                 ),
               ),
               const Spacer(),
@@ -835,11 +837,11 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                           child: Text(
                             '?',
                             style: TextStyle(
-                              fontSize: 180,
-                              fontWeight: FontWeight.w800,
+                              fontSize: 180 * tpTitleFs,
+                              fontWeight: FontWeight.w700,
                               height: 1,
                               color: Colors.white.withOpacity(0.08),
-                              fontFamily: 'urbanist',
+                              fontFamily: tpTitleFont,
                             ),
                           ),
                         ),
@@ -850,22 +852,22 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                _currentQuiz?['title'] ?? 'Quiz du jour',
+                                _currentQuiz?['title'] ?? l10n.qzToday,
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 22,
-                                  fontFamily: 'urbanist',
-                                  fontWeight: FontWeight.w800,
+                                  fontSize: 22 * tpTitleFs,
+                                  fontFamily: tpTitleFont,
+                                  fontWeight: FontWeight.w700,
                                   height: 1.3,
                                 ),
                               ),
                               const SizedBox(height: 8),
                               Text(
                                 _currentQuiz?['description'] ??
-                                    '${_questions.length} questions sur le club',
+                                    l10n.qzNQuestionsClub('${_questions.length}'),
                                 style: TextStyle(
                                   color: Colors.white.withOpacity(0.86),
-                                  fontFamily: 'urbanist',
+                                  fontFamily: tpFont,
                                   fontSize: 13,
                                 ),
                               ),
@@ -886,9 +888,9 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                                             color: Colors.white, size: 14),
                                         const SizedBox(width: 4),
                                         Text(
-                                          '${_questions.length} questions',
+                                          l10n.qzNQuestions('${_questions.length}'),
                                           style: const TextStyle(
-                                            fontFamily: 'urbanist',
+                                            fontFamily: tpFont,
                                             color: Colors.white,
                                             fontSize: 11,
                                             fontWeight: FontWeight.w600,
@@ -909,7 +911,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                                       child: Text(
                                         sponsorName,
                                         style: const TextStyle(
-                                          fontFamily: 'urbanist',
+                                          fontFamily: tpFont,
                                           color: Colors.white,
                                           fontSize: 10,
                                           fontWeight: FontWeight.w700,
@@ -946,10 +948,10 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                             const Icon(Icons.card_giftcard,
                                 color: Color(0xFFF5CD52), size: 20),
                             const SizedBox(width: 8),
-                            const Text(
-                              'Récompenses',
+                            Text(
+                              l10n.qzRewards,
                               style: TextStyle(
-                                fontFamily: 'urbanist',
+                                fontFamily: tpFont,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
@@ -977,7 +979,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                                 child: Text(
                                   '#${reward.rank}',
                                   style: const TextStyle(
-                                    fontFamily: 'urbanist',
+                                    fontFamily: tpFont,
                                     color: Colors.white,
                                     fontSize: 11,
                                     fontWeight: FontWeight.w800,
@@ -989,7 +991,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                                 child: Text(
                                   reward.description,
                                   style: const TextStyle(
-                                    fontFamily: 'urbanist',
+                                    fontFamily: tpFont,
                                     fontSize: 13,
                                     color: Colors.white,
                                   ),
@@ -1007,12 +1009,12 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                 // Stat cards
                 Row(
                   children: [
-                    _buildStatCard('${_questions.length}', 'Questions'),
+                    _buildStatCard('${_questions.length}', l10n.qzQuestions),
                     const SizedBox(width: 8),
-                    _buildStatCard('20s', 'Par question'),
+                    _buildStatCard('20s', l10n.qzPerQuestion),
                     const SizedBox(width: 8),
                     _buildStatCard(
-                        '${_questions.length * 20 ~/ 60}m', 'Durée'),
+                        '${_questions.length * 20 ~/ 60}m', l10n.qzDuration),
                   ],
                 ),
 
@@ -1038,7 +1040,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                         Text(
                           l10n.youHaveAlreadyParticipated,
                           style: const TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: tpFont,
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: Color(0xFF4CAF50),
@@ -1065,7 +1067,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                         Text(
                           l10n.startQuiz,
                           style: const TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: tpFont,
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                           ),
@@ -1096,7 +1098,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
             Text(
               value,
               style: const TextStyle(
-                fontFamily: 'urbanist',
+                fontFamily: tpFont,
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
                 color: Colors.white,
@@ -1106,7 +1108,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
             Text(
               label,
               style: TextStyle(
-                fontFamily: 'urbanist',
+                fontFamily: tpFont,
                 fontSize: 11,
                 color: Colors.white.withOpacity(0.6),
               ),
@@ -1135,12 +1137,12 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
               _glassBackButton(() => Navigator.pop(context)),
               const Spacer(),
               Text(
-                'Question ${_currentQuestionIndex + 1} / ${_questions.length}',
+                l10n.qzQuestionXofY('${_currentQuestionIndex + 1}', '${_questions.length}'),
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
-                  fontFamily: 'urbanist',
+                  fontFamily: tpFont,
                 ),
               ),
               const Spacer(),
@@ -1165,7 +1167,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: _timeLeft < 5 ? Colors.red : Colors.white,
-                        fontFamily: 'urbanist',
+                        fontFamily: tpFont,
                       ),
                     ),
                   ],
@@ -1230,19 +1232,19 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                         child: Text(
                           '?',
                           style: TextStyle(
-                            fontSize: 160,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 160 * tpTitleFs,
+                            fontWeight: FontWeight.w700,
                             height: 1,
                             color: Colors.white.withOpacity(0.08),
-                            fontFamily: 'urbanist',
+                            fontFamily: tpTitleFont,
                           ),
                         ),
                       ),
                       Text(
                         question.question,
                         style: const TextStyle(
-                          fontFamily: 'urbanist',
-                          fontSize: 20,
+                          fontFamily: tpTitleFont,
+                          fontSize: 20 * tpTitleFs,
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
                           height: 1.35,
@@ -1268,12 +1270,12 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                     bg = const Color(0xFFF5CD52).withOpacity(0.14);
                     border = const Color(0xFFF5CD52);
                     markColor = const Color(0xFFF5CD52);
-                    mark = 'Bonne réponse';
+                    mark = l10n.qzCorrectAnswer;
                   } else if (isSelected) {
                     bg = const Color(0xFFFF8A8A).withOpacity(0.12);
                     border = const Color(0xFFFF8A8A);
                     markColor = const Color(0xFFFF8A8A);
-                    mark = 'Votre réponse';
+                    mark = l10n.qzYourAnswer;
                   } else {
                     bg = Colors.white.withOpacity(0.07);
                     border = Colors.white.withOpacity(0.12);
@@ -1309,7 +1311,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                             child: Text(
                               String.fromCharCode(65 + index),
                               style: const TextStyle(
-                                fontFamily: 'urbanist',
+                                fontFamily: tpFont,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w800,
                                 color: Colors.white,
@@ -1321,7 +1323,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                             child: Text(
                               question.options[index],
                               style: const TextStyle(
-                                fontFamily: 'urbanist',
+                                fontFamily: tpFont,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 color: Colors.white,
@@ -1335,7 +1337,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: markColor,
-                                fontFamily: 'urbanist',
+                                fontFamily: tpFont,
                               ),
                             ),
                         ],
@@ -1354,17 +1356,17 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                       color: _isCorrect
                           ? const Color(0xFF4CAF50)
                           : const Color(0xFFFF8A8A),
-                      fontFamily: 'urbanist',
+                      fontFamily: tpFont,
                     ),
                   ),
                 ] else ...[
                   Text(
-                    'Répondez vite : plus vous êtes rapide, plus vous gagnez de points.',
+                    l10n.qzAnswerFast,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 12,
                       color: Colors.white.withOpacity(0.6),
-                      fontFamily: 'urbanist',
+                      fontFamily: tpFont,
                     ),
                   ),
                 ],
@@ -1414,18 +1416,18 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                       Text(
                         '$_score/${_questions.length}',
                         style: const TextStyle(
-                          fontFamily: 'urbanist',
-                          fontSize: 32,
-                          fontWeight: FontWeight.w800,
+                          fontFamily: tpTitleFont,
+                          fontSize: 32 * tpTitleFs,
+                          fontWeight: FontWeight.w700,
                           letterSpacing: -1,
                           color: Colors.white,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'bonnes réponses',
+                        l10n.qzCorrectAnswers,
                         style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: tpFont,
                           fontSize: 11,
                           color: Colors.white.withOpacity(0.72),
                         ),
@@ -1442,9 +1444,9 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
           Text(
             _getResultMessage(percentage),
             style: const TextStyle(
-              fontFamily: 'urbanist',
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
+              fontFamily: tpTitleFont,
+              fontSize: 24 * tpTitleFs,
+              fontWeight: FontWeight.w700,
               color: Colors.white,
             ),
           ),
@@ -1466,12 +1468,12 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                     color: Color(0xFFFFC97A), size: 14),
                 const SizedBox(width: 6),
                 Text(
-                  '+${_score * 30} points',
+                  l10n.qzPlusPoints('${_score * 30}'),
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
                     color: Color(0xFFFFC97A),
-                    fontFamily: 'urbanist',
+                    fontFamily: tpFont,
                   ),
                 ),
               ],
@@ -1516,10 +1518,10 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'Vous participez au tirage',
+                        Text(
+                          l10n.qzInDraw,
                           style: TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: tpFont,
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
@@ -1529,9 +1531,9 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                         Text(
                           _rewards.isNotEmpty
                               ? _rewards.first.description
-                              : '2 billets pour le prochain match',
+                              : l10n.qz2Tickets,
                           style: TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: tpFont,
                             fontSize: 12,
                             color: Colors.white.withOpacity(0.86),
                             height: 1.4,
@@ -1561,9 +1563,9 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                 elevation: 0,
               ),
               child: Text(
-                'Retour à l\'accueil',
+                l10n.qzBackHome,
                 style: const TextStyle(
-                  fontFamily: 'urbanist',
+                  fontFamily: tpFont,
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
                 ),
@@ -1573,10 +1575,10 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
           const SizedBox(height: 12),
           Text(
             _participationSubmitted
-                ? 'Score enregistré · ${l10n.yourScoreOf} $_score/${_questions.length}'
-                : 'Nouveau quiz demain à 12:00',
+                ? l10n.qzScoreSaved('${l10n.yourScoreOf}', '${_score}', '${_questions.length}')
+                : l10n.qzNewTomorrow,
             style: TextStyle(
-              fontFamily: 'urbanist',
+              fontFamily: tpFont,
               fontSize: 12,
               color: Colors.white.withOpacity(0.6),
             ),
@@ -1603,7 +1605,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
               Text(
                 l10n.winnersList,
                 style: const TextStyle(
-                  fontFamily: 'urbanist',
+                  fontFamily: tpFont,
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
@@ -1631,7 +1633,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                     child: Text(
                       l10n.youParticipatedInQuiz,
                       style: const TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: tpFont,
                         color: Color(0xFF4CAF50),
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -1684,7 +1686,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                         Text(
                           winner.participantName,
                           style: const TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: tpFont,
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
@@ -1694,7 +1696,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                         Text(
                           winner.rewardDescription,
                           style: TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: tpFont,
                             fontSize: 12,
                             color: Colors.white.withOpacity(0.7),
                           ),
@@ -1712,7 +1714,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
                     child: Text(
                       '#${winner.rank}',
                       style: TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: tpFont,
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
                         color: rankColor,

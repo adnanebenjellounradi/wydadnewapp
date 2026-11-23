@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'singleTicket.dart';
 import 'tranfertHistoryService.dart';
+import 'l10n/l10n_global.dart';
 
 class TransferDetailsPage extends StatefulWidget {
   final String token;
@@ -55,7 +56,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
   }
 
   String _formatDate(String? dateString) {
-    if (dateString == null) return "Date inconnue";
+    if (dateString == null) return l10n.trUnknownDate;
     try {
       final date = DateTime.parse(dateString);
       return DateFormat('dd/MM/yyyy HH:mm').format(date);
@@ -80,13 +81,13 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
   String _getTicketStatusText(int status) {
     switch (status) {
       case 0:
-        return "En attente";
+        return l10n.trPendingStatus;
       case 1:
-        return "Accepté";
+        return l10n.trAccepted;
       case 2:
-        return "Rejeté";
+        return l10n.trRejected;
       default:
-        return "Inconnu";
+        return l10n.trUnknown;
     }
   }
 
@@ -159,13 +160,13 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
             ),
           ),
           const Spacer(),
-          const Text(
-            'Détails du transfert',
+          Text(
+            l10n.trDetails,
             style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w600,
               color: Colors.white,
-              fontFamily: 'urbanist',
+              fontFamily: 'Inter',
             ),
           ),
           const Spacer(),
@@ -187,9 +188,9 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'ÉVÉNEMENT',
+            l10n.trEventCaps,
             style: TextStyle(
-              fontFamily: 'urbanist',
+              fontFamily: 'Inter',
               fontSize: 10,
               fontWeight: FontWeight.w700,
               letterSpacing: 1.2,
@@ -200,7 +201,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
           Text(
             transfer['eventName'] ?? '',
             style: const TextStyle(
-              fontFamily: 'urbanist',
+              fontFamily: 'Inter',
               fontSize: 17,
               fontWeight: FontWeight.w700,
               color: Colors.white,
@@ -214,7 +215,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
               Text(
                 _formatDate(transfer['eventDate']),
                 style: TextStyle(
-                  fontFamily: 'urbanist',
+                  fontFamily: 'Inter',
                   fontSize: 12,
                   color: Colors.white.withOpacity(0.7),
                 ),
@@ -232,7 +233,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
                   child: Text(
                     transfer['eventAddress'],
                     style: TextStyle(
-                      fontFamily: 'urbanist',
+                      fontFamily: 'Inter',
                       fontSize: 12,
                       color: Colors.white.withOpacity(0.7),
                     ),
@@ -264,7 +265,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
           Text(
             'DESTINATAIRE',
             style: TextStyle(
-              fontFamily: 'urbanist',
+              fontFamily: 'Inter',
               fontSize: 10,
               fontWeight: FontWeight.w700,
               letterSpacing: 1.2,
@@ -290,7 +291,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
                 child: Text(
                   initial,
                   style: const TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: 'Inter',
                     fontWeight: FontWeight.w800,
                     fontSize: 16,
                     color: Colors.white,
@@ -305,7 +306,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
                     Text(
                       transfer['receiverName'] ?? '',
                       style: const TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: 'Inter',
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: Colors.white,
@@ -315,7 +316,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
                     Text(
                       transfer['receiverEmail'] ?? '',
                       style: TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: 'Inter',
                         fontSize: 12,
                         color: Colors.white.withOpacity(0.6),
                       ),
@@ -345,9 +346,9 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'INFORMATIONS DU TRANSFERT',
+            l10n.trInfoCaps,
             style: TextStyle(
-              fontFamily: 'urbanist',
+              fontFamily: 'Inter',
               fontSize: 10,
               fontWeight: FontWeight.w700,
               letterSpacing: 1.2,
@@ -356,7 +357,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
           ),
           const SizedBox(height: 14),
           _buildInfoRow(
-            label: 'Statut',
+            label: l10n.wpStatus,
             trailing: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
@@ -367,7 +368,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
               child: Text(
                 statusText,
                 style: TextStyle(
-                  fontFamily: 'urbanist',
+                  fontFamily: 'Inter',
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   color: statusColor,
@@ -379,11 +380,11 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
           Divider(height: 1, color: Colors.white.withOpacity(0.08)),
           const SizedBox(height: 10),
           _buildInfoRow(
-            label: 'Date du transfert',
+            label: l10n.trDate,
             trailing: Text(
               _formatDate(transfer['transferDate']),
               style: const TextStyle(
-                fontFamily: 'urbanist',
+                fontFamily: 'Inter',
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: Colors.white,
@@ -394,7 +395,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
           Divider(height: 1, color: Colors.white.withOpacity(0.08)),
           const SizedBox(height: 10),
           _buildInfoRow(
-            label: 'Nombre de tickets',
+            label: l10n.trTicketCount,
             trailing: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
               decoration: BoxDecoration(
@@ -404,7 +405,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
               child: Text(
                 '${transfer['totalTickets']}',
                 style: TextStyle(
-                  fontFamily: 'urbanist',
+                  fontFamily: 'Inter',
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
                   color: gold,
@@ -424,7 +425,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
         Text(
           label,
           style: TextStyle(
-            fontFamily: 'urbanist',
+            fontFamily: 'Inter',
             fontSize: 13,
             color: Colors.white.withOpacity(0.72),
           ),
@@ -448,9 +449,9 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'TICKETS TRANSFÉRÉS · ${tickets.length}',
+            l10n.trTransferredCaps('${tickets.length}'),
             style: TextStyle(
-              fontFamily: 'urbanist',
+              fontFamily: 'Inter',
               fontSize: 10,
               fontWeight: FontWeight.w700,
               letterSpacing: 1.2,
@@ -469,14 +470,14 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
     final statusColor = _getTicketStatusColor(ticketStatus);
     final statusText = _getTicketStatusText(ticketStatus);
     final ticketData = ticket['ticket_data'];
-    final ticketNumber = ticket['ticket_number'] ?? 'N° inconnu';
+    final ticketNumber = ticket['ticket_number'] ?? l10n.trUnknownNumber;
 
     String seating = '';
     if (ticketData != null) {
       final porte = ticketData['porte'] ?? '-';
       final secteur = ticketData['secteur'] ?? '-';
       final place = ticketData['place'] ?? '-';
-      seating = 'Porte $porte • Secteur $secteur • Place $place';
+      seating = l10n.trSeatLine2('${porte}', '${secteur}', '${place}');
     }
 
     return Container(
@@ -510,7 +511,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
                 Text(
                   ticketNumber,
                   style: const TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: 'Inter',
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
@@ -521,7 +522,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
                   Text(
                     seating,
                     style: TextStyle(
-                      fontFamily: 'urbanist',
+                      fontFamily: 'Inter',
                       fontSize: 11,
                       color: Colors.white.withOpacity(0.6),
                     ),
@@ -539,7 +540,7 @@ class _TransferDetailsPageState extends State<TransferDetailsPage> {
             child: Text(
               statusText,
               style: TextStyle(
-                fontFamily: 'urbanist',
+                fontFamily: 'Inter',
                 fontSize: 10,
                 fontWeight: FontWeight.w700,
                 color: statusColor,

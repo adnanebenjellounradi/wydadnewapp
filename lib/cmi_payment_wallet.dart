@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'l10n/app_localizations.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 class CMIPaymentWebViewWallet extends StatefulWidget {
   final double amount;
@@ -184,7 +185,7 @@ class _CMIPaymentWebViewWalletState extends State<CMIPaymentWebViewWallet> {
           color: isDark ? Colors.white : Colors.black,
           fontWeight: FontWeight.w600,
           fontSize: 18,
-          fontFamily: 'urbanist',
+          fontFamily: tpFont,
         ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -297,7 +298,7 @@ class _WalletRechargeSuccess extends StatelessWidget {
                 Text(
                   l10n.rechargeDone,
                   style: const TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: tpFont,
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
@@ -310,8 +311,8 @@ class _WalletRechargeSuccess extends StatelessWidget {
                     Text(
                       '+${amount.toStringAsFixed(0)},00',
                       style: const TextStyle(
-                        fontFamily: 'urbanist',
-                        fontSize: 32,
+                        fontFamily: tpTitleFont,
+                        fontSize: 32 * tpTitleFs,
                         fontWeight: FontWeight.w600,
                         color: Color(0xFFF5CD52),
                       ),
@@ -320,7 +321,7 @@ class _WalletRechargeSuccess extends StatelessWidget {
                     Text(
                       'MAD',
                       style: TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: tpFont,
                         fontSize: 13,
                         color: Colors.white.withOpacity(0.72),
                       ),
@@ -341,7 +342,7 @@ class _WalletRechargeSuccess extends StatelessWidget {
                         l10n.referenceLabel,
                         style: const TextStyle(
                           color: Colors.white60,
-                          fontFamily: 'urbanist',
+                          fontFamily: tpFont,
                           fontSize: 11,
                         ),
                       ),
@@ -349,7 +350,7 @@ class _WalletRechargeSuccess extends StatelessWidget {
                         reference,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontFamily: 'urbanist',
+                          fontFamily: tpFont,
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
                         ),
@@ -378,7 +379,7 @@ class _WalletRechargeSuccess extends StatelessWidget {
                     child: Text(
                       l10n.backToHome,
                       style: const TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: tpFont,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

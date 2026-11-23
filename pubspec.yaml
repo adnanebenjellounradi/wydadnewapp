@@ -81,7 +81,32 @@ flutter:
         - asset: assets/fonts/Urbanist/Urbanist-Regular.ttf
         - asset: assets/fonts/Urbanist/Urbanist-Bold.ttf
           weight: 700
+    # Maquette Ticketplace : Inter (texte) + Unbounded (titres)
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter/Inter-Regular.otf
+        - asset: assets/fonts/Inter/Inter-Medium.otf
+          weight: 500
+        - asset: assets/fonts/Inter/Inter-SemiBold.otf
+          weight: 600
+        - asset: assets/fonts/Inter/Inter-Bold.otf
+          weight: 700
+        - asset: assets/fonts/Inter/Inter-ExtraBold.otf
+          weight: 800
+        - asset: assets/fonts/Inter/Inter-Black.otf
+          weight: 900
+    - family: Unbounded
+      fonts:
+        - asset: assets/fonts/Unbounded/Unbounded-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Unbounded/Unbounded-Bold.ttf
+          weight: 700
   assets:
+    - assets/hands.png
+    - assets/fz_homme_du_match.jpg
+    - assets/fz_quiz_du_jour.jpg
+    - assets/fz_joueur_du_mois.jpg
+    - assets/fz_blason_wac.png
     - assets/logo1.png
     - assets/group-7.png
     - assets/Notfound.gif

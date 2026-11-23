@@ -6060,6 +6060,6174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All news'**
   String get allNews;
+  /// No description provided for @wpPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get wpPhoneNumber;
+
+  /// No description provided for @wpAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get wpAll;
+
+  /// No description provided for @wpCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get wpCopy;
+
+  /// No description provided for @wpShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get wpShare;
+
+  /// No description provided for @wpPinCode.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN code'**
+  String get wpPinCode;
+
+  /// No description provided for @wpEnterPinToValidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your PIN to confirm '**
+  String get wpEnterPinToValidate;
+
+  /// No description provided for @wpForgotPinQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your PIN?'**
+  String get wpForgotPinQ;
+
+  /// No description provided for @wpErrServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is not responding. Please try again.'**
+  String get wpErrServer;
+
+  /// No description provided for @wpErrNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to connect. Check your network.'**
+  String get wpErrNetwork;
+
+  /// No description provided for @wpErrLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load.'**
+  String get wpErrLoad;
+
+  /// No description provided for @wpErrOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation failed.'**
+  String get wpErrOperation;
+
+  /// No description provided for @wpErrDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to delete.'**
+  String get wpErrDelete;
+
+  /// No description provided for @wpErrCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet creation failed.'**
+  String get wpErrCreate;
+
+  /// No description provided for @wpErrOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid or expired code.'**
+  String get wpErrOtp;
+
+  /// No description provided for @wpErrSetPin.
+  ///
+  /// In en, this message translates to:
+  /// **'The PIN could not be saved.'**
+  String get wpErrSetPin;
+
+  /// No description provided for @wpErrLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to sign in.'**
+  String get wpErrLogin;
+
+  /// No description provided for @wpErrSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The code could not be sent.'**
+  String get wpErrSendCode;
+
+  /// No description provided for @wpErrResetPin.
+  ///
+  /// In en, this message translates to:
+  /// **'The PIN could not be reset.'**
+  String get wpErrResetPin;
+
+  /// No description provided for @wpErrChangePin.
+  ///
+  /// In en, this message translates to:
+  /// **'The PIN could not be changed.'**
+  String get wpErrChangePin;
+
+  /// No description provided for @wpErrLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to sign out.'**
+  String get wpErrLogout;
+
+  /// No description provided for @wpErrClose.
+  ///
+  /// In en, this message translates to:
+  /// **'The wallet cannot be closed.'**
+  String get wpErrClose;
+
+  /// No description provided for @wpErrCardTopup.
+  ///
+  /// In en, this message translates to:
+  /// **'Card top-up failed.'**
+  String get wpErrCardTopup;
+
+  /// No description provided for @wpErrReference.
+  ///
+  /// In en, this message translates to:
+  /// **'The reference could not be generated.'**
+  String get wpErrReference;
+
+  /// No description provided for @wpErrRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient not found.'**
+  String get wpErrRecipient;
+
+  /// No description provided for @wpErrSend.
+  ///
+  /// In en, this message translates to:
+  /// **'The transfer failed.'**
+  String get wpErrSend;
+
+  /// No description provided for @wpErrTransferImpossible.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer not possible.'**
+  String get wpErrTransferImpossible;
+
+  /// No description provided for @wpErrTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank transfer failed.'**
+  String get wpErrTransfer;
+
+  /// No description provided for @wpErrWithdrawCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The withdrawal code could not be generated.'**
+  String get wpErrWithdrawCode;
+
+  /// No description provided for @wpErrAddAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'The account could not be added.'**
+  String get wpErrAddAccount;
+
+  /// No description provided for @wpErrKyc.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification unavailable.'**
+  String get wpErrKyc;
+
+  /// No description provided for @wpErrStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status unavailable.'**
+  String get wpErrStatus;
+
+  /// No description provided for @wpErrUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'The upgrade failed.'**
+  String get wpErrUpgrade;
+
+  /// No description provided for @wpEnterAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount.'**
+  String get wpEnterAmount;
+
+  /// No description provided for @wpMinAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum amount: {tpMad}.'**
+  String wpMinAmount(String tpMad);
+
+  /// No description provided for @wpLimitPerOpLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit per transaction: {tpMad} (level {level}).'**
+  String wpLimitPerOpLevel(String tpMad, String level);
+
+  /// No description provided for @wpInsufficientBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient balance: you have {tpMad}.'**
+  String wpInsufficientBalance(String tpMad);
+
+  /// No description provided for @wpOpResale.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticketplace resale'**
+  String get wpOpResale;
+
+  /// No description provided for @wpTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets'**
+  String get wpTickets;
+
+  /// No description provided for @wpTopup.
+  ///
+  /// In en, this message translates to:
+  /// **'Top-up'**
+  String get wpTopup;
+
+  /// No description provided for @wpSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get wpSend;
+
+  /// No description provided for @wpReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get wpReceived;
+
+  /// No description provided for @wpWithdrawToBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal to my bank'**
+  String get wpWithdrawToBank;
+
+  /// No description provided for @wpCashWithdrawal.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash withdrawal'**
+  String get wpCashWithdrawal;
+
+  /// No description provided for @wpMobileTopup.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile top-up'**
+  String get wpMobileTopup;
+
+  /// No description provided for @wpWacTicketing.
+  ///
+  /// In en, this message translates to:
+  /// **'WAC ticketing'**
+  String get wpWacTicketing;
+
+  /// No description provided for @wpWalletTopup.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet top-up'**
+  String get wpWalletTopup;
+
+  /// No description provided for @wpBankTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get wpBankTransfer;
+
+  /// No description provided for @wpAgentCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent code'**
+  String get wpAgentCode;
+
+  /// No description provided for @wpPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get wpPending;
+
+  /// No description provided for @wpFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get wpFailed;
+
+  /// No description provided for @wpResaleCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Resale credit'**
+  String get wpResaleCredit;
+
+  /// No description provided for @wpTicketPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket payment'**
+  String get wpTicketPayment;
+
+  /// No description provided for @wpReception.
+  ///
+  /// In en, this message translates to:
+  /// **'Received money'**
+  String get wpReception;
+
+  /// No description provided for @wpWithdrawal.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal'**
+  String get wpWithdrawal;
+
+  /// No description provided for @wpToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get wpToday;
+
+  /// No description provided for @wpYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get wpYesterday;
+
+  /// No description provided for @wpPinWrongLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN. {left} attempt(s) left.'**
+  String wpPinWrongLeft(String left);
+
+  /// No description provided for @wpPinWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN.'**
+  String get wpPinWrong;
+
+  /// No description provided for @wpLockedLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wallet is temporarily locked after several wrong codes. Reset your PIN.'**
+  String get wpLockedLong;
+
+  /// No description provided for @wpPinWillBeAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be asked for your PIN.'**
+  String get wpPinWillBeAsked;
+
+  /// No description provided for @wpBackToWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Wallet'**
+  String get wpBackToWallet;
+
+  /// No description provided for @wpReceiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wydad Pay receipt'**
+  String get wpReceiptTitle;
+
+  /// No description provided for @wpShareReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Share receipt'**
+  String get wpShareReceipt;
+
+  /// No description provided for @wpDownloadReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Download receipt'**
+  String get wpDownloadReceipt;
+
+  /// No description provided for @wpCodesMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two codes do not match. Try again.'**
+  String get wpCodesMismatch;
+
+  /// No description provided for @wpPinReset.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN reset.'**
+  String get wpPinReset;
+
+  /// No description provided for @wpForgotPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot PIN'**
+  String get wpForgotPin;
+
+  /// No description provided for @wpSmsCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code received by SMS'**
+  String get wpSmsCode;
+
+  /// No description provided for @wpEnterCodeSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to {wpMaskPhone}.'**
+  String wpEnterCodeSentTo(String wpMaskPhone);
+
+  /// No description provided for @wpEnterCodeSentToPretty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to {wpPrettyPhone}.'**
+  String wpEnterCodeSentToPretty(String wpPrettyPhone);
+
+  /// No description provided for @wpEnterSmsCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code received by SMS.'**
+  String get wpEnterSmsCode;
+
+  /// No description provided for @wpResendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get wpResendCode;
+
+  /// No description provided for @wpContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get wpContinue;
+
+  /// No description provided for @wpNewCodeCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW CODE'**
+  String get wpNewCodeCaps;
+
+  /// No description provided for @wpNewPin.
+  ///
+  /// In en, this message translates to:
+  /// **'New PIN'**
+  String get wpNewPin;
+
+  /// No description provided for @wpConfirmCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the code'**
+  String get wpConfirmCode;
+
+  /// No description provided for @wpAvoidSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid simple sequences like 1234'**
+  String get wpAvoidSimple;
+
+  /// No description provided for @wpEnterAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter it a second time'**
+  String get wpEnterAgain;
+
+  /// No description provided for @wpAvoidSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid 4 identical digits (e.g. 1111).'**
+  String get wpAvoidSame;
+
+  /// No description provided for @wpAvoidSequence.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid a sequence of digits (e.g. 1234).'**
+  String get wpAvoidSequence;
+
+  /// No description provided for @wpWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Wydad Pay'**
+  String get wpWelcomeTitle;
+
+  /// No description provided for @wpWelcomeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay for your tickets and the Store, receive money from your resales and send credit to your loved ones.'**
+  String get wpWelcomeText;
+
+  /// No description provided for @wpSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get wpSignIn;
+
+  /// No description provided for @wpHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have a Wydad Pay account'**
+  String get wpHaveAccount;
+
+  /// No description provided for @wpCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get wpCreateAccount;
+
+  /// No description provided for @wpQuickSignup.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick and free sign-up in 1 minute'**
+  String get wpQuickSignup;
+
+  /// No description provided for @wpPerkPay.
+  ///
+  /// In en, this message translates to:
+  /// **'One-tap payment, confirmed with your PIN.'**
+  String get wpPerkPay;
+
+  /// No description provided for @wpPerkResale.
+  ///
+  /// In en, this message translates to:
+  /// **'Money from your Ticketplace resales goes to your balance.'**
+  String get wpPerkResale;
+
+  /// No description provided for @wpMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get wpMobileNumber;
+
+  /// No description provided for @wpFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get wpFirstName;
+
+  /// No description provided for @wpLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get wpLastName;
+
+  /// No description provided for @wpCinNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'National ID number'**
+  String get wpCinNumber;
+
+  /// No description provided for @wpCreateMyWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Create my Wydad Pay'**
+  String get wpCreateMyWallet;
+
+  /// No description provided for @wpStep1of4.
+  ///
+  /// In en, this message translates to:
+  /// **'STEP 1 OF 4'**
+  String get wpStep1of4;
+
+  /// No description provided for @wpCreateYourWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your wallet'**
+  String get wpCreateYourWallet;
+
+  /// No description provided for @wpFillDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your details to activate your account.'**
+  String get wpFillDetails;
+
+  /// No description provided for @wpCinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g.: BK123456'**
+  String get wpCinHint;
+
+  /// No description provided for @wpPhoneIdNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone number becomes your wallet ID: your loved ones send you money to this number.'**
+  String get wpPhoneIdNote;
+
+  /// No description provided for @wpContinueSignup.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue sign-up'**
+  String get wpContinueSignup;
+
+  /// No description provided for @wpAlreadyRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Already registered? '**
+  String get wpAlreadyRegistered;
+
+  /// No description provided for @wpNewCodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'A new code has been sent.'**
+  String get wpNewCodeSent;
+
+  /// No description provided for @wpStep2of4.
+  ///
+  /// In en, this message translates to:
+  /// **'STEP 2 OF 4'**
+  String get wpStep2of4;
+
+  /// No description provided for @wpEditMyInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit my details'**
+  String get wpEditMyInfo;
+
+  /// No description provided for @wpVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get wpVerify;
+
+  /// No description provided for @wpReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Wydad Pay is ready. Top it up to pay for your tickets.'**
+  String get wpReady;
+
+  /// No description provided for @wpLastStep.
+  ///
+  /// In en, this message translates to:
+  /// **'LAST STEP'**
+  String get wpLastStep;
+
+  /// No description provided for @wpStepXof4.
+  ///
+  /// In en, this message translates to:
+  /// **'STEP {confirm43} OF 4'**
+  String wpStepXof4(String confirm43);
+
+  /// No description provided for @wpCreatePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your PIN'**
+  String get wpCreatePin;
+
+  /// No description provided for @wpPinUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be required to confirm your transactions'**
+  String get wpPinUsage;
+
+  /// No description provided for @wpConnectedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to wallet {wpMaskPhone}.'**
+  String wpConnectedTo(String wpMaskPhone);
+
+  /// No description provided for @wpLockedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet temporarily locked. Use “Forgot your PIN?”.'**
+  String get wpLockedShort;
+
+  /// No description provided for @wpVerificationCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'VERIFICATION'**
+  String get wpVerificationCaps;
+
+  /// No description provided for @wpYourPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Your PIN'**
+  String get wpYourPin;
+
+  /// No description provided for @wpEnterPinOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the PIN of your Wydad Pay {wpMaskPhone}'**
+  String wpEnterPinOf(String wpMaskPhone);
+
+  /// No description provided for @wpLoginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to your wallet'**
+  String get wpLoginTitle;
+
+  /// No description provided for @wpLoginSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the phone number linked to your Wydad Pay.'**
+  String get wpLoginSub;
+
+  /// No description provided for @wpNoWalletYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No wallet yet? '**
+  String get wpNoWalletYet;
+
+  /// No description provided for @wpTopUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up'**
+  String get wpTopUp;
+
+  /// No description provided for @wpHowTopup.
+  ///
+  /// In en, this message translates to:
+  /// **'How would you like to top up your Wydad Pay?'**
+  String get wpHowTopup;
+
+  /// No description provided for @wpBankCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank card'**
+  String get wpBankCard;
+
+  /// No description provided for @wpInstantCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant · Visa, Mastercard'**
+  String get wpInstantCards;
+
+  /// No description provided for @wpFromYourBank.
+  ///
+  /// In en, this message translates to:
+  /// **'From your bank, to the wallet’s RIB'**
+  String get wpFromYourBank;
+
+  /// No description provided for @wpCashAtAgency.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash at an agency'**
+  String get wpCashAtAgency;
+
+  /// No description provided for @wpLimitAtLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit per transaction: {tpMad} at level {level}.'**
+  String wpLimitAtLevel(String tpMad, String level);
+
+  /// No description provided for @wpAvailableBalanceX.
+  ///
+  /// In en, this message translates to:
+  /// **'Available balance: {tpMad}'**
+  String wpAvailableBalanceX(String tpMad);
+
+  /// No description provided for @wpLimitPerOpLevel2.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit per transaction: {tpMad} (level {level})'**
+  String wpLimitPerOpLevel2(String tpMad, String level);
+
+  /// No description provided for @wpByCard.
+  ///
+  /// In en, this message translates to:
+  /// **'By bank card'**
+  String get wpByCard;
+
+  /// No description provided for @wpAmountToTopup.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to top up'**
+  String get wpAmountToTopup;
+
+  /// No description provided for @wpPayWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with'**
+  String get wpPayWith;
+
+  /// No description provided for @wpCards3ds.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa, Mastercard · 3D Secure payment'**
+  String get wpCards3ds;
+
+  /// No description provided for @wpCardNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your card or choose a saved card in the next step.'**
+  String get wpCardNextStep;
+
+  /// No description provided for @wpPaymentCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment was cancelled or declined by your bank.'**
+  String get wpPaymentCancelled;
+
+  /// No description provided for @wpCardEnding.
+  ///
+  /// In en, this message translates to:
+  /// **'Card •••• {substring}'**
+  String wpCardEnding(String substring);
+
+  /// No description provided for @wpTopupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Top-up complete'**
+  String get wpTopupDone;
+
+  /// No description provided for @wpNewBalanceX.
+  ///
+  /// In en, this message translates to:
+  /// **'New balance: {tpMad}'**
+  String wpNewBalanceX(String tpMad);
+
+  /// No description provided for @wpDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get wpDate;
+
+  /// No description provided for @wpMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get wpMethod;
+
+  /// No description provided for @wpReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get wpReference;
+
+  /// No description provided for @wpFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees'**
+  String get wpFees;
+
+  /// No description provided for @wpTotalToTopup.
+  ///
+  /// In en, this message translates to:
+  /// **'Total to top up'**
+  String get wpTotalToTopup;
+
+  /// No description provided for @wpMyCards.
+  ///
+  /// In en, this message translates to:
+  /// **'My cards'**
+  String get wpMyCards;
+
+  /// No description provided for @wpExpiresOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {ccardExpiryDate}'**
+  String wpExpiresOn(String ccardExpiryDate);
+
+  /// No description provided for @wpNewCard.
+  ///
+  /// In en, this message translates to:
+  /// **'New card'**
+  String get wpNewCard;
+
+  /// No description provided for @wpEnterAnotherCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter another card'**
+  String get wpEnterAnotherCard;
+
+  /// No description provided for @wpCardNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Card number'**
+  String get wpCardNumber;
+
+  /// No description provided for @wpExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry'**
+  String get wpExpiry;
+
+  /// No description provided for @wpSecure3ds.
+  ///
+  /// In en, this message translates to:
+  /// **'3D Secure payment · Visa · Mastercard'**
+  String get wpSecure3ds;
+
+  /// No description provided for @wpConfirmTopup.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm and top up'**
+  String get wpConfirmTopup;
+
+  /// No description provided for @wpEditAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Change amount'**
+  String get wpEditAmount;
+
+  /// No description provided for @wpPartnerInstitution.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner payment institution'**
+  String get wpPartnerInstitution;
+
+  /// No description provided for @wpByBankTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'By bank transfer'**
+  String get wpByBankTransfer;
+
+  /// No description provided for @wpRibTopupText.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a transfer from your bank to your wallet’s RIB. Your balance is credited on receipt.'**
+  String get wpRibTopupText;
+
+  /// No description provided for @wpDelayByBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing time depends on your bank.'**
+  String get wpDelayByBank;
+
+  /// No description provided for @wpTransferOwnName.
+  ///
+  /// In en, this message translates to:
+  /// **'The transfer must come from an account in your name.'**
+  String get wpTransferOwnName;
+
+  /// No description provided for @wpNotifiedCredited.
+  ///
+  /// In en, this message translates to:
+  /// **'You are notified as soon as the amount is credited.'**
+  String get wpNotifiedCredited;
+
+  /// No description provided for @wpMyWalletRibCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'MY WALLET RIB'**
+  String get wpMyWalletRibCaps;
+
+  /// No description provided for @wpRibPending.
+  ///
+  /// In en, this message translates to:
+  /// **'RIB being assigned'**
+  String get wpRibPending;
+
+  /// No description provided for @wpRibCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'RIB copied'**
+  String get wpRibCopied;
+
+  /// No description provided for @wpRibShare.
+  ///
+  /// In en, this message translates to:
+  /// **'My Wydad Pay RIB ({fullName}): {wpPrettyRib}'**
+  String wpRibShare(String fullName, String wpPrettyRib);
+
+  /// No description provided for @wpPaymentRefCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'PAYMENT REFERENCE'**
+  String get wpPaymentRefCaps;
+
+  /// No description provided for @wpShowRefPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this reference at an agency and pay '**
+  String get wpShowRefPay;
+
+  /// No description provided for @wpInCash.
+  ///
+  /// In en, this message translates to:
+  /// **' in cash.'**
+  String get wpInCash;
+
+  /// No description provided for @wpValidUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until'**
+  String get wpValidUntil;
+
+  /// No description provided for @wpAcceptedAgencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted agencies'**
+  String get wpAcceptedAgencies;
+
+  /// No description provided for @wpAmountToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to pay'**
+  String get wpAmountToPay;
+
+  /// No description provided for @wpCreditedOnAgencyPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Your balance is credited as soon as you pay at the agency. You will receive a notification.'**
+  String get wpCreditedOnAgencyPay;
+
+  /// No description provided for @wpAmountToDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to deposit'**
+  String get wpAmountToDeposit;
+
+  /// No description provided for @wpDepositAtAgency.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit this amount in cash at an agency '**
+  String get wpDepositAtAgency;
+
+  /// No description provided for @wpWithRefYouGet.
+  ///
+  /// In en, this message translates to:
+  /// **', with the reference you will receive.'**
+  String get wpWithRefYouGet;
+
+  /// No description provided for @wpGetMyReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Get my reference'**
+  String get wpGetMyReference;
+
+  /// No description provided for @wpOr.
+  ///
+  /// In en, this message translates to:
+  /// **' or '**
+  String get wpOr;
+
+  /// No description provided for @wpRefCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference copied'**
+  String get wpRefCopied;
+
+  /// No description provided for @wpTransferVerb.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get wpTransferVerb;
+
+  /// No description provided for @wpWhoSendMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Who do you want to send money to?'**
+  String get wpWhoSendMoney;
+
+  /// No description provided for @wpByPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'By phone number'**
+  String get wpByPhone;
+
+  /// No description provided for @wpInstantToWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant, to another Wydad Pay'**
+  String get wpInstantToWallet;
+
+  /// No description provided for @wpByRib.
+  ///
+  /// In en, this message translates to:
+  /// **'By RIB'**
+  String get wpByRib;
+
+  /// No description provided for @wpTransferToBankAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer to a bank account'**
+  String get wpTransferToBankAccount;
+
+  /// No description provided for @wpSendCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send credit'**
+  String get wpSendCredit;
+
+  /// No description provided for @wpSendToWhom.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to whom?'**
+  String get wpSendToWhom;
+
+  /// No description provided for @wpRecipientActive.
+  ///
+  /// In en, this message translates to:
+  /// **'The recipient must have an active Wydad Pay.'**
+  String get wpRecipientActive;
+
+  /// No description provided for @wpRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get wpRecent;
+
+  /// No description provided for @wpConfirmSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm transfer'**
+  String get wpConfirmSend;
+
+  /// No description provided for @wpYouSend.
+  ///
+  /// In en, this message translates to:
+  /// **'You are sending'**
+  String get wpYouSend;
+
+  /// No description provided for @wpSendWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'A confirmed transfer cannot be cancelled. Check the recipient carefully.'**
+  String get wpSendWarn;
+
+  /// No description provided for @wpRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient'**
+  String get wpRecipient;
+
+  /// No description provided for @wpPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get wpPhone;
+
+  /// No description provided for @wpMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get wpMessage;
+
+  /// No description provided for @wpFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get wpFree;
+
+  /// No description provided for @wpBalanceAfterSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance after transfer'**
+  String get wpBalanceAfterSend;
+
+  /// No description provided for @wpCreditSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit sent'**
+  String get wpCreditSent;
+
+  /// No description provided for @wpNewBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'New balance'**
+  String get wpNewBalance;
+
+  /// No description provided for @wpNewRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'New recipient'**
+  String get wpNewRecipient;
+
+  /// No description provided for @wpAmountToSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to send'**
+  String get wpAmountToSend;
+
+  /// No description provided for @wpMessageOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Message (optional)'**
+  String get wpMessageOptional;
+
+  /// No description provided for @wpMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g.: your seat for Saturday'**
+  String get wpMessageHint;
+
+  /// No description provided for @wpConfirmTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm bank transfer'**
+  String get wpConfirmTransfer;
+
+  /// No description provided for @wpYouTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'You are transferring'**
+  String get wpYouTransfer;
+
+  /// No description provided for @wpTransferWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the name and RIB carefully: a confirmed transfer cannot be cancelled.'**
+  String get wpTransferWarn;
+
+  /// No description provided for @wpBeneficiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Beneficiary'**
+  String get wpBeneficiary;
+
+  /// No description provided for @wpEstimatedReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated arrival'**
+  String get wpEstimatedReceipt;
+
+  /// No description provided for @wpDependsOnBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on the bank'**
+  String get wpDependsOnBank;
+
+  /// No description provided for @wpBalanceAfterTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance after transfer'**
+  String get wpBalanceAfterTransfer;
+
+  /// No description provided for @wpTransferSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer sent'**
+  String get wpTransferSent;
+
+  /// No description provided for @wpStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get wpStatus;
+
+  /// No description provided for @wpProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing'**
+  String get wpProcessing;
+
+  /// No description provided for @wpRibTransferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer by RIB'**
+  String get wpRibTransferTitle;
+
+  /// No description provided for @wpBeneficiaryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Beneficiary name'**
+  String get wpBeneficiaryName;
+
+  /// No description provided for @wpFullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get wpFullNameHint;
+
+  /// No description provided for @wpRib24.
+  ///
+  /// In en, this message translates to:
+  /// **'RIB (24 digits)'**
+  String get wpRib24;
+
+  /// No description provided for @wpDigitsOf24.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} digit(s) out of 24'**
+  String wpDigitsOf24(String n);
+
+  /// No description provided for @wpDigitsOf24b.
+  ///
+  /// In en, this message translates to:
+  /// **'{length} digit(s) out of 24'**
+  String wpDigitsOf24b(String length);
+
+  /// No description provided for @wpEnter24Digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 24 digits of the RIB.'**
+  String get wpEnter24Digits;
+
+  /// No description provided for @wpAmountToTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to transfer'**
+  String get wpAmountToTransfer;
+
+  /// No description provided for @wpReviewTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Review transfer'**
+  String get wpReviewTransfer;
+
+  /// No description provided for @wpWithdrawVerb.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get wpWithdrawVerb;
+
+  /// No description provided for @wpAvailableBalanceColon.
+  ///
+  /// In en, this message translates to:
+  /// **'Available balance: '**
+  String get wpAvailableBalanceColon;
+
+  /// No description provided for @wpToMyBankAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'To my bank account'**
+  String get wpToMyBankAccount;
+
+  /// No description provided for @wpTransferToOwnAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer to an account in your name'**
+  String get wpTransferToOwnAccount;
+
+  /// No description provided for @wpCashAtAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash at an agent'**
+  String get wpCashAtAgent;
+
+  /// No description provided for @wpAddOwnAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account in my name'**
+  String get wpAddOwnAccount;
+
+  /// No description provided for @wpAccountHolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Account holder'**
+  String get wpAccountHolder;
+
+  /// No description provided for @wpSaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Save account'**
+  String get wpSaveAccount;
+
+  /// No description provided for @wpConfirmWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm withdrawal'**
+  String get wpConfirmWithdraw;
+
+  /// No description provided for @wpYouWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'You are withdrawing'**
+  String get wpYouWithdraw;
+
+  /// No description provided for @wpWithdrawX.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw {tpMad}'**
+  String wpWithdrawX(String tpMad);
+
+  /// No description provided for @wpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get wpTo;
+
+  /// No description provided for @wpDependsOnYourBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on your bank'**
+  String get wpDependsOnYourBank;
+
+  /// No description provided for @wpBalanceAfterWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance after withdrawal'**
+  String get wpBalanceAfterWithdraw;
+
+  /// No description provided for @wpWithdrawRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal requested'**
+  String get wpWithdrawRequested;
+
+  /// No description provided for @wpToYourBankAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'to your bank account'**
+  String get wpToYourBankAccount;
+
+  /// No description provided for @wpDestinationAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination account'**
+  String get wpDestinationAccount;
+
+  /// No description provided for @wpDefaultCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'DEFAULT'**
+  String get wpDefaultCaps;
+
+  /// No description provided for @wpAddMyBankAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add my bank account'**
+  String get wpAddMyBankAccount;
+
+  /// No description provided for @wpAddAnotherOwnAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another account in my name'**
+  String get wpAddAnotherOwnAccount;
+
+  /// No description provided for @wpAmountToWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to withdraw'**
+  String get wpAmountToWithdraw;
+
+  /// No description provided for @wpGetMyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Get my code'**
+  String get wpGetMyCode;
+
+  /// No description provided for @wpAgencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Agencies'**
+  String get wpAgencies;
+
+  /// No description provided for @wpCodeValidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Code validity'**
+  String get wpCodeValidity;
+
+  /// No description provided for @wpWithdrawCodeCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'WITHDRAWAL CODE'**
+  String get wpWithdrawCodeCaps;
+
+  /// No description provided for @wpShowCodeCin.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this code and your national ID at the counter to collect '**
+  String get wpShowCodeCin;
+
+  /// No description provided for @wpAmountBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount on hold'**
+  String get wpAmountBlocked;
+
+  /// No description provided for @wpBlockedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount is held on your balance. If not withdrawn before expiry, it is returned to you.'**
+  String get wpBlockedNote;
+
+  /// No description provided for @wpWithdrawAtAgency.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw your cash at an agency '**
+  String get wpWithdrawAtAgency;
+
+  /// No description provided for @wpWithCodeYouGet.
+  ///
+  /// In en, this message translates to:
+  /// **', with the code you will receive.'**
+  String get wpWithCodeYouGet;
+
+  /// No description provided for @wpGetWithdrawCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Get my withdrawal code'**
+  String get wpGetWithdrawCode;
+
+  /// No description provided for @wpCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get wpCard;
+
+  /// No description provided for @wpMyAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get wpMyAccount;
+
+  /// No description provided for @wpCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get wpCompleted;
+
+  /// No description provided for @wpSwitchWalletQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch wallet?'**
+  String get wpSwitchWalletQ;
+
+  /// No description provided for @wpSwitchText1.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be signed out of wallet '**
+  String get wpSwitchText1;
+
+  /// No description provided for @wpSwitchText2.
+  ///
+  /// In en, this message translates to:
+  /// **'. You can then sign in to another account with its number and PIN.'**
+  String get wpSwitchText2;
+
+  /// No description provided for @wpSignOutAndSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out and switch'**
+  String get wpSignOutAndSwitch;
+
+  /// No description provided for @wpCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get wpCancel;
+
+  /// No description provided for @wpCloseWalletQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Close my wallet?'**
+  String get wpCloseWalletQ;
+
+  /// No description provided for @wpWithdrawFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First withdraw your balance ('**
+  String get wpWithdrawFirst;
+
+  /// No description provided for @wpCloseFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing is permanent: your account and payment services will be deactivated.'**
+  String get wpCloseFinal;
+
+  /// No description provided for @wpWithdrawMyBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw my balance'**
+  String get wpWithdrawMyBalance;
+
+  /// No description provided for @wpClosePermanently.
+  ///
+  /// In en, this message translates to:
+  /// **'Close permanently'**
+  String get wpClosePermanently;
+
+  /// No description provided for @wpAccountManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Account management'**
+  String get wpAccountManagement;
+
+  /// No description provided for @wpMyWydadPay.
+  ///
+  /// In en, this message translates to:
+  /// **'My Wydad Pay'**
+  String get wpMyWydadPay;
+
+  /// No description provided for @wpMyInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'My details'**
+  String get wpMyInfo;
+
+  /// No description provided for @wpInfoFromCreation.
+  ///
+  /// In en, this message translates to:
+  /// **'Provided when the wallet was created.'**
+  String get wpInfoFromCreation;
+
+  /// No description provided for @wpLimitUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit upgrade'**
+  String get wpLimitUpgrade;
+
+  /// No description provided for @wpLimitUpgradeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Go from 1,000 MAD to 4,000 MAD or 20,000 MAD with biometric identity verification.'**
+  String get wpLimitUpgradeText;
+
+  /// No description provided for @wpUpgradeVerb.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get wpUpgradeVerb;
+
+  /// No description provided for @wpLevelReviewCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'LEVEL {level} · UNDER REVIEW'**
+  String wpLevelReviewCaps(String level);
+
+  /// No description provided for @wpLevelCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'LEVEL {level}'**
+  String wpLevelCaps(String level);
+
+  /// No description provided for @wpSecretPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret PIN'**
+  String get wpSecretPin;
+
+  /// No description provided for @wpChangePinText.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your 4-digit PIN, used to secure and confirm your transactions.'**
+  String get wpChangePinText;
+
+  /// No description provided for @wpChangePinBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get wpChangePinBtn;
+
+  /// No description provided for @wpPinChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your PIN has been changed.'**
+  String get wpPinChanged;
+
+  /// No description provided for @wpSavedCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved cards'**
+  String get wpSavedCards;
+
+  /// No description provided for @wpSavedCardsText.
+  ///
+  /// In en, this message translates to:
+  /// **'View and delete the bank cards saved for your top-ups.'**
+  String get wpSavedCardsText;
+
+  /// No description provided for @wpManageCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage my cards'**
+  String get wpManageCards;
+
+  /// No description provided for @wpSwitchWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch wallet'**
+  String get wpSwitchWallet;
+
+  /// No description provided for @wpSwitchWalletText.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of this wallet to sign in to another Wydad Pay account.'**
+  String get wpSwitchWalletText;
+
+  /// No description provided for @wpWalletClosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet closure'**
+  String get wpWalletClosure;
+
+  /// No description provided for @wpWalletClosureText.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently close your Wydad Pay account. Your balance must be withdrawn first.'**
+  String get wpWalletClosureText;
+
+  /// No description provided for @wpCloseMyWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Close my wallet'**
+  String get wpCloseMyWallet;
+
+  /// No description provided for @wpLevel1Req.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number and national ID'**
+  String get wpLevel1Req;
+
+  /// No description provided for @wpLevel2Req.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric verification: ID + selfie'**
+  String get wpLevel2Req;
+
+  /// No description provided for @wpLevel3Req.
+  ///
+  /// In en, this message translates to:
+  /// **'Full biometric verification'**
+  String get wpLevel3Req;
+
+  /// No description provided for @wpKycLinkMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The verification link was not received. Try again.'**
+  String get wpKycLinkMissing;
+
+  /// No description provided for @wpNowLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations! You are now at level {target}.'**
+  String wpNowLevel(String target);
+
+  /// No description provided for @wpKycSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification sent. We will notify you as soon as it is approved.'**
+  String get wpKycSent;
+
+  /// No description provided for @wpUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get wpUpgrade;
+
+  /// No description provided for @wpRaiseLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise your limit'**
+  String get wpRaiseLimit;
+
+  /// No description provided for @wpLimitByLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit per transaction based on your identity verification level.'**
+  String get wpLimitByLevel;
+
+  /// No description provided for @wpCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get wpCurrent;
+
+  /// No description provided for @wpPerOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'per transaction'**
+  String get wpPerOperation;
+
+  /// No description provided for @wpDocsEncrypted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your documents are encrypted and used only to verify your identity.'**
+  String get wpDocsEncrypted;
+
+  /// No description provided for @wpMaxLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum level reached'**
+  String get wpMaxLevel;
+
+  /// No description provided for @wpVerificationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification in progress'**
+  String get wpVerificationPending;
+
+  /// No description provided for @wpGoToLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to level {level1}'**
+  String wpGoToLevel(String level1);
+
+  /// No description provided for @wpIdVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity verification'**
+  String get wpIdVerification;
+
+  /// No description provided for @wpKycDone.
+  ///
+  /// In en, this message translates to:
+  /// **'I have finished the verification'**
+  String get wpKycDone;
+
+  /// No description provided for @wpPinDifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a code different from the current one.'**
+  String get wpPinDifferent;
+
+  /// No description provided for @wpLockedTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet locked after too many attempts. Reset your PIN.'**
+  String get wpLockedTooMany;
+
+  /// No description provided for @wpCurrentPinWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Current PIN is wrong. {remainingAttempts} attempt(s) left.'**
+  String wpCurrentPinWrong(String remainingAttempts);
+
+  /// No description provided for @wpEnter4DigitPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your 4-digit PIN'**
+  String get wpEnter4DigitPin;
+
+  /// No description provided for @wpCurrentPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Current PIN'**
+  String get wpCurrentPin;
+
+  /// No description provided for @wpChangeMyPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my PIN'**
+  String get wpChangeMyPin;
+
+  /// No description provided for @wpStepXof3.
+  ///
+  /// In en, this message translates to:
+  /// **'STEP {step} OF 3'**
+  String wpStepXof3(String step);
+
+  /// No description provided for @wpDeleteCardQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this card?'**
+  String get wpDeleteCardQ;
+
+  /// No description provided for @wpCardWillBeRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{cardschemeCarte} {cardmaskedPan} will no longer be offered for your top-ups.'**
+  String wpCardWillBeRemoved(String cardschemeCarte, String cardmaskedPan);
+
+  /// No description provided for @wpCardWillBeRemoved2.
+  ///
+  /// In en, this message translates to:
+  /// **'{cardscheme} {cardmaskedPan} will no longer be offered for your top-ups.'**
+  String wpCardWillBeRemoved2(String cardscheme, String cardmaskedPan);
+
+  /// No description provided for @wpDeleteCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete card'**
+  String get wpDeleteCard;
+
+  /// No description provided for @wpCardDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Card deleted.'**
+  String get wpCardDeleted;
+
+  /// No description provided for @wpSavedCardsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank cards saved for your top-ups.'**
+  String get wpSavedCardsSub;
+
+  /// No description provided for @wpNoSavedCard.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved card'**
+  String get wpNoSavedCard;
+
+  /// No description provided for @wpEnterCardNextTopup.
+  ///
+  /// In en, this message translates to:
+  /// **'You will enter your card at your next top-up.'**
+  String get wpEnterCardNextTopup;
+
+  /// No description provided for @wpExpiresOn2.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {cardcardExpiryDate}'**
+  String wpExpiresOn2(String cardcardExpiryDate);
+
+  /// No description provided for @wpDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get wpDelete;
+
+  /// No description provided for @wpCardNotStored.
+  ///
+  /// In en, this message translates to:
+  /// **'The full card number is never stored in the app.'**
+  String get wpCardNotStored;
+
+  /// No description provided for @wpChoosePinToFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your PIN to finish activation.'**
+  String get wpChoosePinToFinish;
+
+  /// No description provided for @wpLatestOpsCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'LATEST TRANSACTIONS'**
+  String get wpLatestOpsCaps;
+
+  /// No description provided for @wpSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all ›'**
+  String get wpSeeAll;
+
+  /// No description provided for @wpNoOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions'**
+  String get wpNoOperation;
+
+  /// No description provided for @wpTopupToStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up your wallet to get started.'**
+  String get wpTopupToStart;
+
+  /// No description provided for @wpAvailableBalanceCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'AVAILABLE BALANCE'**
+  String get wpAvailableBalanceCaps;
+
+  /// No description provided for @wpLevelLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} · limit {tpMad} ›'**
+  String wpLevelLimit(String level, String tpMad);
+
+  /// No description provided for @wpMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get wpMore;
+
+  /// No description provided for @wpTopups.
+  ///
+  /// In en, this message translates to:
+  /// **'Top-ups'**
+  String get wpTopups;
+
+  /// No description provided for @wpSends.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get wpSends;
+
+  /// No description provided for @wpReceivedPl.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get wpReceivedPl;
+
+  /// No description provided for @wpWithdrawals.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawals'**
+  String get wpWithdrawals;
+
+  /// No description provided for @wpHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get wpHistory;
+
+  /// No description provided for @wpTotalInCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL IN'**
+  String get wpTotalInCaps;
+
+  /// No description provided for @wpTotalOutCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL OUT'**
+  String get wpTotalOutCaps;
+
+  /// No description provided for @wpNoOpOfType.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions of this type yet.'**
+  String get wpNoOpOfType;
+
+  /// No description provided for @wpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get wpLabel;
+
+  /// No description provided for @wpDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get wpDetail;
+
+  /// No description provided for @wpResaleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale price minus resale fees (5%). Details are in “My listings” in the Ticketplace.'**
+  String get wpResaleNote;
+
+  /// No description provided for @wpTicketsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tickets are in the match’s “My tickets”, from Events.'**
+  String get wpTicketsNote;
+
+  /// No description provided for @wpReportProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get wpReportProblem;
+
+  /// No description provided for @wpComplaintBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Wydad Pay complaint {receipt}'**
+  String wpComplaintBody(String receipt);
+
+  /// No description provided for @wpComplaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Wydad Pay complaint'**
+  String get wpComplaint;
+
+  /// No description provided for @wpTransferInitiated.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer initiated'**
+  String get wpTransferInitiated;
+
+  /// No description provided for @wpBankProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Being processed by the bank'**
+  String get wpBankProcessing;
+
+  /// No description provided for @wpReceivedOnAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Received in your account'**
+  String get wpReceivedOnAccount;
+
+  /// No description provided for @wpCardTransferCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Card, transfer or cash'**
+  String get wpCardTransferCash;
+
+  /// No description provided for @wpToNumberOrRib.
+  ///
+  /// In en, this message translates to:
+  /// **'To a number or a RIB'**
+  String get wpToNumberOrRib;
+
+  /// No description provided for @wpToBankOrAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'To my bank or at an agent'**
+  String get wpToBankOrAgent;
+
+  /// No description provided for @wpReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive'**
+  String get wpReceive;
+
+  /// No description provided for @wpByPhoneOrRib.
+  ///
+  /// In en, this message translates to:
+  /// **'By phone number or RIB'**
+  String get wpByPhoneOrRib;
+
+  /// No description provided for @wpAllYourOps.
+  ///
+  /// In en, this message translates to:
+  /// **'All your transactions'**
+  String get wpAllYourOps;
+
+  /// No description provided for @wpLevelPinInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Level, PIN, details'**
+  String get wpLevelPinInfo;
+
+  /// No description provided for @wpPayBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay a bill'**
+  String get wpPayBill;
+
+  /// No description provided for @wpPayMerchant.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay a merchant'**
+  String get wpPayMerchant;
+
+  /// No description provided for @wpGiftCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift cards'**
+  String get wpGiftCards;
+
+  /// No description provided for @wpAllServices.
+  ///
+  /// In en, this message translates to:
+  /// **'All services'**
+  String get wpAllServices;
+
+  /// No description provided for @wpReceivePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive a payment'**
+  String get wpReceivePayment;
+
+  /// No description provided for @wpSoonCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'COMING SOON'**
+  String get wpSoonCaps;
+
+  /// No description provided for @wpSoonAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{s1}: coming soon to your Wallet.'**
+  String wpSoonAvailable(String s1);
+
+  /// No description provided for @wpReceiveText.
+  ///
+  /// In en, this message translates to:
+  /// **'To get paid, give your loved ones the phone number linked to your wallet or its RIB.'**
+  String get wpReceiveText;
+
+  /// No description provided for @wpMyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'My number'**
+  String get wpMyNumber;
+
+  /// No description provided for @wpMyRib.
+  ///
+  /// In en, this message translates to:
+  /// **'My RIB'**
+  String get wpMyRib;
+
+  /// No description provided for @wpMyWalletNumberCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'MY WALLET NUMBER'**
+  String get wpMyWalletNumberCaps;
+
+  /// No description provided for @wpNumberCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Number copied'**
+  String get wpNumberCopied;
+
+  /// No description provided for @wpSendMeMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Send me money on my Wydad Pay: {wpPrettyPhone}'**
+  String wpSendMeMoney(String wpPrettyPhone);
+
+  /// No description provided for @wpReceivePhoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant from another Wydad Pay: the sender chooses “Transfer › By phone number”.'**
+  String get wpReceivePhoneNote;
+
+  /// No description provided for @wpReceiveRibNote.
+  ///
+  /// In en, this message translates to:
+  /// **'From any bank, by transfer. Timing depends on the sender’s bank.'**
+  String get wpReceiveRibNote;
+
+  /// No description provided for @wpNotifiedMoneyArrives.
+  ///
+  /// In en, this message translates to:
+  /// **'You are notified as soon as the money reaches your balance.'**
+  String get wpNotifiedMoneyArrives;
+
+  /// No description provided for @wpOpsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions {v} to {v2} of {total}'**
+  String wpOpsRange(String v, String v2, String total);
+
+  /// No description provided for @wpCardWillBeRemoved3.
+  ///
+  /// In en, this message translates to:
+  /// **'{wpCard} {cardmaskedPan} will no longer be offered for your top-ups.'**
+  String wpCardWillBeRemoved3(String wpCard, String cardmaskedPan);
+
+  /// No description provided for @wpOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction'**
+  String get wpOperation;
+
+  /// No description provided for @wpLevel1.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 1'**
+  String get wpLevel1;
+
+  /// No description provided for @wpLevel2.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 2'**
+  String get wpLevel2;
+
+  /// No description provided for @wpLevel3.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 3'**
+  String get wpLevel3;
+
+  /// No description provided for @tpAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tpAll;
+
+  /// No description provided for @tpFootball.
+  ///
+  /// In en, this message translates to:
+  /// **'Football'**
+  String get tpFootball;
+
+  /// No description provided for @tpBasketball.
+  ///
+  /// In en, this message translates to:
+  /// **'Basketball'**
+  String get tpBasketball;
+
+  /// No description provided for @tpEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get tpEvents;
+
+  /// No description provided for @tpEventTypeCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'EVENT TYPE'**
+  String get tpEventTypeCaps;
+
+  /// No description provided for @tpTicketing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticketing'**
+  String get tpTicketing;
+
+  /// No description provided for @tpTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets'**
+  String get tpTickets;
+
+  /// No description provided for @tpPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get tpPrice;
+
+  /// No description provided for @tpReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get tpReview;
+
+  /// No description provided for @tpPinCode.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN code'**
+  String get tpPinCode;
+
+  /// No description provided for @tpEnterPinToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your PIN to pay '**
+  String get tpEnterPinToPay;
+
+  /// No description provided for @tpWithWydadPay.
+  ///
+  /// In en, this message translates to:
+  /// **' with Wydad Pay.'**
+  String get tpWithWydadPay;
+
+  /// No description provided for @tpNothingDebited.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is charged before you confirm.'**
+  String get tpNothingDebited;
+
+  /// No description provided for @tpRemoveOfferQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the listing?'**
+  String get tpRemoveOfferQ;
+
+  /// No description provided for @tpRemoveOfferText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your listing will no longer be visible on the Ticketplace. Your tickets become valid again immediately and their QR code is shown again.'**
+  String get tpRemoveOfferText;
+
+  /// No description provided for @tpRemoveOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove listing'**
+  String get tpRemoveOffer;
+
+  /// No description provided for @tpKeepOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep listing'**
+  String get tpKeepOffer;
+
+  /// No description provided for @tpRemoveOfferFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to remove the listing (already sold or reserved).'**
+  String get tpRemoveOfferFailed;
+
+  /// No description provided for @tpEnterValidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount.'**
+  String get tpEnterValidAmount;
+
+  /// No description provided for @tpMinimumX.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum {tpMad}.'**
+  String tpMinimumX(String tpMad);
+
+  /// No description provided for @tpMaximumX.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum {tpMad} (2 × the price paid).'**
+  String tpMaximumX(String tpMad);
+
+  /// No description provided for @tpEditPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Change price'**
+  String get tpEditPrice;
+
+  /// No description provided for @tpBetweenXY.
+  ///
+  /// In en, this message translates to:
+  /// **'between {tpMad} and {tpMad2}'**
+  String tpBetweenXY(String tpMad, String tpMad2);
+
+  /// No description provided for @tpServiceFee5.
+  ///
+  /// In en, this message translates to:
+  /// **'Service fee (5%)'**
+  String get tpServiceFee5;
+
+  /// No description provided for @tpYouWillReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'You will receive'**
+  String get tpYouWillReceive;
+
+  /// No description provided for @tpSavePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Save price'**
+  String get tpSavePrice;
+
+  /// No description provided for @tpEditImpossible.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot edit: remove the listing, then put your tickets back on sale.'**
+  String get tpEditImpossible;
+
+  /// No description provided for @tpEditFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to edit the listing.'**
+  String get tpEditFailed;
+
+  /// No description provided for @tpRepublishFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The listing was removed but republishing failed.'**
+  String get tpRepublishFailed;
+
+  /// No description provided for @tpResellTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Resell tickets'**
+  String get tpResellTickets;
+
+  /// No description provided for @tpNeedWalletTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You need a Wydad Pay to resell'**
+  String get tpNeedWalletTitle;
+
+  /// No description provided for @tpNeedWalletText.
+  ///
+  /// In en, this message translates to:
+  /// **'Money from your sales is paid into your Wydad Pay. You don’t have one yet: create it, then resume your resale.'**
+  String get tpNeedWalletText;
+
+  /// No description provided for @tpPaidOnSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid as soon as it sells'**
+  String get tpPaidOnSale;
+
+  /// No description provided for @tpPaidOnSaleText.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount is credited as soon as a fan buys your tickets.'**
+  String get tpPaidOnSaleText;
+
+  /// No description provided for @tpUsableEverywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Usable everywhere in the app'**
+  String get tpUsableEverywhere;
+
+  /// No description provided for @tpUsableEverywhereText.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets, Store, mobile top-up, or withdrawal to your bank.'**
+  String get tpUsableEverywhereText;
+
+  /// No description provided for @tpPinSecured.
+  ///
+  /// In en, this message translates to:
+  /// **'Secured by PIN'**
+  String get tpPinSecured;
+
+  /// No description provided for @tpPinSecuredText.
+  ///
+  /// In en, this message translates to:
+  /// **'Every outgoing transaction is confirmed with your code.'**
+  String get tpPinSecuredText;
+
+  /// No description provided for @tpOpensCreation.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens wallet creation, then brings you back here.'**
+  String get tpOpensCreation;
+
+  /// No description provided for @tpLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get tpLater;
+
+  /// No description provided for @tpMatchesOnResale.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches on resale'**
+  String get tpMatchesOnResale;
+
+  /// No description provided for @tpNMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'{length} match(es)'**
+  String tpNMatches(String length);
+
+  /// No description provided for @tpNoMatchOnResale.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches on resale at the moment.'**
+  String get tpNoMatchOnResale;
+
+  /// No description provided for @tpNoMatchTypeOnResale.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches of this type on resale at the moment.'**
+  String get tpNoMatchTypeOnResale;
+
+  /// No description provided for @tpOfficialResale.
+  ///
+  /// In en, this message translates to:
+  /// **'Official resale'**
+  String get tpOfficialResale;
+
+  /// No description provided for @tpHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed the sale, not the match!'**
+  String get tpHeroTitle;
+
+  /// No description provided for @tpHeroText.
+  ///
+  /// In en, this message translates to:
+  /// **'Fans resell their tickets at capped prices and with full security.'**
+  String get tpHeroText;
+
+  /// No description provided for @tpSeeOffersDown.
+  ///
+  /// In en, this message translates to:
+  /// **'See listings ↓'**
+  String get tpSeeOffersDown;
+
+  /// No description provided for @tpMyListings.
+  ///
+  /// In en, this message translates to:
+  /// **'My listings'**
+  String get tpMyListings;
+
+  /// No description provided for @tpCheckedTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified tickets'**
+  String get tpCheckedTickets;
+
+  /// No description provided for @tpSecureTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure transfer'**
+  String get tpSecureTransfer;
+
+  /// No description provided for @tpProtectedPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected payment'**
+  String get tpProtectedPayment;
+
+  /// No description provided for @tpSeeOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'See listings'**
+  String get tpSeeOffers;
+
+  /// No description provided for @tpResaleUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Resale until {close}'**
+  String tpResaleUntil(String close);
+
+  /// No description provided for @tpSupporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan'**
+  String get tpSupporter;
+
+  /// No description provided for @tpASupporter.
+  ///
+  /// In en, this message translates to:
+  /// **'a fan'**
+  String get tpASupporter;
+
+  /// No description provided for @tpSortRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Most recent'**
+  String get tpSortRecent;
+
+  /// No description provided for @tpSortPriceAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: low to high'**
+  String get tpSortPriceAsc;
+
+  /// No description provided for @tpSortPriceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: high to low'**
+  String get tpSortPriceDesc;
+
+  /// No description provided for @tpFilterSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter and sort'**
+  String get tpFilterSort;
+
+  /// No description provided for @tpSortByCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'SORT BY'**
+  String get tpSortByCaps;
+
+  /// No description provided for @tpCategoryCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'CATEGORY'**
+  String get tpCategoryCaps;
+
+  /// No description provided for @tpAllFem.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tpAllFem;
+
+  /// No description provided for @tpTicketCountCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'NUMBER OF TICKETS'**
+  String get tpTicketCountCaps;
+
+  /// No description provided for @tpAllMasc.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tpAllMasc;
+
+  /// No description provided for @tpMaxBudgetCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'MAXIMUM BUDGET (WHOLE LISTING)'**
+  String get tpMaxBudgetCaps;
+
+  /// No description provided for @tpNoLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get tpNoLimit;
+
+  /// No description provided for @tpShowNOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {length} listing(s)'**
+  String tpShowNOffers(String length);
+
+  /// No description provided for @tpReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get tpReset;
+
+  /// No description provided for @tpOfferDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing details'**
+  String get tpOfferDetails;
+
+  /// No description provided for @tpMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Match'**
+  String get tpMatch;
+
+  /// No description provided for @tpCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get tpCategory;
+
+  /// No description provided for @tpAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Entrance'**
+  String get tpAccess;
+
+  /// No description provided for @tpTicketCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of tickets'**
+  String get tpTicketCount;
+
+  /// No description provided for @tpSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller'**
+  String get tpSeller;
+
+  /// No description provided for @tpSellerVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'{tpSupporter} · verified'**
+  String tpSellerVerified(String tpSupporter);
+
+  /// No description provided for @tpOfferPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing price'**
+  String get tpOfferPrice;
+
+  /// No description provided for @tpServiceFee7.
+  ///
+  /// In en, this message translates to:
+  /// **'Service fee (7%)'**
+  String get tpServiceFee7;
+
+  /// No description provided for @tpTotalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total amount'**
+  String get tpTotalAmount;
+
+  /// No description provided for @tpWholeOfferNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The listing is bought as a whole. The tickets are reissued in your name and the seller’s are deactivated.'**
+  String get tpWholeOfferNote;
+
+  /// No description provided for @tpBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get tpBuy;
+
+  /// No description provided for @tpResaleOpenUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Resale open until {close}'**
+  String tpResaleOpenUntil(String close);
+
+  /// No description provided for @tpNoOfferForMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No listings for this match yet.'**
+  String get tpNoOfferForMatch;
+
+  /// No description provided for @tpNoOfferFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'No listings match your filters.'**
+  String get tpNoOfferFilters;
+
+  /// No description provided for @tpResetFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get tpResetFilters;
+
+  /// No description provided for @tpFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get tpFilters;
+
+  /// No description provided for @tpNOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} listings'**
+  String tpNOffers(String count);
+
+  /// No description provided for @tpNOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} listing'**
+  String tpNOffer(String count);
+
+  /// No description provided for @tpBySeller.
+  ///
+  /// In en, this message translates to:
+  /// **'by {tpASupporter}'**
+  String tpBySeller(String tpASupporter);
+
+  /// No description provided for @tpPerTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'{tpMad} / ticket'**
+  String tpPerTicket(String tpMad);
+
+  /// No description provided for @tpOneTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'1 ticket'**
+  String get tpOneTicket;
+
+  /// No description provided for @tpOffersRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Listings {v} to {v2} of {total}'**
+  String tpOffersRange(String v, String v2, String total);
+
+  /// No description provided for @tpRedirectBank.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be redirected to the bank’s secure payment page to pay '**
+  String get tpRedirectBank;
+
+  /// No description provided for @tpContinueToPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to payment'**
+  String get tpContinueToPayment;
+
+  /// No description provided for @tpPaymentFailedRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment did not go through. Try again.'**
+  String get tpPaymentFailedRetry;
+
+  /// No description provided for @tpPaymentNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment was not confirmed.'**
+  String get tpPaymentNotConfirmed;
+
+  /// No description provided for @tpCardOrderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to create the order for card payment.'**
+  String get tpCardOrderFailed;
+
+  /// No description provided for @tpErrorOccurred.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred: {e}'**
+  String tpErrorOccurred(String e);
+
+  /// No description provided for @tpPaymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed'**
+  String get tpPaymentFailed;
+
+  /// No description provided for @tpSummaryPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary and payment'**
+  String get tpSummaryPayment;
+
+  /// No description provided for @tpOfferNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing not found'**
+  String get tpOfferNotFound;
+
+  /// No description provided for @tpReservationExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Reservation expired: the listing is available again.'**
+  String get tpReservationExpired;
+
+  /// No description provided for @tpReservedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing reserved for you for '**
+  String get tpReservedFor;
+
+  /// No description provided for @tpYourOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order'**
+  String get tpYourOrder;
+
+  /// No description provided for @tpIssuedAfterPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'The tickets are issued in your name after payment. The seller’s are deactivated.'**
+  String get tpIssuedAfterPayment;
+
+  /// No description provided for @tpPaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get tpPaymentMethod;
+
+  /// No description provided for @tpLoadingBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading balance…'**
+  String get tpLoadingBalance;
+
+  /// No description provided for @tpWalletNotActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Wydad Pay not activated'**
+  String get tpWalletNotActive;
+
+  /// No description provided for @tpCardsSecure.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa, Mastercard · secure payment'**
+  String get tpCardsSecure;
+
+  /// No description provided for @tpInsufficientMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient balance: {tpMad} missing. Top up your Wydad Pay or pay by card.'**
+  String tpInsufficientMissing(String tpMad);
+
+  /// No description provided for @tpAcceptTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I accept the Ticketplace terms. Tickets bought on resale can be neither exchanged nor refunded.'**
+  String get tpAcceptTerms;
+
+  /// No description provided for @tpPayX.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {tpMad}'**
+  String tpPayX(String tpMad);
+
+  /// No description provided for @tpBackToOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to listings'**
+  String get tpBackToOffers;
+
+  /// No description provided for @tpPaymentConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment confirmed'**
+  String get tpPaymentConfirmed;
+
+  /// No description provided for @tpTicketsInYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {n} {cat} tickets are in your name. Find them in this match’s “My tickets”.'**
+  String tpTicketsInYourName(String n, String cat);
+
+  /// No description provided for @tpTicketInYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {cat} ticket is in your name. Find it in this match’s “My tickets”.'**
+  String tpTicketInYourName(String cat);
+
+  /// No description provided for @tpOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get tpOrder;
+
+  /// No description provided for @tpPaidWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid with'**
+  String get tpPaidWith;
+
+  /// No description provided for @tpSeeMyTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'See my tickets'**
+  String get tpSeeMyTickets;
+
+  /// No description provided for @tpBackToTicketplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the Ticketplace'**
+  String get tpBackToTicketplace;
+
+  /// No description provided for @tpNewPriceSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'New price saved: {tpMad}.'**
+  String tpNewPriceSaved(String tpMad);
+
+  /// No description provided for @tpOfferRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing removed. Your tickets are valid again.'**
+  String get tpOfferRemoved;
+
+  /// No description provided for @tpMyListingsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The tickets you resell on the Ticketplace.'**
+  String get tpMyListingsSub;
+
+  /// No description provided for @tpActiveN.
+  ///
+  /// In en, this message translates to:
+  /// **'Active ({length})'**
+  String tpActiveN(String length);
+
+  /// No description provided for @tpEndedN.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended ({length})'**
+  String tpEndedN(String length);
+
+  /// No description provided for @tpNoActiveListing.
+  ///
+  /// In en, this message translates to:
+  /// **'No active listings'**
+  String get tpNoActiveListing;
+
+  /// No description provided for @tpNoEndedListing.
+  ///
+  /// In en, this message translates to:
+  /// **'No ended listings'**
+  String get tpNoEndedListing;
+
+  /// No description provided for @tpHowToResell.
+  ///
+  /// In en, this message translates to:
+  /// **'To resell tickets, open “My tickets” from your match card in Ticketing.'**
+  String get tpHowToResell;
+
+  /// No description provided for @tpGoToTicketing.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Ticketing'**
+  String get tpGoToTicketing;
+
+  /// No description provided for @tpReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved'**
+  String get tpReserved;
+
+  /// No description provided for @tpListedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Listed on {d}'**
+  String tpListedOn(String d);
+
+  /// No description provided for @tpSoldPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold · paid'**
+  String get tpSoldPaid;
+
+  /// No description provided for @tpSoldOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold on {d}'**
+  String tpSoldOn(String d);
+
+  /// No description provided for @tpRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get tpRemoved;
+
+  /// No description provided for @tpRemovedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed on {d}'**
+  String tpRemovedOn(String d);
+
+  /// No description provided for @tpExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get tpExpired;
+
+  /// No description provided for @tpNoBuyerRemovedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'No buyer, removed on {d}'**
+  String tpNoBuyerRemovedOn(String d);
+
+  /// No description provided for @tpOnSale.
+  ///
+  /// In en, this message translates to:
+  /// **'On sale'**
+  String get tpOnSale;
+
+  /// No description provided for @tpAutoRemoveOn.
+  ///
+  /// In en, this message translates to:
+  /// **'auto-removal on {replaceAll}'**
+  String tpAutoRemoveOn(String replaceAll);
+
+  /// No description provided for @tpRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get tpRemove;
+
+  /// No description provided for @tpSeeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'See order ›'**
+  String get tpSeeOrder;
+
+  /// No description provided for @tpBeingPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'A fan is paying for your listing. It cannot be edited in the meantime (10 min maximum).'**
+  String get tpBeingPaid;
+
+  /// No description provided for @tpTicketNName.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket {i1} · {ticketName}'**
+  String tpTicketNName(String i1, String ticketName);
+
+  /// No description provided for @tpTicketN.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket {i1}'**
+  String tpTicketN(String i1);
+
+  /// No description provided for @tpMinPricePl.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount cannot be lower than {tpMad}, the price paid for these tickets.'**
+  String tpMinPricePl(String tpMad);
+
+  /// No description provided for @tpMinPriceSg.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount cannot be lower than {tpMad}, the price paid for this ticket.'**
+  String tpMinPriceSg(String tpMad);
+
+  /// No description provided for @tpMaxPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount cannot exceed {tpMad}, i.e. twice the price paid.'**
+  String tpMaxPrice(String tpMad);
+
+  /// No description provided for @tpListingFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing failed. Try again.'**
+  String get tpListingFailed;
+
+  /// No description provided for @tpContinueWithN.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with {n} tickets'**
+  String tpContinueWithN(String n);
+
+  /// No description provided for @tpContinueWith1.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with 1 ticket'**
+  String get tpContinueWith1;
+
+  /// No description provided for @tpChooseAtLeastOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one ticket'**
+  String get tpChooseAtLeastOne;
+
+  /// No description provided for @tpPutOnSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Put on sale'**
+  String get tpPutOnSale;
+
+  /// No description provided for @tpSeeMyOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'See my order'**
+  String get tpSeeMyOrder;
+
+  /// No description provided for @tpWhichTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Which tickets do you want to resell?'**
+  String get tpWhichTickets;
+
+  /// No description provided for @tpOrderX.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {orderRef}'**
+  String tpOrderX(String orderRef);
+
+  /// No description provided for @tpTicketsToResell.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets to resell'**
+  String get tpTicketsToResell;
+
+  /// No description provided for @tpOneOfferNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The chosen tickets form a single listing, bought as a whole.'**
+  String get tpOneOfferNote;
+
+  /// No description provided for @tpPricePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Price paid'**
+  String get tpPricePaid;
+
+  /// No description provided for @tpMaximum.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum'**
+  String get tpMaximum;
+
+  /// No description provided for @tpAtWhatPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'At what price?'**
+  String get tpAtWhatPrice;
+
+  /// No description provided for @tpOriginalPriceNCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'ORIGINAL PRICE · {n} TICKETS'**
+  String tpOriginalPriceNCaps(String n);
+
+  /// No description provided for @tpOriginalPrice1Caps.
+  ///
+  /// In en, this message translates to:
+  /// **'ORIGINAL PRICE · 1 TICKET'**
+  String get tpOriginalPrice1Caps;
+
+  /// No description provided for @tpMaxAllowedCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'MAXIMUM ALLOWED AMOUNT'**
+  String get tpMaxAllowedCaps;
+
+  /// No description provided for @tpOfferTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total listing amount'**
+  String get tpOfferTotal;
+
+  /// No description provided for @tpBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'Between '**
+  String get tpBetween;
+
+  /// No description provided for @tpAnd.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get tpAnd;
+
+  /// No description provided for @tpForTheseN.
+  ///
+  /// In en, this message translates to:
+  /// **' for these {n} tickets.'**
+  String tpForTheseN(String n);
+
+  /// No description provided for @tpForThisTicket.
+  ///
+  /// In en, this message translates to:
+  /// **' for this ticket.'**
+  String get tpForThisTicket;
+
+  /// No description provided for @tpWhatYouGet.
+  ///
+  /// In en, this message translates to:
+  /// **'What you receive'**
+  String get tpWhatYouGet;
+
+  /// No description provided for @tpServiceFeeX.
+  ///
+  /// In en, this message translates to:
+  /// **'Service fee ({feePct})'**
+  String tpServiceFeeX(String feePct);
+
+  /// No description provided for @tpYouGetAfterResale.
+  ///
+  /// In en, this message translates to:
+  /// **'You will receive after the resale'**
+  String get tpYouGetAfterResale;
+
+  /// No description provided for @tpPricePerTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Price per ticket'**
+  String get tpPricePerTicket;
+
+  /// No description provided for @tpBlockedDuringSale.
+  ///
+  /// In en, this message translates to:
+  /// **'During the sale, these tickets are locked: QR code hidden, transfer disabled.'**
+  String get tpBlockedDuringSale;
+
+  /// No description provided for @tpNoBuyerAt.
+  ///
+  /// In en, this message translates to:
+  /// **'If there is no buyer by {close} (2 h before kick-off), the listing is removed and my tickets become valid again.'**
+  String tpNoBuyerAt(String close);
+
+  /// No description provided for @tpNoBuyer2h.
+  ///
+  /// In en, this message translates to:
+  /// **'If there is no buyer 2 h before kick-off, the listing is removed and my tickets become valid again.'**
+  String get tpNoBuyer2h;
+
+  /// No description provided for @tpCheckYourOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your listing'**
+  String get tpCheckYourOffer;
+
+  /// No description provided for @tpSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Seats'**
+  String get tpSeats;
+
+  /// No description provided for @tpNTicketsOnSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {n} tickets are on sale'**
+  String tpNTicketsOnSale(String n);
+
+  /// No description provided for @tpTicketOnSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ticket is on sale'**
+  String get tpTicketOnSale;
+
+  /// No description provided for @tpOfferVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'Your listing is visible on the Ticketplace. You will be notified as soon as a fan buys it.'**
+  String get tpOfferVisible;
+
+  /// No description provided for @tpAutoRemoval.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic removal'**
+  String get tpAutoRemoval;
+
+  /// No description provided for @btNoCardStored.
+  ///
+  /// In en, this message translates to:
+  /// **'. No card is stored.'**
+  String get btNoCardStored;
+
+  /// No description provided for @btOrderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The order could not be created. Try again.'**
+  String get btOrderFailed;
+
+  /// No description provided for @btServerCheckTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is not responding. Check “My tickets” before trying again.'**
+  String get btServerCheckTickets;
+
+  /// No description provided for @btTopupX.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up {tpMad}'**
+  String btTopupX(String tpMad);
+
+  /// No description provided for @btBackToMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to matches'**
+  String get btBackToMatches;
+
+  /// No description provided for @btBuyTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy tickets'**
+  String get btBuyTickets;
+
+  /// No description provided for @btMatchLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load this match.'**
+  String get btMatchLoadFailed;
+
+  /// No description provided for @btRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get btRetry;
+
+  /// No description provided for @btChooseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your category'**
+  String get btChooseCategory;
+
+  /// No description provided for @btNoCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No category on sale for this match.'**
+  String get btNoCategory;
+
+  /// No description provided for @btSoldOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold out'**
+  String get btSoldOut;
+
+  /// No description provided for @btFewSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Few seats left'**
+  String get btFewSeats;
+
+  /// No description provided for @btAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get btAvailable;
+
+  /// No description provided for @btMaxPerFan.
+  ///
+  /// In en, this message translates to:
+  /// **'{maxQty} maximum per fan per match'**
+  String btMaxPerFan(String maxQty);
+
+  /// No description provided for @btPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get btPayment;
+
+  /// No description provided for @btUnitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit price'**
+  String get btUnitPrice;
+
+  /// No description provided for @btTotalToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Total to pay'**
+  String get btTotalToPay;
+
+  /// No description provided for @btCreateWalletOneTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your Wydad Pay to pay in one tap.'**
+  String get btCreateWalletOneTap;
+
+  /// No description provided for @btCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get btCreate;
+
+  /// No description provided for @btMissingOnWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'{tpMad} is missing on your Wydad Pay.'**
+  String btMissingOnWallet(String tpMad);
+
+  /// No description provided for @btCashReservedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tickets are reserved while you pay at the agency. Without payment within the stated time, the reservation is cancelled.'**
+  String get btCashReservedNote;
+
+  /// No description provided for @btCashPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash payment'**
+  String get btCashPayment;
+
+  /// No description provided for @btYourPaymentRefCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR PAYMENT REFERENCE'**
+  String get btYourPaymentRefCaps;
+
+  /// No description provided for @btShowRefAgency.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this reference at a Chaabi Cash or Damane Cash agency with '**
+  String get btShowRefAgency;
+
+  /// No description provided for @btReservedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets reserved until '**
+  String get btReservedUntil;
+
+  /// No description provided for @btToPayAtAgency.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay at the agency'**
+  String get btToPayAtAgency;
+
+  /// No description provided for @btTicketCatCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'TICKET · {toUpperCase}'**
+  String btTicketCatCaps(String toUpperCase);
+
+  /// No description provided for @btConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get btConfirmed;
+
+  /// No description provided for @btBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re booked!'**
+  String get btBooked;
+
+  /// No description provided for @btNTicketsInMyTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {qty} tickets are in “My tickets”. The QR code will activate before kick-off.'**
+  String btNTicketsInMyTickets(String qty);
+
+  /// No description provided for @btTicketInMyTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ticket is in “My tickets”. The QR code will activate before kick-off.'**
+  String get btTicketInMyTickets;
+
+  /// No description provided for @btTicketForSomeone.
+  ///
+  /// In en, this message translates to:
+  /// **'Is a ticket for someone else?'**
+  String get btTicketForSomeone;
+
+  /// No description provided for @btTransferIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer it, they will receive it in their app.'**
+  String get btTransferIt;
+
+  /// No description provided for @btNoMatchType.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches of this type at the moment.'**
+  String get btNoMatchType;
+
+  /// No description provided for @btUpcomingMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming matches'**
+  String get btUpcomingMatches;
+
+  /// No description provided for @btPastMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Past matches'**
+  String get btPastMatches;
+
+  /// No description provided for @btBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get btBook;
+
+  /// No description provided for @btClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get btClosed;
+
+  /// No description provided for @btTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers'**
+  String get btTransfers;
+
+  /// No description provided for @btGateX.
+  ///
+  /// In en, this message translates to:
+  /// **'Gate {porte}'**
+  String btGateX(String porte);
+
+  /// No description provided for @btBlockX.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {bloc}'**
+  String btBlockX(String bloc);
+
+  /// No description provided for @btRowX.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {rang}'**
+  String btRowX(String rang);
+
+  /// No description provided for @btSeatX.
+  ///
+  /// In en, this message translates to:
+  /// **'Seat {place}'**
+  String btSeatX(String place);
+
+  /// No description provided for @btTransferAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer accepted: the tickets are in your name.'**
+  String get btTransferAccepted;
+
+  /// No description provided for @btTransferRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer declined.'**
+  String get btTransferRejected;
+
+  /// No description provided for @btYourFanId.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Fan ID'**
+  String get btYourFanId;
+
+  /// No description provided for @btFanIdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This match requires a Fan ID to accept tickets.'**
+  String get btFanIdRequired;
+
+  /// No description provided for @btAcceptTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept transfer'**
+  String get btAcceptTransfer;
+
+  /// No description provided for @btMyTicketsCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'MY TICKETS'**
+  String get btMyTicketsCaps;
+
+  /// No description provided for @btChooseTicketsNext.
+  ///
+  /// In en, this message translates to:
+  /// **'You choose the tickets in the next step.'**
+  String get btChooseTicketsNext;
+
+  /// No description provided for @btBoughtOnTicketplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought on the Ticketplace'**
+  String get btBoughtOnTicketplace;
+
+  /// No description provided for @btOrderRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {ref}'**
+  String btOrderRef(String ref);
+
+  /// No description provided for @btTicketNName.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket {indexOf} · {ticketName}'**
+  String btTicketNName(String indexOf, String ticketName);
+
+  /// No description provided for @btTicketN.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket {indexOf}'**
+  String btTicketN(String indexOf);
+
+  /// No description provided for @btOnResale.
+  ///
+  /// In en, this message translates to:
+  /// **'On resale'**
+  String get btOnResale;
+
+  /// No description provided for @btOrderRefCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'ORDER {ref}'**
+  String btOrderRefCaps(String ref);
+
+  /// No description provided for @btChooseTicketsPriceNext.
+  ///
+  /// In en, this message translates to:
+  /// **'You choose the tickets and price in the next step.'**
+  String get btChooseTicketsPriceNext;
+
+  /// No description provided for @btOnSaleNCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'ON SALE ON THE TICKETPLACE · {n} TICKETS'**
+  String btOnSaleNCaps(String n);
+
+  /// No description provided for @btOnSale1Caps.
+  ///
+  /// In en, this message translates to:
+  /// **'ON SALE ON THE TICKETPLACE · 1 TICKET'**
+  String get btOnSale1Caps;
+
+  /// No description provided for @btSalePriceCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'SALE PRICE'**
+  String get btSalePriceCaps;
+
+  /// No description provided for @btYouWillReceiveCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'YOU WILL RECEIVE'**
+  String get btYouWillReceiveCaps;
+
+  /// No description provided for @btBeingPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'A fan is paying for your listing. It cannot be edited in the meantime.'**
+  String get btBeingPaid;
+
+  /// No description provided for @btAutoRemoveAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic removal on {close} if there is no buyer. Your tickets will then become valid again.'**
+  String btAutoRemoveAt(String close);
+
+  /// No description provided for @btAutoRemove2h.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic removal 2 h before the match if there is no buyer. Your tickets will then become valid again.'**
+  String get btAutoRemove2h;
+
+  /// No description provided for @btCannotResellBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets bought on the Ticketplace cannot be resold.'**
+  String get btCannotResellBought;
+
+  /// No description provided for @btResaleClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Resale is closed for this match (it ends 2 h before kick-off).'**
+  String get btResaleClosed;
+
+  /// No description provided for @btSeeTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'See ticket ›'**
+  String get btSeeTicket;
+
+  /// No description provided for @trToLine.
+  ///
+  /// In en, this message translates to:
+  /// **' to '**
+  String get trToLine;
+
+  /// No description provided for @trInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email address.'**
+  String get trInvalidEmail;
+
+  /// No description provided for @trNotToYourself.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot transfer tickets to yourself.'**
+  String get trNotToYourself;
+
+  /// No description provided for @trCannotVerifyEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to verify this email.'**
+  String get trCannotVerifyEmail;
+
+  /// No description provided for @trNotRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'This fan is not registered on the club app.'**
+  String get trNotRegistered;
+
+  /// No description provided for @trInviteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation could not be sent.'**
+  String get trInviteFailed;
+
+  /// No description provided for @trTransferFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The transfer failed.'**
+  String get trTransferFailed;
+
+  /// No description provided for @trCannotCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to cancel this transfer.'**
+  String get trCannotCancel;
+
+  /// No description provided for @trCannotAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to accept this transfer.'**
+  String get trCannotAccept;
+
+  /// No description provided for @trCannotReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to decline this transfer.'**
+  String get trCannotReject;
+
+  /// No description provided for @trOrderX.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {startsWith}'**
+  String trOrderX(String startsWith);
+
+  /// No description provided for @trBlockX.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {secteur}'**
+  String trBlockX(String secteur);
+
+  /// No description provided for @trTicketNCat.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket {counter} · {cat}'**
+  String trTicketNCat(String counter, String cat);
+
+  /// No description provided for @trTicketN.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket {counter}'**
+  String trTicketN(String counter);
+
+  /// No description provided for @trNoAccountEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'No Wydad account uses this email.'**
+  String get trNoAccountEmail;
+
+  /// No description provided for @trConfirmQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the transfer?'**
+  String get trConfirmQ;
+
+  /// No description provided for @trYouWillSend.
+  ///
+  /// In en, this message translates to:
+  /// **'You are about to send '**
+  String get trYouWillSend;
+
+  /// No description provided for @trNTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} tickets'**
+  String trNTickets(String n);
+
+  /// No description provided for @trIrreversible.
+  ///
+  /// In en, this message translates to:
+  /// **'Irreversible action. '**
+  String get trIrreversible;
+
+  /// No description provided for @trOnceSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Once sent, you can no longer cancel this transfer. Only the recipient can accept or decline it.'**
+  String get trOnceSent;
+
+  /// No description provided for @trConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm transfer'**
+  String get trConfirm;
+
+  /// No description provided for @trSeatLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Gate {dataporte} · Block {datasecteur} · Seat {dataplace}'**
+  String trSeatLine(String dataporte, String datasecteur, String dataplace);
+
+  /// No description provided for @trTransferTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer tickets'**
+  String get trTransferTickets;
+
+  /// No description provided for @trFreeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Free transfer to someone close to you. Once sent, it cannot be cancelled: only the recipient can accept or decline it.'**
+  String get trFreeNote;
+
+  /// No description provided for @trTicketsToTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets to transfer'**
+  String get trTicketsToTransfer;
+
+  /// No description provided for @trEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get trEdit;
+
+  /// No description provided for @trRecipientEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient’s email'**
+  String get trRecipientEmail;
+
+  /// No description provided for @trEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'example@mail.com'**
+  String get trEmailHint;
+
+  /// No description provided for @trRecipientVerifiedX.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient verified: {recipientName}'**
+  String trRecipientVerifiedX(String recipientName);
+
+  /// No description provided for @trRecipientVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient verified'**
+  String get trRecipientVerified;
+
+  /// No description provided for @trScanQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan their profile QR code'**
+  String get trScanQr;
+
+  /// No description provided for @trSelectTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a ticket'**
+  String get trSelectTicket;
+
+  /// No description provided for @trTransferN.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer {n} tickets'**
+  String trTransferN(String n);
+
+  /// No description provided for @trTransfer1.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer 1 ticket'**
+  String get trTransfer1;
+
+  /// No description provided for @trUnknownDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown date'**
+  String get trUnknownDate;
+
+  /// No description provided for @trPendingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get trPendingStatus;
+
+  /// No description provided for @trAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get trAccepted;
+
+  /// No description provided for @trRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get trRejected;
+
+  /// No description provided for @trUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get trUnknown;
+
+  /// No description provided for @trDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer details'**
+  String get trDetails;
+
+  /// No description provided for @trEventCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'EVENT'**
+  String get trEventCaps;
+
+  /// No description provided for @trInfoCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'TRANSFER DETAILS'**
+  String get trInfoCaps;
+
+  /// No description provided for @trDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer date'**
+  String get trDate;
+
+  /// No description provided for @trTicketCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of tickets'**
+  String get trTicketCount;
+
+  /// No description provided for @trTransferredCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'TRANSFERRED TICKETS · {length}'**
+  String trTransferredCaps(String length);
+
+  /// No description provided for @trUnknownNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown No.'**
+  String get trUnknownNumber;
+
+  /// No description provided for @trSeatLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'Gate {porte} • Sector {secteur} • Seat {place}'**
+  String trSeatLine2(String porte, String secteur, String place);
+
+  /// No description provided for @trMustRegisterFirst.
+  ///
+  /// In en, this message translates to:
+  /// **' - The user must sign up first'**
+  String get trMustRegisterFirst;
+
+  /// No description provided for @trServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error: {statusCode}'**
+  String trServerError(String statusCode);
+
+  /// No description provided for @homeVersionLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Current version: {currentAppVersion}  •  Required: {versionRequired}'**
+  String homeVersionLine(String currentAppVersion, String versionRequired);
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeNews.
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get homeNews;
+
+  /// No description provided for @homeWalletTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay · Transfer · Top up'**
+  String get homeWalletTagline;
+
+  /// No description provided for @home24OffersCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'24 LISTINGS'**
+  String get home24OffersCaps;
+
+  /// No description provided for @homeStand.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand'**
+  String get homeStand;
+
+  /// No description provided for @homePitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitch side'**
+  String get homePitch;
+
+  /// No description provided for @homeNew2627.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW 26/27'**
+  String get homeNew2627;
+
+  /// No description provided for @homeKappaJerseys.
+  ///
+  /// In en, this message translates to:
+  /// **'Official Kappa jerseys'**
+  String get homeKappaJerseys;
+
+  /// No description provided for @homeVipTicketCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'VIP TICKET TO WIN'**
+  String get homeVipTicketCaps;
+
+  /// No description provided for @homeQuizVoteCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'QUIZ · MAN OF THE MATCH VOTE'**
+  String get homeQuizVoteCaps;
+
+  /// No description provided for @homeBrandText.
+  ///
+  /// In en, this message translates to:
+  /// **'The lifestyle collection on wacofficialbrand.com'**
+  String get homeBrandText;
+
+  /// No description provided for @homeSaleOpenCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'SALE OPEN'**
+  String get homeSaleOpenCaps;
+
+  /// No description provided for @homeSaleClosedCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'SALE CLOSED'**
+  String get homeSaleClosedCaps;
+
+  /// No description provided for @homeNewsOfficialCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'NEWS · OFFICIAL PAGE'**
+  String get homeNewsOfficialCaps;
+
+  /// No description provided for @homeSeeNews.
+  ///
+  /// In en, this message translates to:
+  /// **'See the news'**
+  String get homeSeeNews;
+
+  /// No description provided for @homeVisitPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit the page'**
+  String get homeVisitPage;
+
+  /// No description provided for @homeClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get homeClose;
+
+  /// No description provided for @nwLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get nwLink;
+
+  /// No description provided for @nwRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get nwRefresh;
+
+  /// No description provided for @nwOpenInBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in browser'**
+  String get nwOpenInBrowser;
+
+  /// No description provided for @nwExternalLink.
+  ///
+  /// In en, this message translates to:
+  /// **'External link'**
+  String get nwExternalLink;
+
+  /// No description provided for @nwVideoLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Video loading error'**
+  String get nwVideoLoadError;
+
+  /// No description provided for @nwVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get nwVideo;
+
+  /// No description provided for @nwCannotLoadVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load the video'**
+  String get nwCannotLoadVideo;
+
+  /// No description provided for @nwNoVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'No video available'**
+  String get nwNoVideo;
+
+  /// No description provided for @nwFullscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get nwFullscreen;
+
+  /// No description provided for @nwLoadingVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading video...'**
+  String get nwLoadingVideo;
+
+  /// No description provided for @nwNoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No description'**
+  String get nwNoDescription;
+
+  /// No description provided for @nwErrorCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {statusCode}'**
+  String nwErrorCode(String statusCode);
+
+  /// No description provided for @nwErrorX.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {e}'**
+  String nwErrorX(String e);
+
+  /// No description provided for @nwYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{y} years'**
+  String nwYears(String y);
+
+  /// No description provided for @nwYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{y} year'**
+  String nwYear(String y);
+
+  /// No description provided for @nwMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{v} months'**
+  String nwMonths(String v);
+
+  /// No description provided for @nwDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{inDays} days'**
+  String nwDays(String inDays);
+
+  /// No description provided for @nwDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{inDays} day'**
+  String nwDay(String inDays);
+
+  /// No description provided for @nwJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get nwJustNow;
+
+  /// No description provided for @nwWydadNews.
+  ///
+  /// In en, this message translates to:
+  /// **'Wydad news'**
+  String get nwWydadNews;
+
+  /// No description provided for @nwSearchNews.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the news...'**
+  String get nwSearchNews;
+
+  /// No description provided for @nwLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading error'**
+  String get nwLoadError;
+
+  /// No description provided for @nwCannotLoadNews.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load the news'**
+  String get nwCannotLoadNews;
+
+  /// No description provided for @nwNoNews.
+  ///
+  /// In en, this message translates to:
+  /// **'No news found'**
+  String get nwNoNews;
+
+  /// No description provided for @nwNoResultFor.
+  ///
+  /// In en, this message translates to:
+  /// **'No results for "{searchQuery}"'**
+  String nwNoResultFor(String searchQuery);
+
+  /// No description provided for @nwNoPostsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'The Wydad page has not published any news yet'**
+  String get nwNoPostsYet;
+
+  /// No description provided for @nwClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get nwClearSearch;
+
+  /// No description provided for @nwNewsItem.
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get nwNewsItem;
+
+  /// No description provided for @nwOfficialPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Official Wydad page'**
+  String get nwOfficialPage;
+
+  /// No description provided for @nwPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get nwPhotos;
+
+  /// No description provided for @nwSeeOnFacebook.
+  ///
+  /// In en, this message translates to:
+  /// **'See on Facebook'**
+  String get nwSeeOnFacebook;
+
+  /// No description provided for @qzQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get qzQuiz;
+
+  /// No description provided for @qzCorrectAnswerX.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer: {qcorrectAnswer}'**
+  String qzCorrectAnswerX(String qcorrectAnswer);
+
+  /// No description provided for @qzLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading quiz...'**
+  String get qzLoading;
+
+  /// No description provided for @qzQuestionXofY.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {currentQuestionIndex1} / {length}'**
+  String qzQuestionXofY(String currentQuestionIndex1, String length);
+
+  /// No description provided for @qzToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz of the day'**
+  String get qzToday;
+
+  /// No description provided for @qzNQuestionsClub.
+  ///
+  /// In en, this message translates to:
+  /// **'{length} questions about the club'**
+  String qzNQuestionsClub(String length);
+
+  /// No description provided for @qzNQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'{length} questions'**
+  String qzNQuestions(String length);
+
+  /// No description provided for @qzRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards'**
+  String get qzRewards;
+
+  /// No description provided for @qzQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get qzQuestions;
+
+  /// No description provided for @qzPerQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Per question'**
+  String get qzPerQuestion;
+
+  /// No description provided for @qzDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get qzDuration;
+
+  /// No description provided for @qzCorrectAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer'**
+  String get qzCorrectAnswer;
+
+  /// No description provided for @qzYourAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get qzYourAnswer;
+
+  /// No description provided for @qzAnswerFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer quickly: the faster you are, the more points you earn.'**
+  String get qzAnswerFast;
+
+  /// No description provided for @qzCorrectAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'correct answers'**
+  String get qzCorrectAnswers;
+
+  /// No description provided for @qzPlusPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'+{score30} points'**
+  String qzPlusPoints(String score30);
+
+  /// No description provided for @qzInDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'You are entered in the draw'**
+  String get qzInDraw;
+
+  /// No description provided for @qz2Tickets.
+  ///
+  /// In en, this message translates to:
+  /// **'2 tickets for the next match'**
+  String get qz2Tickets;
+
+  /// No description provided for @qzBackHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get qzBackHome;
+
+  /// No description provided for @qzScoreSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Score saved · {yourScoreOf} {score}/{length}'**
+  String qzScoreSaved(String yourScoreOf, String score, String length);
+
+  /// No description provided for @qzNewTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'New quiz tomorrow at 12:00'**
+  String get qzNewTomorrow;
+
+  /// No description provided for @cbCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get cbCustomer;
+
+  /// No description provided for @cbServiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Service temporarily unavailable.'**
+  String get cbServiceUnavailable;
+
+  /// No description provided for @cbConnectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection error. Check your network.'**
+  String get cbConnectionError;
+
+  /// No description provided for @cbGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'I am the PMG ticketing advisor, please describe your problem.'**
+  String get cbGreeting;
+
+  /// No description provided for @cbSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to send the message.'**
+  String get cbSendFailed;
+
+  /// No description provided for @cbAdvisorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Advisor unavailable'**
+  String get cbAdvisorUnavailable;
+
+  /// No description provided for @cbHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Our advisors are available from 9 am to 11 pm. Please try again during opening hours.'**
+  String get cbHours;
+
+  /// No description provided for @cbEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation ended'**
+  String get cbEnded;
+
+  /// No description provided for @cbEndedText.
+  ///
+  /// In en, this message translates to:
+  /// **'The advisor has ended the conversation. Thank you for your visit.'**
+  String get cbEndedText;
+
+  /// No description provided for @cbAdvisor.
+  ///
+  /// In en, this message translates to:
+  /// **'Advisor'**
+  String get cbAdvisor;
+
+  /// No description provided for @cbAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get cbAssistant;
+
+  /// No description provided for @cbOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get cbOnline;
+
+  /// No description provided for @cbWriteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message...'**
+  String get cbWriteMessage;
+
+  /// No description provided for @bqMainPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Main partner'**
+  String get bqMainPartner;
+
+  /// No description provided for @bqOfficialPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Official partner'**
+  String get bqOfficialPartner;
+
+  /// No description provided for @bqOfficialBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Official brand'**
+  String get bqOfficialBrand;
+
+  /// No description provided for @bqOfficialKit.
+  ///
+  /// In en, this message translates to:
+  /// **'Official kit supplier · Official WAC Store'**
+  String get bqOfficialKit;
+
+  /// No description provided for @bqLeavingApp.
+  ///
+  /// In en, this message translates to:
+  /// **'You are leaving the WAC app to open the {nom} website.'**
+  String bqLeavingApp(String nom);
+
+  /// No description provided for @bqSiteUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The {nom} website is not available yet.'**
+  String bqSiteUnavailable(String nom);
+
+  /// No description provided for @bqOpenSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the website'**
+  String get bqOpenSite;
+
+  /// No description provided for @bqStayInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in the app'**
+  String get bqStayInApp;
+
+  /// No description provided for @bqWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to the Wydad Store. Find the club’s official shops and our partners’ offers.'**
+  String get bqWelcome;
+
+  /// No description provided for @bqWacStoresCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'WAC STORES'**
+  String get bqWacStoresCaps;
+
+  /// No description provided for @bqIconView.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon view'**
+  String get bqIconView;
+
+  /// No description provided for @bqBannerView.
+  ///
+  /// In en, this message translates to:
+  /// **'Banner view'**
+  String get bqBannerView;
+
+  /// No description provided for @bqOurPartnersCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'OUR PARTNERS'**
+  String get bqOurPartnersCaps;
+
+  /// No description provided for @bqPartnersLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load the partners.'**
+  String get bqPartnersLoadFailed;
+
+  /// No description provided for @smSeatDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Seat details'**
+  String get smSeatDetails;
+
+  /// No description provided for @smNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get smNumber;
+
+  /// No description provided for @smBuySeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy this seat'**
+  String get smBuySeat;
+
+  /// No description provided for @smSeatReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'This seat is reserved'**
+  String get smSeatReserved;
+
+  /// No description provided for @smSeatUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This seat is not available'**
+  String get smSeatUnavailable;
+
+  /// No description provided for @smSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get smSold;
+
+  /// No description provided for @smSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get smSelected;
+
+  /// No description provided for @smSeatAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Seat {label} added to cart'**
+  String smSeatAdded(String label);
+
+  /// No description provided for @smChooseSeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your seat'**
+  String get smChooseSeat;
+
+  /// No description provided for @epNamePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'[FIRST LAST NAME]'**
+  String get epNamePlaceholder;
+
+  /// No description provided for @prSlide1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your matches, in your pocket'**
+  String get prSlide1Title;
+
+  /// No description provided for @prSlide1Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets, resale and QR code in one place.'**
+  String get prSlide1Text;
+
+  /// No description provided for @prSlide2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay for everything, everywhere'**
+  String get prSlide2Title;
+
+  /// No description provided for @prSlide2Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up, transfer and pay in one tap.'**
+  String get prSlide2Text;
+
+  /// No description provided for @prSlide3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Live every match'**
+  String get prSlide3Title;
+
+  /// No description provided for @prSlide3Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote, play and win tickets.'**
+  String get prSlide3Text;
+
+  /// No description provided for @prSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get prSkip;
+
+  /// No description provided for @prNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get prNext;
+
+  /// No description provided for @prHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get prHaveAccount;
+
+  /// No description provided for @prContinueNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without an account'**
+  String get prContinueNoAccount;
+
+  /// No description provided for @fmGoalkeeper.
+  ///
+  /// In en, this message translates to:
+  /// **'Goalkeeper'**
+  String get fmGoalkeeper;
+
+  /// No description provided for @fmMorocco.
+  ///
+  /// In en, this message translates to:
+  /// **'Morocco'**
+  String get fmMorocco;
+
+  /// No description provided for @fmCenterBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Centre-back'**
+  String get fmCenterBack;
+
+  /// No description provided for @fmNetherlands.
+  ///
+  /// In en, this message translates to:
+  /// **'Netherlands'**
+  String get fmNetherlands;
+
+  /// No description provided for @fmBrazil.
+  ///
+  /// In en, this message translates to:
+  /// **'Brazil'**
+  String get fmBrazil;
+
+  /// No description provided for @fmLeftBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Left-back'**
+  String get fmLeftBack;
+
+  /// No description provided for @fmRightBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Right-back'**
+  String get fmRightBack;
+
+  /// No description provided for @fmDefMid.
+  ///
+  /// In en, this message translates to:
+  /// **'Defensive midfielder'**
+  String get fmDefMid;
+
+  /// No description provided for @fmCenterMid.
+  ///
+  /// In en, this message translates to:
+  /// **'Central midfielder'**
+  String get fmCenterMid;
+
+  /// No description provided for @fmLeftWing.
+  ///
+  /// In en, this message translates to:
+  /// **'Left winger'**
+  String get fmLeftWing;
+
+  /// No description provided for @fmRightWing.
+  ///
+  /// In en, this message translates to:
+  /// **'Right winger'**
+  String get fmRightWing;
+
+  /// No description provided for @fmStriker.
+  ///
+  /// In en, this message translates to:
+  /// **'Striker'**
+  String get fmStriker;
+
+  /// No description provided for @fmLineupCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'TEAM LINE-UP'**
+  String get fmLineupCaps;
+
+  /// No description provided for @fmSubstitute.
+  ///
+  /// In en, this message translates to:
+  /// **'Substitute'**
+  String get fmSubstitute;
+
+  /// No description provided for @fmUnknownPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown player'**
+  String get fmUnknownPlayer;
+
+  /// No description provided for @fmNationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Nationality'**
+  String get fmNationality;
+
+  /// No description provided for @fmAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get fmAge;
+
+  /// No description provided for @fmAgeYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} years'**
+  String fmAgeYears(String player);
+
+  /// No description provided for @fmRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get fmRate;
+
+  /// No description provided for @fmReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get fmReplace;
+
+  /// No description provided for @fpPaymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed'**
+  String get fpPaymentFailed;
+
+  /// No description provided for @fpPaymentFailedExcl.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed!'**
+  String get fpPaymentFailedExcl;
+
+  /// No description provided for @fpPaymentErrorText.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred during payment. Please try again.'**
+  String get fpPaymentErrorText;
+
+  /// No description provided for @fpBackToEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to events'**
+  String get fpBackToEvents;
+
+  /// No description provided for @thEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get thEvent;
+
+  /// No description provided for @ldLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get ldLoading;
+
+  /// No description provided for @fmAgeYears2.
+  ///
+  /// In en, this message translates to:
+  /// **'{playerage} years'**
+  String fmAgeYears2(String playerage);
+
+  /// No description provided for @mnPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Player'**
+  String get mnPlayer;
+
+  /// No description provided for @swShowCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this code at the entrance. Brightness is increased automatically.'**
+  String get swShowCode;
+
+  /// No description provided for @swKickoffDH.
+  ///
+  /// In en, this message translates to:
+  /// **'Kick-off in {inDays} d {remainder} h'**
+  String swKickoffDH(String inDays, String remainder);
+
+  /// No description provided for @swKickoffHM.
+  ///
+  /// In en, this message translates to:
+  /// **'Kick-off in {inHours} h {remainder}'**
+  String swKickoffHM(String inHours, String remainder);
+
+  /// No description provided for @swKickoffM.
+  ///
+  /// In en, this message translates to:
+  /// **'Kick-off in {inMinutes} min'**
+  String swKickoffM(String inMinutes);
+
+  /// No description provided for @swKickoffSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Kick-off imminent'**
+  String get swKickoffSoon;
+
+  /// No description provided for @swHolder.
+  ///
+  /// In en, this message translates to:
+  /// **'{holder} · holder'**
+  String swHolder(String holder);
+
+  /// No description provided for @swAvailableIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Available in {remaining}'**
+  String swAvailableIn(String remaining);
+
+  /// No description provided for @swAccessCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'ENTRANCE'**
+  String get swAccessCaps;
+
+  /// No description provided for @swTicketXofY.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket {currentIndex1} / {total}'**
+  String swTicketXofY(String currentIndex1, String total);
+
+  /// No description provided for @swIndividualTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Each ticket is individual and admits one person only. Each accompanied child must have their own ticket.'**
+  String get swIndividualTicket;
+
+  /// No description provided for @swResellN.
+  ///
+  /// In en, this message translates to:
+  /// **'Resell {length}'**
+  String swResellN(String length);
+
+  /// No description provided for @swResell.
+  ///
+  /// In en, this message translates to:
+  /// **'Resell'**
+  String get swResell;
+
+  /// No description provided for @swResaleClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Resale is closed (less than 2 h before the match).'**
+  String get swResaleClosed;
+
+  /// No description provided for @swNowOnSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tickets are now on sale on the Ticketplace!'**
+  String get swNowOnSale;
+
+  /// No description provided for @swMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon.'**
+  String get swMon;
+
+  /// No description provided for @swTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue.'**
+  String get swTue;
+
+  /// No description provided for @swWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed.'**
+  String get swWed;
+
+  /// No description provided for @swThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu.'**
+  String get swThu;
+
+  /// No description provided for @swFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri.'**
+  String get swFri;
+
+  /// No description provided for @swSat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat.'**
+  String get swSat;
+
+  /// No description provided for @swSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun.'**
+  String get swSun;
+
+  /// No description provided for @swCountDHM.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d {hours}h {minutes}min'**
+  String swCountDHM(String days, String hours, String minutes);
+
+  /// No description provided for @swCountHM.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}min'**
+  String swCountHM(String hours, String minutes);
+
+  /// No description provided for @swCountMS.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}min {seconds}s'**
+  String swCountMS(String minutes, String seconds);
+
+  /// No description provided for @swNothingToResell.
+  ///
+  /// In en, this message translates to:
+  /// **'No ticket in this order can be resold.'**
+  String get swNothingToResell;
+
+  /// No description provided for @pfErrLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load your profile.'**
+  String get pfErrLoad;
+
+  /// No description provided for @pfErrSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details could not be saved.'**
+  String get pfErrSave;
+
+  /// No description provided for @pfErrLogoutOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'The other devices could not be signed out.'**
+  String get pfErrLogoutOthers;
+
+  /// No description provided for @pfErrDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion failed.'**
+  String get pfErrDelete;
+
+  /// No description provided for @pfAppLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get pfAppLanguage;
+
+  /// No description provided for @pfLangArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Language: العربية. The app switches to right-to-left display.'**
+  String get pfLangArabic;
+
+  /// No description provided for @pfLangX.
+  ///
+  /// In en, this message translates to:
+  /// **'Language: {value}.'**
+  String pfLangX(String value);
+
+  /// No description provided for @pfArabicRtl.
+  ///
+  /// In en, this message translates to:
+  /// **'In Arabic, the whole app is displayed right to left.'**
+  String get pfArabicRtl;
+
+  /// No description provided for @pfLogoutQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get pfLogoutQ;
+
+  /// No description provided for @pfLogoutText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tickets stay on your account. To show them on match day, sign in again with your email and password.'**
+  String get pfLogoutText;
+
+  /// No description provided for @pfSignMeOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign me out'**
+  String get pfSignMeOut;
+
+  /// No description provided for @pfTermsSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The terms of use will soon be available in the app.'**
+  String get pfTermsSoon;
+
+  /// No description provided for @pfProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get pfProfile;
+
+  /// No description provided for @pfFanWac.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan · WAC'**
+  String get pfFanWac;
+
+  /// No description provided for @pfShareProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my profile'**
+  String get pfShareProfile;
+
+  /// No description provided for @pfInfoSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, phone, ID, password'**
+  String get pfInfoSub;
+
+  /// No description provided for @pfSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get pfSecurity;
+
+  /// No description provided for @pfSecuritySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected device, sign out other devices'**
+  String get pfSecuritySub;
+
+  /// No description provided for @pfPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get pfPreferences;
+
+  /// No description provided for @pfNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get pfNotifications;
+
+  /// No description provided for @pfPushWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Push and WhatsApp'**
+  String get pfPushWhatsapp;
+
+  /// No description provided for @pfLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get pfLanguage;
+
+  /// No description provided for @pfHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get pfHelp;
+
+  /// No description provided for @pfHelpContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and contact'**
+  String get pfHelpContact;
+
+  /// No description provided for @pfHelpSub.
+  ///
+  /// In en, this message translates to:
+  /// **'FAQ, WhatsApp, email'**
+  String get pfHelpSub;
+
+  /// No description provided for @pfTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and privacy'**
+  String get pfTerms;
+
+  /// No description provided for @pfLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get pfLogout;
+
+  /// No description provided for @pfAppWac.
+  ///
+  /// In en, this message translates to:
+  /// **'WAC app'**
+  String get pfAppWac;
+
+  /// No description provided for @pfAppVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'WAC app · version {version}'**
+  String pfAppVersion(String version);
+
+  /// No description provided for @pfIdX.
+  ///
+  /// In en, this message translates to:
+  /// **'ID · WAC-{id}'**
+  String pfIdX(String id);
+
+  /// No description provided for @pfQrText.
+  ///
+  /// In en, this message translates to:
+  /// **'Have someone close to you scan this code to transfer you a ticket. You will then need to accept the transfer.'**
+  String get pfQrText;
+
+  /// No description provided for @pfShareIdText.
+  ///
+  /// In en, this message translates to:
+  /// **'My WAC ID to receive a ticket: {mail}'**
+  String pfShareIdText(String mail);
+
+  /// No description provided for @pfShareId.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my ID'**
+  String get pfShareId;
+
+  /// No description provided for @pfEnterFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your first name.'**
+  String get pfEnterFirstName;
+
+  /// No description provided for @pfEnterLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your last name.'**
+  String get pfEnterLastName;
+
+  /// No description provided for @pfMoroccanNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'9-digit Moroccan number.'**
+  String get pfMoroccanNumber;
+
+  /// No description provided for @pfCinFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected format: 1 or 2 letters then digits, e.g. BK123456.'**
+  String get pfCinFormat;
+
+  /// No description provided for @pfEnterCurrentPw.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current password.'**
+  String get pfEnterCurrentPw;
+
+  /// No description provided for @pfPwRules.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters, with an uppercase letter and a digit.'**
+  String get pfPwRules;
+
+  /// No description provided for @pfPwDifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password different from the current one.'**
+  String get pfPwDifferent;
+
+  /// No description provided for @pfSavedWithPw.
+  ///
+  /// In en, this message translates to:
+  /// **'Details and password saved.'**
+  String get pfSavedWithPw;
+
+  /// No description provided for @pfSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Details saved.'**
+  String get pfSaved;
+
+  /// No description provided for @pfEmailLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The email cannot be changed. '**
+  String get pfEmailLocked;
+
+  /// No description provided for @pfContactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get pfContactSupport;
+
+  /// No description provided for @pfIdCardNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'National ID number'**
+  String get pfIdCardNumber;
+
+  /// No description provided for @pfPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get pfPassword;
+
+  /// No description provided for @pfCurrentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get pfCurrentPassword;
+
+  /// No description provided for @pfNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get pfNewPassword;
+
+  /// No description provided for @pf8Chars.
+  ///
+  /// In en, this message translates to:
+  /// **'8 characters minimum'**
+  String get pf8Chars;
+
+  /// No description provided for @pfLeaveEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave these fields empty if you are not changing your password.'**
+  String get pfLeaveEmpty;
+
+  /// No description provided for @pfSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get pfSave;
+
+  /// No description provided for @pfDeleteQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account?'**
+  String get pfDeleteQ;
+
+  /// No description provided for @pfDeleteText.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion is permanent. Your upcoming tickets and your Ticketplace listings will be lost. Your Wydad Pay must be closed separately.'**
+  String get pfDeleteText;
+
+  /// No description provided for @pfPwToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password to confirm'**
+  String get pfPwToConfirm;
+
+  /// No description provided for @pfDeletePermanently.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete permanently'**
+  String get pfDeletePermanently;
+
+  /// No description provided for @pfEnterPwToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password to confirm.'**
+  String get pfEnterPwToConfirm;
+
+  /// No description provided for @pfSecurityIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your account security and active sessions.'**
+  String get pfSecurityIntro;
+
+  /// No description provided for @pfOneDevice1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account can only be signed in on '**
+  String get pfOneDevice1;
+
+  /// No description provided for @pfOneDevice2.
+  ///
+  /// In en, this message translates to:
+  /// **'one phone at a time'**
+  String get pfOneDevice2;
+
+  /// No description provided for @pfOneDevice3.
+  ///
+  /// In en, this message translates to:
+  /// **'. Signing in on another phone signs this one out.'**
+  String get pfOneDevice3;
+
+  /// No description provided for @pfConnectedDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected device'**
+  String get pfConnectedDevice;
+
+  /// No description provided for @pfThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get pfThisDevice;
+
+  /// No description provided for @pfDeviceThis.
+  ///
+  /// In en, this message translates to:
+  /// **'{device} · this device'**
+  String pfDeviceThis(String device);
+
+  /// No description provided for @pfActiveSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Active session'**
+  String get pfActiveSession;
+
+  /// No description provided for @pfConnectedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in since {since}'**
+  String pfConnectedSince(String since);
+
+  /// No description provided for @pfLogoutOthersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of other devices'**
+  String get pfLogoutOthersTitle;
+
+  /// No description provided for @pfLogoutOthersText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends all your active sessions on other phones and browsers.'**
+  String get pfLogoutOthersText;
+
+  /// No description provided for @pfOthersClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'All other sessions have been closed.'**
+  String get pfOthersClosed;
+
+  /// No description provided for @pfLogoutOthersBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out other devices'**
+  String get pfLogoutOthersBtn;
+
+  /// No description provided for @pfChangePw.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my password'**
+  String get pfChangePw;
+
+  /// No description provided for @pfChangePwSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password, then new one'**
+  String get pfChangePwSub;
+
+  /// No description provided for @pfDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get pfDeleteAccount;
+
+  /// No description provided for @pfChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels'**
+  String get pfChannels;
+
+  /// No description provided for @pfPush.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications'**
+  String get pfPush;
+
+  /// No description provided for @pfOnThisPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'On this phone'**
+  String get pfOnThisPhone;
+
+  /// No description provided for @pfWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get pfWhatsapp;
+
+  /// No description provided for @pfWaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket sale openings only'**
+  String get pfWaSub;
+
+  /// No description provided for @pfNotifyMeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me about'**
+  String get pfNotifyMeOf;
+
+  /// No description provided for @pfSaleOpenings.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket sale openings'**
+  String get pfSaleOpenings;
+
+  /// No description provided for @pfAsSoonOnSale.
+  ///
+  /// In en, this message translates to:
+  /// **'As soon as a match goes on sale'**
+  String get pfAsSoonOnSale;
+
+  /// No description provided for @pfMatchDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Match day reminders'**
+  String get pfMatchDay;
+
+  /// No description provided for @pfMatchDaySub.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code available, gates opening'**
+  String get pfMatchDaySub;
+
+  /// No description provided for @pfTpSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sales and purchases'**
+  String get pfTpSub;
+
+  /// No description provided for @pfPaySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions on your wallet'**
+  String get pfPaySub;
+
+  /// No description provided for @pfNews.
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get pfNews;
+
+  /// No description provided for @pfNewsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The club’s big news'**
+  String get pfNewsSub;
+
+  /// No description provided for @pfFzSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Quizzes, votes and contests'**
+  String get pfFzSub;
+
+  /// No description provided for @pfFaq1Q.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I buy a ticket?'**
+  String get pfFaq1Q;
+
+  /// No description provided for @pfFaq1A.
+  ///
+  /// In en, this message translates to:
+  /// **'In Events, tap “Book” on the match card, choose the category and number of tickets (4 maximum per match), then pay with Wydad Pay, card or at an agency.'**
+  String get pfFaq1A;
+
+  /// No description provided for @pfFaq2Q.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I resell a ticket?'**
+  String get pfFaq2Q;
+
+  /// No description provided for @pfFaq2A.
+  ///
+  /// In en, this message translates to:
+  /// **'Open “My tickets” on the match card, choose the order then “Resell tickets”. You need a Wydad Pay: the money is paid into it as soon as it sells.'**
+  String get pfFaq2A;
+
+  /// No description provided for @pfFaq3Q.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I receive a ticket from someone?'**
+  String get pfFaq3Q;
+
+  /// No description provided for @pfFaq3A.
+  ///
+  /// In en, this message translates to:
+  /// **'In Profile, tap “Share my profile” and have your QR code scanned. You then accept the transfer.'**
+  String get pfFaq3A;
+
+  /// No description provided for @pfFaq4Q.
+  ///
+  /// In en, this message translates to:
+  /// **'I was signed out: my account is open on another phone'**
+  String get pfFaq4Q;
+
+  /// No description provided for @pfFaq4A.
+  ///
+  /// In en, this message translates to:
+  /// **'An account can only be signed in on one phone. Sign in again; if it wasn’t you, change your password in Security.'**
+  String get pfFaq4A;
+
+  /// No description provided for @pfFaq5Q.
+  ///
+  /// In en, this message translates to:
+  /// **'I forgot my password'**
+  String get pfFaq5Q;
+
+  /// No description provided for @pfFaq5A.
+  ///
+  /// In en, this message translates to:
+  /// **'On the sign-in screen, tap “Forgot password?”: a reset code is sent to your email.'**
+  String get pfFaq5A;
+
+  /// No description provided for @pfContactSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'This contact will be available soon. Use the assistant in the meantime.'**
+  String get pfContactSoon;
+
+  /// No description provided for @pfReplyDaytime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply during the day'**
+  String get pfReplyDaytime;
+
+  /// No description provided for @pfWithin48h.
+  ///
+  /// In en, this message translates to:
+  /// **'Within 48 h'**
+  String get pfWithin48h;
+
+  /// No description provided for @pfImmediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediate'**
+  String get pfImmediate;
+
+  /// No description provided for @pfFaq.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently asked questions'**
+  String get pfFaq;
+
+  /// No description provided for @pfAlreadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already signed in on another phone'**
+  String get pfAlreadyTitle;
+
+  /// No description provided for @pfAlreadyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account can only be open on one phone at a time.'**
+  String get pfAlreadyText;
+
+  /// No description provided for @pfAlreadyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out on the other phone (Profile › Sign out), then try again here. Don’t have the other phone anymore? Reset your password.'**
+  String get pfAlreadyNote;
+
+  /// No description provided for @pfRetryLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Try signing in again'**
+  String get pfRetryLogin;
+
+  /// No description provided for @pfForgotPw.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get pfForgotPw;
+
+  /// No description provided for @pfSignedOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have been signed out'**
+  String get pfSignedOutTitle;
+
+  /// No description provided for @pfSignedOutText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was opened on another phone, or your session expired.'**
+  String get pfSignedOutText;
+
+  /// No description provided for @pfNotYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Wasn’t you? Sign in again, then change your password: this will sign the other phone out.'**
+  String get pfNotYou;
+
+  /// No description provided for @pfSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get pfSignInAgain;
+
+  /// No description provided for @tpSeeEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'See events'**
+  String get tpSeeEvents;
+
+  /// No description provided for @pfTermsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use and sale, personal data'**
+  String get pfTermsSub;
+
+  /// No description provided for @pfFaq4Q2.
+  ///
+  /// In en, this message translates to:
+  /// **'My account is open on another phone, what should I do?'**
+  String get pfFaq4Q2;
+
+  /// No description provided for @pfFaq4A2.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account can only be signed in on one phone at a time. To sign in again: open Profile, then Security (in the app or on the website), enter your password and tap “Sign out other devices”. You can then sign in on this phone. Note: you can stay signed in on both the website and the app at the same time.'**
+  String get pfFaq4A2;
+
+  /// No description provided for @pfCguPreamble.
+  ///
+  /// In en, this message translates to:
+  /// **'Preamble'**
+  String get pfCguPreamble;
+
+  /// No description provided for @pfCguP0.
+  ///
+  /// In en, this message translates to:
+  /// **'The ticketing services of the official Wydad Athletic Club application (“the Application”) are provided by Play Management Group. By creating an account, you accept these terms. Confirming a payment constitutes irrevocable acceptance of these terms for the order concerned.'**
+  String get pfCguP0;
+
+  /// No description provided for @pfCgu1.
+  ///
+  /// In en, this message translates to:
+  /// **'1 – General provisions'**
+  String get pfCgu1;
+
+  /// No description provided for @pfCgu1a.
+  ///
+  /// In en, this message translates to:
+  /// **'1-1 Parties. Wydad Athletic Club (WAC) – Football Section, a public limited company, Avenue des Sports, Casablanca. Play Management Group (PMG), a company under Moroccan law, Casablanca Trade Register No. 553419, rue Soumaya, résidence Shehrazade 3, 5th floor, No. 22, Palmiers, Casablanca. PMG acts as the WAC’s intermediary for sales: these terms cover the sale and services of the Application, not the organisation of matches.'**
+  String get pfCgu1a;
+
+  /// No description provided for @pfCgu1b.
+  ///
+  /// In en, this message translates to:
+  /// **'1-2 Purpose. To define the rights and obligations of the parties for the use of the Application and the remote purchase of WAC tickets and season passes.'**
+  String get pfCgu1b;
+
+  /// No description provided for @pfCgu1c.
+  ///
+  /// In en, this message translates to:
+  /// **'1-3 Amendment. PMG and the WAC may amend these terms at any time; the Member is informed in the Application. The applicable terms are those in force on the date of the order. The invalidity of one clause does not affect the others.'**
+  String get pfCgu1c;
+
+  /// No description provided for @pfCgu2.
+  ///
+  /// In en, this message translates to:
+  /// **'2 – Account'**
+  String get pfCgu2;
+
+  /// No description provided for @pfCgu2a.
+  ///
+  /// In en, this message translates to:
+  /// **'2-1 Creation. Buying, reselling, transfers and Wydad Pay require an account. Without an account, the Application lets you browse the news, the calendar and the Store. The Member provides a first and last name matching their ID, as tickets are nominative. The email address is used as the login and can only be changed by support.'**
+  String get pfCgu2a;
+
+  /// No description provided for @pfCgu2b.
+  ///
+  /// In en, this message translates to:
+  /// **'2-2 One phone. An account can only be signed in on one phone at a time, but can be signed in on the Application and the website at the same time. To change phone, the Member signs out of other devices from Profile > Security, with their password.'**
+  String get pfCgu2b;
+
+  /// No description provided for @pfCgu2c.
+  ///
+  /// In en, this message translates to:
+  /// **'2-3 Security. The Member keeps their password secret. Any operation carried out from their account is deemed to have been carried out by them.'**
+  String get pfCgu2c;
+
+  /// No description provided for @pfCgu2d.
+  ///
+  /// In en, this message translates to:
+  /// **'2-4 Deletion and suspension. The Member can delete their account from Profile > Security; their upcoming tickets and active listings are then lost. PMG and the WAC may suspend an account in the event of fraud, resale outside the Ticketplace or breach of these terms.'**
+  String get pfCgu2d;
+
+  /// No description provided for @pfCgu3.
+  ///
+  /// In en, this message translates to:
+  /// **'3 – Ticketing'**
+  String get pfCgu3;
+
+  /// No description provided for @pfCgu3a.
+  ///
+  /// In en, this message translates to:
+  /// **'3-1 Order. The order is final once payment is confirmed, notified in the Application and by email. A Member holds a maximum of 4 tickets per match, including transfers and the Ticketplace. PMG and the WAC may refuse an order for legitimate reasons, notably abnormal quantities. For cash payment at an agency, tickets are reserved for 2 hours.'**
+  String get pfCgu3a;
+
+  /// No description provided for @pfCgu3b.
+  ///
+  /// In en, this message translates to:
+  /// **'3-2 Ticket. The ticket is nominative and available only in the Application. Its QR code activates 3 hours before kick-off and refreshes regularly: a screenshot will not get you in. A ticket grants access only once; any exit is final.'**
+  String get pfCgu3b;
+
+  /// No description provided for @pfCgu3c.
+  ///
+  /// In en, this message translates to:
+  /// **'3-3 Stadium access. ID matching the name on the ticket may be requested. The Member complies with the WAC regulations, the rules of the FRMF, the LNFP and the CAF and the safety instructions. Minors not accompanied by their guardian are not admitted.'**
+  String get pfCgu3c;
+
+  /// No description provided for @pfCgu3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3-4 Cancellation and refund. No right of withdrawal. A ticket is neither taken back, exchanged nor refunded, including if the phone is lost, unless the match is cancelled. In that case, only the ticket price is refunded to its holder, to the payment method used or to Wydad Pay, within a maximum of 30 days after the scheduled date. The Member is informed of any cancellation or change by notification and email.'**
+  String get pfCgu3d;
+
+  /// No description provided for @pfCgu3e.
+  ///
+  /// In en, this message translates to:
+  /// **'3-5 Force majeure. The WAC is not liable in the event of force majeure or the act of a third party: bad weather, strikes, regulatory changes, ground suspension, decision of an authority, unavailability of the stadium.'**
+  String get pfCgu3e;
+
+  /// No description provided for @pfCgu4.
+  ///
+  /// In en, this message translates to:
+  /// **'4 – Season pass'**
+  String get pfCgu4;
+
+  /// No description provided for @pfCgu4a.
+  ///
+  /// In en, this message translates to:
+  /// **'The season pass card, available in the Application’s Wallet, gives access to WAC home matches in the Botola Pro Inwi for the season concerned. It is strictly personal and requires the subscriber’s identity and address to be known. Any fraud or breach of safety rules results in termination of the pass, without refund and without prejudice to prosecution. The WAC may adapt the use of season passes for exceptional events, without compensation.'**
+  String get pfCgu4a;
+
+  /// No description provided for @pfCgu5.
+  ///
+  /// In en, this message translates to:
+  /// **'5 – Transfers and Ticketplace'**
+  String get pfCgu5;
+
+  /// No description provided for @pfCgu5a.
+  ///
+  /// In en, this message translates to:
+  /// **'5-1 Resale. Any resale of a ticket outside the Ticketplace is prohibited; a ticket resold elsewhere may be cancelled without refund.'**
+  String get pfCgu5a;
+
+  /// No description provided for @pfCgu5b.
+  ///
+  /// In en, this message translates to:
+  /// **'5-2 Transfer. A ticket can be transferred free of charge to another Member, who must accept it before kick-off; otherwise it returns to the sender, who can cancel as long as the transfer has not been accepted. Once accepted, a new ticket is issued in the recipient’s name.'**
+  String get pfCgu5b;
+
+  /// No description provided for @pfCgu5c.
+  ///
+  /// In en, this message translates to:
+  /// **'5-3 Ticketplace. Official resale service between Members, reserved for tickets bought through official ticketing:'**
+  String get pfCgu5c;
+
+  /// No description provided for @pfCgu5d.
+  ///
+  /// In en, this message translates to:
+  /// **'• the seller must have a Wydad Pay, into which the proceeds of the sale are paid;'**
+  String get pfCgu5d;
+
+  /// No description provided for @pfCgu5e.
+  ///
+  /// In en, this message translates to:
+  /// **'• the price is between the price paid and twice that price;'**
+  String get pfCgu5e;
+
+  /// No description provided for @pfCgu5f.
+  ///
+  /// In en, this message translates to:
+  /// **'• service fees: 5% deducted for the seller, 7% added for the buyer;'**
+  String get pfCgu5f;
+
+  /// No description provided for @pfCgu5g.
+  ///
+  /// In en, this message translates to:
+  /// **'• the buyer has 10 minutes to pay; unsold listings are removed 2 hours before the match;'**
+  String get pfCgu5g;
+
+  /// No description provided for @pfCgu5h.
+  ///
+  /// In en, this message translates to:
+  /// **'• a ticket bought on the Ticketplace cannot be resold.'**
+  String get pfCgu5h;
+
+  /// No description provided for @pfCgu6.
+  ///
+  /// In en, this message translates to:
+  /// **'6 – Wydad Pay'**
+  String get pfCgu6;
+
+  /// No description provided for @pfCgu6a.
+  ///
+  /// In en, this message translates to:
+  /// **'Wydad Pay is an electronic wallet offered with Chari Money, a licensed payment institution, under its own general terms accepted when opening the wallet. The wallet is linked to the Member’s phone number; every outgoing operation is confirmed with a PIN. Limits per operation depend on the verification level: 1,000, 4,000 or 20,000 MAD.'**
+  String get pfCgu6a;
+
+  /// No description provided for @pfCgu7.
+  ///
+  /// In en, this message translates to:
+  /// **'7 – Store, Fan Zone and notifications'**
+  String get pfCgu7;
+
+  /// No description provided for @pfCgu7a.
+  ///
+  /// In en, this message translates to:
+  /// **'7-1 Store. The Store’s shops are managed directly by our partners, under their own terms. For any complaint, the Member contacts the shop concerned directly.'**
+  String get pfCgu7a;
+
+  /// No description provided for @pfCgu7b.
+  ///
+  /// In en, this message translates to:
+  /// **'7-2 Fan Zone. Games are free with no purchase necessary. Prizes are awarded according to each game’s rules and cannot be exchanged or resold.'**
+  String get pfCgu7b;
+
+  /// No description provided for @pfCgu7c.
+  ///
+  /// In en, this message translates to:
+  /// **'7-3 Notifications. With the Member’s consent, the Application sends push and WhatsApp notifications, which can be changed in Profile > Notifications.'**
+  String get pfCgu7c;
+
+  /// No description provided for @pfCgu8.
+  ///
+  /// In en, this message translates to:
+  /// **'8 – Price, payment and complaints'**
+  String get pfCgu8;
+
+  /// No description provided for @pfCgu8a.
+  ///
+  /// In en, this message translates to:
+  /// **'8-1 Price. In dirhams, all taxes included; the price confirmed at the time of order is final.'**
+  String get pfCgu8a;
+
+  /// No description provided for @pfCgu8b.
+  ///
+  /// In en, this message translates to:
+  /// **'8-2 Payment. By Wydad Pay, bank card or cash at an agency. Card payments are secured by the Centre Monétique Interbancaire (CMI). The Member guarantees that they are authorised to use the chosen payment method.'**
+  String get pfCgu8b;
+
+  /// No description provided for @pfCgu8c.
+  ///
+  /// In en, this message translates to:
+  /// **'8-3 Complaints. Customer service: contact@wydadticketing.com, or Profile > Help and contact. Any error on a ticket must be reported within 48 hours.'**
+  String get pfCgu8c;
+
+  /// No description provided for @pfCgu8d.
+  ///
+  /// In en, this message translates to:
+  /// **'8-4 Applicable law. Moroccan law; any dispute is submitted to the competent court.'**
+  String get pfCgu8d;
+
+  /// No description provided for @pfCgu9.
+  ///
+  /// In en, this message translates to:
+  /// **'9 – Personal data'**
+  String get pfCgu9;
+
+  /// No description provided for @pfCgu9a.
+  ///
+  /// In en, this message translates to:
+  /// **'The data collected (identity, email, phone, orders, tickets, transfers, resales, preferences, connected device) are used to manage the account, link each ticket to its holder, process payments and refunds, prevent fraud and inform the Member. They are intended for the WAC and PMG, and are passed on to technical and payment providers only to deliver the services.'**
+  String get pfCgu9a;
+
+  /// No description provided for @pfCgu9b.
+  ///
+  /// In en, this message translates to:
+  /// **'In accordance with Law 09-08, you have the right to access, rectify and object to the processing of your personal data, which you can exercise from Profile > My details or at contact@wydadticketing.com. This processing has been declared to the CNDP under number D-GC-1279/2025.'**
+  String get pfCgu9b;
+
+  /// No description provided for @pfCgu9c.
+  ///
+  /// In en, this message translates to:
+  /// **'The Application uses technical identifiers for the session, security and measuring how it works. The phone’s advertising identifiers are only used with the Member’s consent.'**
+  String get pfCgu9c;
+
+  /// No description provided for @pfTermsPdfSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF version of the terms will be available soon.'**
+  String get pfTermsPdfSoon;
+
+  /// No description provided for @pfTermsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'General terms of use and sale'**
+  String get pfTermsTitle;
+
+  /// No description provided for @pfTermsDate.
+  ///
+  /// In en, this message translates to:
+  /// **'In force as of 22/11/2026'**
+  String get pfTermsDate;
+
+  /// No description provided for @pfTermsQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Any questions? contact@wydadticketing.com'**
+  String get pfTermsQuestion;
+
+  /// No description provided for @pfWaMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m contacting you from the Wydad Ticketing app.'**
+  String get pfWaMessage;
+
+  /// No description provided for @tpBaasFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The card payment failed.'**
+  String get tpBaasFailed;
+
+  /// No description provided for @tpBaasCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Chari bank card'**
+  String get tpBaasCard;
+
+  /// No description provided for @tpBaasCardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa, Mastercard · 3D Secure · saved cards'**
+  String get tpBaasCardSub;
+
+  /// No description provided for @tpBaas3ds.
+  ///
+  /// In en, this message translates to:
+  /// **'3D Secure verification'**
+  String get tpBaas3ds;
+
+  /// No description provided for @tpNoPaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment method is available at the moment.'**
+  String get tpNoPaymentMethod;
+
+  /// No description provided for @bqKappaSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The Kappa store will be available in the app soon. Stay tuned!'**
+  String get bqKappaSoon;
+
+  /// No description provided for @fzSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Play, vote and try to win your seats.'**
+  String get fzSubtitle;
+
+  /// No description provided for @fzLive.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE'**
+  String get fzLive;
+
+  /// No description provided for @fzVoteOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Voting open'**
+  String get fzVoteOpen;
+
+  /// No description provided for @fzMotmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Man of the match'**
+  String get fzMotmTitle;
+
+  /// No description provided for @fzMotmBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'AFTER EVERY MATCH'**
+  String get fzMotmBadge;
+
+  /// No description provided for @fzMotmSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Elect the best player of the match'**
+  String get fzMotmSub;
+
+  /// No description provided for @fzVoteNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote now'**
+  String get fzVoteNow;
+
+  /// No description provided for @fzSeeResults.
+  ///
+  /// In en, this message translates to:
+  /// **'See results'**
+  String get fzSeeResults;
+
+  /// No description provided for @fzVote.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote'**
+  String get fzVote;
+
+  /// No description provided for @fzQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz of the day'**
+  String get fzQuizTitle;
+
+  /// No description provided for @fzQuizBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'TEST YOURSELF'**
+  String get fzQuizBadge;
+
+  /// No description provided for @fzQuizSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions about the club'**
+  String get fzQuizSub;
+
+  /// No description provided for @fzPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get fzPlay;
+
+  /// No description provided for @fzPotmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Player of the month'**
+  String get fzPotmTitle;
+
+  /// No description provided for @fzPotmBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'VOTE · {month}'**
+  String fzPotmBadge(String month);
+
+  /// No description provided for @fzPotmSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote for your player of the month'**
+  String get fzPotmSub;
+
+  /// No description provided for @fzPotmSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Player of the month voting is coming to the app very soon.'**
+  String get fzPotmSoon;
+
+  /// No description provided for @fzMoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More games are coming'**
+  String get fzMoreTitle;
+
+  /// No description provided for @fzMoreSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Predictions, challenges, contests… stay tuned so you don't miss anything.'**
+  String get fzMoreSub;
+
+  /// No description provided for @fzUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{game} is not available at the moment. Come back soon!'**
+  String fzUnavailable(String game);
+
+  /// No description provided for @fzNoMatchVote.
+  ///
+  /// In en, this message translates to:
+  /// **'No vote is open right now. Man of the match voting opens during every Wydad match.'**
+  String get fzNoMatchVote;
+
+  /// No description provided for @tpMatchesRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches {v} to {v2} of {total}'**
+  String tpMatchesRange(String v, String v2, String total);
+
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

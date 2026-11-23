@@ -9,6 +9,8 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'transfertHistory.dart';
 import 'swipetickets.dart';
 import 'l10n/app_localizations.dart';
+import 'l10n/l10n_global.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 class TicketsPage extends StatefulWidget {
   final String token;
@@ -84,11 +86,11 @@ class _TicketsPageState extends State<TicketsPage> {
       },
     );
 
-    if (response.statusCode == 200) {
+    if (response.statusCode == 200 || response.statusCode == 400 || response.statusCode == 404) {
       final data = jsonDecode(response.body);
       if (data["success"] == true && data["data"] != null) {
         final customer = data["data"];
-        if (customer["organization_id"].toString() == widget.currentOrganizationId.toString()) {
+        if ((widget.currentOrganizationId == null || "${widget.currentOrganizationId}".isEmpty || "${widget.currentOrganizationId}" == "null" || customer["organization_id"] == null || customer["organization_id"].toString() == widget.currentOrganizationId.toString())) {
           return {
             'customerId': customer["id"],
             'email': scannedEmail,
@@ -102,7 +104,7 @@ class _TicketsPageState extends State<TicketsPage> {
         final shouldInvite = await _showInviteDialog(scannedEmail);
         if (shouldInvite == true) {
           _snack(
-            l10n.invitationSentSuccess + " - L'utilisateur doit s'inscrire d'abord",
+            l10n.invitationSentSuccess + l10n.trMustRegisterFirst,
             warn: true,
           );
         }
@@ -145,9 +147,9 @@ class _TicketsPageState extends State<TicketsPage> {
                   l10n.userNotFound,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontFamily: 'urbanist',
-                    fontSize: 20,
-                    fontWeight: FontWeight.w900,
+                    fontFamily: tpTitleFont,
+                    fontSize: 20 * tpTitleFs,
+                    fontWeight: FontWeight.w700,
                     color: Colors.white,
                   ),
                 ),
@@ -155,7 +157,7 @@ class _TicketsPageState extends State<TicketsPage> {
                 Text(
                   "${l10n.userNotFoundMessage} $scannedEmail,\n${l10n.inviteQuestion}",
                   style: TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: tpFont,
                     fontSize: 13,
                     height: 1.45,
                     color: Colors.white.withOpacity(0.75),
@@ -236,7 +238,7 @@ class _TicketsPageState extends State<TicketsPage> {
         throw Exception(data["message"]);
       }
     } else {
-      throw Exception("Erreur serveur: ${response.statusCode}");
+      throw Exception(l10n.trServerError('${response.statusCode}'));
     }
   }
 
@@ -426,9 +428,9 @@ class _TicketsPageState extends State<TicketsPage> {
                   l10n.confirmTransfer,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontFamily: 'urbanist',
-                    fontSize: 20,
-                    fontWeight: FontWeight.w900,
+                    fontFamily: tpTitleFont,
+                    fontSize: 20 * tpTitleFs,
+                    fontWeight: FontWeight.w700,
                     color: Colors.white,
                   ),
                 ),
@@ -436,7 +438,7 @@ class _TicketsPageState extends State<TicketsPage> {
                 Text(
                   l10n.recipient,
                   style: TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: tpFont,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: Colors.white.withOpacity(0.6),
@@ -454,7 +456,7 @@ class _TicketsPageState extends State<TicketsPage> {
                   child: Text(
                     email,
                     style: TextStyle(
-                      fontFamily: 'urbanist',
+                      fontFamily: tpFont,
                       fontWeight: FontWeight.w800,
                       fontSize: 16,
                       color: gold,
@@ -477,7 +479,7 @@ class _TicketsPageState extends State<TicketsPage> {
                       Text(
                         "$ticketCount ${l10n.ticketPlural}",
                         style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: tpFont,
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
                           color: gold,
@@ -502,7 +504,7 @@ class _TicketsPageState extends State<TicketsPage> {
                         child: Text(
                           l10n.irreversibleAction,
                           style: TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: tpFont,
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
                             color: amber,
@@ -517,7 +519,7 @@ class _TicketsPageState extends State<TicketsPage> {
                   l10n.confirmTransferQuestion,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: tpFont,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: Colors.white.withOpacity(0.9),
@@ -572,7 +574,7 @@ class _TicketsPageState extends State<TicketsPage> {
                     Text(
                       l10n.scanQRCode,
                       style: const TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: tpFont,
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
@@ -621,7 +623,7 @@ class _TicketsPageState extends State<TicketsPage> {
                 Text(
                   l10n.positionQRCodeInFrame,
                   style: TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: tpFont,
                     fontSize: 12,
                     color: Colors.white.withOpacity(0.7),
                   ),
@@ -858,7 +860,7 @@ class _TicketsPageState extends State<TicketsPage> {
         child: Text(
           label,
           style: TextStyle(
-            fontFamily: 'urbanist',
+            fontFamily: tpFont,
             fontSize: 14,
             fontWeight: FontWeight.w600,
             color: Colors.white.withOpacity(0.9),
@@ -881,7 +883,7 @@ class _TicketsPageState extends State<TicketsPage> {
         child: Text(
           label,
           style: const TextStyle(
-            fontFamily: 'urbanist',
+            fontFamily: tpFont,
             fontSize: 14,
             fontWeight: FontWeight.w700,
             color: Colors.white,
@@ -894,7 +896,7 @@ class _TicketsPageState extends State<TicketsPage> {
   void _snack(String message, {bool error = false, bool warn = false}) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(message, style: const TextStyle(fontFamily: 'urbanist')),
+        content: Text(message, style: const TextStyle(fontFamily: tpFont)),
         backgroundColor: error ? const Color(0xFFE5484D) : (warn ? amber : primary),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -919,7 +921,7 @@ class _TicketsPageState extends State<TicketsPage> {
               Text(
                 label,
                 style: TextStyle(
-                  fontFamily: 'urbanist',
+                  fontFamily: tpFont,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: Colors.white.withOpacity(0.9),
@@ -1008,7 +1010,7 @@ class _TicketsPageState extends State<TicketsPage> {
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
                 color: Colors.white,
-                fontFamily: 'urbanist',
+                fontFamily: tpFont,
               ),
             ),
           ),
@@ -1047,7 +1049,7 @@ class _TicketsPageState extends State<TicketsPage> {
             Text(
               l10n.noTicketFound,
               style: TextStyle(
-                fontFamily: 'urbanist',
+                fontFamily: tpFont,
                 fontSize: 15,
                 color: Colors.white.withOpacity(0.7),
               ),
@@ -1074,7 +1076,7 @@ class _TicketsPageState extends State<TicketsPage> {
             Text(
               isSender ? l10n.ticketPendingAcceptance : l10n.noTicketsAvailable,
               style: TextStyle(
-                fontFamily: 'urbanist',
+                fontFamily: tpFont,
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
                 color: Colors.white.withOpacity(0.7),
@@ -1149,7 +1151,7 @@ class _TicketsPageState extends State<TicketsPage> {
                 child: Text(
                   l10n.pendingTransferReceived,
                   style: TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: tpFont,
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: amber,
@@ -1196,7 +1198,7 @@ class _TicketsPageState extends State<TicketsPage> {
           Text(
             l10n.transferInformation,
             style: const TextStyle(
-              fontFamily: 'urbanist',
+              fontFamily: tpFont,
               fontWeight: FontWeight.w700,
               fontSize: 13,
               color: Colors.white,
@@ -1206,7 +1208,7 @@ class _TicketsPageState extends State<TicketsPage> {
           Text(
             "${l10n.from}: ${order["sender"]["name"]} ${order["sender"]["last_name"]}",
             style: TextStyle(
-              fontFamily: 'urbanist',
+              fontFamily: tpFont,
               fontSize: 12,
               color: Colors.white.withOpacity(0.72),
             ),
@@ -1215,7 +1217,7 @@ class _TicketsPageState extends State<TicketsPage> {
           Text(
             "${l10n.numberOfTickets}: ${order["order_child"].length}",
             style: TextStyle(
-              fontFamily: 'urbanist',
+              fontFamily: tpFont,
               fontSize: 12,
               color: Colors.white.withOpacity(0.72),
             ),
@@ -1291,7 +1293,7 @@ class _TicketsPageState extends State<TicketsPage> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: tpFont,
                         fontWeight: FontWeight.w800,
                         fontSize: 14,
                         color: Colors.white,
@@ -1352,7 +1354,7 @@ class _TicketsPageState extends State<TicketsPage> {
                               Text(
                                 l10n.details.toUpperCase(),
                                 style: const TextStyle(
-                                  fontFamily: 'urbanist',
+                                  fontFamily: tpFont,
                                   fontWeight: FontWeight.w700,
                                   fontSize: 11,
                                   color: Colors.white,
@@ -1405,7 +1407,7 @@ class _TicketsPageState extends State<TicketsPage> {
         Text(
           label,
           style: TextStyle(
-            fontFamily: 'urbanist',
+            fontFamily: tpFont,
             fontWeight: FontWeight.w600,
             fontSize: 10,
             color: Colors.white.withOpacity(0.6),
@@ -1416,7 +1418,7 @@ class _TicketsPageState extends State<TicketsPage> {
         Text(
           value,
           style: const TextStyle(
-            fontFamily: 'urbanist',
+            fontFamily: tpFont,
             fontWeight: FontWeight.w800,
             fontSize: 12,
             color: Colors.white,
@@ -1453,7 +1455,7 @@ class _TicketsPageState extends State<TicketsPage> {
           Text(
             config["text"],
             style: TextStyle(
-              fontFamily: 'urbanist',
+              fontFamily: tpFont,
               fontWeight: FontWeight.w700,
               fontSize: 10,
               color: color,
@@ -1504,7 +1506,7 @@ class _TicketsPageState extends State<TicketsPage> {
             Text(
               label,
               style: TextStyle(
-                fontFamily: 'urbanist',
+                fontFamily: tpFont,
                 fontWeight: FontWeight.w800,
                 fontSize: 14,
                 letterSpacing: 0.6,
@@ -1552,7 +1554,7 @@ class _TicketsPageState extends State<TicketsPage> {
                       child: Text(
                         "${l10n.transfer} ${_selectedTickets.length} ${l10n.ticketPlural}",
                         style: const TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: tpFont,
                           fontWeight: FontWeight.w900,
                           fontSize: 18,
                           color: Colors.white,
@@ -1563,7 +1565,7 @@ class _TicketsPageState extends State<TicketsPage> {
                     Text(
                       l10n.enterRecipientEmail,
                       style: TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: tpFont,
                         fontSize: 12,
                         color: Colors.white.withOpacity(0.7),
                       ),
@@ -1574,7 +1576,7 @@ class _TicketsPageState extends State<TicketsPage> {
                       keyboardType: TextInputType.emailAddress,
                       cursorColor: Colors.white,
                       style: const TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: tpFont,
                         fontSize: 13,
                         color: Colors.white,
                       ),
@@ -1582,7 +1584,7 @@ class _TicketsPageState extends State<TicketsPage> {
                         prefixIcon: Icon(Icons.email, color: Colors.white.withOpacity(0.6), size: 18),
                         hintText: l10n.emailExample,
                         hintStyle: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: tpFont,
                           fontSize: 12,
                           color: Colors.white.withOpacity(0.4),
                         ),
@@ -1645,7 +1647,7 @@ class _TicketsPageState extends State<TicketsPage> {
                             Text(
                               l10n.scanQRCode,
                               style: TextStyle(
-                                fontFamily: 'urbanist',
+                                fontFamily: tpFont,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                                 color: Colors.white.withOpacity(0.9),

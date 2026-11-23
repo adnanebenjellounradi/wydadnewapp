@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'transfer_api.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'l10n/app_localizations.dart';
+import 'l10n/l10n_global.dart';
 
 // ═══════════════════════════════════════════════════════════
 // Billet affiché dans la bottom sheet / la confirmation
@@ -31,6 +33,8 @@ class SelectTicketsToTransferPage extends StatefulWidget {
   final String eventDate;
   final List<dynamic> orders;
   final String? userEmail;
+  /// Billets à cocher d'office (ex. sélection faite dans SwipeTicketsPage)
+  final Set<int>? preselectedIds;
 
   const SelectTicketsToTransferPage({
     Key? key,
@@ -41,6 +45,7 @@ class SelectTicketsToTransferPage extends StatefulWidget {
     required this.eventDate,
     required this.orders,
     this.userEmail,
+    this.preselectedIds,
   }) : super(key: key);
 
   @override
@@ -103,6 +108,15 @@ class _SelectTicketsToTransferPageState
     setState(() {
       _freshOrders = refreshed;
       _loading = false;
+      final pre = widget.preselectedIds;
+      if (pre != null && pre.isNotEmpty) {
+        for (final order in refreshed) {
+          for (final c in _availableTickets(order)) {
+            final id = _ticketId(c);
+            if (pre.contains(id)) _selected.add(id);
+          }
+        }
+      }
     });
   }
 
@@ -115,7 +129,7 @@ class _SelectTicketsToTransferPageState
       final cat = order["ticket"]?["name"]?.toString() ?? '';
       final oid = order["order_id"]?.toString();
       final raw = (oid != null && oid.isNotEmpty) ? oid : '#${order["id"]}';
-      final orderLabel = 'Commande ${raw.startsWith('#') ? raw : '#$raw'}';
+      final orderLabel = l10n.trOrderX('${raw.startsWith('#') ? raw : '#$raw'}');
 
       for (final child in children) {
         final id = _ticketId(child);
@@ -125,13 +139,13 @@ class _SelectTicketsToTransferPageState
         final porte = data["porte"]?.toString() ?? '';
         final secteur = data["secteur"]?.toString() ?? '';
         final place = data["place"]?.toString() ?? '';
-        if (porte.isNotEmpty) parts.add('Porte $porte');
-        if (secteur.isNotEmpty) parts.add('Bloc $secteur');
-        if (place.isNotEmpty) parts.add('Place $place');
+        if (porte.isNotEmpty) parts.add(l10n.btGateX('${porte}'));
+        if (secteur.isNotEmpty) parts.add(l10n.trBlockX('${secteur}'));
+        if (place.isNotEmpty) parts.add(l10n.btSeatX('${place}'));
 
         _items[id] = _TicketItem(
           id: id,
-          label: cat.isNotEmpty ? 'Billet $counter · $cat' : 'Billet $counter',
+          label: cat.isNotEmpty ? l10n.trTicketNCat('${counter}', '${cat}') : l10n.trTicketN('${counter}'),
           orderLabel: orderLabel,
           seat: parts.join(' · '),
         );
@@ -281,7 +295,7 @@ class _SelectTicketsToTransferPageState
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(message, style: const TextStyle(fontFamily: 'urbanist')),
+        content: Text(message, style: const TextStyle(fontFamily: 'Inter')),
         backgroundColor:
         error ? const Color(0xFFE5484D) : (warn ? amber : primary),
         behavior: SnackBarBehavior.floating,
@@ -307,7 +321,7 @@ class _SelectTicketsToTransferPageState
               Text(
                 label,
                 style: TextStyle(
-                  fontFamily: 'urbanist',
+                  fontFamily: 'Inter',
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: Colors.white.withOpacity(0.9),
@@ -344,7 +358,7 @@ class _SelectTicketsToTransferPageState
     child: Center(
       child: Text(label,
           style: TextStyle(
-              fontFamily: 'urbanist',
+              fontFamily: 'Inter',
               fontSize: 14,
               fontWeight: FontWeight.w600,
               color: Colors.white.withOpacity(0.9))),
@@ -355,47 +369,28 @@ class _SelectTicketsToTransferPageState
   // API : vérification du destinataire
   // ═══════════════════════════════════════════════════════════
 
+  /// GET /api/customer/search?email= — renvoie {customerId, email, name}
+  /// ou {error: message} (affiché dans la fenêtre), ou null si on propose une invitation.
   Future<Map<String, dynamic>?> _verifyAndGetCustomerId(String email) async {
-    if (!email.contains("@")) {
-      _snack(l10n.invalidEmailFormat, error: true);
-      return null;
+    final check = await TransferApi.searchRecipient(
+      token: widget.token,
+      email: email,
+      myEmail: widget.userEmail,
+      organizationId: widget.currentOrganizationId?.toString(),
+    );
+    if (!mounted) return null;
+    if (check.customer != null) {
+      return {
+        'customerId': check.customerId,
+        'email': email.trim().toLowerCase(),
+        'name': check.displayName,
+      };
     }
-    if (widget.userEmail != null &&
-        email.trim().toLowerCase() == widget.userEmail!.trim().toLowerCase()) {
-      _snack("Vous ne pouvez pas vous transférer des billets à vous-même.",
-          error: true);
-      return null;
+    if (check.notFound) {
+      await _showInviteDialog(email.trim().toLowerCase());
+      return {'error': l10n.trNoAccountEmail};
     }
-
-    try {
-      final uri = Uri.parse("https://ticketing.ma/api/customer/search")
-          .replace(queryParameters: {"email": email});
-      final response = await http.get(uri, headers: {
-        "Authorization": "Bearer ${widget.token}",
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-      });
-
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        if (data["success"] == true && data["data"] != null) {
-          final customer = data["data"];
-          if (customer["organization_id"].toString() ==
-              widget.currentOrganizationId.toString()) {
-            return {'customerId': customer["id"], 'email': email};
-          }
-          _snack(l10n.userNotInOrganization, error: true);
-          return null;
-        }
-        await _showInviteDialog(email);
-        return null;
-      }
-      _snack(l10n.errorCheckingEmail, error: true);
-      return null;
-    } catch (e) {
-      _snack("${l10n.error}: $e", error: true);
-      return null;
-    }
+    return {'error': check.error ?? l10n.errorCheckingEmail};
   }
 
   Future<void> _showInviteDialog(String email) async {
@@ -428,9 +423,9 @@ class _SelectTicketsToTransferPageState
                 l10n.userNotFound,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: 'Unbounded',
                     fontSize: 20,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: Colors.white),
               ),
               const SizedBox(height: 10),
@@ -438,7 +433,7 @@ class _SelectTicketsToTransferPageState
                 "${l10n.userNotFoundMessage} $email,\n${l10n.inviteQuestion}",
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: 'Inter',
                     fontSize: 13,
                     height: 1.45,
                     color: Colors.white.withOpacity(0.75)),
@@ -457,17 +452,9 @@ class _SelectTicketsToTransferPageState
                     child: GestureDetector(
                       onTap: () async {
                         try {
-                          await http.post(
-                            Uri.parse(
-                                "https://ticketing.ma/api/customer/send-invitation"),
-                            headers: {
-                              "Authorization": "Bearer ${widget.token}",
-                              "Content-Type": "application/json",
-                            },
-                            body: jsonEncode({"email": email}),
-                          );
+                          final r = await TransferApi.sendInvitation(token: widget.token, email: email);
                           Navigator.pop(ctx);
-                          _snack(l10n.invitationSentSuccess);
+                          _snack(r.ok ? l10n.invitationSentSuccess : r.message, error: !r.ok);
                         } catch (e) {
                           Navigator.pop(ctx);
                           _snack("${l10n.invitationError}: $e", error: true);
@@ -483,7 +470,7 @@ class _SelectTicketsToTransferPageState
                         child: Center(
                           child: Text(l10n.invite,
                               style: const TextStyle(
-                                  fontFamily: 'urbanist',
+                                  fontFamily: 'Inter',
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
                                   color: Colors.white)),
@@ -524,7 +511,7 @@ class _SelectTicketsToTransferPageState
                   children: [
                     Text(l10n.scanQRCode,
                         style: const TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: 'Inter',
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                             color: Colors.white)),
@@ -572,7 +559,7 @@ class _SelectTicketsToTransferPageState
                 Text(l10n.positionQRCodeInFrame,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: 'Inter',
                         fontSize: 12,
                         color: Colors.white.withOpacity(0.7))),
               ],
@@ -665,29 +652,29 @@ class _SelectTicketsToTransferPageState
                       color: amber, size: 28),
                 ),
                 const SizedBox(height: 14),
-                const Text('Confirmer le transfert ?',
+                Text(l10n.trConfirmQ,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: 'Unbounded',
                         fontSize: 20,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: Colors.white)),
                 const SizedBox(height: 8),
                 Text.rich(
                   TextSpan(
                     style: TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: 'Inter',
                         fontSize: 14,
                         height: 1.5,
                         color: Colors.white.withOpacity(0.8)),
                     children: [
-                      const TextSpan(text: 'Vous allez envoyer '),
+                      TextSpan(text: l10n.trYouWillSend),
                       TextSpan(
-                          text: '$n ${n > 1 ? 'billets' : 'billet'}',
+                          text: n > 1 ? l10n.trNTickets('${n}') : l10n.tpOneTicket,
                           style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w700)),
-                      const TextSpan(text: ' à\n'),
+                      TextSpan(text: l10n.trToLine),
                       TextSpan(
                           text: email,
                           style: const TextStyle(
@@ -717,7 +704,7 @@ class _SelectTicketsToTransferPageState
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                              fontFamily: 'urbanist',
+                              fontFamily: 'Inter',
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
                               letterSpacing: 1.2,
@@ -737,7 +724,7 @@ class _SelectTicketsToTransferPageState
                     color: amber.withOpacity(0.10),
                     border: Border.all(color: amber.withOpacity(0.30)),
                   ),
-                  child: const Row(
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
@@ -750,18 +737,18 @@ class _SelectTicketsToTransferPageState
                         child: Text.rich(
                           TextSpan(
                             style: TextStyle(
-                                fontFamily: 'urbanist',
+                                fontFamily: 'Inter',
                                 fontSize: 12,
                                 height: 1.45,
                                 color: Color(0xFFFFE2B8)),
                             children: [
                               TextSpan(
-                                  text: 'Action irréversible. ',
+                                  text: l10n.trIrreversible,
                                   style:
                                   TextStyle(fontWeight: FontWeight.w800)),
                               TextSpan(
                                   text:
-                                  "Une fois envoyés, vous ne pourrez plus annuler ce transfert. Seul le destinataire pourra l'accepter ou le refuser."),
+                                  l10n.trOnceSent),
                             ],
                           ),
                         ),
@@ -779,10 +766,10 @@ class _SelectTicketsToTransferPageState
                       borderRadius: BorderRadius.circular(12),
                       color: Colors.white,
                     ),
-                    child: const Center(
-                      child: Text('Confirmer le transfert',
+                    child: Center(
+                      child: Text(l10n.trConfirm,
                           style: TextStyle(
-                              fontFamily: 'urbanist',
+                              fontFamily: 'Inter',
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
                               color: primary)),
@@ -797,9 +784,9 @@ class _SelectTicketsToTransferPageState
                     height: 44,
                     width: double.infinity,
                     child: Center(
-                      child: Text('Annuler',
+                      child: Text(l10n.wpCancel,
                           style: TextStyle(
-                              fontFamily: 'urbanist',
+                              fontFamily: 'Inter',
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                               color: Colors.white.withOpacity(0.8))),
@@ -841,7 +828,7 @@ class _SelectTicketsToTransferPageState
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: 'Inter',
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: Colors.white)),
@@ -850,7 +837,7 @@ class _SelectTicketsToTransferPageState
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: 'Inter',
                           fontSize: 11,
                           color: Colors.white.withOpacity(0.6))),
               ],
@@ -861,42 +848,24 @@ class _SelectTicketsToTransferPageState
     );
   }
 
+  /// POST /api/customer/bulkTransfert — { recipients: [{customer_id, order_child_ids}] }
   Future<void> _performTransfer(
       List<int> ids, dynamic customerId, String email) async {
     setState(() => _busy = true);
     _showLoader(l10n.transferInProgress);
-    try {
-      final response = await http.post(
-        Uri.parse("https://ticketing.ma/api/customer/bulkTransfert"),
-        headers: {
-          "Authorization": "Bearer ${widget.token}",
-          "Content-Type": "application/json",
-        },
-        body: jsonEncode({
-          "recipients": [
-            {"customer_id": customerId, "order_child_ids": ids}
-          ]
-        }),
-      );
-      if (mounted) Navigator.of(context, rootNavigator: true).pop(); // loader
-
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        if (data["success"] == true) {
-          _snack(
-              "🎉 ${ids.length} ${l10n.ticketPlural} ${l10n.transferredSuccessfullyTo} $email");
-          if (mounted) Navigator.pop(context, true);
-          return;
-        }
-        _snack("${data["message"] ?? l10n.transferError}", error: true);
-      } else {
-        _snack("${l10n.serverError}: ${response.statusCode}", error: true);
-      }
-    } catch (e) {
-      if (mounted) Navigator.of(context, rootNavigator: true).pop();
-      _snack("${l10n.error}: $e", error: true);
-    } finally {
-      if (mounted) setState(() => _busy = false);
+    final r = await TransferApi.bulkTransfer(
+      token: widget.token,
+      customerId: customerId,
+      orderChildIds: ids,
+    );
+    if (mounted) Navigator.of(context, rootNavigator: true).pop(); // loader
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (r.ok) {
+      _snack("🎉 ${ids.length} ${l10n.ticketPlural} ${l10n.transferredSuccessfullyTo} $email");
+      Navigator.pop(context, true);
+    } else {
+      _snack(r.message, error: true);
     }
   }
 
@@ -930,7 +899,7 @@ class _SelectTicketsToTransferPageState
                 child: Text(
                   l10n.selectTicketsHint,
                   style: TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: 'Inter',
                     fontSize: 13,
                     height: 1.5,
                     color: Colors.white.withOpacity(0.75),
@@ -952,7 +921,7 @@ class _SelectTicketsToTransferPageState
                       child: Text(
                         l10n.unselectableNotice,
                         style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: 'Inter',
                           fontSize: 12,
                           height: 1.5,
                           color: Colors.white.withOpacity(0.55),
@@ -1000,9 +969,9 @@ class _SelectTicketsToTransferPageState
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: 'Unbounded',
                     fontSize: 18,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: Colors.white,
                   ),
                 ),
@@ -1013,7 +982,7 @@ class _SelectTicketsToTransferPageState
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: 'Inter',
                     fontSize: 12,
                     color: Colors.white.withOpacity(0.65),
                   ),
@@ -1069,7 +1038,7 @@ class _SelectTicketsToTransferPageState
                         Text(
                           '${l10n.order} $orderRef',
                           style: const TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: 'Inter',
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
                             color: Colors.white,
@@ -1082,7 +1051,7 @@ class _SelectTicketsToTransferPageState
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: 'Inter',
                             fontSize: 12,
                             color: Colors.white.withOpacity(0.6),
                           ),
@@ -1095,7 +1064,7 @@ class _SelectTicketsToTransferPageState
                         ? l10n.unavailable
                         : (allSelected ? l10n.deselectAll : l10n.selectAll),
                     style: TextStyle(
-                      fontFamily: 'urbanist',
+                      fontFamily: 'Inter',
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: avail.isEmpty
@@ -1119,7 +1088,7 @@ class _SelectTicketsToTransferPageState
     final checked = _selected.contains(id);
     final data = child["ticket_data"] ?? {};
     final seat = data["place"] != null
-        ? 'Porte ${data["porte"] ?? ""} · Bloc ${data["secteur"] ?? ""} · Place ${data["place"] ?? ""}'
+        ? l10n.trSeatLine('${data["porte"] ?? ""}', '${data["secteur"] ?? ""}', '${data["place"] ?? ""}')
         : '';
     final ticketName = order["ticket"]?["name"]?.toString() ?? '';
 
@@ -1168,7 +1137,7 @@ class _SelectTicketsToTransferPageState
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: 'urbanist',
+                      fontFamily: 'Inter',
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: Colors.white.withOpacity(isAvail ? 1 : 0.5),
@@ -1180,7 +1149,7 @@ class _SelectTicketsToTransferPageState
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: 'Inter',
                         fontSize: 12,
                         color: Colors.white.withOpacity(0.6),
                       ),
@@ -1192,7 +1161,7 @@ class _SelectTicketsToTransferPageState
               Text(
                 disabledLabel,
                 style: const TextStyle(
-                  fontFamily: 'urbanist',
+                  fontFamily: 'Inter',
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   color: amber,
@@ -1208,7 +1177,7 @@ class _SelectTicketsToTransferPageState
     final count = _selected.length;
     final hasSelection = count > 0;
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 50), // 50 px vides sous le bouton
       decoration: BoxDecoration(
         color: const Color(0xEB120104),
         border: Border(
@@ -1226,7 +1195,7 @@ class _SelectTicketsToTransferPageState
               Text(
                 l10n.selectionLabel,
                 style: TextStyle(
-                  fontFamily: 'urbanist',
+                  fontFamily: 'Inter',
                   fontSize: 13,
                   color: Colors.white.withOpacity(0.72),
                 ),
@@ -1234,9 +1203,9 @@ class _SelectTicketsToTransferPageState
               Text(
                 '$count ${count > 1 ? l10n.ticketPlural : l10n.ticket}',
                 style: const TextStyle(
-                  fontFamily: 'urbanist',
+                  fontFamily: 'Unbounded',
                   fontSize: 18,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: Colors.white,
                 ),
               ),
@@ -1259,7 +1228,7 @@ class _SelectTicketsToTransferPageState
                       ? l10n.continueLabel
                       : l10n.selectAtLeastOneTicket,
                   style: TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: 'Inter',
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
                     color:
@@ -1338,6 +1307,8 @@ class _TransferSheetState extends State<_TransferSheet> {
   late Set<int> _checked;
   dynamic _customerId;
   String? _verifiedEmail;
+  String? _recipientName;
+  String? _error;
   bool _checking = false;
 
   @override
@@ -1365,7 +1336,11 @@ class _TransferSheetState extends State<_TransferSheet> {
         _email.text = scanned.trim();
         _customerId = result['customerId'];
         _verifiedEmail = scanned.trim();
+        _recipientName = result['name']?.toString();
+        _error = null;
       });
+    } else {
+      setState(() => _error = result?['error']?.toString());
     }
   }
 
@@ -1382,18 +1357,28 @@ class _TransferSheetState extends State<_TransferSheet> {
     }
 
     if (_customerId == null || _verifiedEmail != email) {
-      setState(() => _checking = true);
+      setState(() {
+        _checking = true;
+        _error = null;
+      });
       final result = await widget.onVerify(email);
       if (!mounted) return;
       setState(() => _checking = false);
-      if (result == null || result['customerId'] == null) return;
-      _customerId = result['customerId'];
-      _verifiedEmail = email;
+      if (result == null || result['customerId'] == null) {
+        setState(() => _error = result?['error']?.toString());
+        return;
+      }
+      setState(() {
+        _customerId = result['customerId'];
+        _verifiedEmail = email;
+        _recipientName = result['name']?.toString();
+      });
     }
 
     Navigator.pop(context, {
       'email': email,
       'customerId': _customerId,
+      'name': _recipientName,
       'ids': _checked.toList(),
     });
   }
@@ -1415,7 +1400,9 @@ class _TransferSheetState extends State<_TransferSheet> {
           ),
           border: Border(top: BorderSide(color: Colors.white.withOpacity(0.12))),
         ),
-        padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
+        // Bouton à 50 px du bas (au-dessus de la barre système, ou du clavier s'il est ouvert)
+        padding: EdgeInsets.fromLTRB(
+            20, 10, 20, 50 + (bottomInset > 0 ? 0 : MediaQuery.of(context).viewPadding.bottom)),
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1434,10 +1421,10 @@ class _TransferSheetState extends State<_TransferSheet> {
               const SizedBox(height: 14),
               Row(
                 children: [
-                  const Expanded(
-                    child: Text('Transférer des billets',
+                  Expanded(
+                    child: Text(l10n.trTransferTickets,
                         style: TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: 'Inter',
                             fontSize: 20,
                             fontWeight: FontWeight.w600,
                             color: Colors.white)),
@@ -1459,9 +1446,9 @@ class _TransferSheetState extends State<_TransferSheet> {
               ),
               const SizedBox(height: 4),
               Text(
-                "Transfert gratuit à un proche. Une fois envoyé, il ne peut plus être annulé : seul le destinataire peut l'accepter ou le refuser.",
+                l10n.trFreeNote,
                 style: TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: 'Inter',
                     fontSize: 13,
                     height: 1.5,
                     color: Colors.white.withOpacity(0.72)),
@@ -1470,17 +1457,17 @@ class _TransferSheetState extends State<_TransferSheet> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Billets à transférer',
+                  Text(l10n.trTicketsToTransfer,
                       style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: 'Inter',
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: Colors.white.withOpacity(0.86))),
                   GestureDetector(
                     onTap: () => Navigator.pop(context),
-                    child: Text('Modifier',
+                    child: Text(l10n.trEdit,
                         style: TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: 'Inter',
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: widget.yellow)),
@@ -1490,9 +1477,9 @@ class _TransferSheetState extends State<_TransferSheet> {
               const SizedBox(height: 8),
               ...widget.tickets.map(_ticketRow),
               const SizedBox(height: 16),
-              Text('E-mail du destinataire',
+              Text(l10n.trRecipientEmail,
                   style: TextStyle(
-                      fontFamily: 'urbanist',
+                      fontFamily: 'Inter',
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: Colors.white.withOpacity(0.86))),
@@ -1502,17 +1489,19 @@ class _TransferSheetState extends State<_TransferSheet> {
                 keyboardType: TextInputType.emailAddress,
                 autocorrect: false,
                 cursorColor: Colors.white,
-                onChanged: (_) {
+                onChanged: (_) => setState(() {
                   // e-mail modifié → il faudra re-vérifier le destinataire
                   _customerId = null;
                   _verifiedEmail = null;
-                },
+                  _recipientName = null;
+                  _error = null;
+                }),
                 style: const TextStyle(
-                    fontFamily: 'urbanist', fontSize: 15, color: Colors.white),
+                    fontFamily: 'Inter', fontSize: 15, color: Colors.white),
                 decoration: InputDecoration(
-                  hintText: 'exemple@mail.com',
+                  hintText: l10n.trEmailHint,
                   hintStyle: TextStyle(
-                      fontFamily: 'urbanist',
+                      fontFamily: 'Inter',
                       color: Colors.white.withOpacity(0.5)),
                   filled: true,
                   fillColor: Colors.white.withOpacity(0.06),
@@ -1532,6 +1521,27 @@ class _TransferSheetState extends State<_TransferSheet> {
                   ),
                 ),
               ),
+              if (_error != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(_error!,
+                      style: const TextStyle(
+                          fontFamily: 'Inter', fontSize: 12.5, color: Color(0xFFFF8A80))),
+                )
+              else if (_customerId != null && _verifiedEmail == _email.text.trim())
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Row(children: [
+                    const Icon(Icons.verified_rounded, size: 16, color: Color(0xFFF2C66D)),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                          (_recipientName ?? '').isNotEmpty ? l10n.trRecipientVerifiedX('${_recipientName}') : l10n.trRecipientVerified,
+                          style: const TextStyle(
+                              fontFamily: 'Inter', fontSize: 12.5, fontWeight: FontWeight.w700, color: Color(0xFFF2C66D))),
+                    ),
+                  ]),
+                ),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 child: Row(
@@ -1543,7 +1553,7 @@ class _TransferSheetState extends State<_TransferSheet> {
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       child: Text('ou',
                           style: TextStyle(
-                              fontFamily: 'urbanist',
+                              fontFamily: 'Inter',
                               fontSize: 12,
                               color: Colors.white.withOpacity(0.5))),
                     ),
@@ -1561,17 +1571,17 @@ class _TransferSheetState extends State<_TransferSheet> {
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: Colors.white.withOpacity(0.26)),
                   ),
-                  child: const Row(
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.qr_code_scanner, size: 18, color: Colors.white),
                       SizedBox(width: 8),
-                      Text('Scanner le QR code de son profil',
+                      Flexible(child: Text(l10n.trScanQr,
                           style: TextStyle(
-                              fontFamily: 'urbanist',
+                              fontFamily: 'Inter',
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
-                              color: Colors.white)),
+                              color: Colors.white))),
                     ],
                   ),
                 ),
@@ -1596,10 +1606,10 @@ class _TransferSheetState extends State<_TransferSheet> {
                     )
                         : Text(
                       n == 0
-                          ? 'Sélectionnez un billet'
-                          : 'Transférer $n ${n > 1 ? 'billets' : 'billet'}',
+                          ? l10n.trSelectTicket
+                          : n > 1 ? l10n.trTransferN('${n}') : l10n.trTransfer1,
                       style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: 'Inter',
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                           color: n == 0
@@ -1661,7 +1671,7 @@ class _TransferSheetState extends State<_TransferSheet> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: 'Inter',
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: Colors.white)),
@@ -1669,7 +1679,7 @@ class _TransferSheetState extends State<_TransferSheet> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: 'Inter',
                           fontSize: 12,
                           color: Colors.white.withOpacity(0.6))),
                 ],

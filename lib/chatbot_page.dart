@@ -5,6 +5,8 @@ import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'l10n/app_localizations.dart';
+import 'l10n/l10n_global.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 class ChatbotPage extends StatefulWidget {
   final String? organizationId;
@@ -72,13 +74,13 @@ class _ChatbotPageState extends State<ChatbotPage> {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
       _userInfo = {
-        'id': prefs.getString('user_id') ?? 'Inconnu',
-        'email': prefs.getString('user_email') ?? 'Inconnu',
-        'phone': prefs.getString('phone') ?? 'Inconnu',
+        'id': prefs.getString('user_id') ?? l10n.trUnknown,
+        'email': prefs.getString('user_email') ?? l10n.trUnknown,
+        'phone': prefs.getString('phone') ?? l10n.trUnknown,
         'name': '${prefs.getString('user_name') ?? ''} ${prefs.getString('user_last_name') ?? ''}'.trim(),
       };
       if (_userInfo['name']!.isEmpty) {
-        _userInfo['name'] = 'Client';
+        _userInfo['name'] = l10n.cbCustomer;
       }
     });
   }
@@ -130,7 +132,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
 
       if (response.statusCode != 200) {
         setState(() {
-          _errorMessage = 'Service momentanément indisponible.';
+          _errorMessage = l10n.cbServiceUnavailable;
           _isLoading = false;
           _isTyping = false;
         });
@@ -177,7 +179,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
       }
     } catch (e) {
       setState(() {
-        _errorMessage = 'Erreur de connexion. Vérifiez votre réseau.';
+        _errorMessage = l10n.cbConnectionError;
         _isLoading = false;
         _isTyping = false;
       });
@@ -201,7 +203,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
         _isTyping = false;
         _messages.add({
           'role': 'agent',
-          'content': 'Je suis le conseiller de PMG ticketing, veuillez me décrire votre problème.',
+          'content': l10n.cbGreeting,
         });
       });
       _scrollToBottom();
@@ -272,7 +274,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
         }),
       );
     } catch (e) {
-      setState(() => _errorMessage = 'Impossible d\'envoyer le message.');
+      setState(() => _errorMessage = l10n.cbSendFailed);
     }
   }
 
@@ -325,22 +327,22 @@ class _ChatbotPageState extends State<ChatbotPage> {
                   child: const Icon(Icons.access_time, color: Colors.white, size: 34),
                 ),
                 const SizedBox(height: 20),
-                const Text(
-                  'Conseiller indisponible',
+                Text(
+                  l10n.cbAdvisorUnavailable,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontFamily: 'urbanist',
-                    fontSize: 20,
-                    fontWeight: FontWeight.w900,
+                    fontFamily: tpTitleFont,
+                    fontSize: 20 * tpTitleFs,
+                    fontWeight: FontWeight.w700,
                     color: Colors.white,
                   ),
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Nos conseillers sont disponibles de 9h à 23h. Veuillez réessayer pendant les heures d\'ouverture.',
+                  l10n.cbHours,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: tpFont,
                     fontSize: 13,
                     height: 1.45,
                     color: Colors.white.withOpacity(0.75),
@@ -359,11 +361,11 @@ class _ChatbotPageState extends State<ChatbotPage> {
                           colors: [Color(0xFFD11A2A), Color(0xFFA8161F)],
                         ),
                       ),
-                      child: const Center(
+                      child: Center(
                         child: Text(
-                          'Fermer',
+                          l10n.homeClose,
                           style: TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: tpFont,
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
@@ -388,13 +390,13 @@ class _ChatbotPageState extends State<ChatbotPage> {
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         backgroundColor: const Color(0xFF2E0409),
-        title: const Text(
-          'Conversation terminée',
-          style: TextStyle(color: Colors.white, fontFamily: 'urbanist', fontWeight: FontWeight.bold),
+        title: Text(
+          l10n.cbEnded,
+          style: TextStyle(color: Colors.white, fontFamily: tpFont, fontWeight: FontWeight.bold),
         ),
-        content: const Text(
-          'Le conseiller a mis fin à la conversation. Merci de votre visite.',
-          style: TextStyle(color: Colors.white70, fontFamily: 'urbanist'),
+        content: Text(
+          l10n.cbEndedText,
+          style: TextStyle(color: Colors.white70, fontFamily: tpFont),
         ),
         actions: [
           TextButton(
@@ -402,9 +404,9 @@ class _ChatbotPageState extends State<ChatbotPage> {
               Navigator.of(context).pop();
               Navigator.of(context).pop();
             },
-            child: const Text(
-              'Retour à l\'accueil',
-              style: TextStyle(color: Color(0xFFF5CD52), fontFamily: 'urbanist'),
+            child: Text(
+              l10n.qzBackHome,
+              style: TextStyle(color: Color(0xFFF5CD52), fontFamily: tpFont),
             ),
           ),
         ],
@@ -479,9 +481,9 @@ class _ChatbotPageState extends State<ChatbotPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _liveMode ? 'Conseiller' : 'Assistant',
+                  _liveMode ? l10n.cbAdvisor : l10n.cbAssistant,
                   style: const TextStyle(
-                    fontFamily: 'urbanist',
+                    fontFamily: tpFont,
                     fontSize: 18,
                     fontWeight: FontWeight.w900,
                     color: Colors.white,
@@ -489,9 +491,9 @@ class _ChatbotPageState extends State<ChatbotPage> {
                 ),
                 if (_liveMode)
                   Text(
-                    'En ligne',
+                    l10n.cbOnline,
                     style: TextStyle(
-                      fontFamily: 'urbanist',
+                      fontFamily: tpFont,
                       fontSize: 11,
                       color: Colors.greenAccent.withOpacity(0.9),
                     ),
@@ -562,7 +564,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
                       child: Text(
                         msg['content'] ?? '',
                         style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: tpFont,
                           fontSize: 14,
                           height: 1.4,
                           color: Colors.white,
@@ -599,7 +601,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
                                 child: Text(
                                   label,
                                   style: TextStyle(
-                                    fontFamily: 'urbanist',
+                                    fontFamily: tpFont,
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
                                     color: canClickButtons
@@ -667,13 +669,13 @@ class _ChatbotPageState extends State<ChatbotPage> {
           Expanded(
             child: TextField(
               controller: _liveController,
-              style: const TextStyle(fontFamily: 'urbanist', fontSize: 14, color: Colors.white),
+              style: const TextStyle(fontFamily: tpFont, fontSize: 14, color: Colors.white),
               cursorColor: const Color(0xFFF5CD52),
               textInputAction: TextInputAction.send,
               onSubmitted: (_) => _sendLiveMessage(),
               decoration: InputDecoration(
-                hintText: 'Écrivez un message...',
-                hintStyle: TextStyle(fontFamily: 'urbanist', fontSize: 13, color: Colors.white.withOpacity(0.4)),
+                hintText: l10n.cbWriteMessage,
+                hintStyle: TextStyle(fontFamily: tpFont, fontSize: 13, color: Colors.white.withOpacity(0.4)),
                 filled: true,
                 fillColor: Colors.white.withOpacity(0.06),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -716,7 +718,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
           Expanded(
             child: Text(
               _errorMessage ?? '',
-              style: const TextStyle(fontFamily: 'urbanist', fontSize: 12, color: Colors.white),
+              style: const TextStyle(fontFamily: tpFont, fontSize: 12, color: Colors.white),
             ),
           ),
         ],

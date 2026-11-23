@@ -1,8 +1,11 @@
+// A1 — Ticketplace (maquette finale vTp) : filtre sport, héros, garanties, « Matchs en revente »
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'ticketplace_service.dart';
+import 'tp_ui.dart';
+import 'event_listings_screen.dart';
 import '/bottomnavigation.dart';
-import '/l10n/app_localizations.dart';
+import '../l10n/l10n_global.dart';
+import '../wallet/wallet_page.dart' show wpPager;
 
 class TicketplaceEventsScreen extends StatefulWidget {
   final String token;
@@ -21,18 +24,35 @@ class TicketplaceEventsScreen extends StatefulWidget {
 class _TicketplaceEventsScreenState extends State<TicketplaceEventsScreen> {
   List<Map<String, dynamic>> _events = [];
   bool _loading = true;
+  final _matchsKey = GlobalKey();
 
-  AppLocalizations get l10n => AppLocalizations.of(context)!;
+  // Pagination : 5 matchs par page
+  static const int _perPage = 5;
+  int _pg = 1;
 
   @override
   void initState() {
     super.initState();
+    tpSport.addListener(_onSport);
     _load();
+  }
+
+  @override
+  void dispose() {
+    tpSport.removeListener(_onSport);
+    super.dispose();
+  }
+
+  void _onSport() {
+    if (mounted) setState(() => _pg = 1);
   }
 
   Future<void> _load() async {
     setState(() => _loading = true);
-    final list = await TicketplaceService.getEvents(token: widget.token);
+    List<Map<String, dynamic>> list = [];
+    try {
+      list = await TicketplaceService.getEvents(token: widget.token).timeout(const Duration(seconds: 13));
+    } catch (_) {}
     if (mounted) {
       setState(() {
         _events = list;
@@ -41,531 +61,296 @@ class _TicketplaceEventsScreenState extends State<TicketplaceEventsScreen> {
     }
   }
 
-  // Retour à l'onglet Billetterie (EventsPage)
   void _goToBilletterie() {
-    Navigator.pushReplacementNamed(
+    Navigator.pushReplacementNamed(context, '/events', arguments: {
+      'token': widget.token,
+      'organizationId': widget.currentOrganizationId,
+    });
+  }
+
+  void _scrollToOffers() {
+    final ctx = _matchsKey.currentContext;
+    if (ctx != null) {
+      Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 400), curve: Curves.easeOut);
+    }
+  }
+
+  void _openAnnonces() {
+    Navigator.pushNamed(context, '/mesAnnonces', arguments: {'token': widget.token}).then((_) => _load());
+  }
+
+  void _openOffers(Map<String, dynamic> e) {
+    Navigator.push(
       context,
-      '/events',
-      arguments: {
-        'token': widget.token,
-        'organizationId': widget.currentOrganizationId,
-      },
-    );
+      MaterialPageRoute(
+        builder: (_) => EventListingsScreen(
+          token: widget.token,
+          eventId: tpInt(e['id']),
+          eventName: e['name']?.toString() ?? '',
+          event: e,
+          currentOrganizationId: widget.currentOrganizationId,
+        ),
+      ),
+    ).then((_) => _load());
+  }
+
+  int _pages(List list) => (list.length / _perPage).ceil();
+
+  List<Map<String, dynamic>> _slice(List<Map<String, dynamic>> list) {
+    final pages = _pages(list);
+    final p = _pg.clamp(1, pages < 1 ? 1 : pages);
+    final start = (p - 1) * _perPage;
+    return list.sublist(start, (start + _perPage).clamp(0, list.length));
   }
 
   @override
   Widget build(BuildContext context) {
+    final list = _events.where(tpSportMatch).toList();
     return Scaffold(
-      backgroundColor: const Color(0xFF0B0103),
-      body: Stack(
-        children: [
-          // 1. Fond dégradé
-          Container(
-            width: double.infinity,
-            height: double.infinity,
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0xFF4A0710),
-                  Color(0xFF23030A),
-                  Color(0xFF120104),
-                ],
-                stops: [0.0, 0.3, 1.0],
-              ),
-            ),
-          ),
-          // 2. Halo rouge
-          Positioned(
-            top: -140,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Container(
-                width: 520,
-                height: 520,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      const Color(0xFFC8172A).withOpacity(0.55),
-                      const Color(0xFFC8172A).withOpacity(0.0),
-                    ],
-                    stops: const [0.0, 0.62],
-                  ),
-                ),
-              ),
-            ),
-          ),
-          // 3. Contenu
-          SafeArea(
-            bottom: false,
-            child: Column(
+      backgroundColor: tpBg3,
+      body: Stack(children: [
+        const Positioned.fill(child: TpBackground()),
+        SafeArea(
+          bottom: false,
+          child: RefreshIndicator(
+            color: tpBrand,
+            onRefresh: _load,
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.only(bottom: 150),
               children: [
-                // --- HEADER IDENTIQUE À EventsPage ---
+                const TpEventsHeader(),
+                TpSegTabs(ticketplace: true, onBilletterie: _goToBilletterie),
+                _hero(),
+                _guarantees(),
+                // Section matchs (.sec)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // 1. Top header (Titre + Mes annonces)
-                      _buildTopHeader(),
-
-                      // 2. Onglets Billetterie / Ticketplace
-                      const SizedBox(height: 18),
-                      _buildTabs(),
-
-                      // 3. Intro Ticketplace (remplace les filtres de EventsPage)
-                      const SizedBox(height: 18),
-                      const Text(
-                        "REVENTE OFFICIELLE",
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 1.4,
-                          color: Color(0xB8FFFFFF),
-                          fontFamily: 'Urbanist',
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      const Text(
-                        "Vous avez raté la vente,\npas le match.",
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: -0.5,
-                          height: 1.2,
-                          color: Colors.white,
-                          fontFamily: 'Urbanist',
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      // Badges de confiance
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 9),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          color: const Color(0x0FFFFFFF),
-                          border: Border.all(color: const Color(0x1FFFFFFF)),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            _buildTrustBadge("Billets contrôlés"),
-                            _buildTrustBadge("Transfert sécurisé"),
-                            _buildTrustBadge("Prix plafonnés"),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                  key: _matchsKey,
+                  padding: const EdgeInsets.fromLTRB(20, 22, 20, 10),
+                  child: Row(children: [
+                    Expanded(child: Text(l10n.tpMatchesOnResale, style: tpTitleText(size: 16))),
+                    if (!_loading) Text(l10n.tpNMatches('${list.length}'), style: tpText(size: 12, color: tpMuted)),
+                  ]),
                 ),
-
-                const SizedBox(height: 22),
-
-                // --- LISTE DES MATCHS ---
-                Expanded(
-                  child: _loading
-                      ? const Center(
-                      child: CircularProgressIndicator(
-                          color: Color(0xFFFEE15A)))
-                      : _events.isEmpty
-                      ? const Center(
-                    child: Text(
-                      'Aucune offre disponible',
-                      style: TextStyle(color: Color(0xB3FFFFFF)),
-                    ),
+                if (_loading)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 40),
+                    child: Center(child: CircularProgressIndicator(color: Colors.white)),
                   )
-                      : ListView(
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 120),
-                    children: [
-                      const Padding(
-                        padding: EdgeInsets.only(bottom: 12),
-                        child: Text(
-                          "Offres disponibles",
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xDBFFFFFF),
-                            fontFamily: 'Urbanist',
-                          ),
-                        ),
-                      ),
-                      ..._events.map((e) => Padding(
-                        padding:
-                        const EdgeInsets.only(bottom: 12),
-                        child: _EventCard(
-                          event: e,
-                          onTap: () {
-                            Navigator.pushNamed(
-                              context,
-                              '/ticketplaceListings',
-                              arguments: {
-                                'token': widget.token,
-                                'eventId': e['id'],
-                                'eventName': e['name'] ?? '',
-                              },
-                            );
-                          },
-                        ),
-                      )),
-                    ],
-                  ),
-                ),
+                else if (list.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Text(
+                        _events.isEmpty
+                            ? l10n.tpNoMatchOnResale
+                            : l10n.tpNoMatchTypeOnResale,
+                        style: tpText(size: 14, color: tpMuted, h: 1.5)),
+                  )
+                else ...[
+                  for (final e in _slice(list))
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                      child: _MatchCard(event: e, onOffers: () => _openOffers(e)),
+                    ),
+                  if (_pages(list) > 1)
+                    ...wpPager(_pg.clamp(1, _pages(list)), _pages(list), list.length,
+                        (p) => setState(() => _pg = p),
+                        perPage: _perPage, range: l10n.tpMatchesRange),
+                ],
               ],
             ),
           ),
-
-          // 4. Barre de navigation en bas
-          Positioned(
-            left: 16,
-            right: 16,
-            bottom: 24,
-            child: CustomBottomNavigation(
-              currentIndex: 0, // Events
-              onTap: (index) {
-                switch (index) {
-                  case 0:
-                    _goToBilletterie();
-                    break;
-                  case 1:
-                  // Boutique → géré par EventsPage habituellement
-                    Navigator.pushReplacementNamed(context, '/home',
-                        arguments: {
-                          'token': widget.token,
-                          'organizationId': widget.currentOrganizationId,
-                        });
-                    break;
-                  case 2:
-                    Navigator.pushReplacementNamed(context, '/acceuil',
-                        arguments: {
-                          'token': widget.token,
-                          'organizationId': widget.currentOrganizationId,
-                        });
-                    break;
-                  case 3:
-                    Navigator.pushNamed(context, '/editProfile',
-                        arguments: {
-                          'token': widget.token,
-                          'organizationId': widget.currentOrganizationId,
-                        });
-                    break;
-                }
-              },
-              token: widget.token,
-              organizationId: widget.currentOrganizationId,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  // TOP HEADER (identique à EventsPage)
-  // ═══════════════════════════════════════════════════════════
-  Widget _buildTopHeader() {
-    return SizedBox(
-      height: 44,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            l10n.eventsTitle, // "Événements"
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w900,
-              color: Colors.white,
-              fontFamily: 'Urbanist',
-            ),
-          ),
-          GestureDetector(
-            onTap: () {
-              Navigator.pushNamed(
-                context,
-                '/mesAnnonces',
-                arguments: {'token': widget.token},
-              );
+        ),
+        Positioned(
+          left: 16,
+          right: 16,
+          bottom: 60,
+          child: CustomBottomNavigation(
+            currentIndex: 0,
+            onTap: (index) {
+              switch (index) {
+                case 0:
+                  _goToBilletterie();
+                  break;
+                case 1:
+                  Navigator.pushNamed(context, '/boutique', arguments: {
+                    'token': widget.token,
+                    'organizationId': widget.currentOrganizationId,
+                  });
+                  break;
+                case 2:
+                  Navigator.pushReplacementNamed(context, '/acceuil', arguments: {
+                    'token': widget.token,
+                    'organizationId': widget.currentOrganizationId,
+                  });
+                  break;
+                case 3:
+                  Navigator.pushNamed(context, '/editProfile', arguments: {
+                    'token': widget.token,
+                    'toggleTheme': () {},
+                    'setLanguage': (String s) {},
+                    'isDarkMode': false,
+                    'currentLocale': 'fr',
+                  });
+                  break;
+              }
             },
-            child: Container(
-              height: 36,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: Colors.white.withOpacity(0.08),
-                border: Border.all(color: Colors.white.withOpacity(0.14)),
-              ),
-              alignment: Alignment.center,
-              child: const Text(
-                "Mes annonces",
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                  fontFamily: 'Urbanist',
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  // ONGLETS (identique à EventsPage, mais Ticketplace sélectionné)
-  // ═══════════════════════════════════════════════════════════
-  Widget _buildTabs() {
-    return Container(
-      height: 48,
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        color: Colors.white.withOpacity(0.06),
-        border: Border.all(color: Colors.white.withOpacity(0.10)),
-      ),
-      child: Row(
-        children: [
-          // Onglet Billetterie (non sélectionné → tap = retour EventsPage)
-          Expanded(
-            child: GestureDetector(
-              onTap: _goToBilletterie,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(9),
-                  color: Colors.transparent,
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  "Billetterie",
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white.withOpacity(0.72),
-                    fontFamily: 'Urbanist',
-                  ),
-                ),
-              ),
-            ),
-          ),
-          // Onglet Ticketplace (sélectionné)
-          Expanded(
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(9),
-                color: Colors.white.withOpacity(0.14),
-              ),
-              alignment: Alignment.center,
-              child: const Text(
-                "Ticketplace",
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFFFEE15A),
-                  fontFamily: 'Urbanist',
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTrustBadge(String text) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const Icon(Icons.check, size: 13, color: Color(0xFFF5CD52)),
-        const SizedBox(width: 4),
-        Text(
-          text,
-          style: const TextStyle(
-            fontSize: 11.5,
-            fontWeight: FontWeight.w600,
-            color: Color(0xE0FFFFFF),
-            fontFamily: 'Urbanist',
+            token: widget.token,
+            organizationId: widget.currentOrganizationId,
           ),
         ),
-      ],
+      ]),
+    );
+  }
+
+  // ─── Héros (.tph) ───
+  Widget _hero() {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        gradient: const LinearGradient(
+          begin: Alignment(-0.6, -1),
+          end: Alignment(0.6, 1),
+          colors: [Color(0xFFD11A2A), Color(0xFFA8161F), Color(0xFF7A0D17)],
+          stops: [0.0, 0.5, 1.0],
+        ),
+      ),
+      child: Stack(clipBehavior: Clip.none, children: [
+        // Mains levées (assets/hands.png, blanc transparent) à droite
+        Positioned(
+          right: -22,
+          top: -18,
+          bottom: -18,
+          child: IgnorePointer(
+            child: Opacity(
+              opacity: 0.22,
+              child: Image.asset('assets/hands.png', fit: BoxFit.fitHeight),
+            ),
+          ),
+        ),
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.shield_outlined, size: 14, color: Color(0xD9FFFFFF)),
+            const SizedBox(width: 6),
+            Text(l10n.tpOfficialResale, style: tpText(size: 12, w: FontWeight.w700, color: const Color(0xD9FFFFFF))),
+          ]),
+          const SizedBox(height: 10),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 270),
+            child: Text(l10n.tpHeroTitle, style: tpTitleText(size: 20)),
+          ),
+          const SizedBox(height: 10),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 260),
+            child: Text(l10n.tpHeroText,
+                style: tpText(size: 13, color: tpMuted, h: 1.45)),
+          ),
+          const SizedBox(height: 14),
+          Wrap(spacing: 10, runSpacing: 10, children: [
+            TpWhiteBtn(label: l10n.tpSeeOffersDown, height: 42, fontSize: 14, onTap: _scrollToOffers),
+            TpOutlineBtn(label: l10n.tpMyListings, onTap: _openAnnonces),
+          ]),
+        ]),
+      ]),
+    );
+  }
+
+  // ─── Garanties compactes (.guar2) ───
+  Widget _guarantees() {
+    Widget g(IconData i, String t) => Expanded(
+          child: Column(children: [
+            Icon(i, size: 15, color: Colors.white),
+            const SizedBox(height: 5),
+            Text(t, textAlign: TextAlign.center, style: tpText(size: 11, w: FontWeight.w700, h: 1.2)),
+          ]),
+        );
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+      decoration: BoxDecoration(color: const Color(0x0DFFFFFF), borderRadius: BorderRadius.circular(12)),
+      child: Row(children: [
+        g(Icons.shield_outlined, l10n.tpCheckedTickets),
+        g(Icons.swap_horiz_rounded, l10n.tpSecureTransfer),
+        g(Icons.account_balance_wallet_outlined, l10n.tpProtectedPayment),
+      ]),
     );
   }
 }
 
-// ─────────────────────────────────────────────────────────────
-// CARTE MATCH (inchangée)
-// ─────────────────────────────────────────────────────────────
-class _EventCard extends StatelessWidget {
+// ─── Carte match (.mc) ───
+class _MatchCard extends StatelessWidget {
   final Map<String, dynamic> event;
-  final VoidCallback onTap;
-  const _EventCard({required this.event, required this.onTap});
+  final VoidCallback onOffers;
+  const _MatchCard({required this.event, required this.onOffers});
 
   @override
   Widget build(BuildContext context) {
-    final count = event['active_resale_count'] ?? 0;
-    final minPrice = event['min_resale_price'];
+    final img = tpEventImage(event);
+    final close = tpCloseShort(event['date']);
+    final venue = (event['address'] ?? '').toString();
 
-    String dateStr = '';
-    try {
-      final dt = DateTime.parse(event['date']);
-      dateStr =
-          DateFormat("EEE d MMM · HH:mm", 'fr').format(dt).toUpperCase();
-    } catch (_) {
-      dateStr = event['date'] ?? '';
-    }
-
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: const Color(0x12FFFFFF),
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: const Color(0x1FFFFFFF)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header (Date + Badge offres)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  dateStr,
-                  style: const TextStyle(
-                    color: Color(0xB8FFFFFF),
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 1,
-                    fontFamily: 'Urbanist',
-                  ),
-                ),
-                Container(
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    gradient: count > 0
-                        ? const LinearGradient(
-                        colors: [Color(0xFFD11A2A), Color(0xFFA8161F)])
-                        : null,
-                    color: count == 0 ? const Color(0x1FFFFFFF) : null,
-                    borderRadius: BorderRadius.circular(11),
-                  ),
-                  child: Text(
-                    '$count offres',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: 'Urbanist',
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            // Équipes
-            Row(
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Color(0x1FFFFFFF),
-                  ),
-                  child: const Icon(Icons.sports_soccer,
-                      color: Colors.white, size: 20),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        event['name'] ?? '',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          fontFamily: 'Urbanist',
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        event['address'] ?? '',
-                        style: const TextStyle(
-                          color: Color(0x99FFFFFF),
-                          fontSize: 12,
-                          fontFamily: 'Urbanist',
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            // Footer (Prix + Bouton)
-            Container(
-              padding: const EdgeInsets.only(top: 12),
-              decoration: const BoxDecoration(
-                border: Border(top: BorderSide(color: Color(0x14FFFFFF))),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  RichText(
-                    text: TextSpan(
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: Color(0xB8FFFFFF),
-                        fontFamily: 'Urbanist',
-                      ),
-                      children: [
-                        const TextSpan(text: 'À partir de '),
-                        TextSpan(
-                          text: '${minPrice ?? "55"} MAD',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    height: 40,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [Color(0xFFB0141F), Color(0xFF860D16)],
-                      ),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0x33FFFFFF)),
-                    ),
-                    alignment: Alignment.center,
-                    child: const Text(
-                      'Voir les offres',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: 'Urbanist',
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: tpCard,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: tpLine),
       ),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: Container(
+            height: 80,
+            width: 108,
+            color: const Color(0xFF3A050C),
+            child: img != null
+                ? Image.network(img,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => const Icon(Icons.sports_soccer, color: Color(0x80FFFFFF)))
+                : const Icon(Icons.sports_soccer, color: Color(0x80FFFFFF)),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: GestureDetector(
+            onTap: onOffers,
+            behavior: HitTestBehavior.opaque,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(event['name']?.toString() ?? '',
+                    maxLines: 1, overflow: TextOverflow.ellipsis, style: tpTitleText(size: 16)),
+                const SizedBox(height: 6),
+                _meta(Icons.calendar_today_outlined, tpEventDate(event['date']), const Color(0xCCFFFFFF)),
+                if (close.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  _meta(Icons.schedule_rounded, l10n.tpResaleUntil('${close}'), tpGold),
+                ],
+                if (venue.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(venue, maxLines: 1, overflow: TextOverflow.ellipsis, style: tpText(size: 12, color: tpMuted)),
+                ],
+                // « Voir les offres » : juste sous le lieu du match, aligné sur le texte
+                const SizedBox(height: 8),
+                FractionallySizedBox(
+                  widthFactor: 0.75,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TpWhiteBtn(label: l10n.tpSeeOffers, onTap: onOffers, height: 38, fontSize: 13),
+                ),
+              ]),
+            ),
+          ),
+        ),
+      ]),
     );
   }
+
+  Widget _meta(IconData i, String t, Color c) => Row(children: [
+        Icon(i, size: 13, color: c),
+        const SizedBox(width: 6),
+        Expanded(child: Text(t, maxLines: 1, overflow: TextOverflow.ellipsis, style: tpText(size: 12, color: c))),
+      ]);
 }

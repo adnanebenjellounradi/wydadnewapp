@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'l10n/app_localizations.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 class CustomBottomNavigation extends StatefulWidget {
   final int currentIndex;
@@ -43,6 +44,8 @@ class _CustomBottomNavigationState extends State<CustomBottomNavigation> {
   }
 
   Future<void> _handleWalletTap(BuildContext context) async {
+    // Déjà sur le Wallet : rien à faire
+    if (widget.currentIndex == -1) return;
     if (widget.token.isEmpty) {
       Navigator.pushNamed(context, '/login');
       return;
@@ -93,7 +96,8 @@ class _CustomBottomNavigationState extends State<CustomBottomNavigation> {
       child: Row(
         children: items.map((item) {
           final int index = item['index'] as int;
-          final bool isSelected = index >= 0 && widget.currentIndex == index;
+          // -1 = Wallet (WalletPage passe currentIndex: -1)
+          final bool isSelected = widget.currentIndex == index;
           final bool isLoading = isLoadingWallet && index == -1;
 
           return Expanded(
@@ -146,7 +150,7 @@ class _CustomBottomNavigationState extends State<CustomBottomNavigation> {
                         color: isSelected
                             ? const Color(0xFFFEE15A)
                             : Colors.white.withOpacity(0.7),
-                        fontFamily: 'urbanist',
+                        fontFamily: tpFont,
                       ),
                     ),
                   ],

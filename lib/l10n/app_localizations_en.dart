@@ -3053,4 +3053,3362 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get allNews => 'All news';
+
+  @override
+  String get wpPhoneNumber => 'Phone number';
+
+  @override
+  String get wpAll => 'All';
+
+  @override
+  String get wpCopy => 'Copy';
+
+  @override
+  String get wpShare => 'Share';
+
+  @override
+  String get wpPinCode => 'PIN code';
+
+  @override
+  String get wpEnterPinToValidate => 'Enter your PIN to confirm ';
+
+  @override
+  String get wpForgotPinQ => 'Forgot your PIN?';
+
+  @override
+  String get wpErrServer => 'The server is not responding. Please try again.';
+
+  @override
+  String get wpErrNetwork => 'Unable to connect. Check your network.';
+
+  @override
+  String get wpErrLoad => 'Unable to load.';
+
+  @override
+  String get wpErrOperation => 'Operation failed.';
+
+  @override
+  String get wpErrDelete => 'Unable to delete.';
+
+  @override
+  String get wpErrCreate => 'Wallet creation failed.';
+
+  @override
+  String get wpErrOtp => 'Invalid or expired code.';
+
+  @override
+  String get wpErrSetPin => 'The PIN could not be saved.';
+
+  @override
+  String get wpErrLogin => 'Unable to sign in.';
+
+  @override
+  String get wpErrSendCode => 'The code could not be sent.';
+
+  @override
+  String get wpErrResetPin => 'The PIN could not be reset.';
+
+  @override
+  String get wpErrChangePin => 'The PIN could not be changed.';
+
+  @override
+  String get wpErrLogout => 'Unable to sign out.';
+
+  @override
+  String get wpErrClose => 'The wallet cannot be closed.';
+
+  @override
+  String get wpErrCardTopup => 'Card top-up failed.';
+
+  @override
+  String get wpErrReference => 'The reference could not be generated.';
+
+  @override
+  String get wpErrRecipient => 'Recipient not found.';
+
+  @override
+  String get wpErrSend => 'The transfer failed.';
+
+  @override
+  String get wpErrTransferImpossible => 'Transfer not possible.';
+
+  @override
+  String get wpErrTransfer => 'The bank transfer failed.';
+
+  @override
+  String get wpErrWithdrawCode => 'The withdrawal code could not be generated.';
+
+  @override
+  String get wpErrAddAccount => 'The account could not be added.';
+
+  @override
+  String get wpErrKyc => 'Verification unavailable.';
+
+  @override
+  String get wpErrStatus => 'Status unavailable.';
+
+  @override
+  String get wpErrUpgrade => 'The upgrade failed.';
+
+  @override
+  String get wpEnterAmount => 'Enter an amount.';
+
+  @override
+  String wpMinAmount(String tpMad) {
+    return 'Minimum amount: ${tpMad}.';
+  }
+
+  @override
+  String wpLimitPerOpLevel(String tpMad, String level) {
+    return 'Limit per transaction: ${tpMad} (level ${level}).';
+  }
+
+  @override
+  String wpInsufficientBalance(String tpMad) {
+    return 'Insufficient balance: you have ${tpMad}.';
+  }
+
+  @override
+  String get wpOpResale => 'Ticketplace resale';
+
+  @override
+  String get wpTickets => 'Tickets';
+
+  @override
+  String get wpTopup => 'Top-up';
+
+  @override
+  String get wpSend => 'Transfer';
+
+  @override
+  String get wpReceived => 'Received';
+
+  @override
+  String get wpWithdrawToBank => 'Withdrawal to my bank';
+
+  @override
+  String get wpCashWithdrawal => 'Cash withdrawal';
+
+  @override
+  String get wpMobileTopup => 'Mobile top-up';
+
+  @override
+  String get wpWacTicketing => 'WAC ticketing';
+
+  @override
+  String get wpWalletTopup => 'Wallet top-up';
+
+  @override
+  String get wpBankTransfer => 'Bank transfer';
+
+  @override
+  String get wpAgentCode => 'Agent code';
+
+  @override
+  String get wpPending => 'Pending';
+
+  @override
+  String get wpFailed => 'Failed';
+
+  @override
+  String get wpResaleCredit => 'Resale credit';
+
+  @override
+  String get wpTicketPayment => 'Ticket payment';
+
+  @override
+  String get wpReception => 'Received money';
+
+  @override
+  String get wpWithdrawal => 'Withdrawal';
+
+  @override
+  String get wpToday => 'Today';
+
+  @override
+  String get wpYesterday => 'Yesterday';
+
+  @override
+  String wpPinWrongLeft(String left) {
+    return 'Wrong PIN. ${left} attempt(s) left.';
+  }
+
+  @override
+  String get wpPinWrong => 'Wrong PIN.';
+
+  @override
+  String get wpLockedLong => 'Your wallet is temporarily locked after several wrong codes. Reset your PIN.';
+
+  @override
+  String get wpPinWillBeAsked => 'You will be asked for your PIN.';
+
+  @override
+  String get wpBackToWallet => 'Back to Wallet';
+
+  @override
+  String get wpReceiptTitle => 'Wydad Pay receipt';
+
+  @override
+  String get wpShareReceipt => 'Share receipt';
+
+  @override
+  String get wpDownloadReceipt => 'Download receipt';
+
+  @override
+  String get wpCodesMismatch => 'The two codes do not match. Try again.';
+
+  @override
+  String get wpPinReset => 'PIN reset.';
+
+  @override
+  String get wpForgotPin => 'Forgot PIN';
+
+  @override
+  String get wpSmsCode => 'Code received by SMS';
+
+  @override
+  String wpEnterCodeSentTo(String wpMaskPhone) {
+    return 'Enter the 6-digit code sent to ${wpMaskPhone}.';
+  }
+
+  @override
+  String wpEnterCodeSentToPretty(String wpPrettyPhone) {
+    return 'Enter the 6-digit code sent to ${wpPrettyPhone}.';
+  }
+
+  @override
+  String get wpEnterSmsCode => 'Enter the 6-digit code received by SMS.';
+
+  @override
+  String get wpResendCode => 'Resend code';
+
+  @override
+  String get wpContinue => 'Continue';
+
+  @override
+  String get wpNewCodeCaps => 'NEW CODE';
+
+  @override
+  String get wpNewPin => 'New PIN';
+
+  @override
+  String get wpConfirmCode => 'Confirm the code';
+
+  @override
+  String get wpAvoidSimple => 'Avoid simple sequences like 1234';
+
+  @override
+  String get wpEnterAgain => 'Enter it a second time';
+
+  @override
+  String get wpAvoidSame => 'Avoid 4 identical digits (e.g. 1111).';
+
+  @override
+  String get wpAvoidSequence => 'Avoid a sequence of digits (e.g. 1234).';
+
+  @override
+  String get wpWelcomeTitle => 'Welcome to Wydad Pay';
+
+  @override
+  String get wpWelcomeText => 'Pay for your tickets and the Store, receive money from your resales and send credit to your loved ones.';
+
+  @override
+  String get wpSignIn => 'Sign in';
+
+  @override
+  String get wpHaveAccount => 'I already have a Wydad Pay account';
+
+  @override
+  String get wpCreateAccount => 'Create an account';
+
+  @override
+  String get wpQuickSignup => 'Quick and free sign-up in 1 minute';
+
+  @override
+  String get wpPerkPay => 'One-tap payment, confirmed with your PIN.';
+
+  @override
+  String get wpPerkResale => 'Money from your Ticketplace resales goes to your balance.';
+
+  @override
+  String get wpMobileNumber => 'Mobile number';
+
+  @override
+  String get wpFirstName => 'First name';
+
+  @override
+  String get wpLastName => 'Last name';
+
+  @override
+  String get wpCinNumber => 'National ID number';
+
+  @override
+  String get wpCreateMyWallet => 'Create my Wydad Pay';
+
+  @override
+  String get wpStep1of4 => 'STEP 1 OF 4';
+
+  @override
+  String get wpCreateYourWallet => 'Create your wallet';
+
+  @override
+  String get wpFillDetails => 'Enter your details to activate your account.';
+
+  @override
+  String get wpCinHint => 'E.g.: BK123456';
+
+  @override
+  String get wpPhoneIdNote => 'This phone number becomes your wallet ID: your loved ones send you money to this number.';
+
+  @override
+  String get wpContinueSignup => 'Continue sign-up';
+
+  @override
+  String get wpAlreadyRegistered => 'Already registered? ';
+
+  @override
+  String get wpNewCodeSent => 'A new code has been sent.';
+
+  @override
+  String get wpStep2of4 => 'STEP 2 OF 4';
+
+  @override
+  String get wpEditMyInfo => 'Edit my details';
+
+  @override
+  String get wpVerify => 'Verify';
+
+  @override
+  String get wpReady => 'Your Wydad Pay is ready. Top it up to pay for your tickets.';
+
+  @override
+  String get wpLastStep => 'LAST STEP';
+
+  @override
+  String wpStepXof4(String confirm43) {
+    return 'STEP ${confirm43} OF 4';
+  }
+
+  @override
+  String get wpCreatePin => 'Create your PIN';
+
+  @override
+  String get wpPinUsage => 'It will be required to confirm your transactions';
+
+  @override
+  String wpConnectedTo(String wpMaskPhone) {
+    return 'Connected to wallet ${wpMaskPhone}.';
+  }
+
+  @override
+  String get wpLockedShort => 'Wallet temporarily locked. Use “Forgot your PIN?”.';
+
+  @override
+  String get wpVerificationCaps => 'VERIFICATION';
+
+  @override
+  String get wpYourPin => 'Your PIN';
+
+  @override
+  String wpEnterPinOf(String wpMaskPhone) {
+    return 'Enter the PIN of your Wydad Pay ${wpMaskPhone}';
+  }
+
+  @override
+  String get wpLoginTitle => 'Sign in to your wallet';
+
+  @override
+  String get wpLoginSub => 'Enter the phone number linked to your Wydad Pay.';
+
+  @override
+  String get wpNoWalletYet => 'No wallet yet? ';
+
+  @override
+  String get wpTopUp => 'Top up';
+
+  @override
+  String get wpHowTopup => 'How would you like to top up your Wydad Pay?';
+
+  @override
+  String get wpBankCard => 'Bank card';
+
+  @override
+  String get wpInstantCards => 'Instant · Visa, Mastercard';
+
+  @override
+  String get wpFromYourBank => 'From your bank, to the wallet’s RIB';
+
+  @override
+  String get wpCashAtAgency => 'Cash at an agency';
+
+  @override
+  String wpLimitAtLevel(String tpMad, String level) {
+    return 'Limit per transaction: ${tpMad} at level ${level}.';
+  }
+
+  @override
+  String wpAvailableBalanceX(String tpMad) {
+    return 'Available balance: ${tpMad}';
+  }
+
+  @override
+  String wpLimitPerOpLevel2(String tpMad, String level) {
+    return 'Limit per transaction: ${tpMad} (level ${level})';
+  }
+
+  @override
+  String get wpByCard => 'By bank card';
+
+  @override
+  String get wpAmountToTopup => 'Amount to top up';
+
+  @override
+  String get wpPayWith => 'Pay with';
+
+  @override
+  String get wpCards3ds => 'Visa, Mastercard · 3D Secure payment';
+
+  @override
+  String get wpCardNextStep => 'Enter your card or choose a saved card in the next step.';
+
+  @override
+  String get wpPaymentCancelled => 'The payment was cancelled or declined by your bank.';
+
+  @override
+  String wpCardEnding(String substring) {
+    return 'Card •••• ${substring}';
+  }
+
+  @override
+  String get wpTopupDone => 'Top-up complete';
+
+  @override
+  String wpNewBalanceX(String tpMad) {
+    return 'New balance: ${tpMad}';
+  }
+
+  @override
+  String get wpDate => 'Date';
+
+  @override
+  String get wpMethod => 'Method';
+
+  @override
+  String get wpReference => 'Reference';
+
+  @override
+  String get wpFees => 'Fees';
+
+  @override
+  String get wpTotalToTopup => 'Total to top up';
+
+  @override
+  String get wpMyCards => 'My cards';
+
+  @override
+  String wpExpiresOn(String ccardExpiryDate) {
+    return 'Expires ${ccardExpiryDate}';
+  }
+
+  @override
+  String get wpNewCard => 'New card';
+
+  @override
+  String get wpEnterAnotherCard => 'Enter another card';
+
+  @override
+  String get wpCardNumber => 'Card number';
+
+  @override
+  String get wpExpiry => 'Expiry';
+
+  @override
+  String get wpSecure3ds => '3D Secure payment · Visa · Mastercard';
+
+  @override
+  String get wpConfirmTopup => 'Confirm and top up';
+
+  @override
+  String get wpEditAmount => 'Change amount';
+
+  @override
+  String get wpPartnerInstitution => 'Partner payment institution';
+
+  @override
+  String get wpByBankTransfer => 'By bank transfer';
+
+  @override
+  String get wpRibTopupText => 'Make a transfer from your bank to your wallet’s RIB. Your balance is credited on receipt.';
+
+  @override
+  String get wpDelayByBank => 'Processing time depends on your bank.';
+
+  @override
+  String get wpTransferOwnName => 'The transfer must come from an account in your name.';
+
+  @override
+  String get wpNotifiedCredited => 'You are notified as soon as the amount is credited.';
+
+  @override
+  String get wpMyWalletRibCaps => 'MY WALLET RIB';
+
+  @override
+  String get wpRibPending => 'RIB being assigned';
+
+  @override
+  String get wpRibCopied => 'RIB copied';
+
+  @override
+  String wpRibShare(String fullName, String wpPrettyRib) {
+    return 'My Wydad Pay RIB (${fullName}): ${wpPrettyRib}';
+  }
+
+  @override
+  String get wpPaymentRefCaps => 'PAYMENT REFERENCE';
+
+  @override
+  String get wpShowRefPay => 'Show this reference at an agency and pay ';
+
+  @override
+  String get wpInCash => ' in cash.';
+
+  @override
+  String get wpValidUntil => 'Valid until';
+
+  @override
+  String get wpAcceptedAgencies => 'Accepted agencies';
+
+  @override
+  String get wpAmountToPay => 'Amount to pay';
+
+  @override
+  String get wpCreditedOnAgencyPay => 'Your balance is credited as soon as you pay at the agency. You will receive a notification.';
+
+  @override
+  String get wpAmountToDeposit => 'Amount to deposit';
+
+  @override
+  String get wpDepositAtAgency => 'Deposit this amount in cash at an agency ';
+
+  @override
+  String get wpWithRefYouGet => ', with the reference you will receive.';
+
+  @override
+  String get wpGetMyReference => 'Get my reference';
+
+  @override
+  String get wpOr => ' or ';
+
+  @override
+  String get wpRefCopied => 'Reference copied';
+
+  @override
+  String get wpTransferVerb => 'Transfer';
+
+  @override
+  String get wpWhoSendMoney => 'Who do you want to send money to?';
+
+  @override
+  String get wpByPhone => 'By phone number';
+
+  @override
+  String get wpInstantToWallet => 'Instant, to another Wydad Pay';
+
+  @override
+  String get wpByRib => 'By RIB';
+
+  @override
+  String get wpTransferToBankAccount => 'Transfer to a bank account';
+
+  @override
+  String get wpSendCredit => 'Send credit';
+
+  @override
+  String get wpSendToWhom => 'Send to whom?';
+
+  @override
+  String get wpRecipientActive => 'The recipient must have an active Wydad Pay.';
+
+  @override
+  String get wpRecent => 'Recent';
+
+  @override
+  String get wpConfirmSend => 'Confirm transfer';
+
+  @override
+  String get wpYouSend => 'You are sending';
+
+  @override
+  String get wpSendWarn => 'A confirmed transfer cannot be cancelled. Check the recipient carefully.';
+
+  @override
+  String get wpRecipient => 'Recipient';
+
+  @override
+  String get wpPhone => 'Phone';
+
+  @override
+  String get wpMessage => 'Message';
+
+  @override
+  String get wpFree => 'Free';
+
+  @override
+  String get wpBalanceAfterSend => 'Balance after transfer';
+
+  @override
+  String get wpCreditSent => 'Credit sent';
+
+  @override
+  String get wpNewBalance => 'New balance';
+
+  @override
+  String get wpNewRecipient => 'New recipient';
+
+  @override
+  String get wpAmountToSend => 'Amount to send';
+
+  @override
+  String get wpMessageOptional => 'Message (optional)';
+
+  @override
+  String get wpMessageHint => 'E.g.: your seat for Saturday';
+
+  @override
+  String get wpConfirmTransfer => 'Confirm bank transfer';
+
+  @override
+  String get wpYouTransfer => 'You are transferring';
+
+  @override
+  String get wpTransferWarn => 'Check the name and RIB carefully: a confirmed transfer cannot be cancelled.';
+
+  @override
+  String get wpBeneficiary => 'Beneficiary';
+
+  @override
+  String get wpEstimatedReceipt => 'Estimated arrival';
+
+  @override
+  String get wpDependsOnBank => 'Depends on the bank';
+
+  @override
+  String get wpBalanceAfterTransfer => 'Balance after transfer';
+
+  @override
+  String get wpTransferSent => 'Transfer sent';
+
+  @override
+  String get wpStatus => 'Status';
+
+  @override
+  String get wpProcessing => 'Processing';
+
+  @override
+  String get wpRibTransferTitle => 'Transfer by RIB';
+
+  @override
+  String get wpBeneficiaryName => 'Beneficiary name';
+
+  @override
+  String get wpFullNameHint => 'Full name';
+
+  @override
+  String get wpRib24 => 'RIB (24 digits)';
+
+  @override
+  String wpDigitsOf24(String n) {
+    return '${n} digit(s) out of 24';
+  }
+
+  @override
+  String wpDigitsOf24b(String length) {
+    return '${length} digit(s) out of 24';
+  }
+
+  @override
+  String get wpEnter24Digits => 'Enter the 24 digits of the RIB.';
+
+  @override
+  String get wpAmountToTransfer => 'Amount to transfer';
+
+  @override
+  String get wpReviewTransfer => 'Review transfer';
+
+  @override
+  String get wpWithdrawVerb => 'Withdraw';
+
+  @override
+  String get wpAvailableBalanceColon => 'Available balance: ';
+
+  @override
+  String get wpToMyBankAccount => 'To my bank account';
+
+  @override
+  String get wpTransferToOwnAccount => 'Transfer to an account in your name';
+
+  @override
+  String get wpCashAtAgent => 'Cash at an agent';
+
+  @override
+  String get wpAddOwnAccount => 'Add an account in my name';
+
+  @override
+  String get wpAccountHolder => 'Account holder';
+
+  @override
+  String get wpSaveAccount => 'Save account';
+
+  @override
+  String get wpConfirmWithdraw => 'Confirm withdrawal';
+
+  @override
+  String get wpYouWithdraw => 'You are withdrawing';
+
+  @override
+  String wpWithdrawX(String tpMad) {
+    return 'Withdraw ${tpMad}';
+  }
+
+  @override
+  String get wpTo => 'To';
+
+  @override
+  String get wpDependsOnYourBank => 'Depends on your bank';
+
+  @override
+  String get wpBalanceAfterWithdraw => 'Balance after withdrawal';
+
+  @override
+  String get wpWithdrawRequested => 'Withdrawal requested';
+
+  @override
+  String get wpToYourBankAccount => 'to your bank account';
+
+  @override
+  String get wpDestinationAccount => 'Destination account';
+
+  @override
+  String get wpDefaultCaps => 'DEFAULT';
+
+  @override
+  String get wpAddMyBankAccount => 'Add my bank account';
+
+  @override
+  String get wpAddAnotherOwnAccount => 'Add another account in my name';
+
+  @override
+  String get wpAmountToWithdraw => 'Amount to withdraw';
+
+  @override
+  String get wpGetMyCode => 'Get my code';
+
+  @override
+  String get wpAgencies => 'Agencies';
+
+  @override
+  String get wpCodeValidity => 'Code validity';
+
+  @override
+  String get wpWithdrawCodeCaps => 'WITHDRAWAL CODE';
+
+  @override
+  String get wpShowCodeCin => 'Show this code and your national ID at the counter to collect ';
+
+  @override
+  String get wpAmountBlocked => 'Amount on hold';
+
+  @override
+  String get wpBlockedNote => 'The amount is held on your balance. If not withdrawn before expiry, it is returned to you.';
+
+  @override
+  String get wpWithdrawAtAgency => 'Withdraw your cash at an agency ';
+
+  @override
+  String get wpWithCodeYouGet => ', with the code you will receive.';
+
+  @override
+  String get wpGetWithdrawCode => 'Get my withdrawal code';
+
+  @override
+  String get wpCard => 'Card';
+
+  @override
+  String get wpMyAccount => 'My account';
+
+  @override
+  String get wpCompleted => 'Completed';
+
+  @override
+  String get wpSwitchWalletQ => 'Switch wallet?';
+
+  @override
+  String get wpSwitchText1 => 'You will be signed out of wallet ';
+
+  @override
+  String get wpSwitchText2 => '. You can then sign in to another account with its number and PIN.';
+
+  @override
+  String get wpSignOutAndSwitch => 'Sign out and switch';
+
+  @override
+  String get wpCancel => 'Cancel';
+
+  @override
+  String get wpCloseWalletQ => 'Close my wallet?';
+
+  @override
+  String get wpWithdrawFirst => 'First withdraw your balance (';
+
+  @override
+  String get wpCloseFinal => 'Closing is permanent: your account and payment services will be deactivated.';
+
+  @override
+  String get wpWithdrawMyBalance => 'Withdraw my balance';
+
+  @override
+  String get wpClosePermanently => 'Close permanently';
+
+  @override
+  String get wpAccountManagement => 'Account management';
+
+  @override
+  String get wpMyWydadPay => 'My Wydad Pay';
+
+  @override
+  String get wpMyInfo => 'My details';
+
+  @override
+  String get wpInfoFromCreation => 'Provided when the wallet was created.';
+
+  @override
+  String get wpLimitUpgrade => 'Limit upgrade';
+
+  @override
+  String get wpLimitUpgradeText => 'Go from 1,000 MAD to 4,000 MAD or 20,000 MAD with biometric identity verification.';
+
+  @override
+  String get wpUpgradeVerb => 'Upgrade';
+
+  @override
+  String wpLevelReviewCaps(String level) {
+    return 'LEVEL ${level} · UNDER REVIEW';
+  }
+
+  @override
+  String wpLevelCaps(String level) {
+    return 'LEVEL ${level}';
+  }
+
+  @override
+  String get wpSecretPin => 'Secret PIN';
+
+  @override
+  String get wpChangePinText => 'Change your 4-digit PIN, used to secure and confirm your transactions.';
+
+  @override
+  String get wpChangePinBtn => 'Change PIN';
+
+  @override
+  String get wpPinChanged => 'Your PIN has been changed.';
+
+  @override
+  String get wpSavedCards => 'Saved cards';
+
+  @override
+  String get wpSavedCardsText => 'View and delete the bank cards saved for your top-ups.';
+
+  @override
+  String get wpManageCards => 'Manage my cards';
+
+  @override
+  String get wpSwitchWallet => 'Switch wallet';
+
+  @override
+  String get wpSwitchWalletText => 'Sign out of this wallet to sign in to another Wydad Pay account.';
+
+  @override
+  String get wpWalletClosure => 'Wallet closure';
+
+  @override
+  String get wpWalletClosureText => 'Permanently close your Wydad Pay account. Your balance must be withdrawn first.';
+
+  @override
+  String get wpCloseMyWallet => 'Close my wallet';
+
+  @override
+  String get wpLevel1Req => 'Phone number and national ID';
+
+  @override
+  String get wpLevel2Req => 'Biometric verification: ID + selfie';
+
+  @override
+  String get wpLevel3Req => 'Full biometric verification';
+
+  @override
+  String get wpKycLinkMissing => 'The verification link was not received. Try again.';
+
+  @override
+  String wpNowLevel(String target) {
+    return 'Congratulations! You are now at level ${target}.';
+  }
+
+  @override
+  String get wpKycSent => 'Verification sent. We will notify you as soon as it is approved.';
+
+  @override
+  String get wpUpgrade => 'Upgrade';
+
+  @override
+  String get wpRaiseLimit => 'Raise your limit';
+
+  @override
+  String get wpLimitByLevel => 'Limit per transaction based on your identity verification level.';
+
+  @override
+  String get wpCurrent => 'Current';
+
+  @override
+  String get wpPerOperation => 'per transaction';
+
+  @override
+  String get wpDocsEncrypted => 'Your documents are encrypted and used only to verify your identity.';
+
+  @override
+  String get wpMaxLevel => 'Maximum level reached';
+
+  @override
+  String get wpVerificationPending => 'Verification in progress';
+
+  @override
+  String wpGoToLevel(String level1) {
+    return 'Go to level ${level1}';
+  }
+
+  @override
+  String get wpIdVerification => 'Identity verification';
+
+  @override
+  String get wpKycDone => 'I have finished the verification';
+
+  @override
+  String get wpPinDifferent => 'Choose a code different from the current one.';
+
+  @override
+  String get wpLockedTooMany => 'Wallet locked after too many attempts. Reset your PIN.';
+
+  @override
+  String wpCurrentPinWrong(String remainingAttempts) {
+    return 'Current PIN is wrong. ${remainingAttempts} attempt(s) left.';
+  }
+
+  @override
+  String get wpEnter4DigitPin => 'Enter your 4-digit PIN';
+
+  @override
+  String get wpCurrentPin => 'Current PIN';
+
+  @override
+  String get wpChangeMyPin => 'Change my PIN';
+
+  @override
+  String wpStepXof3(String step) {
+    return 'STEP ${step} OF 3';
+  }
+
+  @override
+  String get wpDeleteCardQ => 'Delete this card?';
+
+  @override
+  String wpCardWillBeRemoved(String cardschemeCarte, String cardmaskedPan) {
+    return '${cardschemeCarte} ${cardmaskedPan} will no longer be offered for your top-ups.';
+  }
+
+  @override
+  String wpCardWillBeRemoved2(String cardscheme, String cardmaskedPan) {
+    return '${cardscheme} ${cardmaskedPan} will no longer be offered for your top-ups.';
+  }
+
+  @override
+  String get wpDeleteCard => 'Delete card';
+
+  @override
+  String get wpCardDeleted => 'Card deleted.';
+
+  @override
+  String get wpSavedCardsSub => 'Bank cards saved for your top-ups.';
+
+  @override
+  String get wpNoSavedCard => 'No saved card';
+
+  @override
+  String get wpEnterCardNextTopup => 'You will enter your card at your next top-up.';
+
+  @override
+  String wpExpiresOn2(String cardcardExpiryDate) {
+    return 'Expires ${cardcardExpiryDate}';
+  }
+
+  @override
+  String get wpDelete => 'Delete';
+
+  @override
+  String get wpCardNotStored => 'The full card number is never stored in the app.';
+
+  @override
+  String get wpChoosePinToFinish => 'Choose your PIN to finish activation.';
+
+  @override
+  String get wpLatestOpsCaps => 'LATEST TRANSACTIONS';
+
+  @override
+  String get wpSeeAll => 'See all ›';
+
+  @override
+  String get wpNoOperation => 'No transactions';
+
+  @override
+  String get wpTopupToStart => 'Top up your wallet to get started.';
+
+  @override
+  String get wpAvailableBalanceCaps => 'AVAILABLE BALANCE';
+
+  @override
+  String wpLevelLimit(String level, String tpMad) {
+    return 'Level ${level} · limit ${tpMad} ›';
+  }
+
+  @override
+  String get wpMore => 'More';
+
+  @override
+  String get wpTopups => 'Top-ups';
+
+  @override
+  String get wpSends => 'Sent';
+
+  @override
+  String get wpReceivedPl => 'Received';
+
+  @override
+  String get wpWithdrawals => 'Withdrawals';
+
+  @override
+  String get wpHistory => 'History';
+
+  @override
+  String get wpTotalInCaps => 'TOTAL IN';
+
+  @override
+  String get wpTotalOutCaps => 'TOTAL OUT';
+
+  @override
+  String get wpNoOpOfType => 'No transactions of this type yet.';
+
+  @override
+  String get wpLabel => 'Description';
+
+  @override
+  String get wpDetail => 'Details';
+
+  @override
+  String get wpResaleNote => 'Sale price minus resale fees (5%). Details are in “My listings” in the Ticketplace.';
+
+  @override
+  String get wpTicketsNote => 'Your tickets are in the match’s “My tickets”, from Events.';
+
+  @override
+  String get wpReportProblem => 'Report a problem';
+
+  @override
+  String wpComplaintBody(String receipt) {
+    return 'Wydad Pay complaint\n${receipt}';
+  }
+
+  @override
+  String get wpComplaint => 'Wydad Pay complaint';
+
+  @override
+  String get wpTransferInitiated => 'Transfer initiated';
+
+  @override
+  String get wpBankProcessing => 'Being processed by the bank';
+
+  @override
+  String get wpReceivedOnAccount => 'Received in your account';
+
+  @override
+  String get wpCardTransferCash => 'Card, transfer or cash';
+
+  @override
+  String get wpToNumberOrRib => 'To a number or a RIB';
+
+  @override
+  String get wpToBankOrAgent => 'To my bank or at an agent';
+
+  @override
+  String get wpReceive => 'Receive';
+
+  @override
+  String get wpByPhoneOrRib => 'By phone number or RIB';
+
+  @override
+  String get wpAllYourOps => 'All your transactions';
+
+  @override
+  String get wpLevelPinInfo => 'Level, PIN, details';
+
+  @override
+  String get wpPayBill => 'Pay a bill';
+
+  @override
+  String get wpPayMerchant => 'Pay a merchant';
+
+  @override
+  String get wpGiftCards => 'Gift cards';
+
+  @override
+  String get wpAllServices => 'All services';
+
+  @override
+  String get wpReceivePayment => 'Receive a payment';
+
+  @override
+  String get wpSoonCaps => 'COMING SOON';
+
+  @override
+  String wpSoonAvailable(String s1) {
+    return '${s1}: coming soon to your Wallet.';
+  }
+
+  @override
+  String get wpReceiveText => 'To get paid, give your loved ones the phone number linked to your wallet or its RIB.';
+
+  @override
+  String get wpMyNumber => 'My number';
+
+  @override
+  String get wpMyRib => 'My RIB';
+
+  @override
+  String get wpMyWalletNumberCaps => 'MY WALLET NUMBER';
+
+  @override
+  String get wpNumberCopied => 'Number copied';
+
+  @override
+  String wpSendMeMoney(String wpPrettyPhone) {
+    return 'Send me money on my Wydad Pay: ${wpPrettyPhone}';
+  }
+
+  @override
+  String get wpReceivePhoneNote => 'Instant from another Wydad Pay: the sender chooses “Transfer › By phone number”.';
+
+  @override
+  String get wpReceiveRibNote => 'From any bank, by transfer. Timing depends on the sender’s bank.';
+
+  @override
+  String get wpNotifiedMoneyArrives => 'You are notified as soon as the money reaches your balance.';
+
+  @override
+  String wpOpsRange(String v, String v2, String total) {
+    return 'Transactions ${v} to ${v2} of ${total}';
+  }
+
+  @override
+  String wpCardWillBeRemoved3(String wpCard, String cardmaskedPan) {
+    return '${wpCard} ${cardmaskedPan} will no longer be offered for your top-ups.';
+  }
+
+  @override
+  String get wpOperation => 'Transaction';
+
+  @override
+  String get wpLevel1 => 'Level 1';
+
+  @override
+  String get wpLevel2 => 'Level 2';
+
+  @override
+  String get wpLevel3 => 'Level 3';
+
+  @override
+  String get tpAll => 'All';
+
+  @override
+  String get tpFootball => 'Football';
+
+  @override
+  String get tpBasketball => 'Basketball';
+
+  @override
+  String get tpEvents => 'Events';
+
+  @override
+  String get tpEventTypeCaps => 'EVENT TYPE';
+
+  @override
+  String get tpTicketing => 'Ticketing';
+
+  @override
+  String get tpTickets => 'Tickets';
+
+  @override
+  String get tpPrice => 'Price';
+
+  @override
+  String get tpReview => 'Review';
+
+  @override
+  String get tpPinCode => 'PIN code';
+
+  @override
+  String get tpEnterPinToPay => 'Enter your PIN to pay ';
+
+  @override
+  String get tpWithWydadPay => ' with Wydad Pay.';
+
+  @override
+  String get tpNothingDebited => 'Nothing is charged before you confirm.';
+
+  @override
+  String get tpRemoveOfferQ => 'Remove the listing?';
+
+  @override
+  String get tpRemoveOfferText => 'Your listing will no longer be visible on the Ticketplace. Your tickets become valid again immediately and their QR code is shown again.';
+
+  @override
+  String get tpRemoveOffer => 'Remove listing';
+
+  @override
+  String get tpKeepOffer => 'Keep listing';
+
+  @override
+  String get tpRemoveOfferFailed => 'Unable to remove the listing (already sold or reserved).';
+
+  @override
+  String get tpEnterValidAmount => 'Enter a valid amount.';
+
+  @override
+  String tpMinimumX(String tpMad) {
+    return 'Minimum ${tpMad}.';
+  }
+
+  @override
+  String tpMaximumX(String tpMad) {
+    return 'Maximum ${tpMad} (2 × the price paid).';
+  }
+
+  @override
+  String get tpEditPrice => 'Change price';
+
+  @override
+  String tpBetweenXY(String tpMad, String tpMad2) {
+    return 'between ${tpMad} and ${tpMad2}';
+  }
+
+  @override
+  String get tpServiceFee5 => 'Service fee (5%)';
+
+  @override
+  String get tpYouWillReceive => 'You will receive';
+
+  @override
+  String get tpSavePrice => 'Save price';
+
+  @override
+  String get tpEditImpossible => 'Cannot edit: remove the listing, then put your tickets back on sale.';
+
+  @override
+  String get tpEditFailed => 'Unable to edit the listing.';
+
+  @override
+  String get tpRepublishFailed => 'The listing was removed but republishing failed.';
+
+  @override
+  String get tpResellTickets => 'Resell tickets';
+
+  @override
+  String get tpNeedWalletTitle => 'You need a Wydad Pay to resell';
+
+  @override
+  String get tpNeedWalletText => 'Money from your sales is paid into your Wydad Pay. You don’t have one yet: create it, then resume your resale.';
+
+  @override
+  String get tpPaidOnSale => 'Paid as soon as it sells';
+
+  @override
+  String get tpPaidOnSaleText => 'The amount is credited as soon as a fan buys your tickets.';
+
+  @override
+  String get tpUsableEverywhere => 'Usable everywhere in the app';
+
+  @override
+  String get tpUsableEverywhereText => 'Tickets, Store, mobile top-up, or withdrawal to your bank.';
+
+  @override
+  String get tpPinSecured => 'Secured by PIN';
+
+  @override
+  String get tpPinSecuredText => 'Every outgoing transaction is confirmed with your code.';
+
+  @override
+  String get tpOpensCreation => 'Opens wallet creation, then brings you back here.';
+
+  @override
+  String get tpLater => 'Later';
+
+  @override
+  String get tpMatchesOnResale => 'Matches on resale';
+
+  @override
+  String tpNMatches(String length) {
+    return '${length} match(es)';
+  }
+
+  @override
+  String get tpNoMatchOnResale => 'No matches on resale at the moment.';
+
+  @override
+  String get tpNoMatchTypeOnResale => 'No matches of this type on resale at the moment.';
+
+  @override
+  String get tpOfficialResale => 'Official resale';
+
+  @override
+  String get tpHeroTitle => 'You missed the sale, not the match!';
+
+  @override
+  String get tpHeroText => 'Fans resell their tickets at capped prices and with full security.';
+
+  @override
+  String get tpSeeOffersDown => 'See listings ↓';
+
+  @override
+  String get tpMyListings => 'My listings';
+
+  @override
+  String get tpCheckedTickets => 'Verified tickets';
+
+  @override
+  String get tpSecureTransfer => 'Secure transfer';
+
+  @override
+  String get tpProtectedPayment => 'Protected payment';
+
+  @override
+  String get tpSeeOffers => 'See listings';
+
+  @override
+  String tpResaleUntil(String close) {
+    return 'Resale until ${close}';
+  }
+
+  @override
+  String get tpSupporter => 'Fan';
+
+  @override
+  String get tpASupporter => 'a fan';
+
+  @override
+  String get tpSortRecent => 'Most recent';
+
+  @override
+  String get tpSortPriceAsc => 'Price: low to high';
+
+  @override
+  String get tpSortPriceDesc => 'Price: high to low';
+
+  @override
+  String get tpFilterSort => 'Filter and sort';
+
+  @override
+  String get tpSortByCaps => 'SORT BY';
+
+  @override
+  String get tpCategoryCaps => 'CATEGORY';
+
+  @override
+  String get tpAllFem => 'All';
+
+  @override
+  String get tpTicketCountCaps => 'NUMBER OF TICKETS';
+
+  @override
+  String get tpAllMasc => 'All';
+
+  @override
+  String get tpMaxBudgetCaps => 'MAXIMUM BUDGET (WHOLE LISTING)';
+
+  @override
+  String get tpNoLimit => 'No limit';
+
+  @override
+  String tpShowNOffers(String length) {
+    return 'Show ${length} listing(s)';
+  }
+
+  @override
+  String get tpReset => 'Reset';
+
+  @override
+  String get tpOfferDetails => 'Listing details';
+
+  @override
+  String get tpMatch => 'Match';
+
+  @override
+  String get tpCategory => 'Category';
+
+  @override
+  String get tpAccess => 'Entrance';
+
+  @override
+  String get tpTicketCount => 'Number of tickets';
+
+  @override
+  String get tpSeller => 'Seller';
+
+  @override
+  String tpSellerVerified(String tpSupporter) {
+    return '${tpSupporter} · verified';
+  }
+
+  @override
+  String get tpOfferPrice => 'Listing price';
+
+  @override
+  String get tpServiceFee7 => 'Service fee (7%)';
+
+  @override
+  String get tpTotalAmount => 'Total amount';
+
+  @override
+  String get tpWholeOfferNote => 'The listing is bought as a whole. The tickets are reissued in your name and the seller’s are deactivated.';
+
+  @override
+  String get tpBuy => 'Buy';
+
+  @override
+  String tpResaleOpenUntil(String close) {
+    return 'Resale open until ${close}';
+  }
+
+  @override
+  String get tpNoOfferForMatch => 'No listings for this match yet.';
+
+  @override
+  String get tpNoOfferFilters => 'No listings match your filters.';
+
+  @override
+  String get tpResetFilters => 'Reset filters';
+
+  @override
+  String get tpFilters => 'Filters';
+
+  @override
+  String tpNOffers(String count) {
+    return '${count} listings';
+  }
+
+  @override
+  String tpNOffer(String count) {
+    return '${count} listing';
+  }
+
+  @override
+  String tpBySeller(String tpASupporter) {
+    return 'by ${tpASupporter}';
+  }
+
+  @override
+  String tpPerTicket(String tpMad) {
+    return '${tpMad} / ticket';
+  }
+
+  @override
+  String get tpOneTicket => '1 ticket';
+
+  @override
+  String tpOffersRange(String v, String v2, String total) {
+    return 'Listings ${v} to ${v2} of ${total}';
+  }
+
+  @override
+  String get tpRedirectBank => 'You will be redirected to the bank’s secure payment page to pay ';
+
+  @override
+  String get tpContinueToPayment => 'Continue to payment';
+
+  @override
+  String get tpPaymentFailedRetry => 'The payment did not go through. Try again.';
+
+  @override
+  String get tpPaymentNotConfirmed => 'The payment was not confirmed.';
+
+  @override
+  String get tpCardOrderFailed => 'Unable to create the order for card payment.';
+
+  @override
+  String tpErrorOccurred(String e) {
+    return 'An error occurred: ${e}';
+  }
+
+  @override
+  String get tpPaymentFailed => 'Payment failed';
+
+  @override
+  String get tpSummaryPayment => 'Summary and payment';
+
+  @override
+  String get tpOfferNotFound => 'Listing not found';
+
+  @override
+  String get tpReservationExpired => 'Reservation expired: the listing is available again.';
+
+  @override
+  String get tpReservedFor => 'Listing reserved for you for ';
+
+  @override
+  String get tpYourOrder => 'Your order';
+
+  @override
+  String get tpIssuedAfterPayment => 'The tickets are issued in your name after payment. The seller’s are deactivated.';
+
+  @override
+  String get tpPaymentMethod => 'Payment method';
+
+  @override
+  String get tpLoadingBalance => 'Loading balance…';
+
+  @override
+  String get tpWalletNotActive => 'Wydad Pay not activated';
+
+  @override
+  String get tpCardsSecure => 'Visa, Mastercard · secure payment';
+
+  @override
+  String tpInsufficientMissing(String tpMad) {
+    return 'Insufficient balance: ${tpMad} missing. Top up your Wydad Pay or pay by card.';
+  }
+
+  @override
+  String get tpAcceptTerms => 'I accept the Ticketplace terms. Tickets bought on resale can be neither exchanged nor refunded.';
+
+  @override
+  String tpPayX(String tpMad) {
+    return 'Pay ${tpMad}';
+  }
+
+  @override
+  String get tpBackToOffers => 'Back to listings';
+
+  @override
+  String get tpPaymentConfirmed => 'Payment confirmed';
+
+  @override
+  String tpTicketsInYourName(String n, String cat) {
+    return 'Your ${n} ${cat} tickets are in your name. Find them in this match’s “My tickets”.';
+  }
+
+  @override
+  String tpTicketInYourName(String cat) {
+    return 'Your ${cat} ticket is in your name. Find it in this match’s “My tickets”.';
+  }
+
+  @override
+  String get tpOrder => 'Order';
+
+  @override
+  String get tpPaidWith => 'Paid with';
+
+  @override
+  String get tpSeeMyTickets => 'See my tickets';
+
+  @override
+  String get tpBackToTicketplace => 'Back to the Ticketplace';
+
+  @override
+  String tpNewPriceSaved(String tpMad) {
+    return 'New price saved: ${tpMad}.';
+  }
+
+  @override
+  String get tpOfferRemoved => 'Listing removed. Your tickets are valid again.';
+
+  @override
+  String get tpMyListingsSub => 'The tickets you resell on the Ticketplace.';
+
+  @override
+  String tpActiveN(String length) {
+    return 'Active (${length})';
+  }
+
+  @override
+  String tpEndedN(String length) {
+    return 'Ended (${length})';
+  }
+
+  @override
+  String get tpNoActiveListing => 'No active listings';
+
+  @override
+  String get tpNoEndedListing => 'No ended listings';
+
+  @override
+  String get tpHowToResell => 'To resell tickets, open “My tickets” from your match card in Ticketing.';
+
+  @override
+  String get tpGoToTicketing => 'Go to Ticketing';
+
+  @override
+  String get tpReserved => 'Reserved';
+
+  @override
+  String tpListedOn(String d) {
+    return 'Listed on ${d}';
+  }
+
+  @override
+  String get tpSoldPaid => 'Sold · paid';
+
+  @override
+  String tpSoldOn(String d) {
+    return 'Sold on ${d}';
+  }
+
+  @override
+  String get tpRemoved => 'Removed';
+
+  @override
+  String tpRemovedOn(String d) {
+    return 'Removed on ${d}';
+  }
+
+  @override
+  String get tpExpired => 'Expired';
+
+  @override
+  String tpNoBuyerRemovedOn(String d) {
+    return 'No buyer, removed on ${d}';
+  }
+
+  @override
+  String get tpOnSale => 'On sale';
+
+  @override
+  String tpAutoRemoveOn(String replaceAll) {
+    return 'auto-removal on ${replaceAll}';
+  }
+
+  @override
+  String get tpRemove => 'Remove';
+
+  @override
+  String get tpSeeOrder => 'See order ›';
+
+  @override
+  String get tpBeingPaid => 'A fan is paying for your listing. It cannot be edited in the meantime (10 min maximum).';
+
+  @override
+  String tpTicketNName(String i1, String ticketName) {
+    return 'Ticket ${i1} · ${ticketName}';
+  }
+
+  @override
+  String tpTicketN(String i1) {
+    return 'Ticket ${i1}';
+  }
+
+  @override
+  String tpMinPricePl(String tpMad) {
+    return 'The amount cannot be lower than ${tpMad}, the price paid for these tickets.';
+  }
+
+  @override
+  String tpMinPriceSg(String tpMad) {
+    return 'The amount cannot be lower than ${tpMad}, the price paid for this ticket.';
+  }
+
+  @override
+  String tpMaxPrice(String tpMad) {
+    return 'The amount cannot exceed ${tpMad}, i.e. twice the price paid.';
+  }
+
+  @override
+  String get tpListingFailed => 'Listing failed. Try again.';
+
+  @override
+  String tpContinueWithN(String n) {
+    return 'Continue with ${n} tickets';
+  }
+
+  @override
+  String get tpContinueWith1 => 'Continue with 1 ticket';
+
+  @override
+  String get tpChooseAtLeastOne => 'Choose at least one ticket';
+
+  @override
+  String get tpPutOnSale => 'Put on sale';
+
+  @override
+  String get tpSeeMyOrder => 'See my order';
+
+  @override
+  String get tpWhichTickets => 'Which tickets do you want to resell?';
+
+  @override
+  String tpOrderX(String orderRef) {
+    return 'Order ${orderRef}';
+  }
+
+  @override
+  String get tpTicketsToResell => 'Tickets to resell';
+
+  @override
+  String get tpOneOfferNote => 'The chosen tickets form a single listing, bought as a whole.';
+
+  @override
+  String get tpPricePaid => 'Price paid';
+
+  @override
+  String get tpMaximum => 'Maximum';
+
+  @override
+  String get tpAtWhatPrice => 'At what price?';
+
+  @override
+  String tpOriginalPriceNCaps(String n) {
+    return 'ORIGINAL PRICE · ${n} TICKETS';
+  }
+
+  @override
+  String get tpOriginalPrice1Caps => 'ORIGINAL PRICE · 1 TICKET';
+
+  @override
+  String get tpMaxAllowedCaps => 'MAXIMUM ALLOWED AMOUNT';
+
+  @override
+  String get tpOfferTotal => 'Total listing amount';
+
+  @override
+  String get tpBetween => 'Between ';
+
+  @override
+  String get tpAnd => ' and ';
+
+  @override
+  String tpForTheseN(String n) {
+    return ' for these ${n} tickets.';
+  }
+
+  @override
+  String get tpForThisTicket => ' for this ticket.';
+
+  @override
+  String get tpWhatYouGet => 'What you receive';
+
+  @override
+  String tpServiceFeeX(String feePct) {
+    return 'Service fee (${feePct})';
+  }
+
+  @override
+  String get tpYouGetAfterResale => 'You will receive after the resale';
+
+  @override
+  String get tpPricePerTicket => 'Price per ticket';
+
+  @override
+  String get tpBlockedDuringSale => 'During the sale, these tickets are locked: QR code hidden, transfer disabled.';
+
+  @override
+  String tpNoBuyerAt(String close) {
+    return 'If there is no buyer by ${close} (2 h before kick-off), the listing is removed and my tickets become valid again.';
+  }
+
+  @override
+  String get tpNoBuyer2h => 'If there is no buyer 2 h before kick-off, the listing is removed and my tickets become valid again.';
+
+  @override
+  String get tpCheckYourOffer => 'Check your listing';
+
+  @override
+  String get tpSeats => 'Seats';
+
+  @override
+  String tpNTicketsOnSale(String n) {
+    return 'Your ${n} tickets are on sale';
+  }
+
+  @override
+  String get tpTicketOnSale => 'Your ticket is on sale';
+
+  @override
+  String get tpOfferVisible => 'Your listing is visible on the Ticketplace. You will be notified as soon as a fan buys it.';
+
+  @override
+  String get tpAutoRemoval => 'Automatic removal';
+
+  @override
+  String get btNoCardStored => '. No card is stored.';
+
+  @override
+  String get btOrderFailed => 'The order could not be created. Try again.';
+
+  @override
+  String get btServerCheckTickets => 'The server is not responding. Check “My tickets” before trying again.';
+
+  @override
+  String btTopupX(String tpMad) {
+    return 'Top up ${tpMad}';
+  }
+
+  @override
+  String get btBackToMatches => 'Back to matches';
+
+  @override
+  String get btBuyTickets => 'Buy tickets';
+
+  @override
+  String get btMatchLoadFailed => 'Unable to load this match.';
+
+  @override
+  String get btRetry => 'Retry';
+
+  @override
+  String get btChooseCategory => 'Choose your category';
+
+  @override
+  String get btNoCategory => 'No category on sale for this match.';
+
+  @override
+  String get btSoldOut => 'Sold out';
+
+  @override
+  String get btFewSeats => 'Few seats left';
+
+  @override
+  String get btAvailable => 'Available';
+
+  @override
+  String btMaxPerFan(String maxQty) {
+    return '${maxQty} maximum per fan per match';
+  }
+
+  @override
+  String get btPayment => 'Payment';
+
+  @override
+  String get btUnitPrice => 'Unit price';
+
+  @override
+  String get btTotalToPay => 'Total to pay';
+
+  @override
+  String get btCreateWalletOneTap => 'Create your Wydad Pay to pay in one tap.';
+
+  @override
+  String get btCreate => 'Create';
+
+  @override
+  String btMissingOnWallet(String tpMad) {
+    return '${tpMad} is missing on your Wydad Pay.';
+  }
+
+  @override
+  String get btCashReservedNote => 'Your tickets are reserved while you pay at the agency. Without payment within the stated time, the reservation is cancelled.';
+
+  @override
+  String get btCashPayment => 'Cash payment';
+
+  @override
+  String get btYourPaymentRefCaps => 'YOUR PAYMENT REFERENCE';
+
+  @override
+  String get btShowRefAgency => 'Show this reference at a Chaabi Cash or Damane Cash agency with ';
+
+  @override
+  String get btReservedUntil => 'Tickets reserved until ';
+
+  @override
+  String get btToPayAtAgency => 'To pay at the agency';
+
+  @override
+  String btTicketCatCaps(String toUpperCase) {
+    return 'TICKET · ${toUpperCase}';
+  }
+
+  @override
+  String get btConfirmed => 'Confirmed';
+
+  @override
+  String get btBooked => 'You’re booked!';
+
+  @override
+  String btNTicketsInMyTickets(String qty) {
+    return 'Your ${qty} tickets are in “My tickets”. The QR code will activate before kick-off.';
+  }
+
+  @override
+  String get btTicketInMyTickets => 'Your ticket is in “My tickets”. The QR code will activate before kick-off.';
+
+  @override
+  String get btTicketForSomeone => 'Is a ticket for someone else?';
+
+  @override
+  String get btTransferIt => 'Transfer it, they will receive it in their app.';
+
+  @override
+  String get btNoMatchType => 'No matches of this type at the moment.';
+
+  @override
+  String get btUpcomingMatches => 'Upcoming matches';
+
+  @override
+  String get btPastMatches => 'Past matches';
+
+  @override
+  String get btBook => 'Book';
+
+  @override
+  String get btClosed => 'Closed';
+
+  @override
+  String get btTransfers => 'Transfers';
+
+  @override
+  String btGateX(String porte) {
+    return 'Gate ${porte}';
+  }
+
+  @override
+  String btBlockX(String bloc) {
+    return 'Block ${bloc}';
+  }
+
+  @override
+  String btRowX(String rang) {
+    return 'Row ${rang}';
+  }
+
+  @override
+  String btSeatX(String place) {
+    return 'Seat ${place}';
+  }
+
+  @override
+  String get btTransferAccepted => 'Transfer accepted: the tickets are in your name.';
+
+  @override
+  String get btTransferRejected => 'Transfer declined.';
+
+  @override
+  String get btYourFanId => 'Your Fan ID';
+
+  @override
+  String get btFanIdRequired => 'This match requires a Fan ID to accept tickets.';
+
+  @override
+  String get btAcceptTransfer => 'Accept transfer';
+
+  @override
+  String get btMyTicketsCaps => 'MY TICKETS';
+
+  @override
+  String get btChooseTicketsNext => 'You choose the tickets in the next step.';
+
+  @override
+  String get btBoughtOnTicketplace => 'Bought on the Ticketplace';
+
+  @override
+  String btOrderRef(String ref) {
+    return 'Order ${ref}';
+  }
+
+  @override
+  String btTicketNName(String indexOf, String ticketName) {
+    return 'Ticket ${indexOf} · ${ticketName}';
+  }
+
+  @override
+  String btTicketN(String indexOf) {
+    return 'Ticket ${indexOf}';
+  }
+
+  @override
+  String get btOnResale => 'On resale';
+
+  @override
+  String btOrderRefCaps(String ref) {
+    return 'ORDER ${ref}';
+  }
+
+  @override
+  String get btChooseTicketsPriceNext => 'You choose the tickets and price in the next step.';
+
+  @override
+  String btOnSaleNCaps(String n) {
+    return 'ON SALE ON THE TICKETPLACE · ${n} TICKETS';
+  }
+
+  @override
+  String get btOnSale1Caps => 'ON SALE ON THE TICKETPLACE · 1 TICKET';
+
+  @override
+  String get btSalePriceCaps => 'SALE PRICE';
+
+  @override
+  String get btYouWillReceiveCaps => 'YOU WILL RECEIVE';
+
+  @override
+  String get btBeingPaid => 'A fan is paying for your listing. It cannot be edited in the meantime.';
+
+  @override
+  String btAutoRemoveAt(String close) {
+    return 'Automatic removal on ${close} if there is no buyer. Your tickets will then become valid again.';
+  }
+
+  @override
+  String get btAutoRemove2h => 'Automatic removal 2 h before the match if there is no buyer. Your tickets will then become valid again.';
+
+  @override
+  String get btCannotResellBought => 'Tickets bought on the Ticketplace cannot be resold.';
+
+  @override
+  String get btResaleClosed => 'Resale is closed for this match (it ends 2 h before kick-off).';
+
+  @override
+  String get btSeeTicket => 'See ticket ›';
+
+  @override
+  String get trToLine => ' to\n';
+
+  @override
+  String get trInvalidEmail => 'Invalid email address.';
+
+  @override
+  String get trNotToYourself => 'You cannot transfer tickets to yourself.';
+
+  @override
+  String get trCannotVerifyEmail => 'Unable to verify this email.';
+
+  @override
+  String get trNotRegistered => 'This fan is not registered on the club app.';
+
+  @override
+  String get trInviteFailed => 'The invitation could not be sent.';
+
+  @override
+  String get trTransferFailed => 'The transfer failed.';
+
+  @override
+  String get trCannotCancel => 'Unable to cancel this transfer.';
+
+  @override
+  String get trCannotAccept => 'Unable to accept this transfer.';
+
+  @override
+  String get trCannotReject => 'Unable to decline this transfer.';
+
+  @override
+  String trOrderX(String startsWith) {
+    return 'Order ${startsWith}';
+  }
+
+  @override
+  String trBlockX(String secteur) {
+    return 'Block ${secteur}';
+  }
+
+  @override
+  String trTicketNCat(String counter, String cat) {
+    return 'Ticket ${counter} · ${cat}';
+  }
+
+  @override
+  String trTicketN(String counter) {
+    return 'Ticket ${counter}';
+  }
+
+  @override
+  String get trNoAccountEmail => 'No Wydad account uses this email.';
+
+  @override
+  String get trConfirmQ => 'Confirm the transfer?';
+
+  @override
+  String get trYouWillSend => 'You are about to send ';
+
+  @override
+  String trNTickets(String n) {
+    return '${n} tickets';
+  }
+
+  @override
+  String get trIrreversible => 'Irreversible action. ';
+
+  @override
+  String get trOnceSent => 'Once sent, you can no longer cancel this transfer. Only the recipient can accept or decline it.';
+
+  @override
+  String get trConfirm => 'Confirm transfer';
+
+  @override
+  String trSeatLine(String dataporte, String datasecteur, String dataplace) {
+    return 'Gate ${dataporte} · Block ${datasecteur} · Seat ${dataplace}';
+  }
+
+  @override
+  String get trTransferTickets => 'Transfer tickets';
+
+  @override
+  String get trFreeNote => 'Free transfer to someone close to you. Once sent, it cannot be cancelled: only the recipient can accept or decline it.';
+
+  @override
+  String get trTicketsToTransfer => 'Tickets to transfer';
+
+  @override
+  String get trEdit => 'Edit';
+
+  @override
+  String get trRecipientEmail => 'Recipient’s email';
+
+  @override
+  String get trEmailHint => 'example@mail.com';
+
+  @override
+  String trRecipientVerifiedX(String recipientName) {
+    return 'Recipient verified: ${recipientName}';
+  }
+
+  @override
+  String get trRecipientVerified => 'Recipient verified';
+
+  @override
+  String get trScanQr => 'Scan their profile QR code';
+
+  @override
+  String get trSelectTicket => 'Select a ticket';
+
+  @override
+  String trTransferN(String n) {
+    return 'Transfer ${n} tickets';
+  }
+
+  @override
+  String get trTransfer1 => 'Transfer 1 ticket';
+
+  @override
+  String get trUnknownDate => 'Unknown date';
+
+  @override
+  String get trPendingStatus => 'Pending';
+
+  @override
+  String get trAccepted => 'Accepted';
+
+  @override
+  String get trRejected => 'Declined';
+
+  @override
+  String get trUnknown => 'Unknown';
+
+  @override
+  String get trDetails => 'Transfer details';
+
+  @override
+  String get trEventCaps => 'EVENT';
+
+  @override
+  String get trInfoCaps => 'TRANSFER DETAILS';
+
+  @override
+  String get trDate => 'Transfer date';
+
+  @override
+  String get trTicketCount => 'Number of tickets';
+
+  @override
+  String trTransferredCaps(String length) {
+    return 'TRANSFERRED TICKETS · ${length}';
+  }
+
+  @override
+  String get trUnknownNumber => 'Unknown No.';
+
+  @override
+  String trSeatLine2(String porte, String secteur, String place) {
+    return 'Gate ${porte} • Sector ${secteur} • Seat ${place}';
+  }
+
+  @override
+  String get trMustRegisterFirst => ' - The user must sign up first';
+
+  @override
+  String trServerError(String statusCode) {
+    return 'Server error: ${statusCode}';
+  }
+
+  @override
+  String homeVersionLine(String currentAppVersion, String versionRequired) {
+    return 'Current version: ${currentAppVersion}  •  Required: ${versionRequired}';
+  }
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String get homeNews => 'News';
+
+  @override
+  String get homeWalletTagline => 'Pay · Transfer · Top up';
+
+  @override
+  String get home24OffersCaps => '24 LISTINGS';
+
+  @override
+  String get homeStand => 'Stand';
+
+  @override
+  String get homePitch => 'Pitch side';
+
+  @override
+  String get homeNew2627 => 'NEW 26/27';
+
+  @override
+  String get homeKappaJerseys => 'Official Kappa jerseys';
+
+  @override
+  String get homeVipTicketCaps => 'VIP TICKET TO WIN';
+
+  @override
+  String get homeQuizVoteCaps => 'QUIZ · MAN OF THE MATCH VOTE';
+
+  @override
+  String get homeBrandText => 'The lifestyle collection on wacofficialbrand.com';
+
+  @override
+  String get homeSaleOpenCaps => 'SALE OPEN';
+
+  @override
+  String get homeSaleClosedCaps => 'SALE CLOSED';
+
+  @override
+  String get homeNewsOfficialCaps => 'NEWS · OFFICIAL PAGE';
+
+  @override
+  String get homeSeeNews => 'See the news';
+
+  @override
+  String get homeVisitPage => 'Visit the page';
+
+  @override
+  String get homeClose => 'Close';
+
+  @override
+  String get nwLink => 'Link';
+
+  @override
+  String get nwRefresh => 'Refresh';
+
+  @override
+  String get nwOpenInBrowser => 'Open in browser';
+
+  @override
+  String get nwExternalLink => 'External link';
+
+  @override
+  String get nwVideoLoadError => 'Video loading error';
+
+  @override
+  String get nwVideo => 'Video';
+
+  @override
+  String get nwCannotLoadVideo => 'Unable to load the video';
+
+  @override
+  String get nwNoVideo => 'No video available';
+
+  @override
+  String get nwFullscreen => 'Full screen';
+
+  @override
+  String get nwLoadingVideo => 'Loading video...';
+
+  @override
+  String get nwNoDescription => 'No description';
+
+  @override
+  String nwErrorCode(String statusCode) {
+    return 'Error: ${statusCode}';
+  }
+
+  @override
+  String nwErrorX(String e) {
+    return 'Error: ${e}';
+  }
+
+  @override
+  String nwYears(String y) {
+    return '${y} years';
+  }
+
+  @override
+  String nwYear(String y) {
+    return '${y} year';
+  }
+
+  @override
+  String nwMonths(String v) {
+    return '${v} months';
+  }
+
+  @override
+  String nwDays(String inDays) {
+    return '${inDays} days';
+  }
+
+  @override
+  String nwDay(String inDays) {
+    return '${inDays} day';
+  }
+
+  @override
+  String get nwJustNow => 'just now';
+
+  @override
+  String get nwWydadNews => 'Wydad news';
+
+  @override
+  String get nwSearchNews => 'Search the news...';
+
+  @override
+  String get nwLoadError => 'Loading error';
+
+  @override
+  String get nwCannotLoadNews => 'Unable to load the news';
+
+  @override
+  String get nwNoNews => 'No news found';
+
+  @override
+  String nwNoResultFor(String searchQuery) {
+    return 'No results for "${searchQuery}"';
+  }
+
+  @override
+  String get nwNoPostsYet => 'The Wydad page has not published any news yet';
+
+  @override
+  String get nwClearSearch => 'Clear search';
+
+  @override
+  String get nwNewsItem => 'News';
+
+  @override
+  String get nwOfficialPage => 'Official Wydad page';
+
+  @override
+  String get nwPhotos => 'Photos';
+
+  @override
+  String get nwSeeOnFacebook => 'See on Facebook';
+
+  @override
+  String get qzQuiz => 'Quiz';
+
+  @override
+  String qzCorrectAnswerX(String qcorrectAnswer) {
+    return 'Correct answer: ${qcorrectAnswer}';
+  }
+
+  @override
+  String get qzLoading => 'Loading quiz...';
+
+  @override
+  String qzQuestionXofY(String currentQuestionIndex1, String length) {
+    return 'Question ${currentQuestionIndex1} / ${length}';
+  }
+
+  @override
+  String get qzToday => 'Quiz of the day';
+
+  @override
+  String qzNQuestionsClub(String length) {
+    return '${length} questions about the club';
+  }
+
+  @override
+  String qzNQuestions(String length) {
+    return '${length} questions';
+  }
+
+  @override
+  String get qzRewards => 'Rewards';
+
+  @override
+  String get qzQuestions => 'Questions';
+
+  @override
+  String get qzPerQuestion => 'Per question';
+
+  @override
+  String get qzDuration => 'Duration';
+
+  @override
+  String get qzCorrectAnswer => 'Correct answer';
+
+  @override
+  String get qzYourAnswer => 'Your answer';
+
+  @override
+  String get qzAnswerFast => 'Answer quickly: the faster you are, the more points you earn.';
+
+  @override
+  String get qzCorrectAnswers => 'correct answers';
+
+  @override
+  String qzPlusPoints(String score30) {
+    return '+${score30} points';
+  }
+
+  @override
+  String get qzInDraw => 'You are entered in the draw';
+
+  @override
+  String get qz2Tickets => '2 tickets for the next match';
+
+  @override
+  String get qzBackHome => 'Back to home';
+
+  @override
+  String qzScoreSaved(String yourScoreOf, String score, String length) {
+    return 'Score saved · ${yourScoreOf} ${score}/${length}';
+  }
+
+  @override
+  String get qzNewTomorrow => 'New quiz tomorrow at 12:00';
+
+  @override
+  String get cbCustomer => 'Customer';
+
+  @override
+  String get cbServiceUnavailable => 'Service temporarily unavailable.';
+
+  @override
+  String get cbConnectionError => 'Connection error. Check your network.';
+
+  @override
+  String get cbGreeting => 'I am the PMG ticketing advisor, please describe your problem.';
+
+  @override
+  String get cbSendFailed => 'Unable to send the message.';
+
+  @override
+  String get cbAdvisorUnavailable => 'Advisor unavailable';
+
+  @override
+  String get cbHours => 'Our advisors are available from 9 am to 11 pm. Please try again during opening hours.';
+
+  @override
+  String get cbEnded => 'Conversation ended';
+
+  @override
+  String get cbEndedText => 'The advisor has ended the conversation. Thank you for your visit.';
+
+  @override
+  String get cbAdvisor => 'Advisor';
+
+  @override
+  String get cbAssistant => 'Assistant';
+
+  @override
+  String get cbOnline => 'Online';
+
+  @override
+  String get cbWriteMessage => 'Write a message...';
+
+  @override
+  String get bqMainPartner => 'Main partner';
+
+  @override
+  String get bqOfficialPartner => 'Official partner';
+
+  @override
+  String get bqOfficialBrand => 'Official brand';
+
+  @override
+  String get bqOfficialKit => 'Official kit supplier · Official WAC Store';
+
+  @override
+  String bqLeavingApp(String nom) {
+    return 'You are leaving the WAC app to open the ${nom} website.';
+  }
+
+  @override
+  String bqSiteUnavailable(String nom) {
+    return 'The ${nom} website is not available yet.';
+  }
+
+  @override
+  String get bqOpenSite => 'Open the website';
+
+  @override
+  String get bqStayInApp => 'Stay in the app';
+
+  @override
+  String get bqWelcome => 'Welcome to the Wydad Store. Find the club’s official shops and our partners’ offers.';
+
+  @override
+  String get bqWacStoresCaps => 'WAC STORES';
+
+  @override
+  String get bqIconView => 'Icon view';
+
+  @override
+  String get bqBannerView => 'Banner view';
+
+  @override
+  String get bqOurPartnersCaps => 'OUR PARTNERS';
+
+  @override
+  String get bqPartnersLoadFailed => 'Unable to load the partners.';
+
+  @override
+  String get smSeatDetails => 'Seat details';
+
+  @override
+  String get smNumber => 'Number';
+
+  @override
+  String get smBuySeat => 'Buy this seat';
+
+  @override
+  String get smSeatReserved => 'This seat is reserved';
+
+  @override
+  String get smSeatUnavailable => 'This seat is not available';
+
+  @override
+  String get smSold => 'Sold';
+
+  @override
+  String get smSelected => 'Selected';
+
+  @override
+  String smSeatAdded(String label) {
+    return 'Seat ${label} added to cart';
+  }
+
+  @override
+  String get smChooseSeat => 'Choose your seat';
+
+  @override
+  String get epNamePlaceholder => '[FIRST LAST NAME]';
+
+  @override
+  String get prSlide1Title => 'Your matches, in your pocket';
+
+  @override
+  String get prSlide1Text => 'Tickets, resale and QR code in one place.';
+
+  @override
+  String get prSlide2Title => 'Pay for everything, everywhere';
+
+  @override
+  String get prSlide2Text => 'Top up, transfer and pay in one tap.';
+
+  @override
+  String get prSlide3Title => 'Live every match';
+
+  @override
+  String get prSlide3Text => 'Vote, play and win tickets.';
+
+  @override
+  String get prSkip => 'Skip';
+
+  @override
+  String get prNext => 'Next';
+
+  @override
+  String get prHaveAccount => 'I already have an account';
+
+  @override
+  String get prContinueNoAccount => 'Continue without an account';
+
+  @override
+  String get fmGoalkeeper => 'Goalkeeper';
+
+  @override
+  String get fmMorocco => 'Morocco';
+
+  @override
+  String get fmCenterBack => 'Centre-back';
+
+  @override
+  String get fmNetherlands => 'Netherlands';
+
+  @override
+  String get fmBrazil => 'Brazil';
+
+  @override
+  String get fmLeftBack => 'Left-back';
+
+  @override
+  String get fmRightBack => 'Right-back';
+
+  @override
+  String get fmDefMid => 'Defensive midfielder';
+
+  @override
+  String get fmCenterMid => 'Central midfielder';
+
+  @override
+  String get fmLeftWing => 'Left winger';
+
+  @override
+  String get fmRightWing => 'Right winger';
+
+  @override
+  String get fmStriker => 'Striker';
+
+  @override
+  String get fmLineupCaps => 'TEAM LINE-UP';
+
+  @override
+  String get fmSubstitute => 'Substitute';
+
+  @override
+  String get fmUnknownPlayer => 'Unknown player';
+
+  @override
+  String get fmNationality => 'Nationality';
+
+  @override
+  String get fmAge => 'Age';
+
+  @override
+  String fmAgeYears(String player) {
+    return '${player} years';
+  }
+
+  @override
+  String get fmRate => 'Rate';
+
+  @override
+  String get fmReplace => 'Replace';
+
+  @override
+  String get fpPaymentFailed => 'Payment failed';
+
+  @override
+  String get fpPaymentFailedExcl => 'Payment failed!';
+
+  @override
+  String get fpPaymentErrorText => 'An error occurred during payment. Please try again.';
+
+  @override
+  String get fpBackToEvents => 'Back to events';
+
+  @override
+  String get thEvent => 'Event';
+
+  @override
+  String get ldLoading => 'Loading...';
+
+  @override
+  String fmAgeYears2(String playerage) {
+    return '${playerage} years';
+  }
+
+  @override
+  String get mnPlayer => 'Player';
+
+  @override
+  String get swShowCode => 'Show this code at the entrance. Brightness is increased automatically.';
+
+  @override
+  String swKickoffDH(String inDays, String remainder) {
+    return 'Kick-off in ${inDays} d ${remainder} h';
+  }
+
+  @override
+  String swKickoffHM(String inHours, String remainder) {
+    return 'Kick-off in ${inHours} h ${remainder}';
+  }
+
+  @override
+  String swKickoffM(String inMinutes) {
+    return 'Kick-off in ${inMinutes} min';
+  }
+
+  @override
+  String get swKickoffSoon => 'Kick-off imminent';
+
+  @override
+  String swHolder(String holder) {
+    return '${holder} · holder';
+  }
+
+  @override
+  String swAvailableIn(String remaining) {
+    return 'Available in ${remaining}';
+  }
+
+  @override
+  String get swAccessCaps => 'ENTRANCE';
+
+  @override
+  String swTicketXofY(String currentIndex1, String total) {
+    return 'Ticket ${currentIndex1} / ${total}';
+  }
+
+  @override
+  String get swIndividualTicket => 'Each ticket is individual and admits one person only. Each accompanied child must have their own ticket.';
+
+  @override
+  String swResellN(String length) {
+    return 'Resell ${length}';
+  }
+
+  @override
+  String get swResell => 'Resell';
+
+  @override
+  String get swResaleClosed => 'Resale is closed (less than 2 h before the match).';
+
+  @override
+  String get swNowOnSale => 'Your tickets are now on sale on the Ticketplace!';
+
+  @override
+  String get swMon => 'Mon.';
+
+  @override
+  String get swTue => 'Tue.';
+
+  @override
+  String get swWed => 'Wed.';
+
+  @override
+  String get swThu => 'Thu.';
+
+  @override
+  String get swFri => 'Fri.';
+
+  @override
+  String get swSat => 'Sat.';
+
+  @override
+  String get swSun => 'Sun.';
+
+  @override
+  String swCountDHM(String days, String hours, String minutes) {
+    return '${days}d ${hours}h ${minutes}min';
+  }
+
+  @override
+  String swCountHM(String hours, String minutes) {
+    return '${hours}h ${minutes}min';
+  }
+
+  @override
+  String swCountMS(String minutes, String seconds) {
+    return '${minutes}min ${seconds}s';
+  }
+
+  @override
+  String get swNothingToResell => 'No ticket in this order can be resold.';
+
+  @override
+  String get pfErrLoad => 'Unable to load your profile.';
+
+  @override
+  String get pfErrSave => 'Your details could not be saved.';
+
+  @override
+  String get pfErrLogoutOthers => 'The other devices could not be signed out.';
+
+  @override
+  String get pfErrDelete => 'Account deletion failed.';
+
+  @override
+  String get pfAppLanguage => 'App language';
+
+  @override
+  String get pfLangArabic => 'Language: العربية. The app switches to right-to-left display.';
+
+  @override
+  String pfLangX(String value) {
+    return 'Language: ${value}.';
+  }
+
+  @override
+  String get pfArabicRtl => 'In Arabic, the whole app is displayed right to left.';
+
+  @override
+  String get pfLogoutQ => 'Sign out?';
+
+  @override
+  String get pfLogoutText => 'Your tickets stay on your account. To show them on match day, sign in again with your email and password.';
+
+  @override
+  String get pfSignMeOut => 'Sign me out';
+
+  @override
+  String get pfTermsSoon => 'The terms of use will soon be available in the app.';
+
+  @override
+  String get pfProfile => 'Profile';
+
+  @override
+  String get pfFanWac => 'Fan · WAC';
+
+  @override
+  String get pfShareProfile => 'Share my profile';
+
+  @override
+  String get pfInfoSub => 'Name, phone, ID, password';
+
+  @override
+  String get pfSecurity => 'Security';
+
+  @override
+  String get pfSecuritySub => 'Connected device, sign out other devices';
+
+  @override
+  String get pfPreferences => 'Preferences';
+
+  @override
+  String get pfNotifications => 'Notifications';
+
+  @override
+  String get pfPushWhatsapp => 'Push and WhatsApp';
+
+  @override
+  String get pfLanguage => 'Language';
+
+  @override
+  String get pfHelp => 'Help';
+
+  @override
+  String get pfHelpContact => 'Help and contact';
+
+  @override
+  String get pfHelpSub => 'FAQ, WhatsApp, email';
+
+  @override
+  String get pfTerms => 'Terms and privacy';
+
+  @override
+  String get pfLogout => 'Sign out';
+
+  @override
+  String get pfAppWac => 'WAC app';
+
+  @override
+  String pfAppVersion(String version) {
+    return 'WAC app · version ${version}';
+  }
+
+  @override
+  String pfIdX(String id) {
+    return 'ID · WAC-${id}';
+  }
+
+  @override
+  String get pfQrText => 'Have someone close to you scan this code to transfer you a ticket. You will then need to accept the transfer.';
+
+  @override
+  String pfShareIdText(String mail) {
+    return 'My WAC ID to receive a ticket: ${mail}';
+  }
+
+  @override
+  String get pfShareId => 'Share my ID';
+
+  @override
+  String get pfEnterFirstName => 'Enter your first name.';
+
+  @override
+  String get pfEnterLastName => 'Enter your last name.';
+
+  @override
+  String get pfMoroccanNumber => '9-digit Moroccan number.';
+
+  @override
+  String get pfCinFormat => 'Expected format: 1 or 2 letters then digits, e.g. BK123456.';
+
+  @override
+  String get pfEnterCurrentPw => 'Enter your current password.';
+
+  @override
+  String get pfPwRules => 'At least 8 characters, with an uppercase letter and a digit.';
+
+  @override
+  String get pfPwDifferent => 'Choose a password different from the current one.';
+
+  @override
+  String get pfSavedWithPw => 'Details and password saved.';
+
+  @override
+  String get pfSaved => 'Details saved.';
+
+  @override
+  String get pfEmailLocked => 'The email cannot be changed. ';
+
+  @override
+  String get pfContactSupport => 'Contact support';
+
+  @override
+  String get pfIdCardNumber => 'National ID number';
+
+  @override
+  String get pfPassword => 'Password';
+
+  @override
+  String get pfCurrentPassword => 'Current password';
+
+  @override
+  String get pfNewPassword => 'New password';
+
+  @override
+  String get pf8Chars => '8 characters minimum';
+
+  @override
+  String get pfLeaveEmpty => 'Leave these fields empty if you are not changing your password.';
+
+  @override
+  String get pfSave => 'Save';
+
+  @override
+  String get pfDeleteQ => 'Delete my account?';
+
+  @override
+  String get pfDeleteText => 'Deletion is permanent. Your upcoming tickets and your Ticketplace listings will be lost. Your Wydad Pay must be closed separately.';
+
+  @override
+  String get pfPwToConfirm => 'Enter your password to confirm';
+
+  @override
+  String get pfDeletePermanently => 'Delete permanently';
+
+  @override
+  String get pfEnterPwToConfirm => 'Enter your password to confirm.';
+
+  @override
+  String get pfSecurityIntro => 'Manage your account security and active sessions.';
+
+  @override
+  String get pfOneDevice1 => 'Your account can only be signed in on ';
+
+  @override
+  String get pfOneDevice2 => 'one phone at a time';
+
+  @override
+  String get pfOneDevice3 => '. Signing in on another phone signs this one out.';
+
+  @override
+  String get pfConnectedDevice => 'Connected device';
+
+  @override
+  String get pfThisDevice => 'This device';
+
+  @override
+  String pfDeviceThis(String device) {
+    return '${device} · this device';
+  }
+
+  @override
+  String get pfActiveSession => 'Active session';
+
+  @override
+  String pfConnectedSince(String since) {
+    return 'Signed in since ${since}';
+  }
+
+  @override
+  String get pfLogoutOthersTitle => 'Sign out of other devices';
+
+  @override
+  String get pfLogoutOthersText => 'Ends all your active sessions on other phones and browsers.';
+
+  @override
+  String get pfOthersClosed => 'All other sessions have been closed.';
+
+  @override
+  String get pfLogoutOthersBtn => 'Sign out other devices';
+
+  @override
+  String get pfChangePw => 'Change my password';
+
+  @override
+  String get pfChangePwSub => 'Current password, then new one';
+
+  @override
+  String get pfDeleteAccount => 'Delete my account';
+
+  @override
+  String get pfChannels => 'Channels';
+
+  @override
+  String get pfPush => 'Push notifications';
+
+  @override
+  String get pfOnThisPhone => 'On this phone';
+
+  @override
+  String get pfWhatsapp => 'WhatsApp';
+
+  @override
+  String get pfWaSub => 'Ticket sale openings only';
+
+  @override
+  String get pfNotifyMeOf => 'Notify me about';
+
+  @override
+  String get pfSaleOpenings => 'Ticket sale openings';
+
+  @override
+  String get pfAsSoonOnSale => 'As soon as a match goes on sale';
+
+  @override
+  String get pfMatchDay => 'Match day reminders';
+
+  @override
+  String get pfMatchDaySub => 'QR code available, gates opening';
+
+  @override
+  String get pfTpSub => 'Your sales and purchases';
+
+  @override
+  String get pfPaySub => 'Transactions on your wallet';
+
+  @override
+  String get pfNews => 'News';
+
+  @override
+  String get pfNewsSub => 'The club’s big news';
+
+  @override
+  String get pfFzSub => 'Quizzes, votes and contests';
+
+  @override
+  String get pfFaq1Q => 'How do I buy a ticket?';
+
+  @override
+  String get pfFaq1A => 'In Events, tap “Book” on the match card, choose the category and number of tickets (4 maximum per match), then pay with Wydad Pay, card or at an agency.';
+
+  @override
+  String get pfFaq2Q => 'How do I resell a ticket?';
+
+  @override
+  String get pfFaq2A => 'Open “My tickets” on the match card, choose the order then “Resell tickets”. You need a Wydad Pay: the money is paid into it as soon as it sells.';
+
+  @override
+  String get pfFaq3Q => 'How do I receive a ticket from someone?';
+
+  @override
+  String get pfFaq3A => 'In Profile, tap “Share my profile” and have your QR code scanned. You then accept the transfer.';
+
+  @override
+  String get pfFaq4Q => 'I was signed out: my account is open on another phone';
+
+  @override
+  String get pfFaq4A => 'An account can only be signed in on one phone. Sign in again; if it wasn’t you, change your password in Security.';
+
+  @override
+  String get pfFaq5Q => 'I forgot my password';
+
+  @override
+  String get pfFaq5A => 'On the sign-in screen, tap “Forgot password?”: a reset code is sent to your email.';
+
+  @override
+  String get pfContactSoon => 'This contact will be available soon. Use the assistant in the meantime.';
+
+  @override
+  String get pfReplyDaytime => 'Reply during the day';
+
+  @override
+  String get pfWithin48h => 'Within 48 h';
+
+  @override
+  String get pfImmediate => 'Immediate';
+
+  @override
+  String get pfFaq => 'Frequently asked questions';
+
+  @override
+  String get pfAlreadyTitle => 'You are already signed in on another phone';
+
+  @override
+  String get pfAlreadyText => 'Your account can only be open on one phone at a time.';
+
+  @override
+  String get pfAlreadyNote => 'Sign out on the other phone (Profile › Sign out), then try again here. Don’t have the other phone anymore? Reset your password.';
+
+  @override
+  String get pfRetryLogin => 'Try signing in again';
+
+  @override
+  String get pfForgotPw => 'Forgot password?';
+
+  @override
+  String get pfSignedOutTitle => 'You have been signed out';
+
+  @override
+  String get pfSignedOutText => 'Your account was opened on another phone, or your session expired.';
+
+  @override
+  String get pfNotYou => 'Wasn’t you? Sign in again, then change your password: this will sign the other phone out.';
+
+  @override
+  String get pfSignInAgain => 'Sign in again';
+
+  @override
+  String get tpSeeEvents => 'See events';
+
+  @override
+  String get pfTermsSub => 'Terms of use and sale, personal data';
+
+  @override
+  String get pfFaq4Q2 => 'My account is open on another phone, what should I do?';
+
+  @override
+  String get pfFaq4A2 => 'Your account can only be signed in on one phone at a time. To sign in again: open Profile, then Security (in the app or on the website), enter your password and tap “Sign out other devices”. You can then sign in on this phone. Note: you can stay signed in on both the website and the app at the same time.';
+
+  @override
+  String get pfCguPreamble => 'Preamble';
+
+  @override
+  String get pfCguP0 => 'The ticketing services of the official Wydad Athletic Club application (“the Application”) are provided by Play Management Group. By creating an account, you accept these terms. Confirming a payment constitutes irrevocable acceptance of these terms for the order concerned.';
+
+  @override
+  String get pfCgu1 => '1 – General provisions';
+
+  @override
+  String get pfCgu1a => '1-1 Parties. Wydad Athletic Club (WAC) – Football Section, a public limited company, Avenue des Sports, Casablanca. Play Management Group (PMG), a company under Moroccan law, Casablanca Trade Register No. 553419, rue Soumaya, résidence Shehrazade 3, 5th floor, No. 22, Palmiers, Casablanca. PMG acts as the WAC’s intermediary for sales: these terms cover the sale and services of the Application, not the organisation of matches.';
+
+  @override
+  String get pfCgu1b => '1-2 Purpose. To define the rights and obligations of the parties for the use of the Application and the remote purchase of WAC tickets and season passes.';
+
+  @override
+  String get pfCgu1c => '1-3 Amendment. PMG and the WAC may amend these terms at any time; the Member is informed in the Application. The applicable terms are those in force on the date of the order. The invalidity of one clause does not affect the others.';
+
+  @override
+  String get pfCgu2 => '2 – Account';
+
+  @override
+  String get pfCgu2a => '2-1 Creation. Buying, reselling, transfers and Wydad Pay require an account. Without an account, the Application lets you browse the news, the calendar and the Store. The Member provides a first and last name matching their ID, as tickets are nominative. The email address is used as the login and can only be changed by support.';
+
+  @override
+  String get pfCgu2b => '2-2 One phone. An account can only be signed in on one phone at a time, but can be signed in on the Application and the website at the same time. To change phone, the Member signs out of other devices from Profile > Security, with their password.';
+
+  @override
+  String get pfCgu2c => '2-3 Security. The Member keeps their password secret. Any operation carried out from their account is deemed to have been carried out by them.';
+
+  @override
+  String get pfCgu2d => '2-4 Deletion and suspension. The Member can delete their account from Profile > Security; their upcoming tickets and active listings are then lost. PMG and the WAC may suspend an account in the event of fraud, resale outside the Ticketplace or breach of these terms.';
+
+  @override
+  String get pfCgu3 => '3 – Ticketing';
+
+  @override
+  String get pfCgu3a => '3-1 Order. The order is final once payment is confirmed, notified in the Application and by email. A Member holds a maximum of 4 tickets per match, including transfers and the Ticketplace. PMG and the WAC may refuse an order for legitimate reasons, notably abnormal quantities. For cash payment at an agency, tickets are reserved for 2 hours.';
+
+  @override
+  String get pfCgu3b => '3-2 Ticket. The ticket is nominative and available only in the Application. Its QR code activates 3 hours before kick-off and refreshes regularly: a screenshot will not get you in. A ticket grants access only once; any exit is final.';
+
+  @override
+  String get pfCgu3c => '3-3 Stadium access. ID matching the name on the ticket may be requested. The Member complies with the WAC regulations, the rules of the FRMF, the LNFP and the CAF and the safety instructions. Minors not accompanied by their guardian are not admitted.';
+
+  @override
+  String get pfCgu3d => '3-4 Cancellation and refund. No right of withdrawal. A ticket is neither taken back, exchanged nor refunded, including if the phone is lost, unless the match is cancelled. In that case, only the ticket price is refunded to its holder, to the payment method used or to Wydad Pay, within a maximum of 30 days after the scheduled date. The Member is informed of any cancellation or change by notification and email.';
+
+  @override
+  String get pfCgu3e => '3-5 Force majeure. The WAC is not liable in the event of force majeure or the act of a third party: bad weather, strikes, regulatory changes, ground suspension, decision of an authority, unavailability of the stadium.';
+
+  @override
+  String get pfCgu4 => '4 – Season pass';
+
+  @override
+  String get pfCgu4a => 'The season pass card, available in the Application’s Wallet, gives access to WAC home matches in the Botola Pro Inwi for the season concerned. It is strictly personal and requires the subscriber’s identity and address to be known. Any fraud or breach of safety rules results in termination of the pass, without refund and without prejudice to prosecution. The WAC may adapt the use of season passes for exceptional events, without compensation.';
+
+  @override
+  String get pfCgu5 => '5 – Transfers and Ticketplace';
+
+  @override
+  String get pfCgu5a => '5-1 Resale. Any resale of a ticket outside the Ticketplace is prohibited; a ticket resold elsewhere may be cancelled without refund.';
+
+  @override
+  String get pfCgu5b => '5-2 Transfer. A ticket can be transferred free of charge to another Member, who must accept it before kick-off; otherwise it returns to the sender, who can cancel as long as the transfer has not been accepted. Once accepted, a new ticket is issued in the recipient’s name.';
+
+  @override
+  String get pfCgu5c => '5-3 Ticketplace. Official resale service between Members, reserved for tickets bought through official ticketing:';
+
+  @override
+  String get pfCgu5d => '• the seller must have a Wydad Pay, into which the proceeds of the sale are paid;';
+
+  @override
+  String get pfCgu5e => '• the price is between the price paid and twice that price;';
+
+  @override
+  String get pfCgu5f => '• service fees: 5% deducted for the seller, 7% added for the buyer;';
+
+  @override
+  String get pfCgu5g => '• the buyer has 10 minutes to pay; unsold listings are removed 2 hours before the match;';
+
+  @override
+  String get pfCgu5h => '• a ticket bought on the Ticketplace cannot be resold.';
+
+  @override
+  String get pfCgu6 => '6 – Wydad Pay';
+
+  @override
+  String get pfCgu6a => 'Wydad Pay is an electronic wallet offered with Chari Money, a licensed payment institution, under its own general terms accepted when opening the wallet. The wallet is linked to the Member’s phone number; every outgoing operation is confirmed with a PIN. Limits per operation depend on the verification level: 1,000, 4,000 or 20,000 MAD.';
+
+  @override
+  String get pfCgu7 => '7 – Store, Fan Zone and notifications';
+
+  @override
+  String get pfCgu7a => '7-1 Store. The Store’s shops are managed directly by our partners, under their own terms. For any complaint, the Member contacts the shop concerned directly.';
+
+  @override
+  String get pfCgu7b => '7-2 Fan Zone. Games are free with no purchase necessary. Prizes are awarded according to each game’s rules and cannot be exchanged or resold.';
+
+  @override
+  String get pfCgu7c => '7-3 Notifications. With the Member’s consent, the Application sends push and WhatsApp notifications, which can be changed in Profile > Notifications.';
+
+  @override
+  String get pfCgu8 => '8 – Price, payment and complaints';
+
+  @override
+  String get pfCgu8a => '8-1 Price. In dirhams, all taxes included; the price confirmed at the time of order is final.';
+
+  @override
+  String get pfCgu8b => '8-2 Payment. By Wydad Pay, bank card or cash at an agency. Card payments are secured by the Centre Monétique Interbancaire (CMI). The Member guarantees that they are authorised to use the chosen payment method.';
+
+  @override
+  String get pfCgu8c => '8-3 Complaints. Customer service: contact@wydadticketing.com, or Profile > Help and contact. Any error on a ticket must be reported within 48 hours.';
+
+  @override
+  String get pfCgu8d => '8-4 Applicable law. Moroccan law; any dispute is submitted to the competent court.';
+
+  @override
+  String get pfCgu9 => '9 – Personal data';
+
+  @override
+  String get pfCgu9a => 'The data collected (identity, email, phone, orders, tickets, transfers, resales, preferences, connected device) are used to manage the account, link each ticket to its holder, process payments and refunds, prevent fraud and inform the Member. They are intended for the WAC and PMG, and are passed on to technical and payment providers only to deliver the services.';
+
+  @override
+  String get pfCgu9b => 'In accordance with Law 09-08, you have the right to access, rectify and object to the processing of your personal data, which you can exercise from Profile > My details or at contact@wydadticketing.com. This processing has been declared to the CNDP under number D-GC-1279/2025.';
+
+  @override
+  String get pfCgu9c => 'The Application uses technical identifiers for the session, security and measuring how it works. The phone’s advertising identifiers are only used with the Member’s consent.';
+
+  @override
+  String get pfTermsPdfSoon => 'The PDF version of the terms will be available soon.';
+
+  @override
+  String get pfTermsTitle => 'General terms of use and sale';
+
+  @override
+  String get pfTermsDate => 'In force as of 22/11/2026';
+
+  @override
+  String get pfTermsQuestion => 'Any questions? contact@wydadticketing.com';
+
+  @override
+  String get pfWaMessage => 'I’m contacting you from the Wydad Ticketing app.';
+
+  @override
+  String get tpBaasFailed => 'The card payment failed.';
+
+  @override
+  String get tpBaasCard => 'Chari bank card';
+
+  @override
+  String get tpBaasCardSub => 'Visa, Mastercard · 3D Secure · saved cards';
+
+  @override
+  String get tpBaas3ds => '3D Secure verification';
+
+  @override
+  String get tpNoPaymentMethod => 'No payment method is available at the moment.';
+
+  @override
+  String get bqKappaSoon => 'The Kappa store will be available in the app soon. Stay tuned!';
+
+  @override
+  String get fzSubtitle => 'Play, vote and try to win your seats.';
+
+  @override
+  String get fzLive => 'LIVE';
+
+  @override
+  String get fzVoteOpen => 'Voting open';
+
+  @override
+  String get fzMotmTitle => 'Man of the match';
+
+  @override
+  String get fzMotmBadge => 'AFTER EVERY MATCH';
+
+  @override
+  String get fzMotmSub => 'Elect the best player of the match';
+
+  @override
+  String get fzVoteNow => 'Vote now';
+
+  @override
+  String get fzSeeResults => 'See results';
+
+  @override
+  String get fzVote => 'Vote';
+
+  @override
+  String get fzQuizTitle => 'Quiz of the day';
+
+  @override
+  String get fzQuizBadge => 'TEST YOURSELF';
+
+  @override
+  String get fzQuizSub => 'Questions about the club';
+
+  @override
+  String get fzPlay => 'Play';
+
+  @override
+  String get fzPotmTitle => 'Player of the month';
+
+  @override
+  String fzPotmBadge(String month) {
+    return 'VOTE · ${month}';
+  }
+
+  @override
+  String get fzPotmSub => 'Vote for your player of the month';
+
+  @override
+  String get fzPotmSoon => 'Player of the month voting is coming to the app very soon.';
+
+  @override
+  String get fzMoreTitle => 'More games are coming';
+
+  @override
+  String get fzMoreSub => 'Predictions, challenges, contests… stay tuned so you don\'t miss anything.';
+
+  @override
+  String fzUnavailable(String game) {
+    return '${game} is not available at the moment. Come back soon!';
+  }
+
+  @override
+  String get fzNoMatchVote => 'No vote is open right now. Man of the match voting opens during every Wydad match.';
+
+  @override
+  String tpMatchesRange(String v, String v2, String total) {
+    return 'Matches ${v} to ${v2} of ${total}';
+  }
 }

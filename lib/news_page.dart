@@ -9,14 +9,16 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
 import 'package:flutter/gestures.dart';
+import 'l10n/l10n_global.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 // ==================== LINK TEXT WITH WEBVIEW ====================
 
 class LinkWebView extends StatefulWidget {
   final String url;
-  final String title;
+  final String? title;
 
-  const LinkWebView({Key? key, required this.url, this.title = 'Lien'})
+  const LinkWebView({Key? key, required this.url, this.title})
       : super(key: key);
 
   @override
@@ -86,7 +88,7 @@ class _LinkWebViewState extends State<LinkWebView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.title),
+        title: Text(widget.title ?? l10n.nwLink),
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         elevation: 1,
@@ -98,12 +100,12 @@ class _LinkWebViewState extends State<LinkWebView> {
           IconButton(
             icon: const Icon(Icons.refresh),
             onPressed: () => _controller.reload(),
-            tooltip: 'Actualiser',
+            tooltip: l10n.nwRefresh,
           ),
           IconButton(
             icon: const Icon(Icons.open_in_browser),
             onPressed: _openInExternalBrowser,
-            tooltip: 'Ouvrir dans le navigateur',
+            tooltip: l10n.nwOpenInBrowser,
           ),
         ],
         bottom: _isLoading && _progress < 1.0
@@ -179,7 +181,7 @@ class LinkText extends StatelessWidget {
                 MaterialPageRoute(
                   builder: (context) => LinkWebView(
                     url: fullUrl,
-                    title: 'Lien externe',
+                    title: l10n.nwExternalLink,
                   ),
                 ),
               );
@@ -316,13 +318,13 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
                 const Icon(Icons.error, color: Colors.white, size: 42),
                 const SizedBox(height: 8),
                 Text(
-                  'Erreur de chargement vidéo',
+                  l10n.nwVideoLoadError,
                   style: TextStyle(color: Colors.white.withOpacity(0.8)),
                 ),
                 const SizedBox(height: 16),
                 TextButton(
                   onPressed: _openInBrowser,
-                  child: const Text('Ouvrir dans le navigateur'),
+                  child: Text(l10n.nwOpenInBrowser),
                 ),
               ],
             ),
@@ -362,12 +364,12 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
       appBar: AppBar(
         backgroundColor: Colors.black,
         iconTheme: const IconThemeData(color: Colors.white),
-        title: const Text('Vidéo', style: TextStyle(color: Colors.white)),
+        title: Text(l10n.nwVideo, style: TextStyle(color: Colors.white)),
         actions: [
           IconButton(
             icon: const Icon(Icons.open_in_browser),
             onPressed: _openInBrowser,
-            tooltip: 'Ouvrir dans le navigateur',
+            tooltip: l10n.nwOpenInBrowser,
           ),
         ],
       ),
@@ -382,7 +384,7 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
                 color: Colors.white, size: 60),
             const SizedBox(height: 16),
             Text(
-              'Impossible de charger la vidéo',
+              l10n.nwCannotLoadVideo,
               style: TextStyle(
                 color: Colors.white.withOpacity(0.8),
                 fontSize: 16,
@@ -392,7 +394,7 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
             ElevatedButton.icon(
               onPressed: _openInBrowser,
               icon: const Icon(Icons.open_in_new),
-              label: const Text('Ouvrir dans le navigateur'),
+              label: Text(l10n.nwOpenInBrowser),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.black,
@@ -403,8 +405,8 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
       )
           : _chewieController != null
           ? Chewie(controller: _chewieController!)
-          : const Center(
-        child: Text('Aucune vidéo disponible',
+          : Center(
+        child: Text(l10n.nwNoVideo,
             style: TextStyle(color: Colors.white)),
       ),
     );
@@ -521,13 +523,13 @@ class _WebViewVideoPlayerState extends State<WebViewVideoPlayer> {
           : AppBar(
         backgroundColor: Colors.black,
         iconTheme: const IconThemeData(color: Colors.white),
-        title: const Text('Vidéo',
+        title: Text(l10n.nwVideo,
             style: TextStyle(color: Colors.white)),
         actions: [
           IconButton(
             icon: const Icon(Icons.open_in_browser),
             onPressed: _openInBrowser,
-            tooltip: 'Ouvrir dans le navigateur',
+            tooltip: l10n.nwOpenInBrowser,
           ),
           IconButton(
             icon: Icon(_isFullScreen
@@ -535,7 +537,7 @@ class _WebViewVideoPlayerState extends State<WebViewVideoPlayer> {
                 : Icons.fullscreen),
             onPressed: () => setState(
                     () => _isFullScreen = !_isFullScreen),
-            tooltip: 'Plein écran',
+            tooltip: l10n.nwFullscreen,
           ),
         ],
       ),
@@ -545,13 +547,13 @@ class _WebViewVideoPlayerState extends State<WebViewVideoPlayer> {
           if (_isLoading)
             Container(
               color: Colors.black,
-              child: const Center(
+              child: Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CircularProgressIndicator(color: Colors.white),
                     SizedBox(height: 16),
-                    Text('Chargement de la vidéo...',
+                    Text(l10n.nwLoadingVideo,
                         style: TextStyle(color: Colors.white)),
                   ],
                 ),
@@ -660,7 +662,7 @@ class FacebookPost {
 
     return FacebookPost(
       id: json['id'] ?? '',
-      message: json['message'] ?? json['story'] ?? 'Aucune description',
+      message: json['message'] ?? json['story'] ?? l10n.nwNoDescription,
       story: json['story'],
       createdTime: DateTime.parse(
           json['created_time'] ?? DateTime.now().toIso8601String()),
@@ -708,10 +710,10 @@ class FacebookService {
         }
         return [];
       } else {
-        throw Exception('Erreur: ${response.statusCode}');
+        throw Exception(l10n.nwErrorCode('${response.statusCode}'));
       }
     } catch (e) {
-      throw Exception('Erreur: $e');
+      throw Exception(l10n.nwErrorX('${e}'));
     }
   }
 
@@ -810,17 +812,18 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
   String _getTimeAgo(DateTime date) {
     final diff = DateTime.now().difference(date);
     if (diff.inDays > 365) {
-      return '${(diff.inDays / 365).floor()} an${(diff.inDays / 365).floor() > 1 ? 's' : ''}';
+      final y = (diff.inDays / 365).floor();
+      return y > 1 ? l10n.nwYears('${y}') : l10n.nwYear('${y}');
     } else if (diff.inDays > 30) {
-      return '${(diff.inDays / 30).floor()} mois';
+      return l10n.nwMonths('${(diff.inDays / 30).floor()}');
     } else if (diff.inDays > 0) {
-      return '${diff.inDays} jour${diff.inDays > 1 ? 's' : ''}';
+      return diff.inDays > 1 ? l10n.nwDays('${diff.inDays}') : l10n.nwDay('${diff.inDays}');
     } else if (diff.inHours > 0) {
       return '${diff.inHours} h';
     } else if (diff.inMinutes > 0) {
       return '${diff.inMinutes} min';
     }
-    return 'à l\'instant';
+    return l10n.nwJustNow;
   }
 
   void _showPostDetail(FacebookPost post) {
@@ -932,13 +935,13 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
           ),
           const SizedBox(width: 10),
 
-          const Text(
-            'Actualités Wydad',
+          Text(
+            l10n.nwWydadNews,
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
               color: Colors.white,
-              fontFamily: 'urbanist',
+              fontFamily: tpFont,
             ),
           ),
           const Spacer(),
@@ -983,14 +986,14 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
         onChanged: (v) => setState(() => _searchQuery = v),
         cursorColor: Colors.white,
         style: const TextStyle(
-          fontFamily: 'urbanist',
+          fontFamily: tpFont,
           fontSize: 13,
           color: Colors.white,
         ),
         decoration: InputDecoration(
-          hintText: 'Rechercher dans les actualités...',
+          hintText: l10n.nwSearchNews,
           hintStyle: TextStyle(
-            fontFamily: 'urbanist',
+            fontFamily: tpFont,
             fontSize: 13,
             color: Colors.white.withOpacity(0.5),
           ),
@@ -1025,10 +1028,10 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
             const Icon(Icons.error_outline,
                 size: 60, color: Color(0xFFFF8A8A)),
             const SizedBox(height: 16),
-            const Text(
-              'Erreur de chargement',
+            Text(
+              l10n.nwLoadError,
               style: TextStyle(
-                fontFamily: 'urbanist',
+                fontFamily: tpFont,
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
@@ -1036,10 +1039,10 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
             ),
             const SizedBox(height: 8),
             Text(
-              _errorMessage ?? 'Impossible de charger les actualités',
+              _errorMessage ?? l10n.nwCannotLoadNews,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'urbanist',
+                fontFamily: tpFont,
                 fontSize: 12,
                 color: Colors.white.withOpacity(0.6),
               ),
@@ -1048,8 +1051,8 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
             ElevatedButton.icon(
               onPressed: _loadFacebookPosts,
               icon: const Icon(Icons.refresh, size: 16),
-              label: const Text('Réessayer',
-                  style: TextStyle(fontFamily: 'urbanist', fontSize: 13)),
+              label: Text(l10n.btRetry,
+                  style: TextStyle(fontFamily: tpFont, fontSize: 13)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: primary,
@@ -1074,10 +1077,10 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
           Icon(Icons.article_outlined,
               size: 64, color: Colors.white.withOpacity(0.3)),
           const SizedBox(height: 16),
-          const Text(
-            'Aucune actualité trouvée',
+          Text(
+            l10n.nwNoNews,
             style: TextStyle(
-              fontFamily: 'urbanist',
+              fontFamily: tpFont,
               fontSize: 15,
               fontWeight: FontWeight.bold,
               color: Colors.white,
@@ -1088,11 +1091,11 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
             padding: const EdgeInsets.symmetric(horizontal: 32),
             child: Text(
               _searchQuery.isNotEmpty
-                  ? 'Aucun résultat pour "$_searchQuery"'
-                  : 'La page Wydad n\'a pas encore publié d\'actualités',
+                  ? l10n.nwNoResultFor('${_searchQuery}')
+                  : l10n.nwNoPostsYet,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'urbanist',
+                fontFamily: tpFont,
                 fontSize: 12,
                 color: Colors.white.withOpacity(0.6),
               ),
@@ -1114,8 +1117,8 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text('Effacer la recherche',
-                  style: TextStyle(fontFamily: 'urbanist', fontSize: 13)),
+              child: Text(l10n.nwClearSearch,
+                  style: TextStyle(fontFamily: tpFont, fontSize: 13)),
             ),
         ],
       ),
@@ -1256,9 +1259,9 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                post.isVideo ? 'Vidéo' : 'Actualité',
+                                post.isVideo ? l10n.nwVideo : l10n.nwNewsItem,
                                 style: TextStyle(
-                                  fontFamily: 'urbanist',
+                                  fontFamily: tpFont,
                                   fontSize: 9,
                                   fontWeight: FontWeight.w700,
                                   color: post.isVideo
@@ -1277,7 +1280,7 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
                         Text(
                           _getTimeAgo(post.createdTime),
                           style: TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: tpFont,
                             fontSize: 10,
                             color: Colors.white.withOpacity(0.5),
                           ),
@@ -1289,7 +1292,7 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
                       text: post.message,
                       style: TextStyle(
                         fontSize: 13,
-                        fontFamily: 'urbanist',
+                        fontFamily: tpFont,
                         height: 1.35,
                         color: Colors.white.withOpacity(0.9),
                       ),
@@ -1377,7 +1380,7 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          fontFamily: 'urbanist',
+                          fontFamily: tpFont,
                           height: 1.3,
                           color: Colors.white.withOpacity(0.9),
                         ),
@@ -1388,7 +1391,7 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
                       Text(
                         _getTimeAgo(post.createdTime),
                         style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: tpFont,
                           fontSize: 9,
                           color: Colors.white.withOpacity(0.5),
                         ),
@@ -1579,14 +1582,14 @@ class WydadNewsDetailPage extends StatelessWidget {
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
-                        children: const [
+                        children: [
                           Icon(Icons.facebook,
                               size: 14, color: Color(0xFF64B5F6)),
                           SizedBox(width: 6),
                           Text(
-                            'Page officielle Wydad',
+                            l10n.nwOfficialPage,
                             style: TextStyle(
-                              fontFamily: 'urbanist',
+                              fontFamily: tpFont,
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                               color: Color(0xFF64B5F6),
@@ -1608,7 +1611,7 @@ class WydadNewsDetailPage extends StatelessWidget {
                           DateFormat('dd MMMM yyyy à HH:mm', 'fr_FR')
                               .format(post.createdTime),
                           style: TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: tpFont,
                             fontSize: 12,
                             color: Colors.white.withOpacity(0.6),
                           ),
@@ -1629,7 +1632,7 @@ class WydadNewsDetailPage extends StatelessWidget {
                       child: LinkText(
                         text: post.message,
                         style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: tpFont,
                           fontSize: 14,
                           height: 1.6,
                           color: Colors.white.withOpacity(0.9),
@@ -1643,10 +1646,10 @@ class WydadNewsDetailPage extends StatelessWidget {
 
                     // Photos
                     if (post.imageUrls.length > 1) ...[
-                      const Text(
-                        'Photos',
+                      Text(
+                        l10n.nwPhotos,
                         style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: tpFont,
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
@@ -1692,10 +1695,10 @@ class WydadNewsDetailPage extends StatelessWidget {
                         onPressed: () => FacebookService.openFacebookPost(
                             post.permalinkUrl),
                         icon: const Icon(Icons.facebook, size: 18),
-                        label: const Text(
-                          'Voir sur Facebook',
+                        label: Text(
+                          l10n.nwSeeOnFacebook,
                           style: TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: tpFont,
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                           ),

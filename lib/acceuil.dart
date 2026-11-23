@@ -1,3 +1,4 @@
+import 'ticketplace/pay_config.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -10,7 +11,9 @@ import 'package:country_flags/country_flags.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'bottomnavigation.dart';
 import 'wallet/wallet_service.dart';
-import 'ordersOfOneEvent.dart'; // ⚠️ adapte au nom réel du fichier qui contient OrdersOfOneEventPage
+import 'l10n/l10n_global.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
+import 'ordersofoneevent.dart'; // ⚠️ adapte au nom réel du fichier qui contient OrdersOfOneEventPage
 
 const String kMediaBase = 'https://quizzbackoff.ma';
 
@@ -363,8 +366,14 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
 
   Future<void> _saveOrgSettingsToPrefs(Map<String, dynamic> orgData) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('activatedcmi', orgData['activatedcmi'] == true);
-    await prefs.setBool('activatedchari', orgData['activatedchari'] == true);
+    await TpPayConfig.save(orgData); // wallet / CMI / Chari / labelpaiment
+    // Fan Zone
+    await prefs.setBool('isavailablequizz', orgData['isavailablequizz'] == true);
+    await prefs.setBool('isactifvotehommedumatch', orgData['isactifvotehommedumatch'] == true);
+    await prefs.setBool('isactifvotehommedumois', orgData['isactifvotehommedumois'] == true);
+    // Boutique Kappa
+    await prefs.setBool('isactiveboutiquekappa', orgData['isactiveboutiquekappa'] == true);
+    await prefs.setString('lienKappaStore', (orgData['lienKappaStore'] ?? '').toString().trim());
     await prefs.setBool('ticketplaceactivated', orgData['ticketplaceactivated'] == true);
     await prefs.setBool('isUndermaintenance', orgData['isUndermaintenance'] == true);
     await prefs.setBool('shouldUpdateVersion', orgData['shouldUpdateVersion'] == true);
@@ -429,6 +438,17 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     } finally {
       if (mounted) setState(() => isLoading = false);
     }
+  }
+
+  /// Fan Zone : écran des jeux (homme du match, quiz, joueur du mois)
+  Future<void> _handleFanZoneTap(BuildContext context) async {
+    bool logged = await _isUserLoggedIn();
+    if (!logged) { _showLoginDialog(); return; }
+    if (!mounted) return;
+    Navigator.pushNamed(context, '/fanzone', arguments: {
+      'token': widget.token,
+      'organizationId': widget.organizationId,
+    });
   }
 
   /// Store : redirige directement vers /boutique (plus de modal Kappa / WAC Brand).
@@ -505,10 +525,10 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                     _dialogIcon(Icons.build_circle_outlined),
                     const SizedBox(height: 28),
                     Text(l10n.maintenanceTitle, textAlign: TextAlign.center,
-                        style: const TextStyle(fontFamily: 'urbanist', fontSize: 24, fontWeight: FontWeight.w900, color: Colors.white)),
+                        style: const TextStyle(fontFamily: tpTitleFont, fontSize: 24 * tpTitleFs, fontWeight: FontWeight.w700, color: Colors.white)),
                     const SizedBox(height: 14),
                     Text(l10n.maintenanceMessage, textAlign: TextAlign.center,
-                        style: TextStyle(fontFamily: 'urbanist', fontSize: 14, height: 1.5, color: Colors.white.withOpacity(0.75))),
+                        style: TextStyle(fontFamily: tpFont, fontSize: 14, height: 1.5, color: Colors.white.withOpacity(0.75))),
                     const SizedBox(height: 32),
                     SizedBox(
                       width: double.infinity,
@@ -556,14 +576,14 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                     _dialogIcon(Icons.system_update_rounded),
                     const SizedBox(height: 28),
                     Text(l10n.updateRequiredTitle, textAlign: TextAlign.center,
-                        style: const TextStyle(fontFamily: 'urbanist', fontSize: 24, fontWeight: FontWeight.w900, color: Colors.white)),
+                        style: const TextStyle(fontFamily: tpTitleFont, fontSize: 24 * tpTitleFs, fontWeight: FontWeight.w700, color: Colors.white)),
                     const SizedBox(height: 14),
                     Text(l10n.updateRequiredMessage, textAlign: TextAlign.center,
-                        style: TextStyle(fontFamily: 'urbanist', fontSize: 14, height: 1.5, color: Colors.white.withOpacity(0.75))),
+                        style: TextStyle(fontFamily: tpFont, fontSize: 14, height: 1.5, color: Colors.white.withOpacity(0.75))),
                     const SizedBox(height: 10),
-                    Text('Version actuelle: $_currentAppVersion  •  Requise: ${_versionRequired ?? "-"}',
+                    Text(l10n.homeVersionLine('${_currentAppVersion}', '${_versionRequired ?? "-"}'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontFamily: 'urbanist', fontSize: 12, color: Colors.white.withOpacity(0.55))),
+                        style: TextStyle(fontFamily: tpFont, fontSize: 12, color: Colors.white.withOpacity(0.55))),
                     const SizedBox(height: 32),
                     SizedBox(
                       width: double.infinity,
@@ -606,10 +626,10 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                 _dialogIcon(Icons.schedule_rounded),
                 const SizedBox(height: 20),
                 Text(title, textAlign: TextAlign.center,
-                    style: const TextStyle(fontFamily: 'urbanist', fontSize: 20, fontWeight: FontWeight.w900, color: Colors.white)),
+                    style: const TextStyle(fontFamily: tpTitleFont, fontSize: 20 * tpTitleFs, fontWeight: FontWeight.w700, color: Colors.white)),
                 const SizedBox(height: 10),
                 Text(l10n.featureComingSoon, textAlign: TextAlign.center,
-                    style: TextStyle(fontFamily: 'urbanist', fontSize: 13, height: 1.45, color: Colors.white.withOpacity(0.75))),
+                    style: TextStyle(fontFamily: tpFont, fontSize: 13, height: 1.45, color: Colors.white.withOpacity(0.75))),
                 const SizedBox(height: 24),
                 SizedBox(
                   width: double.infinity,
@@ -644,10 +664,10 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                 _dialogIcon(Icons.build_rounded),
                 const SizedBox(height: 20),
                 Text(l10n.comingSoon, textAlign: TextAlign.center,
-                    style: const TextStyle(fontFamily: 'urbanist', fontSize: 20, fontWeight: FontWeight.w900, color: Colors.white)),
+                    style: const TextStyle(fontFamily: tpTitleFont, fontSize: 20 * tpTitleFs, fontWeight: FontWeight.w700, color: Colors.white)),
                 const SizedBox(height: 10),
                 Text(l10n.shopUnderMaintenance, textAlign: TextAlign.center,
-                    style: TextStyle(fontFamily: 'urbanist', fontSize: 13, height: 1.45, color: Colors.white.withOpacity(0.75))),
+                    style: TextStyle(fontFamily: tpFont, fontSize: 13, height: 1.45, color: Colors.white.withOpacity(0.75))),
                 const SizedBox(height: 24),
                 SizedBox(
                   width: double.infinity,
@@ -682,10 +702,10 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                 _dialogIcon(Icons.support_agent),
                 const SizedBox(height: 20),
                 Text(l10n.supportUnavailableTitle, textAlign: TextAlign.center,
-                    style: const TextStyle(fontFamily: 'urbanist', fontSize: 20, fontWeight: FontWeight.w900, color: Colors.white)),
+                    style: const TextStyle(fontFamily: tpTitleFont, fontSize: 20 * tpTitleFs, fontWeight: FontWeight.w700, color: Colors.white)),
                 const SizedBox(height: 10),
                 Text(l10n.supportUnavailableMessage, textAlign: TextAlign.center,
-                    style: TextStyle(fontFamily: 'urbanist', fontSize: 13, height: 1.45, color: Colors.white.withOpacity(0.75))),
+                    style: TextStyle(fontFamily: tpFont, fontSize: 13, height: 1.45, color: Colors.white.withOpacity(0.75))),
                 const SizedBox(height: 24),
                 SizedBox(
                   width: double.infinity,
@@ -720,10 +740,10 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                 _dialogIcon(Icons.lock_outline_rounded),
                 const SizedBox(height: 20),
                 Text(l10n.loginRequired, textAlign: TextAlign.center,
-                    style: const TextStyle(fontFamily: 'urbanist', fontSize: 20, fontWeight: FontWeight.w900, color: Colors.white)),
+                    style: const TextStyle(fontFamily: tpTitleFont, fontSize: 20 * tpTitleFs, fontWeight: FontWeight.w700, color: Colors.white)),
                 const SizedBox(height: 10),
                 Text(message ?? l10n.loginToAccessQuiz, textAlign: TextAlign.center,
-                    style: TextStyle(fontFamily: 'urbanist', fontSize: 13, height: 1.45, color: Colors.white.withOpacity(0.75))),
+                    style: TextStyle(fontFamily: tpFont, fontSize: 13, height: 1.45, color: Colors.white.withOpacity(0.75))),
                 const SizedBox(height: 24),
                 SizedBox(
                   width: double.infinity,
@@ -743,7 +763,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                         children: [
                           const Icon(Icons.login_rounded, color: Colors.white, size: 18),
                           const SizedBox(width: 8),
-                          Text(l10n.login, style: const TextStyle(fontFamily: 'urbanist', fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
+                          Text(l10n.login, style: const TextStyle(fontFamily: tpFont, fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
                         ],
                       ),
                     ),
@@ -783,10 +803,10 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                 _dialogIcon(Icons.logout_rounded),
                 const SizedBox(height: 20),
                 Text(l10n.logout, textAlign: TextAlign.center,
-                    style: const TextStyle(fontFamily: 'urbanist', fontSize: 20, fontWeight: FontWeight.w900, color: Colors.white)),
+                    style: const TextStyle(fontFamily: tpTitleFont, fontSize: 20 * tpTitleFs, fontWeight: FontWeight.w700, color: Colors.white)),
                 const SizedBox(height: 10),
                 Text(l10n.logoutConfirmation, textAlign: TextAlign.center,
-                    style: TextStyle(fontFamily: 'urbanist', fontSize: 13, height: 1.45, color: Colors.white.withOpacity(0.75))),
+                    style: TextStyle(fontFamily: tpFont, fontSize: 13, height: 1.45, color: Colors.white.withOpacity(0.75))),
                 const SizedBox(height: 24),
                 Row(
                   children: [
@@ -870,7 +890,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
         border: Border.all(color: Colors.white.withOpacity(0.18)),
       ),
       child: Center(
-        child: Text(label, style: TextStyle(fontFamily: 'urbanist', fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white.withOpacity(0.9))),
+        child: Text(label, style: TextStyle(fontFamily: tpFont, fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white.withOpacity(0.9))),
       ),
     );
   }
@@ -883,7 +903,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
         gradient: const LinearGradient(colors: [Color(0xFFD11A2A), _redAccent]),
       ),
       child: Center(
-        child: Text(label, style: const TextStyle(fontFamily: 'urbanist', fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
+        child: Text(label, style: const TextStyle(fontFamily: tpFont, fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
       ),
     );
   }
@@ -906,7 +926,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
             return ListTile(
               leading: SizedBox(width: 32, height: 22, child: CountryFlag.fromCountryCode(lang['countryCode'] as String)),
               title: Text(lang['name'] as String,
-                  style: TextStyle(color: Colors.white, fontFamily: 'urbanist', fontWeight: selected ? FontWeight.bold : FontWeight.normal)),
+                  style: TextStyle(color: Colors.white, fontFamily: tpFont, fontWeight: selected ? FontWeight.bold : FontWeight.normal)),
               trailing: selected ? const Icon(Icons.check, color: Colors.white) : null,
               onTap: () {
                 Navigator.pop(context);
@@ -972,7 +992,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
           SafeArea(
             bottom: false,
             child: SingleChildScrollView(
-              padding: const EdgeInsets.only(bottom: 120),
+              padding: const EdgeInsets.only(bottom: 150),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                 child: Column(
@@ -1003,7 +1023,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
             ),
           ),
           Positioned(
-            left: 16, right: 16, bottom: 22,
+            left: 16, right: 16, bottom: 60,
             child: CustomBottomNavigation(
               currentIndex: 2,
               onTap: (index) {
@@ -1083,7 +1103,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
             child: Text(
               'Wydad AC',
               style: TextStyle(
-                fontFamily: 'urbanist',
+                fontFamily: tpFont,
                 fontStyle: FontStyle.italic,
                 fontWeight: FontWeight.w900,
                 fontSize: 14,
@@ -1171,7 +1191,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
               const Expanded(
                 child: Text('MATCHS',
                     style: TextStyle(
-                      fontFamily: 'urbanist', fontSize: 12, fontWeight: FontWeight.w800,
+                      fontFamily: tpFont, fontSize: 12, fontWeight: FontWeight.w800,
                       letterSpacing: 1.4, color: Colors.white70,
                     )),
               ),
@@ -1187,10 +1207,10 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
-                    children: const [
-                      Text('Voir tout',
+                    children: [
+                      Text(l10n.homeSeeAll,
                           style: TextStyle(
-                            fontFamily: 'urbanist', fontSize: 12, fontWeight: FontWeight.w800, color: _yellow,
+                            fontFamily: tpFont, fontSize: 12, fontWeight: FontWeight.w800, color: _yellow,
                           )),
                       SizedBox(width: 4),
                       Icon(Icons.arrow_forward, color: _yellow, size: 14),
@@ -1234,7 +1254,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     }
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => _UrlWebViewPage(url: url, title: 'Actus')),
+      MaterialPageRoute(builder: (_) => _UrlWebViewPage(url: url, title: l10n.homeNews)),
     );
   }
 
@@ -1282,10 +1302,13 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                       alignment: Alignment.centerLeft,
                       child: Text('WYDAD PAY',
                           style: TextStyle(
-                            fontFamily: 'urbanist', fontSize: 13, fontWeight: FontWeight.w800, letterSpacing: 1.6, color: Colors.white.withOpacity(0.75),
+                            fontFamily: tpFont, fontSize: 13, fontWeight: FontWeight.w800, letterSpacing: 1.6, color: Colors.white.withOpacity(0.75),
                           )),
                     ),
-                    Row(
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Row(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.baseline,
                       textBaseline: TextBaseline.alphabetic,
@@ -1295,10 +1318,10 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                               ? '—'
                               : _walletBalance.toStringAsFixed(2).replaceAll('.', ','),
                           style: const TextStyle(
-                            fontFamily: 'urbanist',
+                            fontFamily: tpTitleFont,
                             fontStyle: FontStyle.italic,
-                            fontWeight: FontWeight.w900,
-                            fontSize: 30,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 30 * tpTitleFs,
                             color: Colors.white,
                             height: 1.0,
                           ),
@@ -1306,17 +1329,18 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                         const SizedBox(width: 5),
                         const Text('MAD',
                             style: TextStyle(
-                              fontFamily: 'urbanist', fontSize: 15, fontWeight: FontWeight.w700, color: _yellow,
+                              fontFamily: tpFont, fontSize: 15, fontWeight: FontWeight.w700, color: _yellow,
                             )),
                         const SizedBox(width: 4),
                         const Icon(Icons.chevron_right, color: _yellow, size: 13),
                       ],
                     ),
+                    ),
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: Text('Payer · Transférer · Recharger',
+                      child: Text(l10n.homeWalletTagline,
                           style: TextStyle(
-                            fontFamily: 'urbanist', fontSize: 9, fontWeight: FontWeight.w300, color: Colors.white.withOpacity(0.85), fontStyle: FontStyle.italic,
+                            fontFamily: tpFont, fontSize: 9, fontWeight: FontWeight.w300, color: Colors.white.withOpacity(0.85), fontStyle: FontStyle.italic,
                           )),
                     ),
                   ],
@@ -1404,9 +1428,9 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                       children: [
                         Container(width: 7, height: 7, decoration: const BoxDecoration(shape: BoxShape.circle, color: _gold)),
                         const SizedBox(width: 6),
-                        const Text('24 OFFRES',
+                        Text(l10n.home24OffersCaps,
                             style: TextStyle(
-                              fontFamily: 'urbanist', fontSize: 11, fontWeight: FontWeight.w800, color: _gold,
+                              fontFamily: tpFont, fontSize: 11, fontWeight: FontWeight.w800, color: _gold,
                             )),
                       ],
                     ),
@@ -1432,7 +1456,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                     const SizedBox(height: 8),
                     const Text('Ticketplace',
                         style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: tpFont,
                           fontStyle: FontStyle.italic,
                           fontWeight: FontWeight.w900,
                           fontSize: 18,
@@ -1450,9 +1474,9 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
   }
 
   Widget _buildTickerPrices() {
-    const items = [
-      ['Tribune', '90 MAD'],
-      ['Pelouse', '70 MAD'],
+    final items = [
+      [l10n.homeStand, '90 MAD'],
+      [l10n.homePitch, '70 MAD'],
       ['VIP', '600 MAD'],
     ];
     return _TickerColumn(items: items);
@@ -1492,9 +1516,9 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
                         color: _redAccent,
-                        child: const Text('NOUVEAU 26/27',
+                        child: Text(l10n.homeNew2627,
                             style: TextStyle(
-                              fontFamily: 'urbanist', fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 0.8, color: Colors.white,
+                              fontFamily: tpFont, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 0.8, color: Colors.white,
                             )),
                       ),
                     ),
@@ -1505,20 +1529,20 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                 left: 14, right: 12, top: 130,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
+                  children: [
                     Text('Store',
                         style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: tpTitleFont,
                           fontStyle: FontStyle.italic,
-                          fontWeight: FontWeight.w900,
-                          fontSize: 28,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 28 * tpTitleFs,
                           color: _redAccent,
                           height: 1.0,
                         )),
                     SizedBox(height: 2),
-                    Text('Maillots officiels Kappa',
+                    Text(l10n.homeKappaJerseys,
                         style: TextStyle(
-                          fontFamily: 'urbanist', fontSize: 12, height: 1.25, color: Color(0xFF4A0710),
+                          fontFamily: tpFont, fontSize: 12, height: 1.25, color: Color(0xFF4A0710),
                         )),
                   ],
                 ),
@@ -1534,7 +1558,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     final cardWidth = MediaQuery.of(context).size.width - 32;
 
     return GestureDetector(
-      onTap: () => _handleQuizTap(context),
+      onTap: () => _handleFanZoneTap(context),
       child: Container(
         height: 150,
         decoration: BoxDecoration(
@@ -1554,25 +1578,25 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
                       color: const Color(0xFF4A0710),
-                      child: const Text('TICKET VIP À GAGNER',
+                      child: Text(l10n.homeVipTicketCaps,
                           style: TextStyle(
-                            fontFamily: 'urbanist', fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 0.6, color: _yellow,
+                            fontFamily: tpFont, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 0.6, color: _yellow,
                           )),
                     ),
                     const SizedBox(height: 6),
                     const Text('Fan Zone',
                         style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: tpTitleFont,
                           fontStyle: FontStyle.italic,
-                          fontWeight: FontWeight.w900,
-                          fontSize: 28,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 28 * tpTitleFs,
                           color: Color(0xFF4A0710),
                           height: 0.9,
                         )),
                     const SizedBox(height: 4),
-                    const Text('QUIZ · VOTE HOMME DU MATCH',
+                    Text(l10n.homeQuizVoteCaps,
                         style: TextStyle(
-                          fontFamily: 'urbanist', fontSize: 8, fontWeight: FontWeight.w800, letterSpacing: 0.4, color: Color(0xFF4A0710),
+                          fontFamily: tpFont, fontSize: 8, fontWeight: FontWeight.w800, letterSpacing: 0.4, color: Color(0xFF4A0710),
                         )),
                   ],
                 ),
@@ -1637,20 +1661,20 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                 width: 190,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
+                  children: [
                     Text('WAC Brand',
                         style: TextStyle(
-                          fontFamily: 'urbanist',
+                          fontFamily: tpTitleFont,
                           fontStyle: FontStyle.italic,
-                          fontWeight: FontWeight.w900,
-                          fontSize: 38,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 38 * tpTitleFs,
                           color: Color(0xFFE3202F),
                           height: 0.9,
                         )),
                     SizedBox(height: 6),
-                    Text('La collection lifestyle sur wacofficialbrand.com',
+                    Text(l10n.homeBrandText,
                         style: TextStyle(
-                          fontFamily: 'urbanist', fontSize: 12, color: Colors.white70,
+                          fontFamily: tpFont, fontSize: 12, color: Colors.white70,
                         )),
                   ],
                 ),
@@ -1835,9 +1859,9 @@ class _EventSlide extends StatelessWidget {
                   ),
                   const SizedBox(width: 7),
                   Text(
-                    saleOpen ? 'VENTE OUVERTE' : 'VENTE FERMÉE',
+                    saleOpen ? l10n.homeSaleOpenCaps : l10n.homeSaleClosedCaps,
                     style: const TextStyle(
-                      fontFamily: 'urbanist', fontSize: 11, fontWeight: FontWeight.w800,
+                      fontFamily: tpFont, fontSize: 11, fontWeight: FontWeight.w800,
                       letterSpacing: 1.0, color: Colors.white,
                     ),
                   ),
@@ -1856,7 +1880,7 @@ class _EventSlide extends StatelessWidget {
                   Text(
                     dateLabel.toUpperCase(),
                     style: const TextStyle(
-                      fontFamily: 'urbanist', fontSize: 11, fontWeight: FontWeight.w800,
+                      fontFamily: tpFont, fontSize: 11, fontWeight: FontWeight.w800,
                       letterSpacing: 1.4, color: _yellow,
                     ),
                   ),
@@ -1866,14 +1890,14 @@ class _EventSlide extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontFamily: 'urbanist', fontStyle: FontStyle.italic,
-                    fontWeight: FontWeight.w900, fontSize: 28, color: Colors.white, height: 0.95,
+                    fontFamily: tpTitleFont, fontStyle: FontStyle.italic,
+                    fontWeight: FontWeight.w700, fontSize: 28 * tpTitleFs, color: Colors.white, height: 0.95,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   l10n.stadiumName,
-                  style: TextStyle(fontFamily: 'urbanist', fontSize: 13, color: Colors.white.withOpacity(0.75)),
+                  style: TextStyle(fontFamily: tpFont, fontSize: 13, color: Colors.white.withOpacity(0.75)),
                 ),
                 const SizedBox(height: 14),
                 Row(
@@ -1888,12 +1912,12 @@ class _EventSlide extends StatelessWidget {
                           decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
-                            children: const [
+                            children: [
                               Flexible(
-                                child: Text('Réserver',
+                                child: Text(l10n.btBook,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(fontFamily: 'urbanist', fontSize: 15, fontWeight: FontWeight.w800, color: _redAccent)),
+                                    style: TextStyle(fontFamily: tpFont, fontSize: 15, fontWeight: FontWeight.w800, color: _redAccent)),
                               ),
                               SizedBox(width: 8),
                               Icon(Icons.arrow_forward, color: _redAccent, size: 18),
@@ -1924,7 +1948,7 @@ class _EventSlide extends StatelessWidget {
                                 child: Text(l10n.myTickets,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(fontFamily: 'urbanist', fontSize: 15, fontWeight: FontWeight.w800, color: Colors.white)),
+                                    style: const TextStyle(fontFamily: tpFont, fontSize: 15, fontWeight: FontWeight.w800, color: Colors.white)),
                               ),
                             ],
                           ),
@@ -2092,12 +2116,12 @@ class _ActuSwiperState extends State<_ActuSwiper> {
               color: _ink,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
-                children: const [
+                children: [
                   Icon(Icons.article_outlined, color: _yellow, size: 13),
                   SizedBox(width: 7),
-                  Text('ACTUS · PAGE OFFICIELLE',
+                  Text(l10n.homeNewsOfficialCaps,
                       style: TextStyle(
-                        fontFamily: 'urbanist', fontSize: 11, fontWeight: FontWeight.w800,
+                        fontFamily: tpFont, fontSize: 11, fontWeight: FontWeight.w800,
                         letterSpacing: 1.0, color: Colors.white,
                       )),
                 ],
@@ -2116,8 +2140,8 @@ class _ActuSwiperState extends State<_ActuSwiper> {
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontFamily: 'urbanist', fontStyle: FontStyle.italic,
-                    fontWeight: FontWeight.w900, fontSize: 26, color: Colors.white, height: 1.0,
+                    fontFamily: tpTitleFont, fontStyle: FontStyle.italic,
+                    fontWeight: FontWeight.w700, fontSize: 26 * tpTitleFs, color: Colors.white, height: 1.0,
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -2135,13 +2159,13 @@ class _ActuSwiperState extends State<_ActuSwiper> {
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
-                            children: const [
+                            children: [
                               Flexible(
-                                child: Text('Voir les actualités',
+                                child: Text(l10n.homeSeeNews,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      fontFamily: 'urbanist', fontSize: 13,
+                                      fontFamily: tpFont, fontSize: 13,
                                       fontWeight: FontWeight.w800, color: _redAccent,
                                     )),
                               ),
@@ -2167,15 +2191,15 @@ class _ActuSwiperState extends State<_ActuSwiper> {
                             ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
-                              children: const [
+                              children: [
                                 Icon(Icons.open_in_new, color: Colors.white, size: 15),
                                 SizedBox(width: 6),
                                 Flexible(
-                                  child: Text('Visiter la page',
+                                  child: Text(l10n.homeVisitPage,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
-                                        fontFamily: 'urbanist', fontSize: 13,
+                                        fontFamily: tpFont, fontSize: 13,
                                         fontWeight: FontWeight.w800, color: Colors.white,
                                       )),
                                 ),
@@ -2245,7 +2269,7 @@ class _TickerColumnState extends State<_TickerColumn> {
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: Text(
                   widget.items[_index][0],
-                  style: const TextStyle(fontFamily: 'urbanist', fontSize: 9, color: Colors.white),
+                  style: const TextStyle(fontFamily: tpFont, fontSize: 9, color: Colors.white),
                 ),
               ),
             ),
@@ -2254,7 +2278,7 @@ class _TickerColumnState extends State<_TickerColumn> {
               child: Text(
                 widget.items[_index][1],
                 style: const TextStyle(
-                  fontFamily: 'urbanist',
+                  fontFamily: tpFont,
                   fontStyle: FontStyle.italic,
                   fontWeight: FontWeight.w900,
                   fontSize: 12,
@@ -2343,12 +2367,12 @@ class _WacBrandWebViewPageState extends State<_WacBrandWebViewPage> {
             },
           ),
           title: const Text('WAC Brand',
-              style: TextStyle(fontFamily: 'urbanist', fontWeight: FontWeight.w900)),
+              style: TextStyle(fontFamily: tpFont, fontWeight: FontWeight.w900)),
           actions: [
             // Croix : quitter directement la WebView
             IconButton(
               icon: const Icon(Icons.close),
-              tooltip: 'Fermer',
+              tooltip: l10n.homeClose,
               onPressed: () => Navigator.pop(context),
             ),
           ],
@@ -2424,12 +2448,12 @@ class _UrlWebViewPageState extends State<_UrlWebViewPage> {
             },
           ),
           title: Text(widget.title,
-              style: const TextStyle(fontFamily: 'urbanist', fontWeight: FontWeight.w900)),
+              style: const TextStyle(fontFamily: tpFont, fontWeight: FontWeight.w900)),
           actions: [
             // Croix : quitter directement la WebView
             IconButton(
               icon: const Icon(Icons.close),
-              tooltip: 'Fermer',
+              tooltip: l10n.homeClose,
               onPressed: () => Navigator.pop(context),
             ),
           ],

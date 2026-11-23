@@ -42,9 +42,13 @@ class TicketplaceService {
     double? minPrice,
     double? maxPrice,
     String? sortBy,
+    int? limit, // défaut API : 15
+    int? offset, // défaut API : 0
   }) async {
     try {
       final params = <String, String>{};
+      if (limit != null) params['limit'] = '$limit';
+      if (offset != null) params['offset'] = '$offset';
       if (ticketId != null) params['ticket_id'] = '$ticketId';
       if (minPrice != null) params['min_price'] = '$minPrice';
       if (maxPrice != null) params['max_price'] = '$maxPrice';

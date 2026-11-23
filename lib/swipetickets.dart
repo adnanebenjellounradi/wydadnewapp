@@ -11,6 +11,9 @@ import 'dart:math' as math;
 import 'l10n/app_localizations.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'ticketplace/publish_resale_screen.dart';
+import 'ticketplace/tp_ui.dart' show tpEnsureWallet, tpCloseDate, tpNum;
+import 'select_tickets_to_transfer_page.dart';
+import 'l10n/l10n_global.dart';
 
 class SwipeTicketsPage extends StatefulWidget {
   final String token;
@@ -275,12 +278,11 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
       },
     );
 
-    if (response.statusCode == 200) {
+    if (response.statusCode == 200 || response.statusCode == 400 || response.statusCode == 404) {
       final data = jsonDecode(response.body);
       if (data["success"] == true && data["data"] != null) {
         final customer = data["data"];
-        if (customer["organization_id"].toString() ==
-            widget.currentOrganizationId.toString()) {
+        if ((widget.currentOrganizationId == null || "${widget.currentOrganizationId}".isEmpty || "${widget.currentOrganizationId}" == "null" || customer["organization_id"] == null || customer["organization_id"].toString() == widget.currentOrganizationId.toString())) {
           return {
             'customerId': customer["id"],
             'email': scannedEmail,
@@ -799,7 +801,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
           ),
           child: SafeArea(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 50), // 50 px vides sous les boutons
               child: Column(
                 children: [
                   _buildHeader(),
@@ -870,7 +872,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
                               const SizedBox(height: 20),
                               // Pied de page
                               Text(
-                                "Présentez ce code à l'entrée. Luminosité augmentée automatiquement.",
+                                l10n.swShowCode,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -905,15 +907,15 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
 
         if (diff.inDays > 0) {
           // Ex: "Coup d'envoi dans 2 j 5 h"
-          countdown = "Coup d'envoi dans ${diff.inDays} j ${diff.inHours.remainder(24)} h";
+          countdown = l10n.swKickoffDH('${diff.inDays}', '${diff.inHours.remainder(24)}');
         } else if (diff.inHours > 0) {
           // Ex: "Coup d'envoi dans 3 h 33"
-          countdown = "Coup d'envoi dans ${diff.inHours} h ${diff.inMinutes.remainder(60)}";
+          countdown = l10n.swKickoffHM('${diff.inHours}', '${diff.inMinutes.remainder(60)}');
         } else if (diff.inMinutes > 0) {
           // Ex: "Coup d'envoi dans 45 min"
-          countdown = "Coup d'envoi dans ${diff.inMinutes} min";
+          countdown = l10n.swKickoffM('${diff.inMinutes}');
         } else {
-          countdown = "Coup d'envoi imminent";
+          countdown = l10n.swKickoffSoon;
         }
       }
     } catch (_) {}
@@ -1139,7 +1141,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        "$holder · titulaire",
+                        l10n.swHolder('${holder}'),
                         style: TextStyle(
                           fontSize: 12,
                           color: Colors.white.withOpacity(0.78),
@@ -1268,7 +1270,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
               ),
               const SizedBox(height: 6),
               Text(
-                "Disponible dans $remaining",
+                l10n.swAvailableIn('${remaining}'),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Inter',
@@ -1327,7 +1329,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
       child: Row(
         children: [
           Expanded(child: item("PORTE", porte)),
-          Expanded(child: item("ACCÈS", access)),
+          Expanded(child: item(l10n.swAccessCaps, access)),
           Expanded(child: item("BLOC", bloc)),
           Expanded(child: item("PLACE", place)),
         ],
@@ -1397,7 +1399,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
     return Column(
       children: [
         Text(
-          "Billet ${_currentIndex + 1} / $total",
+          l10n.swTicketXofY('${_currentIndex + 1}', '${total}'),
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w700,
@@ -1438,7 +1440,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              "Chaque billet est individuel et donne accès à une seule personne. Chaque enfant accompagné doit avoir son propre billet.",
+              l10n.swIndividualTicket,
               style: TextStyle(
                 fontFamily: 'Inter',
                 fontSize: 12,
@@ -1453,15 +1455,18 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
   }
 
   Widget _buildActionButtons() {
-    final canTransfer = _selectedTickets.isNotEmpty;
-    final canResell = _selectedTickets.isNotEmpty;
+    // Comme dans la Billetterie : les boutons agissent sur les billets de la commande
+    // (le billet affiché est présélectionné), sans sélection préalable.
+    final canTransfer = widget.tickets.isNotEmpty;
+    // Toujours cliquable : les vérifications (achat Ticketplace, délai, wallet) se font au clic
+    final canResell = widget.tickets.isNotEmpty;
 
     return Row(
       children: [
         // ─── Bouton Transférer ───
         Expanded(
           child: GestureDetector(
-            onTap: canTransfer ? _showBulkTransferModal : null,
+            onTap: canTransfer ? _openTransferSelection : null,
             child: Container(
               height: 54,
               decoration: BoxDecoration(
@@ -1478,9 +1483,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
                           : primary.withOpacity(0.6)),
                   const SizedBox(width: 8),
                   Text(
-                    canTransfer
-                        ? "${l10n.transfer.toUpperCase()} ${_selectedTickets.length}"
-                        : "Transférer",
+                    l10n.wpTransferVerb,
                     style: TextStyle(
                       fontFamily: 'Inter',
                       fontSize: 15,
@@ -1523,9 +1526,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    canResell
-                        ? "Revendre ${_selectedTickets.length}"
-                        : "Revendre",
+                    l10n.swResell,
                     style: TextStyle(
                       fontFamily: 'Inter',
                       fontSize: 15,
@@ -1544,45 +1545,126 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
   // ═══════════════════════════════════════════════════════════
   // HANDLER : Bouton "Revendre"
   // ═══════════════════════════════════════════════════════════
-  Future<void> _handleResellTap() async {
-    if (_selectedTickets.isEmpty) return;
+  bool _resellBusy = false;
 
-    // Vérification côté client : le match doit être dans > 2h
-    // (l'API renverra 422 sinon, mais autant éviter un appel inutile)
-    if (!_canStillResell(widget.event["date"]?.toString() ?? "")) {
-      _snack(
-        "La revente est fermée (moins de 2h avant le match).",
-        error: true,
-      );
+  Future<void> _handleResellTap() async {
+    if (_resellBusy) return;
+    _resellBusy = true;
+    try {
+      await _doResell();
+    } finally {
+      _resellBusy = false;
+    }
+  }
+
+  Future<void> _doResell() async {
+    final order = widget.orderData;
+
+    // Mêmes règles que la Billetterie (ordersofoneevent.dart)
+    final type = (order["order_type"] ?? order["source"] ?? '').toString().toLowerCase();
+    if (type.contains('resale') || type.contains('ticketplace') || order["resale_ticket_id"] != null) {
+      _snack(l10n.btCannotResellBought, error: true);
+      return;
+    }
+    final close = tpCloseDate(widget.event["date"]);
+    if (close != null && !DateTime.now().isBefore(close)) {
+      _snack(l10n.swResaleClosed, error: true);
       return;
     }
 
-    // Calcul du prix original total pour pré-remplir le slider
-    // On utilise le prix unitaire du ticket × nombre de billets sélectionnés
-    final unitPrice = _getOriginalUnitPrice();
-    final totalOriginalPrice = unitPrice * _selectedTickets.length;
+    // Wallet obligatoire pour recevoir l'argent de la revente
+    final ok = await tpEnsureWallet(context, token: widget.token, organizationId: widget.currentOrganizationId);
+    if (!ok || !mounted) return;
 
-    // Navigation vers PublishResaleScreen avec les IDs sélectionnés
+    final ticketName = (widget.ticket["name"] ?? widget.category)?.toString();
+    final unit = _getOriginalUnitPrice();
+    final tickets = <TpResaleTicket>[];
+    for (var i = 0; i < widget.tickets.length; i++) {
+      final c = widget.tickets[i];
+      final id = c["id"] is int ? c["id"] as int : int.tryParse('${c["id"]}') ?? 0;
+      if (id <= 0) continue;
+      // Billets revendables : valides, pas déjà en revente, pas en transfert
+      final st = int.tryParse('${c["status"] ?? 0}') ?? 0;
+      final ts = int.tryParse('${c["transfer_status"] ?? 20}') ?? 20;
+      if (st != 0 || ts == 0 || ts == 2) continue;
+      final data = c["ticket_data"] is Map ? c["ticket_data"] as Map : const {};
+      final parts = <String>[
+        if ('${data["porte"] ?? ''}'.isNotEmpty) l10n.btGateX('${data["porte"]}'),
+        if ('${data["bloc"] ?? data["secteur"] ?? ''}'.isNotEmpty) l10n.btBlockX('${data["bloc"] ?? data["secteur"]}'),
+        if ('${data["place"] ?? c["seat"] ?? ''}'.isNotEmpty) l10n.btSeatX('${data["place"] ?? c["seat"]}'),
+      ];
+      final cp = c["price"] ?? c["amount"];
+      tickets.add(TpResaleTicket(
+        id: id,
+        label: ticketName != null && ticketName.isNotEmpty
+            ? l10n.btTicketNName('${i + 1}', ticketName)
+            : l10n.btTicketN('${i + 1}'),
+        ref: (c["ticket_number"] ?? '').toString(),
+        place: parts.join(' · '),
+        price: cp != null && tpNum(cp) > 0 ? tpNum(cp) : unit,
+      ));
+    }
+    if (tickets.isEmpty) {
+      _snack(l10n.swNothingToResell, error: true);
+      return;
+    }
+
     final result = await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => PublishResaleScreen(
           token: widget.token,
-          orderChildIds: _selectedTickets.toList(),
-          originalPrice: totalOriginalPrice,
+          orderChildIds: tickets.map((t) => t.id).toList(),
+          originalPrice: tickets.fold(0.0, (a, t) => a + t.price),
           matchName: widget.event["name"]?.toString() ?? "",
+          tickets: tickets,
+          ticketName: ticketName,
+          orderRef: order["order_id"]?.toString() ?? '#${order["id"] ?? widget.orderId}',
+          eventDate: widget.event["date"],
+          organizationId: int.tryParse(widget.currentOrganizationId ?? ''),
         ),
       ),
     );
 
-    // Si la publication a réussi, on rafraîchit l'écran et on vide la sélection
-    if (result == true && mounted) {
-      setState(() {
-        _selectedTickets.clear();
-        _showTransferButton = false;
-      });
-      _snack("Vos billets sont maintenant en vente sur la Ticketplace !");
+    // Offre publiée : retour à la commande, qui se rafraîchit (QR masqués)
+    if (result == true && mounted) Navigator.pop(context, true);
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // HANDLER : Bouton "Transférer" — même page que la Billetterie
+  // (vérification de l'email destinataire via /api/customer/search)
+  // ═══════════════════════════════════════════════════════════
+  Set<int> get _ticketsForAction {
+    if (_selectedTickets.isNotEmpty) return Set<int>.from(_selectedTickets);
+    if (_currentIndex >= 0 && _currentIndex < widget.tickets.length) {
+      final id = int.tryParse('${widget.tickets[_currentIndex]["id"]}') ?? 0;
+      if (id > 0) return {id};
     }
+    return {};
+  }
+
+  Future<void> _openTransferSelection() async {
+    final order = Map<String, dynamic>.from(widget.orderData);
+    order["event"] ??= widget.event;
+    order["order_child"] ??= widget.tickets;
+    final eventId = int.tryParse('${widget.event["id"] ?? order["event_id"] ?? 0}') ?? 0;
+    final changed = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => SelectTicketsToTransferPage(
+          token: widget.token,
+          eventId: eventId,
+          currentOrganizationId: widget.currentOrganizationId,
+          eventName: widget.event["name"]?.toString() ?? '',
+          eventDate: widget.event["date"]?.toString() ?? '',
+          orders: [order],
+          userEmail: widget.userEmail,
+          preselectedIds: _ticketsForAction,
+        ),
+      ),
+    );
+    // Transfert envoyé : retour à la commande, qui se rafraîchit
+    if (changed == true && mounted) Navigator.pop(context, true);
   }
 
   // Vérifie qu'on est encore dans la fenêtre de revente (> 2h avant match)
@@ -1939,7 +2021,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
     if (rawDate == null) return "";
     try {
       DateTime parsed = DateTime.parse(rawDate);
-      const days = ["Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam.", "Dim."];
+      final days = [l10n.swMon, l10n.swTue, l10n.swWed, l10n.swThu, l10n.swFri, l10n.swSat, l10n.swSun];
       final dayLabel = days[parsed.weekday - 1];
       final dd = parsed.day.toString().padLeft(2, '0');
       final mm = parsed.month.toString().padLeft(2, '0');
@@ -2045,11 +2127,11 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
     int seconds = duration.inSeconds.remainder(60);
 
     if (days > 0) {
-      return "${days}j ${hours}h ${minutes}min";
+      return l10n.swCountDHM('${days}', '${hours}', '${minutes}');
     } else if (hours > 0) {
-      return "${hours}h ${minutes}min";
+      return l10n.swCountHM('${hours}', '${minutes}');
     } else if (minutes > 0) {
-      return "${minutes}min ${seconds}s";
+      return l10n.swCountMS('${minutes}', '${seconds}');
     } else {
       return "${seconds}s";
     }

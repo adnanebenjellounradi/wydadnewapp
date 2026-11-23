@@ -3053,4 +3053,3362 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get allNews => ' الخبر';
+
+  @override
+  String get wpPhoneNumber => 'رقم الهاتف';
+
+  @override
+  String get wpAll => 'الكل';
+
+  @override
+  String get wpCopy => 'نسخ';
+
+  @override
+  String get wpShare => 'مشاركة';
+
+  @override
+  String get wpPinCode => 'الرمز السري';
+
+  @override
+  String get wpEnterPinToValidate => 'أدخل رمزك السري لتأكيد ';
+
+  @override
+  String get wpForgotPinQ => 'نسيت الرمز السري؟';
+
+  @override
+  String get wpErrServer => 'الخادم لا يستجيب. حاول مرة أخرى.';
+
+  @override
+  String get wpErrNetwork => 'تعذر الاتصال. تحقق من شبكتك.';
+
+  @override
+  String get wpErrLoad => 'تعذر التحميل.';
+
+  @override
+  String get wpErrOperation => 'تعذرت العملية.';
+
+  @override
+  String get wpErrDelete => 'تعذر الحذف.';
+
+  @override
+  String get wpErrCreate => 'فشل إنشاء المحفظة.';
+
+  @override
+  String get wpErrOtp => 'رمز غير صالح أو منتهي الصلاحية.';
+
+  @override
+  String get wpErrSetPin => 'تعذر حفظ الرمز السري.';
+
+  @override
+  String get wpErrLogin => 'تعذر تسجيل الدخول.';
+
+  @override
+  String get wpErrSendCode => 'تعذر إرسال الرمز.';
+
+  @override
+  String get wpErrResetPin => 'تعذرت إعادة تعيين الرمز السري.';
+
+  @override
+  String get wpErrChangePin => 'تعذر تغيير الرمز السري.';
+
+  @override
+  String get wpErrLogout => 'تعذر تسجيل الخروج.';
+
+  @override
+  String get wpErrClose => 'لا يمكن إغلاق المحفظة.';
+
+  @override
+  String get wpErrCardTopup => 'فشل الشحن بالبطاقة.';
+
+  @override
+  String get wpErrReference => 'تعذر إنشاء المرجع.';
+
+  @override
+  String get wpErrRecipient => 'المستلم غير موجود.';
+
+  @override
+  String get wpErrSend => 'فشل الإرسال.';
+
+  @override
+  String get wpErrTransferImpossible => 'التحويل غير ممكن.';
+
+  @override
+  String get wpErrTransfer => 'فشل التحويل البنكي.';
+
+  @override
+  String get wpErrWithdrawCode => 'تعذر إنشاء رمز السحب.';
+
+  @override
+  String get wpErrAddAccount => 'تعذرت إضافة الحساب.';
+
+  @override
+  String get wpErrKyc => 'التحقق غير متاح.';
+
+  @override
+  String get wpErrStatus => 'الحالة غير متاحة.';
+
+  @override
+  String get wpErrUpgrade => 'فشلت الترقية.';
+
+  @override
+  String get wpEnterAmount => 'أدخل مبلغًا.';
+
+  @override
+  String wpMinAmount(String tpMad) {
+    return 'الحد الأدنى للمبلغ: ${tpMad}.';
+  }
+
+  @override
+  String wpLimitPerOpLevel(String tpMad, String level) {
+    return 'الحد لكل عملية: ${tpMad} (المستوى ${level}).';
+  }
+
+  @override
+  String wpInsufficientBalance(String tpMad) {
+    return 'رصيد غير كافٍ: لديك ${tpMad}.';
+  }
+
+  @override
+  String get wpOpResale => 'إعادة بيع Ticketplace';
+
+  @override
+  String get wpTickets => 'التذاكر';
+
+  @override
+  String get wpTopup => 'شحن';
+
+  @override
+  String get wpSend => 'إرسال';
+
+  @override
+  String get wpReceived => 'مستلم';
+
+  @override
+  String get wpWithdrawToBank => 'سحب إلى بنكي';
+
+  @override
+  String get wpCashWithdrawal => 'سحب نقدي';
+
+  @override
+  String get wpMobileTopup => 'تعبئة الهاتف';
+
+  @override
+  String get wpWacTicketing => 'شباك تذاكر الوداد';
+
+  @override
+  String get wpWalletTopup => 'شحن المحفظة';
+
+  @override
+  String get wpBankTransfer => 'تحويل بنكي';
+
+  @override
+  String get wpAgentCode => 'رمز الوكيل';
+
+  @override
+  String get wpPending => 'قيد المعالجة';
+
+  @override
+  String get wpFailed => 'فشلت';
+
+  @override
+  String get wpResaleCredit => 'رصيد إعادة البيع';
+
+  @override
+  String get wpTicketPayment => 'دفع التذاكر';
+
+  @override
+  String get wpReception => 'استلام';
+
+  @override
+  String get wpWithdrawal => 'سحب';
+
+  @override
+  String get wpToday => 'اليوم';
+
+  @override
+  String get wpYesterday => 'أمس';
+
+  @override
+  String wpPinWrongLeft(String left) {
+    return 'رمز سري غير صحيح. تبقى ${left} محاولة.';
+  }
+
+  @override
+  String get wpPinWrong => 'رمز سري غير صحيح.';
+
+  @override
+  String get wpLockedLong => 'تم قفل محفظتك مؤقتًا بعد عدة رموز خاطئة. أعد تعيين رمزك السري.';
+
+  @override
+  String get wpPinWillBeAsked => 'سيُطلب منك رمزك السري.';
+
+  @override
+  String get wpBackToWallet => 'العودة إلى المحفظة';
+
+  @override
+  String get wpReceiptTitle => 'إيصال Wydad Pay';
+
+  @override
+  String get wpShareReceipt => 'مشاركة الإيصال';
+
+  @override
+  String get wpDownloadReceipt => 'تحميل الإيصال';
+
+  @override
+  String get wpCodesMismatch => 'الرمزان غير متطابقين. أعد المحاولة.';
+
+  @override
+  String get wpPinReset => 'تمت إعادة تعيين الرمز السري.';
+
+  @override
+  String get wpForgotPin => 'نسيت الرمز السري';
+
+  @override
+  String get wpSmsCode => 'الرمز المستلم عبر SMS';
+
+  @override
+  String wpEnterCodeSentTo(String wpMaskPhone) {
+    return 'أدخل الرمز المكون من 6 أرقام المرسل إلى ${wpMaskPhone}.';
+  }
+
+  @override
+  String wpEnterCodeSentToPretty(String wpPrettyPhone) {
+    return 'أدخل الرمز المكون من 6 أرقام المرسل إلى ${wpPrettyPhone}.';
+  }
+
+  @override
+  String get wpEnterSmsCode => 'أدخل الرمز المكون من 6 أرقام المستلم عبر SMS.';
+
+  @override
+  String get wpResendCode => 'إعادة إرسال الرمز';
+
+  @override
+  String get wpContinue => 'متابعة';
+
+  @override
+  String get wpNewCodeCaps => 'رمز جديد';
+
+  @override
+  String get wpNewPin => 'رمز سري جديد';
+
+  @override
+  String get wpConfirmCode => 'أكد الرمز';
+
+  @override
+  String get wpAvoidSimple => 'تجنب التسلسلات البسيطة مثل 1234';
+
+  @override
+  String get wpEnterAgain => 'أدخله مرة ثانية';
+
+  @override
+  String get wpAvoidSame => 'تجنب 4 أرقام متطابقة (مثل 1111).';
+
+  @override
+  String get wpAvoidSequence => 'تجنب تسلسل الأرقام (مثل 1234).';
+
+  @override
+  String get wpWelcomeTitle => 'مرحبًا بك في Wydad Pay';
+
+  @override
+  String get wpWelcomeText => 'ادفع ثمن تذاكرك ومشترياتك من المتجر، واستلم أموال إعادة البيع، وأرسل الرصيد إلى أحبائك.';
+
+  @override
+  String get wpSignIn => 'تسجيل الدخول';
+
+  @override
+  String get wpHaveAccount => 'لدي حساب Wydad Pay بالفعل';
+
+  @override
+  String get wpCreateAccount => 'إنشاء حساب';
+
+  @override
+  String get wpQuickSignup => 'تسجيل سريع ومجاني في دقيقة واحدة';
+
+  @override
+  String get wpPerkPay => 'دفع بلمسة واحدة، مؤكد برمزك السري.';
+
+  @override
+  String get wpPerkResale => 'تصل أموال إعادة بيعك على Ticketplace إلى رصيدك.';
+
+  @override
+  String get wpMobileNumber => 'رقم الهاتف المحمول';
+
+  @override
+  String get wpFirstName => 'الاسم الشخصي';
+
+  @override
+  String get wpLastName => 'الاسم العائلي';
+
+  @override
+  String get wpCinNumber => 'رقم البطاقة الوطنية';
+
+  @override
+  String get wpCreateMyWallet => 'إنشاء Wydad Pay الخاص بي';
+
+  @override
+  String get wpStep1of4 => 'الخطوة 1 من 4';
+
+  @override
+  String get wpCreateYourWallet => 'أنشئ محفظتك';
+
+  @override
+  String get wpFillDetails => 'أدخل بياناتك لتفعيل حسابك.';
+
+  @override
+  String get wpCinHint => 'مثال: BK123456';
+
+  @override
+  String get wpPhoneIdNote => 'يصبح رقم الهاتف هذا معرّف محفظتك: على هذا الرقم يرسل لك أحباؤك المال.';
+
+  @override
+  String get wpContinueSignup => 'متابعة التسجيل';
+
+  @override
+  String get wpAlreadyRegistered => 'مسجل بالفعل؟ ';
+
+  @override
+  String get wpNewCodeSent => 'تم إرسال رمز جديد.';
+
+  @override
+  String get wpStep2of4 => 'الخطوة 2 من 4';
+
+  @override
+  String get wpEditMyInfo => 'تعديل معلوماتي';
+
+  @override
+  String get wpVerify => 'تحقق';
+
+  @override
+  String get wpReady => 'Wydad Pay الخاص بك جاهز. اشحنه لدفع ثمن تذاكرك.';
+
+  @override
+  String get wpLastStep => 'الخطوة الأخيرة';
+
+  @override
+  String wpStepXof4(String confirm43) {
+    return 'الخطوة ${confirm43} من 4';
+  }
+
+  @override
+  String get wpCreatePin => 'أنشئ رمزك السري';
+
+  @override
+  String get wpPinUsage => 'سيُطلب لتأكيد عملياتك';
+
+  @override
+  String wpConnectedTo(String wpMaskPhone) {
+    return 'متصل بالمحفظة ${wpMaskPhone}.';
+  }
+
+  @override
+  String get wpLockedShort => 'المحفظة مقفلة مؤقتًا. استخدم «نسيت الرمز السري؟».';
+
+  @override
+  String get wpVerificationCaps => 'التحقق';
+
+  @override
+  String get wpYourPin => 'رمزك السري';
+
+  @override
+  String wpEnterPinOf(String wpMaskPhone) {
+    return 'أدخل الرمز السري لـ Wydad Pay ${wpMaskPhone}';
+  }
+
+  @override
+  String get wpLoginTitle => 'الدخول إلى محفظتك';
+
+  @override
+  String get wpLoginSub => 'أدخل رقم الهاتف المرتبط بـ Wydad Pay الخاص بك.';
+
+  @override
+  String get wpNoWalletYet => 'لا تملك محفظة بعد؟ ';
+
+  @override
+  String get wpTopUp => 'شحن';
+
+  @override
+  String get wpHowTopup => 'كيف تريد شحن Wydad Pay الخاص بك؟';
+
+  @override
+  String get wpBankCard => 'بطاقة بنكية';
+
+  @override
+  String get wpInstantCards => 'فوري · Visa، Mastercard';
+
+  @override
+  String get wpFromYourBank => 'من بنكك إلى RIB المحفظة';
+
+  @override
+  String get wpCashAtAgency => 'نقدًا في وكالة';
+
+  @override
+  String wpLimitAtLevel(String tpMad, String level) {
+    return 'الحد لكل عملية: ${tpMad} في المستوى ${level}.';
+  }
+
+  @override
+  String wpAvailableBalanceX(String tpMad) {
+    return 'الرصيد المتاح: ${tpMad}';
+  }
+
+  @override
+  String wpLimitPerOpLevel2(String tpMad, String level) {
+    return 'الحد لكل عملية: ${tpMad} (المستوى ${level})';
+  }
+
+  @override
+  String get wpByCard => 'بالبطاقة البنكية';
+
+  @override
+  String get wpAmountToTopup => 'المبلغ المراد شحنه';
+
+  @override
+  String get wpPayWith => 'الدفع بـ';
+
+  @override
+  String get wpCards3ds => 'Visa، Mastercard · دفع آمن 3D Secure';
+
+  @override
+  String get wpCardNextStep => 'أدخل بطاقتك أو اختر بطاقة محفوظة في الخطوة التالية.';
+
+  @override
+  String get wpPaymentCancelled => 'تم إلغاء الدفع أو رفضه من قبل بنكك.';
+
+  @override
+  String wpCardEnding(String substring) {
+    return 'بطاقة •••• ${substring}';
+  }
+
+  @override
+  String get wpTopupDone => 'تم الشحن';
+
+  @override
+  String wpNewBalanceX(String tpMad) {
+    return 'الرصيد الجديد: ${tpMad}';
+  }
+
+  @override
+  String get wpDate => 'التاريخ';
+
+  @override
+  String get wpMethod => 'الوسيلة';
+
+  @override
+  String get wpReference => 'المرجع';
+
+  @override
+  String get wpFees => 'الرسوم';
+
+  @override
+  String get wpTotalToTopup => 'المجموع المراد شحنه';
+
+  @override
+  String get wpMyCards => 'بطاقاتي';
+
+  @override
+  String wpExpiresOn(String ccardExpiryDate) {
+    return 'تنتهي في ${ccardExpiryDate}';
+  }
+
+  @override
+  String get wpNewCard => 'بطاقة جديدة';
+
+  @override
+  String get wpEnterAnotherCard => 'إدخال بطاقة أخرى';
+
+  @override
+  String get wpCardNumber => 'رقم البطاقة';
+
+  @override
+  String get wpExpiry => 'تاريخ الانتهاء';
+
+  @override
+  String get wpSecure3ds => 'دفع آمن 3D Secure · Visa · Mastercard';
+
+  @override
+  String get wpConfirmTopup => 'تأكيد وشحن';
+
+  @override
+  String get wpEditAmount => 'تعديل المبلغ';
+
+  @override
+  String get wpPartnerInstitution => 'مؤسسة دفع شريكة';
+
+  @override
+  String get wpByBankTransfer => 'بالتحويل البنكي';
+
+  @override
+  String get wpRibTopupText => 'قم بتحويل من بنكك إلى RIB محفظتك. يُضاف المبلغ إلى رصيدك فور استلامه.';
+
+  @override
+  String get wpDelayByBank => 'مدة الاستلام حسب بنكك.';
+
+  @override
+  String get wpTransferOwnName => 'يجب أن يأتي التحويل من حساب باسمك.';
+
+  @override
+  String get wpNotifiedCredited => 'يتم إشعارك فور إضافة المبلغ.';
+
+  @override
+  String get wpMyWalletRibCaps => 'RIB محفظتي';
+
+  @override
+  String get wpRibPending => 'RIB قيد التخصيص';
+
+  @override
+  String get wpRibCopied => 'تم نسخ RIB';
+
+  @override
+  String wpRibShare(String fullName, String wpPrettyRib) {
+    return 'RIB الخاص بـ Wydad Pay (${fullName}): ${wpPrettyRib}';
+  }
+
+  @override
+  String get wpPaymentRefCaps => 'مرجع الدفع';
+
+  @override
+  String get wpShowRefPay => 'قدّم هذا المرجع في الوكالة وادفع ';
+
+  @override
+  String get wpInCash => ' نقدًا.';
+
+  @override
+  String get wpValidUntil => 'صالح حتى';
+
+  @override
+  String get wpAcceptedAgencies => 'الوكالات المقبولة';
+
+  @override
+  String get wpAmountToPay => 'المبلغ المراد دفعه';
+
+  @override
+  String get wpCreditedOnAgencyPay => 'يُضاف المبلغ إلى رصيدك فور الدفع في الوكالة. ستتلقى إشعارًا.';
+
+  @override
+  String get wpAmountToDeposit => 'المبلغ المراد إيداعه';
+
+  @override
+  String get wpDepositAtAgency => 'أودع هذا المبلغ نقدًا في وكالة ';
+
+  @override
+  String get wpWithRefYouGet => '، بالمرجع الذي ستتلقاه.';
+
+  @override
+  String get wpGetMyReference => 'الحصول على مرجعي';
+
+  @override
+  String get wpOr => ' أو ';
+
+  @override
+  String get wpRefCopied => 'تم نسخ المرجع';
+
+  @override
+  String get wpTransferVerb => 'تحويل';
+
+  @override
+  String get wpWhoSendMoney => 'إلى من تريد إرسال المال؟';
+
+  @override
+  String get wpByPhone => 'برقم الهاتف';
+
+  @override
+  String get wpInstantToWallet => 'فوري، إلى Wydad Pay آخر';
+
+  @override
+  String get wpByRib => 'عبر RIB';
+
+  @override
+  String get wpTransferToBankAccount => 'تحويل إلى حساب بنكي';
+
+  @override
+  String get wpSendCredit => 'إرسال رصيد';
+
+  @override
+  String get wpSendToWhom => 'إلى من ترسل؟';
+
+  @override
+  String get wpRecipientActive => 'يجب أن يكون لدى المستلم Wydad Pay نشط.';
+
+  @override
+  String get wpRecent => 'الأخيرة';
+
+  @override
+  String get wpConfirmSend => 'تأكيد الإرسال';
+
+  @override
+  String get wpYouSend => 'أنت ترسل';
+
+  @override
+  String get wpSendWarn => 'لا يمكن إلغاء الإرسال بعد تأكيده. تحقق جيدًا من المستلم.';
+
+  @override
+  String get wpRecipient => 'المستلم';
+
+  @override
+  String get wpPhone => 'الهاتف';
+
+  @override
+  String get wpMessage => 'رسالة';
+
+  @override
+  String get wpFree => 'مجاني';
+
+  @override
+  String get wpBalanceAfterSend => 'الرصيد بعد الإرسال';
+
+  @override
+  String get wpCreditSent => 'تم إرسال الرصيد';
+
+  @override
+  String get wpNewBalance => 'الرصيد الجديد';
+
+  @override
+  String get wpNewRecipient => 'مستلم جديد';
+
+  @override
+  String get wpAmountToSend => 'المبلغ المراد إرساله';
+
+  @override
+  String get wpMessageOptional => 'رسالة (اختياري)';
+
+  @override
+  String get wpMessageHint => 'مثال: مقعدك ليوم السبت';
+
+  @override
+  String get wpConfirmTransfer => 'تأكيد التحويل';
+
+  @override
+  String get wpYouTransfer => 'أنت تحوّل';
+
+  @override
+  String get wpTransferWarn => 'تحقق جيدًا من الاسم وRIB: لا يمكن إلغاء التحويل بعد تأكيده.';
+
+  @override
+  String get wpBeneficiary => 'المستفيد';
+
+  @override
+  String get wpEstimatedReceipt => 'الاستلام المتوقع';
+
+  @override
+  String get wpDependsOnBank => 'حسب البنك';
+
+  @override
+  String get wpBalanceAfterTransfer => 'الرصيد بعد التحويل';
+
+  @override
+  String get wpTransferSent => 'تم إرسال التحويل';
+
+  @override
+  String get wpStatus => 'الحالة';
+
+  @override
+  String get wpProcessing => 'قيد المعالجة';
+
+  @override
+  String get wpRibTransferTitle => 'تحويل عبر RIB';
+
+  @override
+  String get wpBeneficiaryName => 'اسم المستفيد';
+
+  @override
+  String get wpFullNameHint => 'الاسم الكامل';
+
+  @override
+  String get wpRib24 => 'RIB (24 رقمًا)';
+
+  @override
+  String wpDigitsOf24(String n) {
+    return '${n} رقم من 24';
+  }
+
+  @override
+  String wpDigitsOf24b(String length) {
+    return '${length} رقم من 24';
+  }
+
+  @override
+  String get wpEnter24Digits => 'أدخل أرقام RIB الـ 24.';
+
+  @override
+  String get wpAmountToTransfer => 'المبلغ المراد تحويله';
+
+  @override
+  String get wpReviewTransfer => 'مراجعة التحويل';
+
+  @override
+  String get wpWithdrawVerb => 'سحب';
+
+  @override
+  String get wpAvailableBalanceColon => 'الرصيد المتاح: ';
+
+  @override
+  String get wpToMyBankAccount => 'إلى حسابي البنكي';
+
+  @override
+  String get wpTransferToOwnAccount => 'تحويل إلى حساب باسمك';
+
+  @override
+  String get wpCashAtAgent => 'نقدًا لدى وكيل';
+
+  @override
+  String get wpAddOwnAccount => 'إضافة حساب باسمي';
+
+  @override
+  String get wpAccountHolder => 'صاحب الحساب';
+
+  @override
+  String get wpSaveAccount => 'حفظ الحساب';
+
+  @override
+  String get wpConfirmWithdraw => 'تأكيد السحب';
+
+  @override
+  String get wpYouWithdraw => 'أنت تسحب';
+
+  @override
+  String wpWithdrawX(String tpMad) {
+    return 'سحب ${tpMad}';
+  }
+
+  @override
+  String get wpTo => 'إلى';
+
+  @override
+  String get wpDependsOnYourBank => 'حسب بنكك';
+
+  @override
+  String get wpBalanceAfterWithdraw => 'الرصيد بعد السحب';
+
+  @override
+  String get wpWithdrawRequested => 'تم طلب السحب';
+
+  @override
+  String get wpToYourBankAccount => 'إلى حسابك البنكي';
+
+  @override
+  String get wpDestinationAccount => 'الحساب المستلم';
+
+  @override
+  String get wpDefaultCaps => 'افتراضي';
+
+  @override
+  String get wpAddMyBankAccount => 'إضافة حسابي البنكي';
+
+  @override
+  String get wpAddAnotherOwnAccount => 'إضافة حساب آخر باسمي';
+
+  @override
+  String get wpAmountToWithdraw => 'المبلغ المراد سحبه';
+
+  @override
+  String get wpGetMyCode => 'الحصول على رمزي';
+
+  @override
+  String get wpAgencies => 'الوكالات';
+
+  @override
+  String get wpCodeValidity => 'صلاحية الرمز';
+
+  @override
+  String get wpWithdrawCodeCaps => 'رمز السحب';
+
+  @override
+  String get wpShowCodeCin => 'قدّم هذا الرمز وبطاقتك الوطنية في الشباك لاستلام ';
+
+  @override
+  String get wpAmountBlocked => 'المبلغ المحجوز';
+
+  @override
+  String get wpBlockedNote => 'المبلغ محجوز من رصيدك. إذا لم يُسحب قبل انتهاء الصلاحية، يُعاد إليك.';
+
+  @override
+  String get wpWithdrawAtAgency => 'اسحب أموالك نقدًا من وكالة ';
+
+  @override
+  String get wpWithCodeYouGet => '، بالرمز الذي ستتلقاه.';
+
+  @override
+  String get wpGetWithdrawCode => 'الحصول على رمز السحب';
+
+  @override
+  String get wpCard => 'بطاقة';
+
+  @override
+  String get wpMyAccount => 'حسابي';
+
+  @override
+  String get wpCompleted => 'مكتملة';
+
+  @override
+  String get wpSwitchWalletQ => 'تغيير المحفظة؟';
+
+  @override
+  String get wpSwitchText1 => 'سيتم تسجيل خروجك من المحفظة ';
+
+  @override
+  String get wpSwitchText2 => '. يمكنك بعد ذلك الدخول إلى حساب آخر برقمه ورمزه السري.';
+
+  @override
+  String get wpSignOutAndSwitch => 'تسجيل الخروج والتغيير';
+
+  @override
+  String get wpCancel => 'إلغاء';
+
+  @override
+  String get wpCloseWalletQ => 'إغلاق محفظتي؟';
+
+  @override
+  String get wpWithdrawFirst => 'اسحب رصيدك أولًا (';
+
+  @override
+  String get wpCloseFinal => 'الإغلاق نهائي: سيتم إلغاء تفعيل حسابك وخدمات الدفع.';
+
+  @override
+  String get wpWithdrawMyBalance => 'سحب رصيدي';
+
+  @override
+  String get wpClosePermanently => 'إغلاق نهائي';
+
+  @override
+  String get wpAccountManagement => 'إدارة الحساب';
+
+  @override
+  String get wpMyWydadPay => 'Wydad Pay الخاص بي';
+
+  @override
+  String get wpMyInfo => 'معلوماتي';
+
+  @override
+  String get wpInfoFromCreation => 'تم إدخالها عند إنشاء المحفظة.';
+
+  @override
+  String get wpLimitUpgrade => 'ترقية الحد';
+
+  @override
+  String get wpLimitUpgradeText => 'انتقل من 1000 درهم إلى 4000 أو 20000 درهم بفضل التحقق البيومتري من هويتك.';
+
+  @override
+  String get wpUpgradeVerb => 'ترقية';
+
+  @override
+  String wpLevelReviewCaps(String level) {
+    return 'المستوى ${level} · قيد التحقق';
+  }
+
+  @override
+  String wpLevelCaps(String level) {
+    return 'المستوى ${level}';
+  }
+
+  @override
+  String get wpSecretPin => 'الرمز السري';
+
+  @override
+  String get wpChangePinText => 'غيّر رمزك السري المكون من 4 أرقام، المستخدم لتأمين عملياتك وتأكيدها.';
+
+  @override
+  String get wpChangePinBtn => 'تغيير الرمز السري';
+
+  @override
+  String get wpPinChanged => 'تم تغيير رمزك السري.';
+
+  @override
+  String get wpSavedCards => 'البطاقات المحفوظة';
+
+  @override
+  String get wpSavedCardsText => 'اطلع على البطاقات البنكية المحفوظة لعمليات الشحن واحذفها.';
+
+  @override
+  String get wpManageCards => 'إدارة بطاقاتي';
+
+  @override
+  String get wpSwitchWallet => 'تغيير المحفظة';
+
+  @override
+  String get wpSwitchWalletText => 'سجّل الخروج من هذه المحفظة للدخول إلى حساب Wydad Pay آخر.';
+
+  @override
+  String get wpWalletClosure => 'إغلاق المحفظة';
+
+  @override
+  String get wpWalletClosureText => 'أغلق حساب Wydad Pay نهائيًا. يجب سحب رصيدك مسبقًا.';
+
+  @override
+  String get wpCloseMyWallet => 'إغلاق محفظتي';
+
+  @override
+  String get wpLevel1Req => 'رقم الهاتف والبطاقة الوطنية';
+
+  @override
+  String get wpLevel2Req => 'تحقق بيومتري: البطاقة الوطنية + صورة ذاتية';
+
+  @override
+  String get wpLevel3Req => 'تحقق بيومتري كامل';
+
+  @override
+  String get wpKycLinkMissing => 'لم يتم استلام رابط التحقق. حاول مرة أخرى.';
+
+  @override
+  String wpNowLevel(String target) {
+    return 'تهانينا! أنت الآن في المستوى ${target}.';
+  }
+
+  @override
+  String get wpKycSent => 'تم إرسال التحقق. سنُعلمك فور الموافقة عليه.';
+
+  @override
+  String get wpUpgrade => 'الترقية';
+
+  @override
+  String get wpRaiseLimit => 'ارفع حدك';
+
+  @override
+  String get wpLimitByLevel => 'الحد لكل عملية حسب مستوى التحقق من هويتك.';
+
+  @override
+  String get wpCurrent => 'الحالي';
+
+  @override
+  String get wpPerOperation => 'لكل عملية';
+
+  @override
+  String get wpDocsEncrypted => 'وثائقك مشفرة وتُستخدم فقط للتحقق من هويتك.';
+
+  @override
+  String get wpMaxLevel => 'تم بلوغ أعلى مستوى';
+
+  @override
+  String get wpVerificationPending => 'التحقق قيد المعالجة';
+
+  @override
+  String wpGoToLevel(String level1) {
+    return 'الانتقال إلى المستوى ${level1}';
+  }
+
+  @override
+  String get wpIdVerification => 'التحقق من الهوية';
+
+  @override
+  String get wpKycDone => 'أنهيت التحقق';
+
+  @override
+  String get wpPinDifferent => 'اختر رمزًا مختلفًا عن الحالي.';
+
+  @override
+  String get wpLockedTooMany => 'تم قفل المحفظة بعد محاولات كثيرة. أعد تعيين رمزك السري.';
+
+  @override
+  String wpCurrentPinWrong(String remainingAttempts) {
+    return 'الرمز السري الحالي غير صحيح. تبقى ${remainingAttempts} محاولة.';
+  }
+
+  @override
+  String get wpEnter4DigitPin => 'أدخل رمزك السري المكون من 4 أرقام';
+
+  @override
+  String get wpCurrentPin => 'الرمز السري الحالي';
+
+  @override
+  String get wpChangeMyPin => 'تغيير رمزي السري';
+
+  @override
+  String wpStepXof3(String step) {
+    return 'الخطوة ${step} من 3';
+  }
+
+  @override
+  String get wpDeleteCardQ => 'حذف هذه البطاقة؟';
+
+  @override
+  String wpCardWillBeRemoved(String cardschemeCarte, String cardmaskedPan) {
+    return 'لن تُقترح ${cardschemeCarte} ${cardmaskedPan} بعد الآن لعمليات الشحن.';
+  }
+
+  @override
+  String wpCardWillBeRemoved2(String cardscheme, String cardmaskedPan) {
+    return 'لن تُقترح ${cardscheme} ${cardmaskedPan} بعد الآن لعمليات الشحن.';
+  }
+
+  @override
+  String get wpDeleteCard => 'حذف البطاقة';
+
+  @override
+  String get wpCardDeleted => 'تم حذف البطاقة.';
+
+  @override
+  String get wpSavedCardsSub => 'البطاقات البنكية المحفوظة لعمليات الشحن.';
+
+  @override
+  String get wpNoSavedCard => 'لا توجد بطاقة محفوظة';
+
+  @override
+  String get wpEnterCardNextTopup => 'ستدخل بطاقتك عند الشحن القادم.';
+
+  @override
+  String wpExpiresOn2(String cardcardExpiryDate) {
+    return 'تنتهي في ${cardcardExpiryDate}';
+  }
+
+  @override
+  String get wpDelete => 'حذف';
+
+  @override
+  String get wpCardNotStored => 'لا يُحفظ رقم البطاقة الكامل أبدًا في التطبيق.';
+
+  @override
+  String get wpChoosePinToFinish => 'اختر رمزك السري لإكمال التفعيل.';
+
+  @override
+  String get wpLatestOpsCaps => 'آخر العمليات';
+
+  @override
+  String get wpSeeAll => 'عرض الكل ›';
+
+  @override
+  String get wpNoOperation => 'لا توجد عمليات';
+
+  @override
+  String get wpTopupToStart => 'اشحن محفظتك للبدء.';
+
+  @override
+  String get wpAvailableBalanceCaps => 'الرصيد المتاح';
+
+  @override
+  String wpLevelLimit(String level, String tpMad) {
+    return 'المستوى ${level} · الحد ${tpMad} ›';
+  }
+
+  @override
+  String get wpMore => 'المزيد';
+
+  @override
+  String get wpTopups => 'الشحنات';
+
+  @override
+  String get wpSends => 'المرسلة';
+
+  @override
+  String get wpReceivedPl => 'المستلمة';
+
+  @override
+  String get wpWithdrawals => 'السحوبات';
+
+  @override
+  String get wpHistory => 'السجل';
+
+  @override
+  String get wpTotalInCaps => 'مجموع المداخيل';
+
+  @override
+  String get wpTotalOutCaps => 'مجموع المصاريف';
+
+  @override
+  String get wpNoOpOfType => 'لا توجد عمليات من هذا النوع حاليًا.';
+
+  @override
+  String get wpLabel => 'الوصف';
+
+  @override
+  String get wpDetail => 'التفاصيل';
+
+  @override
+  String get wpResaleNote => 'سعر البيع مطروحًا منه رسوم إعادة البيع (5٪). التفاصيل في «إعلاناتي» على Ticketplace.';
+
+  @override
+  String get wpTicketsNote => 'تذاكرك موجودة في «تذاكري» الخاصة بالمباراة، من قسم الأحداث.';
+
+  @override
+  String get wpReportProblem => 'الإبلاغ عن مشكلة';
+
+  @override
+  String wpComplaintBody(String receipt) {
+    return 'شكوى Wydad Pay\n${receipt}';
+  }
+
+  @override
+  String get wpComplaint => 'شكوى Wydad Pay';
+
+  @override
+  String get wpTransferInitiated => 'تم بدء التحويل';
+
+  @override
+  String get wpBankProcessing => 'قيد المعالجة من طرف البنك';
+
+  @override
+  String get wpReceivedOnAccount => 'تم الاستلام في حسابك';
+
+  @override
+  String get wpCardTransferCash => 'بطاقة أو تحويل أو نقدًا';
+
+  @override
+  String get wpToNumberOrRib => 'إلى رقم أو RIB';
+
+  @override
+  String get wpToBankOrAgent => 'إلى بنكي أو لدى وكيل';
+
+  @override
+  String get wpReceive => 'استلام';
+
+  @override
+  String get wpByPhoneOrRib => 'برقم الهاتف أو RIB';
+
+  @override
+  String get wpAllYourOps => 'جميع عملياتك';
+
+  @override
+  String get wpLevelPinInfo => 'المستوى، الرمز السري، المعلومات';
+
+  @override
+  String get wpPayBill => 'أداء فاتورة';
+
+  @override
+  String get wpPayMerchant => 'الدفع لتاجر';
+
+  @override
+  String get wpGiftCards => 'بطاقات الهدايا';
+
+  @override
+  String get wpAllServices => 'جميع الخدمات';
+
+  @override
+  String get wpReceivePayment => 'استلام دفعة';
+
+  @override
+  String get wpSoonCaps => 'قريبًا';
+
+  @override
+  String wpSoonAvailable(String s1) {
+    return '${s1}: متاح قريبًا في محفظتك.';
+  }
+
+  @override
+  String get wpReceiveText => 'لتتلقى المال، أعطِ أحباءك رقم الهاتف المرتبط بمحفظتك أو RIB الخاص بها.';
+
+  @override
+  String get wpMyNumber => 'رقمي';
+
+  @override
+  String get wpMyRib => 'RIB الخاص بي';
+
+  @override
+  String get wpMyWalletNumberCaps => 'رقم محفظتي';
+
+  @override
+  String get wpNumberCopied => 'تم نسخ الرقم';
+
+  @override
+  String wpSendMeMoney(String wpPrettyPhone) {
+    return 'أرسل لي المال على Wydad Pay الخاص بي: ${wpPrettyPhone}';
+  }
+
+  @override
+  String get wpReceivePhoneNote => 'فوري من Wydad Pay آخر: يختار المرسل «تحويل › برقم الهاتف».';
+
+  @override
+  String get wpReceiveRibNote => 'من أي بنك، عبر التحويل. المدة حسب بنك المرسل.';
+
+  @override
+  String get wpNotifiedMoneyArrives => 'يتم إشعارك فور وصول المال إلى رصيدك.';
+
+  @override
+  String wpOpsRange(String v, String v2, String total) {
+    return 'العمليات ${v} إلى ${v2} من ${total}';
+  }
+
+  @override
+  String wpCardWillBeRemoved3(String wpCard, String cardmaskedPan) {
+    return 'لن تُقترح ${wpCard} ${cardmaskedPan} بعد الآن لعمليات الشحن.';
+  }
+
+  @override
+  String get wpOperation => 'عملية';
+
+  @override
+  String get wpLevel1 => 'المستوى 1';
+
+  @override
+  String get wpLevel2 => 'المستوى 2';
+
+  @override
+  String get wpLevel3 => 'المستوى 3';
+
+  @override
+  String get tpAll => 'الكل';
+
+  @override
+  String get tpFootball => 'كرة القدم';
+
+  @override
+  String get tpBasketball => 'كرة السلة';
+
+  @override
+  String get tpEvents => 'الأحداث';
+
+  @override
+  String get tpEventTypeCaps => 'نوع الحدث';
+
+  @override
+  String get tpTicketing => 'شباك التذاكر';
+
+  @override
+  String get tpTickets => 'التذاكر';
+
+  @override
+  String get tpPrice => 'السعر';
+
+  @override
+  String get tpReview => 'المراجعة';
+
+  @override
+  String get tpPinCode => 'الرمز السري';
+
+  @override
+  String get tpEnterPinToPay => 'أدخل رمزك السري لدفع ';
+
+  @override
+  String get tpWithWydadPay => ' عبر Wydad Pay.';
+
+  @override
+  String get tpNothingDebited => 'لا يُخصم أي مبلغ قبل التأكيد.';
+
+  @override
+  String get tpRemoveOfferQ => 'سحب العرض؟';
+
+  @override
+  String get tpRemoveOfferText => 'لن يظهر عرضك بعد الآن على Ticketplace. تصبح تذاكرك صالحة فورًا ويظهر رمز QR الخاص بها من جديد.';
+
+  @override
+  String get tpRemoveOffer => 'سحب العرض';
+
+  @override
+  String get tpKeepOffer => 'الإبقاء على العرض';
+
+  @override
+  String get tpRemoveOfferFailed => 'تعذر سحب العرض (تم بيعه أو حجزه).';
+
+  @override
+  String get tpEnterValidAmount => 'أدخل مبلغًا صحيحًا.';
+
+  @override
+  String tpMinimumX(String tpMad) {
+    return 'الحد الأدنى ${tpMad}.';
+  }
+
+  @override
+  String tpMaximumX(String tpMad) {
+    return 'الحد الأقصى ${tpMad} (2 × السعر المدفوع).';
+  }
+
+  @override
+  String get tpEditPrice => 'تعديل السعر';
+
+  @override
+  String tpBetweenXY(String tpMad, String tpMad2) {
+    return 'بين ${tpMad} و${tpMad2}';
+  }
+
+  @override
+  String get tpServiceFee5 => 'رسوم الخدمة (5٪)';
+
+  @override
+  String get tpYouWillReceive => 'ستتلقى';
+
+  @override
+  String get tpSavePrice => 'حفظ السعر';
+
+  @override
+  String get tpEditImpossible => 'التعديل غير ممكن: اسحب العرض ثم أعد عرض تذاكرك للبيع.';
+
+  @override
+  String get tpEditFailed => 'تعذر تعديل العرض.';
+
+  @override
+  String get tpRepublishFailed => 'تم سحب العرض لكن فشلت إعادة نشره.';
+
+  @override
+  String get tpResellTickets => 'إعادة بيع التذاكر';
+
+  @override
+  String get tpNeedWalletTitle => 'تحتاج إلى Wydad Pay لإعادة البيع';
+
+  @override
+  String get tpNeedWalletText => 'تُدفع أموال مبيعاتك إلى Wydad Pay الخاص بك. ليس لديك واحد بعد: أنشئه ثم تابع إعادة البيع.';
+
+  @override
+  String get tpPaidOnSale => 'الدفع فور البيع';
+
+  @override
+  String get tpPaidOnSaleText => 'يُضاف المبلغ فور شراء أحد المشجعين لتذاكرك.';
+
+  @override
+  String get tpUsableEverywhere => 'قابل للاستخدام في كل التطبيق';
+
+  @override
+  String get tpUsableEverywhereText => 'التذاكر، المتجر، تعبئة الهاتف، أو السحب إلى بنكك.';
+
+  @override
+  String get tpPinSecured => 'مؤمن بالرمز السري';
+
+  @override
+  String get tpPinSecuredText => 'كل عملية صادرة يتم تأكيدها برمزك.';
+
+  @override
+  String get tpOpensCreation => 'يفتح إنشاء المحفظة ثم يعيدك إلى هنا.';
+
+  @override
+  String get tpLater => 'لاحقًا';
+
+  @override
+  String get tpMatchesOnResale => 'مباريات معروضة لإعادة البيع';
+
+  @override
+  String tpNMatches(String length) {
+    return '${length} مباراة';
+  }
+
+  @override
+  String get tpNoMatchOnResale => 'لا توجد مباريات معروضة لإعادة البيع حاليًا.';
+
+  @override
+  String get tpNoMatchTypeOnResale => 'لا توجد مباريات من هذا النوع معروضة لإعادة البيع حاليًا.';
+
+  @override
+  String get tpOfficialResale => 'إعادة البيع الرسمية';
+
+  @override
+  String get tpHeroTitle => 'فاتك البيع، لا المباراة!';
+
+  @override
+  String get tpHeroText => 'يعيد المشجعون بيع تذاكرهم بأسعار مؤطرة وبأمان تام.';
+
+  @override
+  String get tpSeeOffersDown => 'عرض العروض ↓';
+
+  @override
+  String get tpMyListings => 'إعلاناتي';
+
+  @override
+  String get tpCheckedTickets => 'تذاكر مراقبة';
+
+  @override
+  String get tpSecureTransfer => 'تحويل آمن';
+
+  @override
+  String get tpProtectedPayment => 'دفع مؤطر';
+
+  @override
+  String get tpSeeOffers => 'عرض العروض';
+
+  @override
+  String tpResaleUntil(String close) {
+    return 'إعادة البيع حتى ${close}';
+  }
+
+  @override
+  String get tpSupporter => 'مشجع';
+
+  @override
+  String get tpASupporter => 'مشجع';
+
+  @override
+  String get tpSortRecent => 'الأحدث';
+
+  @override
+  String get tpSortPriceAsc => 'السعر تصاعديًا';
+
+  @override
+  String get tpSortPriceDesc => 'السعر تنازليًا';
+
+  @override
+  String get tpFilterSort => 'التصفية والترتيب';
+
+  @override
+  String get tpSortByCaps => 'ترتيب حسب';
+
+  @override
+  String get tpCategoryCaps => 'الفئة';
+
+  @override
+  String get tpAllFem => 'الكل';
+
+  @override
+  String get tpTicketCountCaps => 'عدد التذاكر';
+
+  @override
+  String get tpAllMasc => 'الكل';
+
+  @override
+  String get tpMaxBudgetCaps => 'الميزانية القصوى (العرض كاملًا)';
+
+  @override
+  String get tpNoLimit => 'بدون حد';
+
+  @override
+  String tpShowNOffers(String length) {
+    return 'عرض ${length} عرض';
+  }
+
+  @override
+  String get tpReset => 'إعادة التعيين';
+
+  @override
+  String get tpOfferDetails => 'تفاصيل العرض';
+
+  @override
+  String get tpMatch => 'المباراة';
+
+  @override
+  String get tpCategory => 'الفئة';
+
+  @override
+  String get tpAccess => 'المدخل';
+
+  @override
+  String get tpTicketCount => 'عدد التذاكر';
+
+  @override
+  String get tpSeller => 'البائع';
+
+  @override
+  String tpSellerVerified(String tpSupporter) {
+    return '${tpSupporter} · موثق';
+  }
+
+  @override
+  String get tpOfferPrice => 'سعر العرض';
+
+  @override
+  String get tpServiceFee7 => 'رسوم الخدمة (7٪)';
+
+  @override
+  String get tpTotalAmount => 'المبلغ الإجمالي';
+
+  @override
+  String get tpWholeOfferNote => 'يُشترى العرض كاملًا. يُعاد إصدار التذاكر باسمك وتُلغى تذاكر البائع.';
+
+  @override
+  String get tpBuy => 'شراء';
+
+  @override
+  String tpResaleOpenUntil(String close) {
+    return 'إعادة البيع مفتوحة حتى ${close}';
+  }
+
+  @override
+  String get tpNoOfferForMatch => 'لا توجد عروض لهذه المباراة حاليًا.';
+
+  @override
+  String get tpNoOfferFilters => 'لا توجد عروض تطابق مرشحاتك.';
+
+  @override
+  String get tpResetFilters => 'إعادة تعيين المرشحات';
+
+  @override
+  String get tpFilters => 'المرشحات';
+
+  @override
+  String tpNOffers(String count) {
+    return '${count} عروض';
+  }
+
+  @override
+  String tpNOffer(String count) {
+    return '${count} عرض';
+  }
+
+  @override
+  String tpBySeller(String tpASupporter) {
+    return 'من ${tpASupporter}';
+  }
+
+  @override
+  String tpPerTicket(String tpMad) {
+    return '${tpMad} / تذكرة';
+  }
+
+  @override
+  String get tpOneTicket => 'تذكرة واحدة';
+
+  @override
+  String tpOffersRange(String v, String v2, String total) {
+    return 'العروض ${v} إلى ${v2} من ${total}';
+  }
+
+  @override
+  String get tpRedirectBank => 'ستتم إعادة توجيهك إلى صفحة الدفع الآمن للبنك لأداء ';
+
+  @override
+  String get tpContinueToPayment => 'المتابعة إلى الدفع';
+
+  @override
+  String get tpPaymentFailedRetry => 'لم يكتمل الدفع. حاول مرة أخرى.';
+
+  @override
+  String get tpPaymentNotConfirmed => 'لم يتم تأكيد الدفع.';
+
+  @override
+  String get tpCardOrderFailed => 'تعذر إنشاء الطلب للدفع بالبطاقة.';
+
+  @override
+  String tpErrorOccurred(String e) {
+    return 'حدث خطأ: ${e}';
+  }
+
+  @override
+  String get tpPaymentFailed => 'لم يكتمل الدفع';
+
+  @override
+  String get tpSummaryPayment => 'الملخص والدفع';
+
+  @override
+  String get tpOfferNotFound => 'العرض غير موجود';
+
+  @override
+  String get tpReservationExpired => 'انتهى الحجز: العرض متاح من جديد.';
+
+  @override
+  String get tpReservedFor => 'العرض محجوز لك لمدة ';
+
+  @override
+  String get tpYourOrder => 'طلبك';
+
+  @override
+  String get tpIssuedAfterPayment => 'تُصدر التذاكر باسمك بعد الدفع. وتُلغى تذاكر البائع.';
+
+  @override
+  String get tpPaymentMethod => 'وسيلة الدفع';
+
+  @override
+  String get tpLoadingBalance => 'جارٍ تحميل الرصيد…';
+
+  @override
+  String get tpWalletNotActive => 'Wydad Pay غير مفعّل';
+
+  @override
+  String get tpCardsSecure => 'Visa، Mastercard · دفع آمن';
+
+  @override
+  String tpInsufficientMissing(String tpMad) {
+    return 'رصيد غير كافٍ: ينقص ${tpMad}. اشحن Wydad Pay أو ادفع بالبطاقة.';
+  }
+
+  @override
+  String get tpAcceptTerms => 'أوافق على شروط Ticketplace. التذاكر المشتراة عبر إعادة البيع لا تُستبدل ولا تُسترد.';
+
+  @override
+  String tpPayX(String tpMad) {
+    return 'ادفع ${tpMad}';
+  }
+
+  @override
+  String get tpBackToOffers => 'العودة إلى العروض';
+
+  @override
+  String get tpPaymentConfirmed => 'تم تأكيد الدفع';
+
+  @override
+  String tpTicketsInYourName(String n, String cat) {
+    return 'تذاكرك الـ ${n} (${cat}) باسمك. تجدها في «تذاكري» الخاصة بهذه المباراة.';
+  }
+
+  @override
+  String tpTicketInYourName(String cat) {
+    return 'تذكرتك (${cat}) باسمك. تجدها في «تذاكري» الخاصة بهذه المباراة.';
+  }
+
+  @override
+  String get tpOrder => 'الطلب';
+
+  @override
+  String get tpPaidWith => 'تم الدفع بـ';
+
+  @override
+  String get tpSeeMyTickets => 'عرض تذاكري';
+
+  @override
+  String get tpBackToTicketplace => 'العودة إلى Ticketplace';
+
+  @override
+  String tpNewPriceSaved(String tpMad) {
+    return 'تم حفظ السعر الجديد: ${tpMad}.';
+  }
+
+  @override
+  String get tpOfferRemoved => 'تم سحب العرض. تذاكرك صالحة من جديد.';
+
+  @override
+  String get tpMyListingsSub => 'التذاكر التي تعيد بيعها على Ticketplace.';
+
+  @override
+  String tpActiveN(String length) {
+    return 'جارية (${length})';
+  }
+
+  @override
+  String tpEndedN(String length) {
+    return 'منتهية (${length})';
+  }
+
+  @override
+  String get tpNoActiveListing => 'لا توجد إعلانات جارية';
+
+  @override
+  String get tpNoEndedListing => 'لا توجد إعلانات منتهية';
+
+  @override
+  String get tpHowToResell => 'لإعادة بيع التذاكر، افتح «تذاكري» من بطاقة مباراتك في شباك التذاكر.';
+
+  @override
+  String get tpGoToTicketing => 'الذهاب إلى شباك التذاكر';
+
+  @override
+  String get tpReserved => 'محجوز';
+
+  @override
+  String tpListedOn(String d) {
+    return 'عُرض للبيع في ${d}';
+  }
+
+  @override
+  String get tpSoldPaid => 'مباع · مدفوع';
+
+  @override
+  String tpSoldOn(String d) {
+    return 'بيع في ${d}';
+  }
+
+  @override
+  String get tpRemoved => 'مسحوب';
+
+  @override
+  String tpRemovedOn(String d) {
+    return 'سُحب في ${d}';
+  }
+
+  @override
+  String get tpExpired => 'منتهي';
+
+  @override
+  String tpNoBuyerRemovedOn(String d) {
+    return 'بدون مشترٍ، سُحب في ${d}';
+  }
+
+  @override
+  String get tpOnSale => 'معروض للبيع';
+
+  @override
+  String tpAutoRemoveOn(String replaceAll) {
+    return 'سحب تلقائي في ${replaceAll}';
+  }
+
+  @override
+  String get tpRemove => 'سحب';
+
+  @override
+  String get tpSeeOrder => 'عرض الطلب ›';
+
+  @override
+  String get tpBeingPaid => 'يقوم مشجع بدفع ثمن عرضك. لا يمكن تعديله خلال ذلك (10 دقائق كحد أقصى).';
+
+  @override
+  String tpTicketNName(String i1, String ticketName) {
+    return 'تذكرة ${i1} · ${ticketName}';
+  }
+
+  @override
+  String tpTicketN(String i1) {
+    return 'تذكرة ${i1}';
+  }
+
+  @override
+  String tpMinPricePl(String tpMad) {
+    return 'لا يمكن أن يقل المبلغ عن ${tpMad}، وهو السعر المدفوع لهذه التذاكر.';
+  }
+
+  @override
+  String tpMinPriceSg(String tpMad) {
+    return 'لا يمكن أن يقل المبلغ عن ${tpMad}، وهو السعر المدفوع لهذه التذكرة.';
+  }
+
+  @override
+  String tpMaxPrice(String tpMad) {
+    return 'لا يمكن أن يتجاوز المبلغ ${tpMad}، أي ضعف السعر المدفوع.';
+  }
+
+  @override
+  String get tpListingFailed => 'فشل العرض للبيع. حاول مرة أخرى.';
+
+  @override
+  String tpContinueWithN(String n) {
+    return 'المتابعة بـ ${n} تذاكر';
+  }
+
+  @override
+  String get tpContinueWith1 => 'المتابعة بتذكرة واحدة';
+
+  @override
+  String get tpChooseAtLeastOne => 'اختر تذكرة واحدة على الأقل';
+
+  @override
+  String get tpPutOnSale => 'عرض للبيع';
+
+  @override
+  String get tpSeeMyOrder => 'عرض طلبي';
+
+  @override
+  String get tpWhichTickets => 'ما التذاكر التي تريد إعادة بيعها؟';
+
+  @override
+  String tpOrderX(String orderRef) {
+    return 'الطلب ${orderRef}';
+  }
+
+  @override
+  String get tpTicketsToResell => 'التذاكر المراد إعادة بيعها';
+
+  @override
+  String get tpOneOfferNote => 'تشكل التذاكر المختارة عرضًا واحدًا يُشترى كاملًا.';
+
+  @override
+  String get tpPricePaid => 'السعر المدفوع';
+
+  @override
+  String get tpMaximum => 'الحد الأقصى';
+
+  @override
+  String get tpAtWhatPrice => 'بأي سعر؟';
+
+  @override
+  String tpOriginalPriceNCaps(String n) {
+    return 'السعر الأصلي · ${n} تذاكر';
+  }
+
+  @override
+  String get tpOriginalPrice1Caps => 'السعر الأصلي · تذكرة واحدة';
+
+  @override
+  String get tpMaxAllowedCaps => 'أقصى مبلغ مسموح';
+
+  @override
+  String get tpOfferTotal => 'المبلغ الإجمالي للعرض';
+
+  @override
+  String get tpBetween => 'بين ';
+
+  @override
+  String get tpAnd => ' و';
+
+  @override
+  String tpForTheseN(String n) {
+    return ' لهذه التذاكر الـ ${n}.';
+  }
+
+  @override
+  String get tpForThisTicket => ' لهذه التذكرة.';
+
+  @override
+  String get tpWhatYouGet => 'ما ستتلقاه';
+
+  @override
+  String tpServiceFeeX(String feePct) {
+    return 'رسوم الخدمة (${feePct})';
+  }
+
+  @override
+  String get tpYouGetAfterResale => 'ستتلقى بعد إعادة البيع';
+
+  @override
+  String get tpPricePerTicket => 'السعر لكل تذكرة';
+
+  @override
+  String get tpBlockedDuringSale => 'خلال البيع، تكون هذه التذاكر مقفلة: رمز QR مخفي والتحويل غير ممكن.';
+
+  @override
+  String tpNoBuyerAt(String close) {
+    return 'إذا لم يوجد مشترٍ بحلول ${close} (ساعتان قبل انطلاق المباراة)، يُسحب العرض وتعود تذاكري صالحة.';
+  }
+
+  @override
+  String get tpNoBuyer2h => 'إذا لم يوجد مشترٍ قبل ساعتين من انطلاق المباراة، يُسحب العرض وتعود تذاكري صالحة.';
+
+  @override
+  String get tpCheckYourOffer => 'تحقق من عرضك';
+
+  @override
+  String get tpSeats => 'المقاعد';
+
+  @override
+  String tpNTicketsOnSale(String n) {
+    return 'تذاكرك الـ ${n} معروضة للبيع';
+  }
+
+  @override
+  String get tpTicketOnSale => 'تذكرتك معروضة للبيع';
+
+  @override
+  String get tpOfferVisible => 'عرضك ظاهر على Ticketplace. ستتلقى إشعارًا فور شراء أحد المشجعين له.';
+
+  @override
+  String get tpAutoRemoval => 'السحب التلقائي';
+
+  @override
+  String get btNoCardStored => '. لا تُحفظ أي بطاقة.';
+
+  @override
+  String get btOrderFailed => 'تعذر إنشاء الطلب. حاول مرة أخرى.';
+
+  @override
+  String get btServerCheckTickets => 'الخادم لا يستجيب. تحقق من «تذاكري» قبل إعادة المحاولة.';
+
+  @override
+  String btTopupX(String tpMad) {
+    return 'شحن ${tpMad}';
+  }
+
+  @override
+  String get btBackToMatches => 'العودة إلى المباريات';
+
+  @override
+  String get btBuyTickets => 'شراء التذاكر';
+
+  @override
+  String get btMatchLoadFailed => 'تعذر تحميل هذه المباراة.';
+
+  @override
+  String get btRetry => 'إعادة المحاولة';
+
+  @override
+  String get btChooseCategory => 'اختر فئتك';
+
+  @override
+  String get btNoCategory => 'لا توجد فئة معروضة للبيع لهذه المباراة.';
+
+  @override
+  String get btSoldOut => 'نفدت';
+
+  @override
+  String get btFewSeats => 'مقاعد قليلة';
+
+  @override
+  String get btAvailable => 'متاح';
+
+  @override
+  String btMaxPerFan(String maxQty) {
+    return '${maxQty} كحد أقصى لكل مشجع ولكل مباراة';
+  }
+
+  @override
+  String get btPayment => 'الدفع';
+
+  @override
+  String get btUnitPrice => 'سعر الوحدة';
+
+  @override
+  String get btTotalToPay => 'المجموع المراد دفعه';
+
+  @override
+  String get btCreateWalletOneTap => 'أنشئ Wydad Pay لتدفع بلمسة واحدة.';
+
+  @override
+  String get btCreate => 'إنشاء';
+
+  @override
+  String btMissingOnWallet(String tpMad) {
+    return 'ينقص ${tpMad} في Wydad Pay الخاص بك.';
+  }
+
+  @override
+  String get btCashReservedNote => 'تذاكرك محجوزة ريثما تدفع في الوكالة. إذا لم يتم الدفع في الأجل المحدد، يُلغى الحجز.';
+
+  @override
+  String get btCashPayment => 'الدفع نقدًا';
+
+  @override
+  String get btYourPaymentRefCaps => 'مرجع الدفع الخاص بك';
+
+  @override
+  String get btShowRefAgency => 'قدّم هذا المرجع في وكالة Chaabi Cash أو Damane Cash مع ';
+
+  @override
+  String get btReservedUntil => 'التذاكر محجوزة حتى ';
+
+  @override
+  String get btToPayAtAgency => 'للدفع في الوكالة';
+
+  @override
+  String btTicketCatCaps(String toUpperCase) {
+    return 'تذكرة · ${toUpperCase}';
+  }
+
+  @override
+  String get btConfirmed => 'مؤكد';
+
+  @override
+  String get btBooked => 'تم الحجز!';
+
+  @override
+  String btNTicketsInMyTickets(String qty) {
+    return 'تذاكرك الـ ${qty} موجودة في «تذاكري». سيتفعل رمز QR قبل انطلاق المباراة.';
+  }
+
+  @override
+  String get btTicketInMyTickets => 'تذكرتك موجودة في «تذاكري». سيتفعل رمز QR قبل انطلاق المباراة.';
+
+  @override
+  String get btTicketForSomeone => 'هل التذكرة لشخص قريب؟';
+
+  @override
+  String get btTransferIt => 'حوّلها، وسيستلمها في تطبيقه.';
+
+  @override
+  String get btNoMatchType => 'لا توجد مباريات من هذا النوع حاليًا.';
+
+  @override
+  String get btUpcomingMatches => 'المباريات القادمة';
+
+  @override
+  String get btPastMatches => 'المباريات السابقة';
+
+  @override
+  String get btBook => 'احجز';
+
+  @override
+  String get btClosed => 'مغلق';
+
+  @override
+  String get btTransfers => 'التحويلات';
+
+  @override
+  String btGateX(String porte) {
+    return 'الباب ${porte}';
+  }
+
+  @override
+  String btBlockX(String bloc) {
+    return 'المربع ${bloc}';
+  }
+
+  @override
+  String btRowX(String rang) {
+    return 'الصف ${rang}';
+  }
+
+  @override
+  String btSeatX(String place) {
+    return 'المقعد ${place}';
+  }
+
+  @override
+  String get btTransferAccepted => 'تم قبول التحويل: التذاكر باسمك.';
+
+  @override
+  String get btTransferRejected => 'تم رفض التحويل.';
+
+  @override
+  String get btYourFanId => 'Fan ID الخاص بك';
+
+  @override
+  String get btFanIdRequired => 'تتطلب هذه المباراة Fan ID لقبول التذاكر.';
+
+  @override
+  String get btAcceptTransfer => 'قبول التحويل';
+
+  @override
+  String get btMyTicketsCaps => 'تذاكري';
+
+  @override
+  String get btChooseTicketsNext => 'تختار التذاكر في الخطوة التالية.';
+
+  @override
+  String get btBoughtOnTicketplace => 'تم شراؤها على Ticketplace';
+
+  @override
+  String btOrderRef(String ref) {
+    return 'الطلب ${ref}';
+  }
+
+  @override
+  String btTicketNName(String indexOf, String ticketName) {
+    return 'تذكرة ${indexOf} · ${ticketName}';
+  }
+
+  @override
+  String btTicketN(String indexOf) {
+    return 'تذكرة ${indexOf}';
+  }
+
+  @override
+  String get btOnResale => 'معروض لإعادة البيع';
+
+  @override
+  String btOrderRefCaps(String ref) {
+    return 'الطلب ${ref}';
+  }
+
+  @override
+  String get btChooseTicketsPriceNext => 'تختار التذاكر والسعر في الخطوة التالية.';
+
+  @override
+  String btOnSaleNCaps(String n) {
+    return 'معروضة على Ticketplace · ${n} تذاكر';
+  }
+
+  @override
+  String get btOnSale1Caps => 'معروضة على Ticketplace · تذكرة واحدة';
+
+  @override
+  String get btSalePriceCaps => 'سعر البيع';
+
+  @override
+  String get btYouWillReceiveCaps => 'ستتلقى';
+
+  @override
+  String get btBeingPaid => 'يقوم مشجع بدفع ثمن عرضك. لا يمكن تعديله خلال ذلك.';
+
+  @override
+  String btAutoRemoveAt(String close) {
+    return 'سحب تلقائي في ${close} إذا لم يوجد مشترٍ. ستعود تذاكرك صالحة حينها.';
+  }
+
+  @override
+  String get btAutoRemove2h => 'سحب تلقائي قبل ساعتين من المباراة إذا لم يوجد مشترٍ. ستعود تذاكرك صالحة حينها.';
+
+  @override
+  String get btCannotResellBought => 'التذاكر المشتراة من Ticketplace لا يمكن إعادة بيعها.';
+
+  @override
+  String get btResaleClosed => 'إعادة البيع مغلقة لهذه المباراة (تنتهي قبل ساعتين من انطلاقها).';
+
+  @override
+  String get btSeeTicket => 'عرض التذكرة ›';
+
+  @override
+  String get trToLine => ' إلى\n';
+
+  @override
+  String get trInvalidEmail => 'عنوان بريد إلكتروني غير صالح.';
+
+  @override
+  String get trNotToYourself => 'لا يمكنك تحويل التذاكر إلى نفسك.';
+
+  @override
+  String get trCannotVerifyEmail => 'تعذر التحقق من هذا البريد الإلكتروني.';
+
+  @override
+  String get trNotRegistered => 'هذا المشجع غير مسجل في تطبيق النادي.';
+
+  @override
+  String get trInviteFailed => 'تعذر إرسال الدعوة.';
+
+  @override
+  String get trTransferFailed => 'فشل التحويل.';
+
+  @override
+  String get trCannotCancel => 'تعذر إلغاء هذا التحويل.';
+
+  @override
+  String get trCannotAccept => 'تعذر قبول هذا التحويل.';
+
+  @override
+  String get trCannotReject => 'تعذر رفض هذا التحويل.';
+
+  @override
+  String trOrderX(String startsWith) {
+    return 'الطلب ${startsWith}';
+  }
+
+  @override
+  String trBlockX(String secteur) {
+    return 'المربع ${secteur}';
+  }
+
+  @override
+  String trTicketNCat(String counter, String cat) {
+    return 'تذكرة ${counter} · ${cat}';
+  }
+
+  @override
+  String trTicketN(String counter) {
+    return 'تذكرة ${counter}';
+  }
+
+  @override
+  String get trNoAccountEmail => 'لا يوجد حساب Wydad يستخدم هذا البريد الإلكتروني.';
+
+  @override
+  String get trConfirmQ => 'تأكيد التحويل؟';
+
+  @override
+  String get trYouWillSend => 'أنت على وشك إرسال ';
+
+  @override
+  String trNTickets(String n) {
+    return '${n} تذاكر';
+  }
+
+  @override
+  String get trIrreversible => 'إجراء لا رجعة فيه. ';
+
+  @override
+  String get trOnceSent => 'بمجرد الإرسال، لن تتمكن من إلغاء هذا التحويل. وحده المستلم يمكنه قبوله أو رفضه.';
+
+  @override
+  String get trConfirm => 'تأكيد التحويل';
+
+  @override
+  String trSeatLine(String dataporte, String datasecteur, String dataplace) {
+    return 'الباب ${dataporte} · المربع ${datasecteur} · المقعد ${dataplace}';
+  }
+
+  @override
+  String get trTransferTickets => 'تحويل التذاكر';
+
+  @override
+  String get trFreeNote => 'تحويل مجاني إلى شخص قريب. بمجرد إرساله لا يمكن إلغاؤه: وحده المستلم يمكنه قبوله أو رفضه.';
+
+  @override
+  String get trTicketsToTransfer => 'التذاكر المراد تحويلها';
+
+  @override
+  String get trEdit => 'تعديل';
+
+  @override
+  String get trRecipientEmail => 'البريد الإلكتروني للمستلم';
+
+  @override
+  String get trEmailHint => 'example@mail.com';
+
+  @override
+  String trRecipientVerifiedX(String recipientName) {
+    return 'تم التحقق من المستلم: ${recipientName}';
+  }
+
+  @override
+  String get trRecipientVerified => 'تم التحقق من المستلم';
+
+  @override
+  String get trScanQr => 'امسح رمز QR الخاص بملفه';
+
+  @override
+  String get trSelectTicket => 'اختر تذكرة';
+
+  @override
+  String trTransferN(String n) {
+    return 'تحويل ${n} تذاكر';
+  }
+
+  @override
+  String get trTransfer1 => 'تحويل تذكرة واحدة';
+
+  @override
+  String get trUnknownDate => 'تاريخ غير معروف';
+
+  @override
+  String get trPendingStatus => 'في الانتظار';
+
+  @override
+  String get trAccepted => 'مقبول';
+
+  @override
+  String get trRejected => 'مرفوض';
+
+  @override
+  String get trUnknown => 'غير معروف';
+
+  @override
+  String get trDetails => 'تفاصيل التحويل';
+
+  @override
+  String get trEventCaps => 'الحدث';
+
+  @override
+  String get trInfoCaps => 'معلومات التحويل';
+
+  @override
+  String get trDate => 'تاريخ التحويل';
+
+  @override
+  String get trTicketCount => 'عدد التذاكر';
+
+  @override
+  String trTransferredCaps(String length) {
+    return 'التذاكر المحولة · ${length}';
+  }
+
+  @override
+  String get trUnknownNumber => 'رقم غير معروف';
+
+  @override
+  String trSeatLine2(String porte, String secteur, String place) {
+    return 'الباب ${porte} • القطاع ${secteur} • المقعد ${place}';
+  }
+
+  @override
+  String get trMustRegisterFirst => ' - يجب على المستخدم التسجيل أولًا';
+
+  @override
+  String trServerError(String statusCode) {
+    return 'خطأ في الخادم: ${statusCode}';
+  }
+
+  @override
+  String homeVersionLine(String currentAppVersion, String versionRequired) {
+    return 'الإصدار الحالي: ${currentAppVersion}  •  المطلوب: ${versionRequired}';
+  }
+
+  @override
+  String get homeSeeAll => 'عرض الكل';
+
+  @override
+  String get homeNews => 'الأخبار';
+
+  @override
+  String get homeWalletTagline => 'ادفع · حوّل · اشحن';
+
+  @override
+  String get home24OffersCaps => '24 عرضًا';
+
+  @override
+  String get homeStand => 'المدرجات';
+
+  @override
+  String get homePitch => 'جانب الملعب';
+
+  @override
+  String get homeNew2627 => 'جديد 26/27';
+
+  @override
+  String get homeKappaJerseys => 'أقمصة Kappa الرسمية';
+
+  @override
+  String get homeVipTicketCaps => 'تذكرة VIP للربح';
+
+  @override
+  String get homeQuizVoteCaps => 'مسابقة · التصويت لرجل المباراة';
+
+  @override
+  String get homeBrandText => 'مجموعة لايف ستايل على wacofficialbrand.com';
+
+  @override
+  String get homeSaleOpenCaps => 'البيع مفتوح';
+
+  @override
+  String get homeSaleClosedCaps => 'البيع مغلق';
+
+  @override
+  String get homeNewsOfficialCaps => 'الأخبار · الصفحة الرسمية';
+
+  @override
+  String get homeSeeNews => 'عرض الأخبار';
+
+  @override
+  String get homeVisitPage => 'زيارة الصفحة';
+
+  @override
+  String get homeClose => 'إغلاق';
+
+  @override
+  String get nwLink => 'رابط';
+
+  @override
+  String get nwRefresh => 'تحديث';
+
+  @override
+  String get nwOpenInBrowser => 'فتح في المتصفح';
+
+  @override
+  String get nwExternalLink => 'رابط خارجي';
+
+  @override
+  String get nwVideoLoadError => 'خطأ في تحميل الفيديو';
+
+  @override
+  String get nwVideo => 'فيديو';
+
+  @override
+  String get nwCannotLoadVideo => 'تعذر تحميل الفيديو';
+
+  @override
+  String get nwNoVideo => 'لا يوجد فيديو متاح';
+
+  @override
+  String get nwFullscreen => 'ملء الشاشة';
+
+  @override
+  String get nwLoadingVideo => 'جارٍ تحميل الفيديو...';
+
+  @override
+  String get nwNoDescription => 'لا يوجد وصف';
+
+  @override
+  String nwErrorCode(String statusCode) {
+    return 'خطأ: ${statusCode}';
+  }
+
+  @override
+  String nwErrorX(String e) {
+    return 'خطأ: ${e}';
+  }
+
+  @override
+  String nwYears(String y) {
+    return '${y} سنوات';
+  }
+
+  @override
+  String nwYear(String y) {
+    return '${y} سنة';
+  }
+
+  @override
+  String nwMonths(String v) {
+    return '${v} أشهر';
+  }
+
+  @override
+  String nwDays(String inDays) {
+    return '${inDays} أيام';
+  }
+
+  @override
+  String nwDay(String inDays) {
+    return '${inDays} يوم';
+  }
+
+  @override
+  String get nwJustNow => 'الآن';
+
+  @override
+  String get nwWydadNews => 'أخبار الوداد';
+
+  @override
+  String get nwSearchNews => 'البحث في الأخبار...';
+
+  @override
+  String get nwLoadError => 'خطأ في التحميل';
+
+  @override
+  String get nwCannotLoadNews => 'تعذر تحميل الأخبار';
+
+  @override
+  String get nwNoNews => 'لم يتم العثور على أخبار';
+
+  @override
+  String nwNoResultFor(String searchQuery) {
+    return 'لا توجد نتائج لـ "${searchQuery}"';
+  }
+
+  @override
+  String get nwNoPostsYet => 'لم تنشر صفحة الوداد أي أخبار بعد';
+
+  @override
+  String get nwClearSearch => 'مسح البحث';
+
+  @override
+  String get nwNewsItem => 'خبر';
+
+  @override
+  String get nwOfficialPage => 'الصفحة الرسمية للوداد';
+
+  @override
+  String get nwPhotos => 'صور';
+
+  @override
+  String get nwSeeOnFacebook => 'عرض على فيسبوك';
+
+  @override
+  String get qzQuiz => 'مسابقة';
+
+  @override
+  String qzCorrectAnswerX(String qcorrectAnswer) {
+    return 'الإجابة الصحيحة: ${qcorrectAnswer}';
+  }
+
+  @override
+  String get qzLoading => 'جارٍ تحميل المسابقة...';
+
+  @override
+  String qzQuestionXofY(String currentQuestionIndex1, String length) {
+    return 'السؤال ${currentQuestionIndex1} / ${length}';
+  }
+
+  @override
+  String get qzToday => 'مسابقة اليوم';
+
+  @override
+  String qzNQuestionsClub(String length) {
+    return '${length} أسئلة حول النادي';
+  }
+
+  @override
+  String qzNQuestions(String length) {
+    return '${length} أسئلة';
+  }
+
+  @override
+  String get qzRewards => 'المكافآت';
+
+  @override
+  String get qzQuestions => 'الأسئلة';
+
+  @override
+  String get qzPerQuestion => 'لكل سؤال';
+
+  @override
+  String get qzDuration => 'المدة';
+
+  @override
+  String get qzCorrectAnswer => 'إجابة صحيحة';
+
+  @override
+  String get qzYourAnswer => 'إجابتك';
+
+  @override
+  String get qzAnswerFast => 'أجب بسرعة: كلما كنت أسرع، ربحت نقاطًا أكثر.';
+
+  @override
+  String get qzCorrectAnswers => 'إجابات صحيحة';
+
+  @override
+  String qzPlusPoints(String score30) {
+    return '+${score30} نقطة';
+  }
+
+  @override
+  String get qzInDraw => 'أنت مشارك في السحب';
+
+  @override
+  String get qz2Tickets => 'تذكرتان للمباراة القادمة';
+
+  @override
+  String get qzBackHome => 'العودة إلى الرئيسية';
+
+  @override
+  String qzScoreSaved(String yourScoreOf, String score, String length) {
+    return 'تم حفظ النتيجة · ${yourScoreOf} ${score}/${length}';
+  }
+
+  @override
+  String get qzNewTomorrow => 'مسابقة جديدة غدًا على الساعة 12:00';
+
+  @override
+  String get cbCustomer => 'زبون';
+
+  @override
+  String get cbServiceUnavailable => 'الخدمة غير متاحة مؤقتًا.';
+
+  @override
+  String get cbConnectionError => 'خطأ في الاتصال. تحقق من شبكتك.';
+
+  @override
+  String get cbGreeting => 'أنا مستشار PMG ticketing، يرجى وصف مشكلتك.';
+
+  @override
+  String get cbSendFailed => 'تعذر إرسال الرسالة.';
+
+  @override
+  String get cbAdvisorUnavailable => 'المستشار غير متاح';
+
+  @override
+  String get cbHours => 'مستشارونا متاحون من 9 صباحًا إلى 11 ليلًا. يرجى المحاولة خلال ساعات العمل.';
+
+  @override
+  String get cbEnded => 'انتهت المحادثة';
+
+  @override
+  String get cbEndedText => 'أنهى المستشار المحادثة. شكرًا لزيارتك.';
+
+  @override
+  String get cbAdvisor => 'مستشار';
+
+  @override
+  String get cbAssistant => 'مساعد';
+
+  @override
+  String get cbOnline => 'متصل';
+
+  @override
+  String get cbWriteMessage => 'اكتب رسالة...';
+
+  @override
+  String get bqMainPartner => 'الشريك الرئيسي';
+
+  @override
+  String get bqOfficialPartner => 'الشريك الرسمي';
+
+  @override
+  String get bqOfficialBrand => 'العلامة الرسمية';
+
+  @override
+  String get bqOfficialKit => 'المورد الرسمي للمعدات · Official WAC Store';
+
+  @override
+  String bqLeavingApp(String nom) {
+    return 'ستغادر تطبيق الوداد لفتح موقع ${nom}.';
+  }
+
+  @override
+  String bqSiteUnavailable(String nom) {
+    return 'موقع ${nom} غير متاح بعد.';
+  }
+
+  @override
+  String get bqOpenSite => 'فتح الموقع';
+
+  @override
+  String get bqStayInApp => 'البقاء في التطبيق';
+
+  @override
+  String get bqWelcome => 'مرحبًا بك في متجر الوداد. اكتشف المتاجر الرسمية للنادي وعروض شركائنا.';
+
+  @override
+  String get bqWacStoresCaps => 'متاجر الوداد';
+
+  @override
+  String get bqIconView => 'عرض بالأيقونات';
+
+  @override
+  String get bqBannerView => 'عرض باللافتات';
+
+  @override
+  String get bqOurPartnersCaps => 'شركاؤنا';
+
+  @override
+  String get bqPartnersLoadFailed => 'تعذر تحميل الشركاء.';
+
+  @override
+  String get smSeatDetails => 'تفاصيل المقعد';
+
+  @override
+  String get smNumber => 'الرقم';
+
+  @override
+  String get smBuySeat => 'شراء هذا المقعد';
+
+  @override
+  String get smSeatReserved => 'هذا المقعد محجوز';
+
+  @override
+  String get smSeatUnavailable => 'هذا المقعد غير متاح';
+
+  @override
+  String get smSold => 'مباع';
+
+  @override
+  String get smSelected => 'محدد';
+
+  @override
+  String smSeatAdded(String label) {
+    return 'تمت إضافة المقعد ${label} إلى السلة';
+  }
+
+  @override
+  String get smChooseSeat => 'اختر مقعدك';
+
+  @override
+  String get epNamePlaceholder => '[الاسم الكامل]';
+
+  @override
+  String get prSlide1Title => 'مبارياتك في جيبك';
+
+  @override
+  String get prSlide1Text => 'التذاكر وإعادة البيع ورمز QR في مكان واحد.';
+
+  @override
+  String get prSlide2Title => 'ادفع كل شيء في كل مكان';
+
+  @override
+  String get prSlide2Text => 'اشحن وحوّل وادفع بلمسة واحدة.';
+
+  @override
+  String get prSlide3Title => 'عش كل مباراة';
+
+  @override
+  String get prSlide3Text => 'صوّت والعب واربح تذاكر.';
+
+  @override
+  String get prSkip => 'تخطي';
+
+  @override
+  String get prNext => 'التالي';
+
+  @override
+  String get prHaveAccount => 'لدي حساب بالفعل';
+
+  @override
+  String get prContinueNoAccount => 'المتابعة بدون حساب';
+
+  @override
+  String get fmGoalkeeper => 'حارس مرمى';
+
+  @override
+  String get fmMorocco => 'المغرب';
+
+  @override
+  String get fmCenterBack => 'قلب دفاع';
+
+  @override
+  String get fmNetherlands => 'هولندا';
+
+  @override
+  String get fmBrazil => 'البرازيل';
+
+  @override
+  String get fmLeftBack => 'ظهير أيسر';
+
+  @override
+  String get fmRightBack => 'ظهير أيمن';
+
+  @override
+  String get fmDefMid => 'وسط دفاعي';
+
+  @override
+  String get fmCenterMid => 'وسط ميدان';
+
+  @override
+  String get fmLeftWing => 'جناح أيسر';
+
+  @override
+  String get fmRightWing => 'جناح أيمن';
+
+  @override
+  String get fmStriker => 'قلب هجوم';
+
+  @override
+  String get fmLineupCaps => 'تشكيلة الفريق';
+
+  @override
+  String get fmSubstitute => 'احتياطي';
+
+  @override
+  String get fmUnknownPlayer => 'لاعب غير معروف';
+
+  @override
+  String get fmNationality => 'الجنسية';
+
+  @override
+  String get fmAge => 'العمر';
+
+  @override
+  String fmAgeYears(String player) {
+    return '${player} سنة';
+  }
+
+  @override
+  String get fmRate => 'تقييم';
+
+  @override
+  String get fmReplace => 'استبدال';
+
+  @override
+  String get fpPaymentFailed => 'فشل الدفع';
+
+  @override
+  String get fpPaymentFailedExcl => 'فشل الدفع!';
+
+  @override
+  String get fpPaymentErrorText => 'حدث خطأ أثناء الدفع. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get fpBackToEvents => 'العودة إلى الأحداث';
+
+  @override
+  String get thEvent => 'حدث';
+
+  @override
+  String get ldLoading => 'جارٍ التحميل...';
+
+  @override
+  String fmAgeYears2(String playerage) {
+    return '${playerage} سنة';
+  }
+
+  @override
+  String get mnPlayer => 'لاعب';
+
+  @override
+  String get swShowCode => 'قدّم هذا الرمز عند الدخول. يتم رفع السطوع تلقائيًا.';
+
+  @override
+  String swKickoffDH(String inDays, String remainder) {
+    return 'انطلاق المباراة بعد ${inDays} ي ${remainder} س';
+  }
+
+  @override
+  String swKickoffHM(String inHours, String remainder) {
+    return 'انطلاق المباراة بعد ${inHours} س ${remainder}';
+  }
+
+  @override
+  String swKickoffM(String inMinutes) {
+    return 'انطلاق المباراة بعد ${inMinutes} د';
+  }
+
+  @override
+  String get swKickoffSoon => 'انطلاق المباراة وشيك';
+
+  @override
+  String swHolder(String holder) {
+    return '${holder} · صاحب التذكرة';
+  }
+
+  @override
+  String swAvailableIn(String remaining) {
+    return 'متاح بعد ${remaining}';
+  }
+
+  @override
+  String get swAccessCaps => 'المدخل';
+
+  @override
+  String swTicketXofY(String currentIndex1, String total) {
+    return 'تذكرة ${currentIndex1} / ${total}';
+  }
+
+  @override
+  String get swIndividualTicket => 'كل تذكرة فردية وتسمح بدخول شخص واحد فقط. يجب أن يكون لكل طفل مرافق تذكرته الخاصة.';
+
+  @override
+  String swResellN(String length) {
+    return 'إعادة بيع ${length}';
+  }
+
+  @override
+  String get swResell => 'إعادة البيع';
+
+  @override
+  String get swResaleClosed => 'إعادة البيع مغلقة (أقل من ساعتين قبل المباراة).';
+
+  @override
+  String get swNowOnSale => 'تذاكرك معروضة الآن للبيع على Ticketplace!';
+
+  @override
+  String get swMon => 'الإثنين';
+
+  @override
+  String get swTue => 'الثلاثاء';
+
+  @override
+  String get swWed => 'الأربعاء';
+
+  @override
+  String get swThu => 'الخميس';
+
+  @override
+  String get swFri => 'الجمعة';
+
+  @override
+  String get swSat => 'السبت';
+
+  @override
+  String get swSun => 'الأحد';
+
+  @override
+  String swCountDHM(String days, String hours, String minutes) {
+    return '${days}ي ${hours}س ${minutes}د';
+  }
+
+  @override
+  String swCountHM(String hours, String minutes) {
+    return '${hours}س ${minutes}د';
+  }
+
+  @override
+  String swCountMS(String minutes, String seconds) {
+    return '${minutes}د ${seconds}ث';
+  }
+
+  @override
+  String get swNothingToResell => 'لا توجد تذكرة في هذا الطلب يمكن إعادة بيعها.';
+
+  @override
+  String get pfErrLoad => 'تعذر تحميل ملفك الشخصي.';
+
+  @override
+  String get pfErrSave => 'تعذر حفظ معلوماتك.';
+
+  @override
+  String get pfErrLogoutOthers => 'تعذر تسجيل الخروج من الأجهزة الأخرى.';
+
+  @override
+  String get pfErrDelete => 'فشل حذف الحساب.';
+
+  @override
+  String get pfAppLanguage => 'لغة التطبيق';
+
+  @override
+  String get pfLangArabic => 'اللغة: العربية. يتحول التطبيق إلى العرض من اليمين إلى اليسار.';
+
+  @override
+  String pfLangX(String value) {
+    return 'اللغة: ${value}.';
+  }
+
+  @override
+  String get pfArabicRtl => 'بالعربية، يُعرض التطبيق كله من اليمين إلى اليسار.';
+
+  @override
+  String get pfLogoutQ => 'تسجيل الخروج؟';
+
+  @override
+  String get pfLogoutText => 'تبقى تذاكرك في حسابك. لعرضها يوم المباراة، سجّل الدخول من جديد ببريدك الإلكتروني وكلمة المرور.';
+
+  @override
+  String get pfSignMeOut => 'تسجيل خروجي';
+
+  @override
+  String get pfTermsSoon => 'ستتوفر شروط الاستخدام قريبًا في التطبيق.';
+
+  @override
+  String get pfProfile => 'الملف الشخصي';
+
+  @override
+  String get pfFanWac => 'مشجع · الوداد';
+
+  @override
+  String get pfShareProfile => 'مشاركة ملفي';
+
+  @override
+  String get pfInfoSub => 'الاسم، الهاتف، البطاقة الوطنية، كلمة المرور';
+
+  @override
+  String get pfSecurity => 'الأمان';
+
+  @override
+  String get pfSecuritySub => 'الجهاز المتصل، تسجيل الخروج من الأجهزة الأخرى';
+
+  @override
+  String get pfPreferences => 'التفضيلات';
+
+  @override
+  String get pfNotifications => 'الإشعارات';
+
+  @override
+  String get pfPushWhatsapp => 'الإشعارات وواتساب';
+
+  @override
+  String get pfLanguage => 'اللغة';
+
+  @override
+  String get pfHelp => 'المساعدة';
+
+  @override
+  String get pfHelpContact => 'المساعدة والتواصل';
+
+  @override
+  String get pfHelpSub => 'الأسئلة الشائعة، واتساب، البريد الإلكتروني';
+
+  @override
+  String get pfTerms => 'الشروط والخصوصية';
+
+  @override
+  String get pfLogout => 'تسجيل الخروج';
+
+  @override
+  String get pfAppWac => 'تطبيق الوداد';
+
+  @override
+  String pfAppVersion(String version) {
+    return 'تطبيق الوداد · الإصدار ${version}';
+  }
+
+  @override
+  String pfIdX(String id) {
+    return 'المعرف · WAC-${id}';
+  }
+
+  @override
+  String get pfQrText => 'اطلب من أحد المقربين مسح هذا الرمز ليحوّل لك تذكرة. سيتعين عليك بعد ذلك قبول التحويل.';
+
+  @override
+  String pfShareIdText(String mail) {
+    return 'معرّفي في الوداد لاستلام تذكرة: ${mail}';
+  }
+
+  @override
+  String get pfShareId => 'مشاركة معرّفي';
+
+  @override
+  String get pfEnterFirstName => 'أدخل اسمك الشخصي.';
+
+  @override
+  String get pfEnterLastName => 'أدخل اسمك العائلي.';
+
+  @override
+  String get pfMoroccanNumber => 'رقم مغربي من 9 أرقام.';
+
+  @override
+  String get pfCinFormat => 'الصيغة المطلوبة: حرف أو حرفان ثم أرقام، مثل BK123456.';
+
+  @override
+  String get pfEnterCurrentPw => 'أدخل كلمة المرور الحالية.';
+
+  @override
+  String get pfPwRules => '8 أحرف على الأقل، مع حرف كبير ورقم.';
+
+  @override
+  String get pfPwDifferent => 'اختر كلمة مرور مختلفة عن الحالية.';
+
+  @override
+  String get pfSavedWithPw => 'تم حفظ المعلومات وكلمة المرور.';
+
+  @override
+  String get pfSaved => 'تم حفظ المعلومات.';
+
+  @override
+  String get pfEmailLocked => 'لا يمكن تعديل البريد الإلكتروني. ';
+
+  @override
+  String get pfContactSupport => 'التواصل مع الدعم';
+
+  @override
+  String get pfIdCardNumber => 'رقم بطاقة التعريف';
+
+  @override
+  String get pfPassword => 'كلمة المرور';
+
+  @override
+  String get pfCurrentPassword => 'كلمة المرور الحالية';
+
+  @override
+  String get pfNewPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get pf8Chars => '8 أحرف على الأقل';
+
+  @override
+  String get pfLeaveEmpty => 'اترك هذه الحقول فارغة إذا لم تغيّر كلمة المرور.';
+
+  @override
+  String get pfSave => 'حفظ';
+
+  @override
+  String get pfDeleteQ => 'حذف حسابي؟';
+
+  @override
+  String get pfDeleteText => 'الحذف نهائي. ستفقد تذاكرك القادمة وإعلاناتك على Ticketplace. يجب إغلاق Wydad Pay بشكل منفصل.';
+
+  @override
+  String get pfPwToConfirm => 'أدخل كلمة المرور للتأكيد';
+
+  @override
+  String get pfDeletePermanently => 'حذف نهائي';
+
+  @override
+  String get pfEnterPwToConfirm => 'أدخل كلمة المرور للتأكيد.';
+
+  @override
+  String get pfSecurityIntro => 'أدر أمان حسابك وجلساتك النشطة.';
+
+  @override
+  String get pfOneDevice1 => 'لا يمكن تسجيل الدخول إلى حسابك إلا على ';
+
+  @override
+  String get pfOneDevice2 => 'هاتف واحد في كل مرة';
+
+  @override
+  String get pfOneDevice3 => '. تسجيل الدخول على هاتف آخر يسجل خروج هذا الهاتف.';
+
+  @override
+  String get pfConnectedDevice => 'الجهاز المتصل';
+
+  @override
+  String get pfThisDevice => 'هذا الجهاز';
+
+  @override
+  String pfDeviceThis(String device) {
+    return '${device} · هذا الجهاز';
+  }
+
+  @override
+  String get pfActiveSession => 'جلسة نشطة';
+
+  @override
+  String pfConnectedSince(String since) {
+    return 'متصل منذ ${since}';
+  }
+
+  @override
+  String get pfLogoutOthersTitle => 'تسجيل الخروج من الأجهزة الأخرى';
+
+  @override
+  String get pfLogoutOthersText => 'ينهي جميع جلساتك النشطة على الهواتف والمتصفحات الأخرى.';
+
+  @override
+  String get pfOthersClosed => 'تم إغلاق جميع الجلسات الأخرى.';
+
+  @override
+  String get pfLogoutOthersBtn => 'تسجيل الخروج من الأجهزة الأخرى';
+
+  @override
+  String get pfChangePw => 'تغيير كلمة المرور';
+
+  @override
+  String get pfChangePwSub => 'كلمة المرور الحالية ثم الجديدة';
+
+  @override
+  String get pfDeleteAccount => 'حذف حسابي';
+
+  @override
+  String get pfChannels => 'القنوات';
+
+  @override
+  String get pfPush => 'الإشعارات الفورية';
+
+  @override
+  String get pfOnThisPhone => 'على هذا الهاتف';
+
+  @override
+  String get pfWhatsapp => 'واتساب';
+
+  @override
+  String get pfWaSub => 'افتتاح شبابيك التذاكر فقط';
+
+  @override
+  String get pfNotifyMeOf => 'أريد أن أُبلَّغ بـ';
+
+  @override
+  String get pfSaleOpenings => 'افتتاح شبابيك التذاكر';
+
+  @override
+  String get pfAsSoonOnSale => 'فور طرح مباراة للبيع';
+
+  @override
+  String get pfMatchDay => 'تذكيرات يوم المباراة';
+
+  @override
+  String get pfMatchDaySub => 'رمز QR متاح، فتح الأبواب';
+
+  @override
+  String get pfTpSub => 'مبيعاتك ومشترياتك';
+
+  @override
+  String get pfPaySub => 'العمليات على محفظتك';
+
+  @override
+  String get pfNews => 'الأخبار';
+
+  @override
+  String get pfNewsSub => 'أهم أخبار النادي';
+
+  @override
+  String get pfFzSub => 'مسابقات وتصويت وجوائز';
+
+  @override
+  String get pfFaq1Q => 'كيف أشتري تذكرة؟';
+
+  @override
+  String get pfFaq1A => 'في الأحداث، اضغط «احجز» على بطاقة المباراة، اختر الفئة وعدد التذاكر (4 كحد أقصى لكل مباراة)، ثم ادفع عبر Wydad Pay أو بالبطاقة أو في وكالة.';
+
+  @override
+  String get pfFaq2Q => 'كيف أعيد بيع تذكرة؟';
+
+  @override
+  String get pfFaq2A => 'افتح «تذاكري» على بطاقة المباراة، اختر الطلب ثم «إعادة بيع التذاكر». تحتاج إلى Wydad Pay: يُدفع المال فيه فور البيع.';
+
+  @override
+  String get pfFaq3Q => 'كيف أستلم تذكرة من شخص قريب؟';
+
+  @override
+  String get pfFaq3A => 'في الملف الشخصي، اضغط «مشاركة ملفي» واجعلهم يمسحون رمز QR الخاص بك. ثم تقبل التحويل.';
+
+  @override
+  String get pfFaq4Q => 'تم تسجيل خروجي: حسابي مفتوح على هاتف آخر';
+
+  @override
+  String get pfFaq4A => 'لا يمكن تسجيل الدخول إلى الحساب إلا على هاتف واحد. سجّل الدخول من جديد؛ وإذا لم تكن أنت، غيّر كلمة المرور في الأمان.';
+
+  @override
+  String get pfFaq5Q => 'نسيت كلمة المرور';
+
+  @override
+  String get pfFaq5A => 'في شاشة تسجيل الدخول، اضغط «نسيت كلمة المرور؟»: يُرسل رمز إعادة التعيين إلى بريدك الإلكتروني.';
+
+  @override
+  String get pfContactSoon => 'ستتوفر وسيلة التواصل هذه قريبًا. استخدم المساعد في الأثناء.';
+
+  @override
+  String get pfReplyDaytime => 'الرد خلال اليوم';
+
+  @override
+  String get pfWithin48h => 'خلال 48 ساعة';
+
+  @override
+  String get pfImmediate => 'فوري';
+
+  @override
+  String get pfFaq => 'الأسئلة الشائعة';
+
+  @override
+  String get pfAlreadyTitle => 'أنت متصل بالفعل على هاتف آخر';
+
+  @override
+  String get pfAlreadyText => 'لا يمكن فتح حسابك إلا على هاتف واحد في كل مرة.';
+
+  @override
+  String get pfAlreadyNote => 'سجّل الخروج على الهاتف الآخر (الملف الشخصي › تسجيل الخروج)، ثم أعد المحاولة هنا. لم يعد الهاتف الآخر بحوزتك؟ أعد تعيين كلمة المرور.';
+
+  @override
+  String get pfRetryLogin => 'إعادة محاولة الدخول';
+
+  @override
+  String get pfForgotPw => 'نسيت كلمة المرور؟';
+
+  @override
+  String get pfSignedOutTitle => 'تم تسجيل خروجك';
+
+  @override
+  String get pfSignedOutText => 'تم فتح حسابك على هاتف آخر، أو انتهت صلاحية جلستك.';
+
+  @override
+  String get pfNotYou => 'لم تكن أنت؟ سجّل الدخول من جديد ثم غيّر كلمة المرور: سيؤدي ذلك إلى تسجيل خروج الهاتف الآخر.';
+
+  @override
+  String get pfSignInAgain => 'تسجيل الدخول من جديد';
+
+  @override
+  String get tpSeeEvents => 'عرض الأحداث';
+
+  @override
+  String get pfTermsSub => 'شروط الاستخدام والبيع، المعطيات الشخصية';
+
+  @override
+  String get pfFaq4Q2 => 'حسابي مفتوح على هاتف آخر، ماذا أفعل؟';
+
+  @override
+  String get pfFaq4A2 => 'لا يمكن تسجيل الدخول إلى حسابك إلا على هاتف واحد في كل مرة. لإعادة الدخول: افتح الملف الشخصي ثم الأمان (في التطبيق أو على الموقع)، أدخل كلمة المرور واضغط «تسجيل الخروج من الأجهزة الأخرى». يمكنك بعد ذلك تسجيل الدخول على هذا الهاتف. ملاحظة: يمكنك البقاء متصلًا في الوقت نفسه على الموقع وعلى التطبيق.';
+
+  @override
+  String get pfCguPreamble => 'تمهيد';
+
+  @override
+  String get pfCguP0 => 'تُقدَّم خدمات التذاكر في التطبيق الرسمي لنادي الوداد الرياضي («التطبيق») من طرف Play Management Group. بإنشائك حسابًا، فإنك تقبل هذه الشروط. ويُعدّ تأكيد الدفع قبولًا نهائيًا لهذه الشروط بالنسبة للطلب المعني.';
+
+  @override
+  String get pfCgu1 => '1 – أحكام عامة';
+
+  @override
+  String get pfCgu1a => '1-1 الأطراف. نادي الوداد الرياضي (WAC) – فرع كرة القدم، شركة مساهمة، شارع الرياضة، الدار البيضاء. Play Management Group (PMG)، شركة خاضعة للقانون المغربي، السجل التجاري بالدار البيضاء رقم 553419، زنقة سمية، إقامة شهرزاد 3، الطابق 5، رقم 22، النخيل، الدار البيضاء. تعمل PMG وسيطًا للوداد في البيع: تتعلق هذه الشروط بالبيع وخدمات التطبيق، وليس بتنظيم المباريات.';
+
+  @override
+  String get pfCgu1b => '1-2 الموضوع. تحديد حقوق والتزامات الأطراف في استخدام التطبيق والشراء عن بعد لتذاكر واشتراكات الوداد.';
+
+  @override
+  String get pfCgu1c => '1-3 التعديل. يمكن لـ PMG والوداد تعديل هذه الشروط في أي وقت؛ ويُبلَّغ العضو بذلك داخل التطبيق. الشروط المطبقة هي السارية في تاريخ الطلب. بطلان أحد البنود لا يؤدي إلى بطلان البنود الأخرى.';
+
+  @override
+  String get pfCgu2 => '2 – الحساب';
+
+  @override
+  String get pfCgu2a => '2-1 الإنشاء. يتطلب الشراء وإعادة البيع والتحويلات وWydad Pay حسابًا. بدون حساب، يتيح التطبيق تصفح الأخبار والرزنامة والمتجر. يقدّم العضو اسمًا شخصيًا وعائليًا مطابقين لوثيقة هويته، لأن التذاكر اسمية. ويُستخدم البريد الإلكتروني كمعرّف ولا يمكن تعديله إلا من طرف الدعم.';
+
+  @override
+  String get pfCgu2b => '2-2 هاتف واحد. لا يمكن تسجيل الدخول إلى الحساب إلا على هاتف واحد في كل مرة، لكن يمكن ذلك في الوقت نفسه على التطبيق وعلى الموقع. لتغيير الهاتف، يسجّل العضو الخروج من الأجهزة الأخرى من الملف الشخصي > الأمان، بكلمة المرور.';
+
+  @override
+  String get pfCgu2c => '2-3 الأمان. يحافظ العضو على سرية كلمة المرور. وتُعدّ كل عملية منجزة من حسابه صادرة عنه.';
+
+  @override
+  String get pfCgu2d => '2-4 الحذف والتعليق. يمكن للعضو حذف حسابه من الملف الشخصي > الأمان؛ وتضيع حينها تذاكره القادمة وإعلاناته الجارية. يمكن لـ PMG والوداد تعليق حساب في حالة الاحتيال أو إعادة البيع خارج Ticketplace أو عدم احترام هذه الشروط.';
+
+  @override
+  String get pfCgu3 => '3 – التذاكر';
+
+  @override
+  String get pfCgu3a => '3-1 الطلب. يصبح الطلب نهائيًا فور تأكيد الدفع، ويتم الإشعار به في التطبيق وعبر البريد الإلكتروني. يحوز العضو 4 تذاكر كحد أقصى لكل مباراة، بما في ذلك التحويلات وTicketplace. يمكن لـ PMG والوداد رفض طلب لسبب مشروع، خاصة الكميات غير العادية. في حالة الدفع نقدًا في وكالة، تُحجز التذاكر لمدة ساعتين.';
+
+  @override
+  String get pfCgu3b => '3-2 التذكرة. التذكرة اسمية ومتاحة فقط في التطبيق. يتفعّل رمز QR الخاص بها قبل 3 ساعات من انطلاق المباراة ويتجدد بانتظام: لقطة الشاشة لا تسمح بالدخول. لا تسمح التذكرة بالدخول إلا مرة واحدة؛ وكل خروج نهائي.';
+
+  @override
+  String get pfCgu3c => '3-3 الدخول إلى الملعب. قد يُطلب تقديم وثيقة هوية مطابقة لاسم التذكرة. يحترم العضو نظام الوداد وقواعد الجامعة الملكية المغربية لكرة القدم والعصبة الوطنية والكاف وتعليمات السلامة. لا يُسمح بدخول القاصرين غير المرفقين بأوليائهم.';
+
+  @override
+  String get pfCgu3d => '3-4 الإلغاء والاسترداد. لا يوجد حق في التراجع. لا تُسترجع التذكرة ولا تُستبدل ولا يُسترد ثمنها، بما في ذلك في حالة ضياع الهاتف، إلا في حالة إلغاء المباراة. وفي هذه الحالة، يُرد ثمن التذكرة فقط إلى حاملها، عبر وسيلة الدفع المستعملة أو على Wydad Pay، في أجل أقصاه 30 يومًا بعد التاريخ المقرر. يُبلَّغ العضو بكل إلغاء أو تعديل عبر إشعار وبريد إلكتروني.';
+
+  @override
+  String get pfCgu3e => '3-5 القوة القاهرة. لا يتحمل الوداد المسؤولية في حالة القوة القاهرة أو فعل الغير: سوء الأحوال الجوية، الإضرابات، تغيير التنظيم، توقيف الملعب، قرار سلطة، عدم توفر الملعب.';
+
+  @override
+  String get pfCgu4 => '4 – الاشتراك';
+
+  @override
+  String get pfCgu4a => 'تمنح بطاقة الاشتراك، المتوفرة في محفظة التطبيق، حق الدخول إلى مباريات الوداد على أرضه في البطولة الاحترافية إنوي للموسم المعني. وهي شخصية تمامًا وتفترض معرفة هوية المشترك وعنوانه. يؤدي كل احتيال أو مسّ بقواعد السلامة إلى فسخ الاشتراك دون استرداد ودون المساس بالمتابعات. يمكن للوداد تكييف استعمال الاشتراكات للأحداث الاستثنائية دون تعويض.';
+
+  @override
+  String get pfCgu5 => '5 – التحويلات وTicketplace';
+
+  @override
+  String get pfCgu5a => '5-1 إعادة البيع. يُمنع كل إعادة بيع للتذكرة خارج Ticketplace؛ ويمكن إلغاء التذكرة المعاد بيعها في مكان آخر دون استرداد.';
+
+  @override
+  String get pfCgu5b => '5-2 التحويل. يمكن تحويل التذكرة مجانًا إلى عضو آخر، يجب عليه قبولها قبل انطلاق المباراة؛ وإلا فإنها تعود إلى المرسل، الذي يمكنه الإلغاء ما دام التحويل لم يُقبل. بعد القبول، تُصدر تذكرة جديدة باسم المستلم.';
+
+  @override
+  String get pfCgu5c => '5-3 Ticketplace. خدمة رسمية لإعادة البيع بين الأعضاء، مخصصة للتذاكر المشتراة من الشباك الرسمي:';
+
+  @override
+  String get pfCgu5d => '• يجب أن يتوفر البائع على Wydad Pay، يُدفع فيه عائد البيع؛';
+
+  @override
+  String get pfCgu5e => '• يتراوح السعر بين السعر المدفوع وضعفه؛';
+
+  @override
+  String get pfCgu5f => '• رسوم الخدمة: 5٪ تُخصم من البائع و7٪ تُضاف على المشتري؛';
+
+  @override
+  String get pfCgu5g => '• يتوفر المشتري على 10 دقائق للدفع؛ وتُسحب العروض غير المباعة قبل ساعتين من المباراة؛';
+
+  @override
+  String get pfCgu5h => '• لا يمكن إعادة بيع تذكرة مشتراة من Ticketplace.';
+
+  @override
+  String get pfCgu6 => '6 – Wydad Pay';
+
+  @override
+  String get pfCgu6a => 'Wydad Pay محفظة إلكترونية مقدّمة بالشراكة مع Chari Money، مؤسسة أداء معتمدة، وفق شروطها العامة المقبولة عند فتح المحفظة. ترتبط المحفظة برقم هاتف العضو؛ ويتم تأكيد كل عملية صادرة برمز سري. تتوقف الحدود لكل عملية على مستوى التحقق: 1000 أو 4000 أو 20000 درهم.';
+
+  @override
+  String get pfCgu7 => '7 – المتجر وFan Zone والإشعارات';
+
+  @override
+  String get pfCgu7a => '7-1 المتجر. تُدار متاجر المتجر مباشرة من طرف شركائنا وفق شروطهم الخاصة. لأي شكاية، يتواصل العضو مباشرة مع المتجر المعني.';
+
+  @override
+  String get pfCgu7b => '7-2 Fan Zone. الألعاب مجانية ودون إلزام بالشراء. تُمنح الجوائز وفق نظام كل لعبة ولا يمكن استبدالها أو إعادة بيعها.';
+
+  @override
+  String get pfCgu7c => '7-3 الإشعارات. بموافقة العضو، يرسل التطبيق إشعارات فورية وعبر واتساب، يمكن تعديلها في الملف الشخصي > الإشعارات.';
+
+  @override
+  String get pfCgu8 => '8 – السعر والدفع والشكايات';
+
+  @override
+  String get pfCgu8a => '8-1 السعر. بالدرهم، شاملًا لجميع الرسوم؛ والسعر المؤكد عند الطلب نهائي.';
+
+  @override
+  String get pfCgu8b => '8-2 الدفع. عبر Wydad Pay أو البطاقة البنكية أو نقدًا في وكالة. تُؤمَّن المدفوعات بالبطاقة من طرف مركز النقديات (CMI). يضمن العضو أنه مخوّل لاستعمال وسيلة الدفع المختارة.';
+
+  @override
+  String get pfCgu8c => '8-3 الشكايات. خدمة الزبناء: contact@wydadticketing.com، أو الملف الشخصي > المساعدة والتواصل. يجب الإبلاغ عن أي خطأ في التذكرة داخل 48 ساعة.';
+
+  @override
+  String get pfCgu8d => '8-4 القانون المطبق. القانون المغربي؛ ويُعرض كل نزاع على المحكمة المختصة.';
+
+  @override
+  String get pfCgu9 => '9 – المعطيات الشخصية';
+
+  @override
+  String get pfCgu9a => 'تُستخدم المعطيات المجمّعة (الهوية، البريد الإلكتروني، الهاتف، الطلبات، التذاكر، التحويلات، عمليات إعادة البيع، التفضيلات، الجهاز المتصل) لتدبير الحساب وربط كل تذكرة بحاملها ومعالجة المدفوعات والاستردادات والوقاية من الاحتيال وإخبار العضو. وهي موجهة إلى الوداد وPMG، ولا تُنقل إلى مقدمي الخدمات التقنية والأداء إلا لتنفيذ الخدمات.';
+
+  @override
+  String get pfCgu9b => 'طبقًا للقانون 09-08، لك الحق في الولوج إلى معطياتك الشخصية وتصحيحها والتعرض على معالجتها، ويمكنك ممارسته من الملف الشخصي > معلوماتي أو عبر contact@wydadticketing.com. وقد تم التصريح بهذه المعالجة لدى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي تحت رقم D-GC-1279/2025.';
+
+  @override
+  String get pfCgu9c => 'يستخدم التطبيق معرّفات تقنية للجلسة والأمان وقياس اشتغاله. ولا تُستخدم المعرّفات الإشهارية للهاتف إلا بموافقة العضو.';
+
+  @override
+  String get pfTermsPdfSoon => 'ستتوفر نسخة PDF من الشروط قريبًا.';
+
+  @override
+  String get pfTermsTitle => 'الشروط العامة للاستخدام والبيع';
+
+  @override
+  String get pfTermsDate => 'سارية ابتداءً من 22/11/2026';
+
+  @override
+  String get pfTermsQuestion => 'لديك سؤال؟ contact@wydadticketing.com';
+
+  @override
+  String get pfWaMessage => 'أتواصل معكم من تطبيق Wydad Ticketing.';
+
+  @override
+  String get tpBaasFailed => 'فشل الدفع بالبطاقة.';
+
+  @override
+  String get tpBaasCard => 'البطاقة البنكية Chari';
+
+  @override
+  String get tpBaasCardSub => 'Visa، Mastercard · 3D Secure · البطاقات المحفوظة';
+
+  @override
+  String get tpBaas3ds => 'التحقق 3D Secure';
+
+  @override
+  String get tpNoPaymentMethod => 'لا توجد أي وسيلة دفع متاحة حاليا.';
+
+  @override
+  String get bqKappaSoon => 'سيكون متجر Kappa متاحا قريبا في التطبيق. ترقبوا!';
+
+  @override
+  String get fzSubtitle => 'العب، صوّت وحاول الفوز بمقاعدك.';
+
+  @override
+  String get fzLive => 'مباشر';
+
+  @override
+  String get fzVoteOpen => 'التصويت مفتوح';
+
+  @override
+  String get fzMotmTitle => 'رجل المباراة';
+
+  @override
+  String get fzMotmBadge => 'بعد كل مباراة';
+
+  @override
+  String get fzMotmSub => 'اختر أفضل لاعب في المباراة';
+
+  @override
+  String get fzVoteNow => 'صوّت الآن';
+
+  @override
+  String get fzSeeResults => 'عرض النتائج';
+
+  @override
+  String get fzVote => 'صوّت';
+
+  @override
+  String get fzQuizTitle => 'مسابقة اليوم';
+
+  @override
+  String get fzQuizBadge => 'اختبر نفسك';
+
+  @override
+  String get fzQuizSub => 'أسئلة حول النادي';
+
+  @override
+  String get fzPlay => 'العب';
+
+  @override
+  String get fzPotmTitle => 'لاعب الشهر';
+
+  @override
+  String fzPotmBadge(String month) {
+    return 'تصويت · ${month}';
+  }
+
+  @override
+  String get fzPotmSub => 'صوّت للاعب الشهر المفضل لديك';
+
+  @override
+  String get fzPotmSoon => 'التصويت على لاعب الشهر سيصل قريبا جدا إلى التطبيق.';
+
+  @override
+  String get fzMoreTitle => 'ألعاب أخرى قادمة';
+
+  @override
+  String get fzMoreSub => 'توقعات، تحديات، مسابقات… ابق على اطلاع حتى لا يفوتك شيء.';
+
+  @override
+  String fzUnavailable(String game) {
+    return '${game} غير متاح حاليا. عد قريبا!';
+  }
+
+  @override
+  String get fzNoMatchVote => 'لا يوجد تصويت مفتوح حاليا. يفتح التصويت على رجل المباراة خلال كل مباراة للوداد.';
+
+  @override
+  String tpMatchesRange(String v, String v2, String total) {
+    return 'المباريات ${v} إلى ${v2} من ${total}';
+  }
 }

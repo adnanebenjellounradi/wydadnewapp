@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import '/l10n/app_localizations.dart';
+import '../ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpFs, tpTitleFs;
 
 class ForgotPasswordPage extends StatefulWidget {
   @override
@@ -77,7 +78,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(
             jsonResponse['message'] ?? l10n.codeSentToEmail,
-            style: const TextStyle(color: Colors.white, fontFamily: 'urbanist'),
+            style: const TextStyle(color: Colors.white, fontFamily: tpFont),
           ),
           backgroundColor: Colors.green,
           behavior: SnackBarBehavior.floating,
@@ -90,7 +91,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('${l10n.error}: $e',
-            style: const TextStyle(color: Colors.white, fontFamily: 'urbanist')),
+            style: const TextStyle(color: Colors.white, fontFamily: tpFont)),
         backgroundColor: const Color(0xFFE41E26),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
@@ -125,7 +126,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(
             jsonResponse['message'] ?? l10n.passwordResetSuccess,
-            style: const TextStyle(color: Colors.white, fontFamily: 'urbanist'),
+            style: const TextStyle(color: Colors.white, fontFamily: tpFont),
           ),
           backgroundColor: Colors.green,
           behavior: SnackBarBehavior.floating,
@@ -140,7 +141,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('${l10n.error}: $e',
-            style: const TextStyle(color: Colors.white, fontFamily: 'urbanist')),
+            style: const TextStyle(color: Colors.white, fontFamily: tpFont)),
         backgroundColor: const Color(0xFFE41E26),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
@@ -156,7 +157,13 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
+    return Theme(
+      // Même police que la Ticketplace (Inter) pour tous les textes hérités du thème
+      data: Theme.of(context).copyWith(
+        textTheme: Theme.of(context).textTheme.apply(fontFamily: tpFont),
+        primaryTextTheme: Theme.of(context).primaryTextTheme.apply(fontFamily: tpFont),
+      ),
+      child: Scaffold(
       backgroundColor: const Color(0xFF170205),
       body: Container(
         width: double.infinity,
@@ -243,10 +250,10 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                               l10n.forgotPassword,
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 24,
+                                fontSize: 24 * tpTitleFs,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: -0.4,
-                                fontFamily: 'urbanist',
+                                fontFamily: tpTitleFont,
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -260,9 +267,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   color: Colors.white.withOpacity(0.72),
-                                  fontSize: 14,
+                                  fontSize: 14 * tpFs,
                                   height: 1.5,
-                                  fontFamily: 'urbanist',
+                                  fontFamily: tpFont,
                                 ),
                               ),
                             ),
@@ -333,10 +340,10 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                                 child: Text(
                                   l10n.changeEmail,
                                   style: TextStyle(
-                                    fontFamily: 'urbanist',
+                                    fontFamily: tpFont,
                                     color: Colors.white.withOpacity(0.86),
                                     fontWeight: FontWeight.w600,
-                                    fontSize: 14,
+                                    fontSize: 14 * tpFs,
                                   ),
                                 ),
                               ),
@@ -366,9 +373,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                                     child: Text(
                                       l10n.resetCodeInfo,
                                       style: TextStyle(
-                                        fontFamily: 'urbanist',
+                                        fontFamily: tpFont,
                                         color: Colors.white.withOpacity(0.72),
-                                        fontSize: 12,
+                                        fontSize: 12 * tpFs,
                                         height: 1.5,
                                       ),
                                     ),
@@ -387,6 +394,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           ],
         ),
       ),
+    ),
     );
   }
 
@@ -413,10 +421,10 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           Text(
             l10n.forgotPassword,
             style: const TextStyle(
-              fontSize: 17,
+              fontSize: 17 * tpFs,
               fontWeight: FontWeight.w600,
               color: Colors.white,
-              fontFamily: 'urbanist',
+              fontFamily: tpFont,
             ),
           ),
           const Spacer(),
@@ -442,10 +450,10 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
         Text(
           label,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 12 * tpFs,
             fontWeight: FontWeight.w500,
             color: Colors.white.withOpacity(0.72),
-            fontFamily: 'urbanist',
+            fontFamily: tpFont,
           ),
         ),
         const SizedBox(height: 6),
@@ -458,8 +466,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           onChanged: onChanged,
           cursorColor: Colors.white,
           style: const TextStyle(
-            fontFamily: 'urbanist',
-            fontSize: 15,
+            fontFamily: tpFont,
+            fontSize: 15 * tpFs,
             color: Colors.white,
           ),
           decoration: InputDecoration(
@@ -483,9 +491,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
               borderSide: BorderSide(color: Colors.white.withOpacity(0.6)),
             ),
             errorStyle: const TextStyle(
-              fontFamily: 'urbanist',
+              fontFamily: tpFont,
               color: Color(0xFFE5484D),
-              fontSize: 11,
+              fontSize: 11 * tpFs,
             ),
           ),
         ),
@@ -524,8 +532,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
             : Text(
           label,
           style: const TextStyle(
-            fontFamily: 'urbanist',
-            fontSize: 16,
+            fontFamily: tpFont,
+            fontSize: 16 * tpFs,
             fontWeight: FontWeight.w700,
           ),
         ),

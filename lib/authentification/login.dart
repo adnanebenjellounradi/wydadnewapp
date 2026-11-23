@@ -9,6 +9,8 @@ import '/l10n/app_localizations.dart';
 
 import 'forgotPassword.dart';
 import 'inscription.dart';
+import '../ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpFs, tpTitleFs;
+import 'profile_pages.dart' show PfAlreadyConnectedPage;
 
 class LoginPage extends StatefulWidget {
   @override
@@ -96,10 +98,10 @@ class _LoginPageState extends State<LoginPage> {
               Text(
                 l10n.loginError,
                 style: const TextStyle(
-                  fontSize: 17,
+                  fontSize: 17 * tpFs,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFFE41E26),
-                  fontFamily: 'urbanist',
+                  fontFamily: tpFont,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -108,8 +110,8 @@ class _LoginPageState extends State<LoginPage> {
           content: Text(
             message,
             style: TextStyle(
-              fontSize: 13,
-              fontFamily: 'urbanist',
+              fontSize: 13 * tpFs,
+              fontFamily: tpFont,
               color: Colors.grey[700],
             ),
             textAlign: TextAlign.center,
@@ -131,9 +133,9 @@ class _LoginPageState extends State<LoginPage> {
                     l10n.close,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 13,
+                      fontSize: 13 * tpFs,
                       fontWeight: FontWeight.bold,
-                      fontFamily: 'urbanist',
+                      fontFamily: tpFont,
                     ),
                   ),
                 ),
@@ -160,10 +162,10 @@ class _LoginPageState extends State<LoginPage> {
               Text(
                 l10n.alreadyConnected,
                 style: const TextStyle(
-                  fontSize: 17,
+                  fontSize: 17 * tpFs,
                   fontWeight: FontWeight.bold,
                   color: Colors.orange,
-                  fontFamily: 'urbanist',
+                  fontFamily: tpFont,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -175,8 +177,8 @@ class _LoginPageState extends State<LoginPage> {
               Text(
                 l10n.alreadyConnectedMessage,
                 style: TextStyle(
-                  fontSize: 12,
-                  fontFamily: 'urbanist',
+                  fontSize: 12 * tpFs,
+                  fontFamily: tpFont,
                   color: Colors.grey[700],
                 ),
                 textAlign: TextAlign.center,
@@ -198,8 +200,8 @@ class _LoginPageState extends State<LoginPage> {
                       child: Text(
                         l10n.disconnectInstructions,
                         style: TextStyle(
-                          fontSize: 12,
-                          fontFamily: 'urbanist',
+                          fontSize: 12 * tpFs,
+                          fontFamily: tpFont,
                           fontWeight: FontWeight.w500,
                           color: Colors.blue[800],
                         ),
@@ -227,9 +229,9 @@ class _LoginPageState extends State<LoginPage> {
                     l10n.close,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 13,
+                      fontSize: 13 * tpFs,
                       fontWeight: FontWeight.bold,
-                      fontFamily: 'urbanist',
+                      fontFamily: tpFont,
                     ),
                   ),
                 ),
@@ -305,8 +307,18 @@ class _LoginPageState extends State<LoginPage> {
                   .toLowerCase()
                   .contains('connecté') ==
                   true)) {
-        _showAlreadyConnectedModal();
         setState(() => _isLoading = false);
+        // P6 — écran plein « Déjà connecté sur un autre téléphone » (maquette WAC-Profil)
+        final next = await Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => PfAlreadyConnectedPage(serverMessage: resBody['message']?.toString())),
+        );
+        if (!mounted) return;
+        if (next == 'retry') {
+          _login(context);
+        } else if (next == 'forgot') {
+          _navigateForgotPassword();
+        }
         return;
       }
 
@@ -330,6 +342,7 @@ class _LoginPageState extends State<LoginPage> {
             await prefs.setString('deviceIdPrefrences', deviceId);
             await prefs.setString('appversion', '27');
             await prefs.setString('organizationId', "20");
+            await prefs.setString('login_at', DateTime.now().toIso8601String());
 
             Navigator.pushReplacementNamed(
               context,
@@ -394,7 +407,13 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Theme(
+      // Même police que la Ticketplace (Inter) pour tous les textes hérités du thème
+      data: Theme.of(context).copyWith(
+        textTheme: Theme.of(context).textTheme.apply(fontFamily: tpFont),
+        primaryTextTheme: Theme.of(context).primaryTextTheme.apply(fontFamily: tpFont),
+      ),
+      child: Scaffold(
       backgroundColor: const Color(0xFF170205),
       body: Container(
         width: double.infinity,
@@ -474,10 +493,10 @@ class _LoginPageState extends State<LoginPage> {
                             child: Text(
                               l10n.later,
                               style: const TextStyle(
-                                fontSize: 13,
+                                fontSize: 13 * tpFs,
                                 fontWeight: FontWeight.w500,
                                 color: Color(0xC7FFFFFF),
-                                fontFamily: 'urbanist',
+                                fontFamily: tpFont,
                               ),
                             ),
                           ),
@@ -511,10 +530,10 @@ class _LoginPageState extends State<LoginPage> {
                       l10n.welcomeBack,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 24 * tpTitleFs,
+                        fontWeight: FontWeight.w700,
                         letterSpacing: -0.5,
-                        fontFamily: 'urbanist',
+                        fontFamily: tpTitleFont,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -522,8 +541,8 @@ class _LoginPageState extends State<LoginPage> {
                       l10n.loginSubtitle,
                       style: TextStyle(
                         color: Colors.white.withOpacity(0.72),
-                        fontSize: 13,
-                        fontFamily: 'urbanist',
+                        fontSize: 13 * tpFs,
+                        fontFamily: tpFont,
                         height: 1.4,
                       ),
                     ),
@@ -560,10 +579,10 @@ class _LoginPageState extends State<LoginPage> {
                           child: Text(
                             l10n.forgotPassword,
                             style: const TextStyle(
-                              fontSize: 12,
+                              fontSize: 12 * tpFs,
                               fontWeight: FontWeight.w500,
                               color: Color(0xDBFFFFFF),
-                              fontFamily: 'urbanist',
+                              fontFamily: tpFont,
                             ),
                           ),
                         ),
@@ -601,9 +620,9 @@ class _LoginPageState extends State<LoginPage> {
                             : Text(
                           l10n.loginButton,
                           style: const TextStyle(
-                            fontSize: 15,
+                            fontSize: 15 * tpFs,
                             fontWeight: FontWeight.w600,
-                            fontFamily: 'urbanist',
+                            fontFamily: tpFont,
                           ),
                         ),
                       ),
@@ -618,15 +637,15 @@ class _LoginPageState extends State<LoginPage> {
                         child: RichText(
                           text: TextSpan(
                             style: TextStyle(
-                              fontSize: 13,
-                              fontFamily: 'urbanist',
+                              fontSize: 13 * tpFs,
+                              fontFamily: tpFont,
                               color: Colors.white.withOpacity(0.72),
                             ),
                             children: [
                               TextSpan(text: l10n.noAccountYet),
                               TextSpan(
                                 text: l10n.createAccountLink,
-                                style: const TextStyle(
+                                style: const TextStyle(fontFamily: tpFont, 
                                   fontWeight: FontWeight.w600,
                                   color: Colors.white,
                                 ),
@@ -643,6 +662,7 @@ class _LoginPageState extends State<LoginPage> {
           ],
         ),
       ),
+    ),
     );
   }
 
@@ -652,10 +672,10 @@ class _LoginPageState extends State<LoginPage> {
     return Text(
       text,
       style: TextStyle(
-        fontSize: 11,
+        fontSize: 11 * tpFs,
         fontWeight: FontWeight.w500,
         color: Colors.white.withOpacity(0.72),
-        fontFamily: 'urbanist',
+        fontFamily: tpFont,
       ),
     );
   }
@@ -675,15 +695,15 @@ class _LoginPageState extends State<LoginPage> {
         cursorColor: Colors.white,
         style: const TextStyle(
           color: Colors.white,
-          fontSize: 14,
-          fontFamily: 'urbanist',
+          fontSize: 14 * tpFs,
+          fontFamily: tpFont,
         ),
         decoration: InputDecoration(
           hintText: hint,
           hintStyle: TextStyle(
             color: Colors.white.withOpacity(0.5),
-            fontFamily: 'urbanist',
-            fontSize: 14,
+            fontFamily: tpFont,
+            fontSize: 14 * tpFs,
           ),
           filled: true,
           fillColor: Colors.white.withOpacity(0.06),
@@ -720,15 +740,15 @@ class _LoginPageState extends State<LoginPage> {
         cursorColor: Colors.white,
         style: const TextStyle(
           color: Colors.white,
-          fontSize: 14,
-          fontFamily: 'urbanist',
+          fontSize: 14 * tpFs,
+          fontFamily: tpFont,
         ),
         decoration: InputDecoration(
           hintText: l10n.passwordHintLogin,
           hintStyle: TextStyle(
             color: Colors.white.withOpacity(0.5),
-            fontFamily: 'urbanist',
-            fontSize: 14,
+            fontFamily: tpFont,
+            fontSize: 14 * tpFs,
           ),
           filled: true,
           fillColor: Colors.white.withOpacity(0.06),

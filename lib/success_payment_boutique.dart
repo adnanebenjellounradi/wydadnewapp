@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'l10n/app_localizations.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 class SuccessPaymentBoutiquePage extends StatelessWidget {
   @override
@@ -43,7 +44,7 @@ class SuccessPaymentBoutiquePage extends StatelessWidget {
           l10n.paymentSuccess,
           style: TextStyle(
             color: isDarkMode ? Colors.white : Colors.black,
-            fontFamily: 'Urbanist',
+            fontFamily: tpFont,
             fontSize: 18,
             fontWeight: FontWeight.w600,
           ),
@@ -64,10 +65,10 @@ class SuccessPaymentBoutiquePage extends StatelessWidget {
               Text(
                 l10n.paymentSuccessful,
                 style: TextStyle(
-                  fontSize: 24,
+                  fontSize: 24 * tpTitleFs,
                   fontWeight: FontWeight.bold,
                   color: Colors.green,
-                  fontFamily: 'Urbanist',
+                  fontFamily: tpTitleFont,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -78,7 +79,7 @@ class SuccessPaymentBoutiquePage extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 16,
                     color: isDarkMode ? Colors.white70 : Colors.grey[600],
-                    fontFamily: 'Urbanist',
+                    fontFamily: tpFont,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -88,7 +89,7 @@ class SuccessPaymentBoutiquePage extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 16,
                     color: isDarkMode ? Colors.white70 : Colors.grey[600],
-                    fontFamily: 'Urbanist',
+                    fontFamily: tpFont,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -99,7 +100,7 @@ class SuccessPaymentBoutiquePage extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 16,
                   color: isDarkMode ? Colors.white70 : Colors.grey[600],
-                  fontFamily: 'Urbanist',
+                  fontFamily: tpFont,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -119,7 +120,7 @@ class SuccessPaymentBoutiquePage extends StatelessWidget {
                   l10n.backToHome,
                   style: TextStyle(
                     color: Colors.white,
-                    fontFamily: 'Urbanist',
+                    fontFamily: tpFont,
                     fontSize: 16,
                   ),
                 ),

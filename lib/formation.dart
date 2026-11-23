@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'l10n/l10n_global.dart';
 
 class FootballFormationPage extends StatefulWidget {
   final String? token;
@@ -53,9 +54,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 1,
         "name": "El Mehdi Benabid",
         "number": "16",
-        "position": "Gardien de but",
+        "position": l10n.fmGoalkeeper,
         "position_type": "gardien",
-        "nationality": "Maroc",
+        "nationality": l10n.fmMorocco,
         "age": 28,
         "image": "assets/benabid.png",
       },
@@ -63,9 +64,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 2,
         "name": "Youssef El Motie",
         "number": "32",
-        "position": "Gardien de but",
+        "position": l10n.fmGoalkeeper,
         "position_type": "gardien",
-        "nationality": "Maroc",
+        "nationality": l10n.fmMorocco,
         "age": 31,
         "image": "assets/elmotie.png",
       },
@@ -75,9 +76,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 5,
         "name": "Ayman El Wafi",
         "number": "3",
-        "position": "Défenseur central",
+        "position": l10n.fmCenterBack,
         "position_type": "defenseur",
-        "nationality": "Maroc",
+        "nationality": l10n.fmMorocco,
         "age": 21,
         "image": "assets/wafi.png",
       },
@@ -85,9 +86,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 6,
         "name": "Bart Meijers",
         "number": "22",
-        "position": "Défenseur central",
+        "position": l10n.fmCenterBack,
         "position_type": "defenseur",
-        "nationality": "Pays-Bas",
+        "nationality": l10n.fmNetherlands,
         "age": 29,
         "image": "assets/meijers.png",
       },
@@ -95,9 +96,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 7,
         "name": "Amine Aboulfath",
         "number": "4",
-        "position": "Défenseur central",
+        "position": l10n.fmCenterBack,
         "position_type": "defenseur",
-        "nationality": "Maroc",
+        "nationality": l10n.fmMorocco,
         "age": 28,
         "image": "assets/amine.png",
       },
@@ -105,9 +106,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 8,
         "name": "Guilherme Ferreira",
         "number": "14",
-        "position": "Défenseur central",
+        "position": l10n.fmCenterBack,
         "position_type": "defenseur",
-        "nationality": "Brésil",
+        "nationality": l10n.fmBrazil,
         "age": 26,
         "image": "assets/ferreira.png",
       },
@@ -115,9 +116,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 10,
         "name": "Ayoub Boucheta",
         "number": "24",
-        "position": "Arrière gauche",
+        "position": l10n.fmLeftBack,
         "position_type": "defenseur",
-        "nationality": "Maroc",
+        "nationality": l10n.fmMorocco,
         "age": 32,
         "image": "assets/boucheta.png",
       },
@@ -125,9 +126,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 12,
         "name": "Mohamed Moufid",
         "number": "2",
-        "position": "Arrière droit",
+        "position": l10n.fmRightBack,
         "position_type": "defenseur",
-        "nationality": "Maroc",
+        "nationality": l10n.fmMorocco,
         "age": 25,
         "image": "assets/moufid.png",
       },
@@ -137,9 +138,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 15,
         "name": "Abdelghafour Lamirat",
         "number": "15",
-        "position": "Milieu défensif",
+        "position": l10n.fmDefMid,
         "position_type": "milieu",
-        "nationality": "Maroc",
+        "nationality": l10n.fmMorocco,
         "age": 28,
         "image": "assets/lamirat.png",
       },
@@ -147,9 +148,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 18,
         "name": "Walid Sabbar",
         "number": "6",
-        "position": "Milieu central",
+        "position": l10n.fmCenterMid,
         "position_type": "milieu",
-        "nationality": "Maroc",
+        "nationality": l10n.fmMorocco,
         "age": 29,
         "image": "assets/walid.png",
       },
@@ -159,9 +160,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 25,
         "name": "Mohamed Rayhi",
         "number": "8",
-        "position": "Ailier gauche",
+        "position": l10n.fmLeftWing,
         "position_type": "attaquant",
-        "nationality": "Pays-Bas",
+        "nationality": l10n.fmNetherlands,
         "age": 31,
         "image": "assets/rayhi.png",
       },
@@ -169,9 +170,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 28,
         "name": "Zouhair El Moutaraji",
         "number": "7",
-        "position": "Ailier gauche",
+        "position": l10n.fmLeftWing,
         "position_type": "attaquant",
-        "nationality": "Maroc",
+        "nationality": l10n.fmMorocco,
         "age": 29,
         "image": "assets/motaraji.png",
       },
@@ -179,9 +180,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 30,
         "name": "Hakim Ziyech",
         "number": "10",
-        "position": "Ailier droit",
+        "position": l10n.fmRightWing,
         "position_type": "milieu",
-        "nationality": "Maroc",
+        "nationality": l10n.fmMorocco,
         "age": 32,
         "image": "assets/ziyach.png",
       },
@@ -189,9 +190,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 32,
         "name": "Nordin Amrabat",
         "number": "10",
-        "position": "Ailier droit",
+        "position": l10n.fmRightWing,
         "position_type": "attaquant",
-        "nationality": "Maroc",
+        "nationality": l10n.fmMorocco,
         "age": 38,
         "image": "assets/amrabat.png",
       },
@@ -199,9 +200,9 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
         "id": 33,
         "name": "Hamza Hannouri",
         "number": "19",
-        "position": "Avant-centre",
+        "position": l10n.fmStriker,
         "position_type": "attaquant",
-        "nationality": "Maroc",
+        "nationality": l10n.fmMorocco,
         "age": 27,
         "image": "assets/hannouri.png",
       },
@@ -386,8 +387,8 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
     return Scaffold(
       backgroundColor: const Color(0xFF0A1F1A),
       appBar: AppBar(
-        title: const Text(
-          "COMPOSITION D'ÉQUIPE",
+        title: Text(
+          l10n.fmLineupCaps,
           style: TextStyle(
             fontFamily: "Urbanist",
             fontWeight: FontWeight.bold,
@@ -741,8 +742,8 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: const Color(0xFF1A2E24),
-        title: const Text(
-          "Remplaçant",
+        title: Text(
+          l10n.fmSubstitute,
           style: TextStyle(color: Colors.white),
         ),
         content: SizedBox(
@@ -866,7 +867,7 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
 
             // Player name
             Text(
-              player['name'] ?? 'Joueur inconnu',
+              player['name'] ?? l10n.fmUnknownPlayer,
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 24,
@@ -922,13 +923,13 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
               children: [
                 _buildDetailItem(
                   icon: Icons.flag_outlined,
-                  label: 'Nationalité',
+                  label: l10n.fmNationality,
                   value: player['nationality'] ?? 'N/A',
                 ),
                 _buildDetailItem(
                   icon: Icons.cake_outlined,
-                  label: 'Âge',
-                  value: '${player['age'] ?? 'N/A'} ans',
+                  label: l10n.fmAge,
+                  value: player['age'] != null ? l10n.fmAgeYears2('${player['age']}') : 'N/A',
                 ),
               ],
             ),
@@ -944,7 +945,7 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
                       // Navigate to rating page
                     },
                     icon: const Icon(Icons.star_border),
-                    label: const Text('Noter'),
+                    label: Text(l10n.fmRate),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white.withOpacity(0.1),
                       foregroundColor: Colors.white,
@@ -963,7 +964,7 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
                       _showSubstitutionDialog(player);
                     },
                     icon: const Icon(Icons.swap_horiz),
-                    label: const Text('Remplacer'),
+                    label: Text(l10n.fmReplace),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: primaryRed,
                       foregroundColor: Colors.white,
@@ -983,8 +984,8 @@ class _FootballFormationPageState extends State<FootballFormationPage> with Tick
               width: double.infinity,
               child: TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text(
-                  'Fermer',
+                child: Text(
+                  l10n.homeClose,
                   style: TextStyle(
                     color: Colors.white70,
                     fontSize: 16,

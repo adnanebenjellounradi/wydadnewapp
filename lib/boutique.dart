@@ -6,6 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'l10n/app_localizations.dart';
 import 'bottomnavigation.dart';
+import 'l10n/l10n_global.dart';
+import 'ticketplace/tp_ui.dart'; // ← pour tpFont / tpTitleFont / tpText / tpTitleText
 
 // ─── Config ───────────────────────────────────────────────────
 const String _kMediaBase = 'https://quizzbackoff.ma';
@@ -30,16 +32,14 @@ String _mediaUrl(String? path) {
 /// Une entrée du Store : boutique officielle (fixe) ou partenaire (API)
 class _StoreItem {
   final String nom;
-  final String tier; // sous-titre affiché dans le panneau
+  final String tier;
   final String url;
-
-  // Visuels : asset local (boutiques officielles) ou URL réseau (partenaires)
   final String bannerAsset;
   final String bannerUrl;
   final String logoAsset;
   final String logoUrl;
   final Color logoBg;
-  final bool logoFill; // logo plein cadre (ex : Kappa sur fond rouge)
+  final bool logoFill;
 
   const _StoreItem({
     required this.nom,
@@ -57,7 +57,7 @@ class _StoreItem {
     final aLaUne = j['partenairealaune'] == true || j['partenairealaune'] == 1;
     return _StoreItem(
       nom: (j['nompartenaire'] ?? '').toString().trim(),
-      tier: aLaUne ? 'Partenaire principal' : 'Partenaire officiel',
+      tier: aLaUne ? l10n.bqMainPartner : l10n.bqOfficialPartner,
       url: (j['urlsitepartenaire'] ?? '').toString().trim(),
       bannerUrl: _mediaUrl(j['imagepartenaire']?.toString()),
       logoUrl: _mediaUrl(j['logopartenaire']?.toString()),
@@ -78,11 +78,10 @@ class _StoreItem {
       .replaceFirst(RegExp(r'/.*$'), '');
 }
 
-/// Boutiques officielles du club (section WAC STORES, fixe dans l'app)
-const List<_StoreItem> _wacStores = [
+final List<_StoreItem> _wacStores = [
   _StoreItem(
     nom: 'WAC Brand',
-    tier: 'Marque officielle',
+    tier: l10n.bqOfficialBrand,
     url: 'https://wacofficialbrand.com',
     bannerAsset: 'assets/wacbrandbanner.jpg',
     logoAsset: 'assets/wacbrandlogo.png',
@@ -90,7 +89,7 @@ const List<_StoreItem> _wacStores = [
   ),
   _StoreItem(
     nom: 'Kappa',
-    tier: 'Équipementier officiel · Official WAC Store',
+    tier: l10n.bqOfficialKit,
     url: 'https://kappastore.com',
     bannerAsset: 'assets/kappabanner.jpg',
     logoAsset: 'assets/kappabrandlogo.png',
@@ -138,10 +137,6 @@ class _BoutiquePageState extends State<BoutiquePage> {
     _fetchPartenaires();
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // DONNÉES
-  // ═══════════════════════════════════════════════════════════
-
   Future<void> _loadViewPreference() async {
     final prefs = await SharedPreferences.getInstance();
     final saved = prefs.getString(_kViewPrefKey);
@@ -156,7 +151,6 @@ class _BoutiquePageState extends State<BoutiquePage> {
     await prefs.setString(_kViewPrefKey, v == _StoreView.icons ? 'icons' : 'banners');
   }
 
-  /// Partenaires depuis le back-office (déjà triés : à la une d'abord, puis par nom)
   Future<void> _fetchPartenaires() async {
     setState(() {
       _partenairesLoading = true;
@@ -194,10 +188,6 @@ class _BoutiquePageState extends State<BoutiquePage> {
     }
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // NAVIGATION
-  // ═══════════════════════════════════════════════════════════
-
   void _goHome() {
     if (Navigator.canPop(context)) {
       Navigator.pop(context);
@@ -209,9 +199,116 @@ class _BoutiquePageState extends State<BoutiquePage> {
     }
   }
 
-  /// Toutes les entrées (WAC Brand, Kappa, partenaires) ouvrent leur site
-  /// après le panneau de confirmation.
-  void _onItemTap(_StoreItem item) => _showSiteSheet(item);
+  void _onItemTap(_StoreItem item) {
+    if (item.nom == 'Kappa') {
+      _onKappaTap(item);
+    } else {
+      _showSiteSheet(item);
+    }
+  }
+
+  // ─── Kappa : lien + activation depuis l'organisation (isactiveboutiquekappa / lienKappaStore) ───
+  bool _kappaBusy = false;
+
+  Future<({bool active, String link})> _kappaConfig() async {
+    try {
+      final uri = Uri.parse('https://quizzbackoff.ma/api/public/organisation/5')
+          .replace(queryParameters: {'mobileApp': 'true', 'unique_id': 'dsqqqqqlkkkkljlkwwwwwww'});
+      final r = await http.get(uri).timeout(_kApiTimeout);
+      if (r.statusCode == 200) {
+        final j = jsonDecode(r.body);
+        if (j is Map && j['success'] == true && j['data'] is Map) {
+          final d = j['data'] as Map;
+          final active = d['isactiveboutiquekappa'] == true;
+          final link = (d['lienKappaStore'] ?? '').toString().trim();
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setBool('isactiveboutiquekappa', active);
+          await prefs.setString('lienKappaStore', link);
+          return (active: active, link: link);
+        }
+      }
+    } catch (_) {}
+    // Hors ligne : dernières valeurs enregistrées par l'accueil
+    final prefs = await SharedPreferences.getInstance();
+    return (
+      active: prefs.getBool('isactiveboutiquekappa') ?? false,
+      link: prefs.getString('lienKappaStore') ?? '',
+    );
+  }
+
+  Future<void> _onKappaTap(_StoreItem item) async {
+    if (_kappaBusy) return;
+    setState(() => _kappaBusy = true);
+    final cfg = await _kappaConfig();
+    if (!mounted) return;
+    setState(() => _kappaBusy = false);
+    if (!cfg.active || cfg.link.isEmpty) {
+      _showComingSoon(item);
+      return;
+    }
+    _showSiteSheet(_StoreItem(
+      nom: item.nom,
+      tier: item.tier,
+      url: cfg.link,
+      bannerAsset: item.bannerAsset,
+      bannerUrl: item.bannerUrl,
+      logoAsset: item.logoAsset,
+      logoUrl: item.logoUrl,
+      logoBg: item.logoBg,
+      logoFill: item.logoFill,
+    ));
+  }
+
+  void _showComingSoon(_StoreItem item) {
+    showDialog(
+      context: context,
+      barrierColor: Colors.black.withOpacity(0.75),
+      builder: (ctx) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF5E0A13), Color(0xFF2E0409)],
+            ),
+            border: Border.all(color: Colors.white.withOpacity(0.16)),
+          ),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            _LogoTile(item: item, size: 64, radius: 14),
+            const SizedBox(height: 16),
+            Text(l10n.comingSoon,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    fontFamily: tpTitleFont, fontSize: 18, fontWeight: FontWeight.w800, color: Colors.white)),
+            const SizedBox(height: 8),
+            Text(l10n.bqKappaSoon,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    fontFamily: tpFont, fontSize: 14, height: 1.5, color: Colors.white.withOpacity(0.8))),
+            const SizedBox(height: 20),
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                ),
+                onPressed: () => Navigator.pop(ctx),
+                child: Text(l10n.ok,
+                    style: const TextStyle(fontFamily: tpFont, fontWeight: FontWeight.w700, color: _redAccent)),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
 
   void _openSite(_StoreItem item) {
     Navigator.push(
@@ -246,7 +343,10 @@ class _BoutiquePageState extends State<BoutiquePage> {
               Text(l10n.loginRequired,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                      fontFamily: 'urbanist', fontSize: 20, fontWeight: FontWeight.w900, color: Colors.white)),
+                      fontFamily: tpTitleFont,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white)),
               const SizedBox(height: 20),
               SizedBox(
                 width: double.infinity,
@@ -261,12 +361,16 @@ class _BoutiquePageState extends State<BoutiquePage> {
                     Navigator.pushNamed(context, '/login');
                   },
                   child: Text(l10n.login,
-                      style: const TextStyle(fontFamily: 'urbanist', fontWeight: FontWeight.w700, color: Colors.white)),
+                      style: const TextStyle(
+                          fontFamily: tpFont,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white)),
                 ),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: Text(l10n.cancel, style: TextStyle(color: Colors.white.withOpacity(0.7))),
+                child: Text(l10n.cancel,
+                    style: TextStyle(fontFamily: tpFont, color: Colors.white.withOpacity(0.7))),
               ),
             ],
           ),
@@ -275,7 +379,6 @@ class _BoutiquePageState extends State<BoutiquePage> {
     );
   }
 
-  /// Panneau « Vous allez quitter l'application WAC pour ouvrir le site de… »
   void _showSiteSheet(_StoreItem item) {
     showModalBottomSheet(
       context: context,
@@ -320,11 +423,16 @@ class _BoutiquePageState extends State<BoutiquePage> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              fontFamily: 'urbanist', fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white)),
+                              fontFamily: tpTitleFont,
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white)),
                       const SizedBox(height: 3),
                       Text(item.tier,
                           style: TextStyle(
-                              fontFamily: 'urbanist', fontSize: 12.5, color: Colors.white.withOpacity(0.6))),
+                              fontFamily: tpFont,
+                              fontSize: 12.5,
+                              color: Colors.white.withOpacity(0.6))),
                     ],
                   ),
                 ),
@@ -333,10 +441,13 @@ class _BoutiquePageState extends State<BoutiquePage> {
             const SizedBox(height: 18),
             Text(
               item.hasUrl
-                  ? 'Vous allez quitter l\'application WAC pour ouvrir le site de ${item.nom}.'
-                  : 'Le site de ${item.nom} n\'est pas encore disponible.',
+                  ? l10n.bqLeavingApp('${item.nom}')
+                  : l10n.bqSiteUnavailable('${item.nom}'),
               style: TextStyle(
-                  fontFamily: 'urbanist', fontSize: 14, height: 1.55, color: Colors.white.withOpacity(0.85)),
+                  fontFamily: tpFont,
+                  fontSize: 14,
+                  height: 1.55,
+                  color: Colors.white.withOpacity(0.85)),
             ),
             if (item.hasUrl) ...[
               const SizedBox(height: 12),
@@ -356,7 +467,10 @@ class _BoutiquePageState extends State<BoutiquePage> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              fontFamily: 'urbanist', fontSize: 13, fontWeight: FontWeight.w600, color: Colors.white)),
+                              fontFamily: tpFont,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white)),
                     ),
                   ],
                 ),
@@ -376,10 +490,13 @@ class _BoutiquePageState extends State<BoutiquePage> {
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: const [
-                      Text('Ouvrir le site',
+                    children: [
+                      Text(l10n.bqOpenSite,
                           style: TextStyle(
-                              fontFamily: 'urbanist', fontSize: 15, fontWeight: FontWeight.w700, color: _redAccent)),
+                              fontFamily: tpFont,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: _redAccent)),
                       SizedBox(width: 8),
                       Icon(Icons.open_in_new, size: 15, color: _redAccent),
                     ],
@@ -392,9 +509,9 @@ class _BoutiquePageState extends State<BoutiquePage> {
               height: 40,
               child: TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: Text('Rester sur l\'application',
+                child: Text(l10n.bqStayInApp,
                     style: TextStyle(
-                        fontFamily: 'urbanist',
+                        fontFamily: tpFont,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: Colors.white.withOpacity(0.6))),
@@ -405,10 +522,6 @@ class _BoutiquePageState extends State<BoutiquePage> {
       ),
     );
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // BUILD
-  // ═══════════════════════════════════════════════════════════
 
   @override
   Widget build(BuildContext context) {
@@ -423,24 +536,23 @@ class _BoutiquePageState extends State<BoutiquePage> {
               color: _redAccent,
               onRefresh: _fetchPartenaires,
               child: ListView(
-                padding: const EdgeInsets.only(bottom: 124),
+                padding: const EdgeInsets.only(bottom: 150),
                 physics: const AlwaysScrollableScrollPhysics(),
                 children: [
                   _buildHeader(),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
                     child: Text(
-                      'Bienvenue dans le Store du Wydad. Retrouvez les boutiques officielles du club et les offres de nos partenaires.',
+                      l10n.bqWelcome,
                       style: TextStyle(
-                          fontFamily: 'urbanist', fontSize: 14, height: 1.55, color: Colors.white.withOpacity(0.6)),
+                          fontFamily: tpFont,
+                          fontSize: 14,
+                          height: 1.55,
+                          color: Colors.white.withOpacity(0.6)),
                     ),
                   ),
-
-                  // ── WAC STORES (fixe) ──
-                  _buildGroupTitle('WAC STORES'),
+                  _buildGroupTitle(l10n.bqWacStoresCaps),
                   _buildItems(_wacStores),
-
-                  // ── NOS PARTENAIRES (API) ──
                   ..._buildPartenairesSection(),
                 ],
               ),
@@ -449,7 +561,7 @@ class _BoutiquePageState extends State<BoutiquePage> {
           Positioned(
             left: 16,
             right: 16,
-            bottom: 40,
+            bottom: 60,
             child: CustomBottomNavigation(
               currentIndex: 1,
               onTap: (index) {
@@ -516,7 +628,10 @@ class _BoutiquePageState extends State<BoutiquePage> {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
-                  colors: [const Color(0xFFC8172A).withOpacity(0.55), const Color(0xFFC8172A).withOpacity(0.0)],
+                  colors: [
+                    const Color(0xFFC8172A).withOpacity(0.55),
+                    const Color(0xFFC8172A).withOpacity(0.0)
+                  ],
                   stops: const [0.0, 0.62],
                 ),
               ),
@@ -527,7 +642,6 @@ class _BoutiquePageState extends State<BoutiquePage> {
     );
   }
 
-  // ─── Header : retour + « Store » + choix d'affichage ───
   Widget _buildHeader() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
@@ -553,7 +667,7 @@ class _BoutiquePageState extends State<BoutiquePage> {
               child: Text(
                 'Store',
                 style: TextStyle(
-                  fontFamily: 'urbanist',
+                  fontFamily: tpTitleFont,
                   fontSize: 21,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.3,
@@ -599,9 +713,9 @@ class _BoutiquePageState extends State<BoutiquePage> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          btn(_StoreView.icons, Icons.grid_view_rounded, 'Affichage en icônes'),
+          btn(_StoreView.icons, Icons.grid_view_rounded, l10n.bqIconView),
           const SizedBox(width: 2),
-          btn(_StoreView.banners, Icons.view_agenda_outlined, 'Affichage en bannières'),
+          btn(_StoreView.banners, Icons.view_agenda_outlined, l10n.bqBannerView),
         ],
       ),
     );
@@ -612,7 +726,7 @@ class _BoutiquePageState extends State<BoutiquePage> {
       padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
       child: Text(title,
           style: TextStyle(
-            fontFamily: 'urbanist',
+            fontFamily: tpFont,
             fontSize: 14,
             fontWeight: FontWeight.w800,
             letterSpacing: 1.6,
@@ -624,11 +738,10 @@ class _BoutiquePageState extends State<BoutiquePage> {
   Widget _buildItems(List<_StoreItem> items) =>
       _view == _StoreView.banners ? _buildBanners(items) : _buildIcons(items);
 
-  /// Section NOS PARTENAIRES : chargement / erreur / liste
   List<Widget> _buildPartenairesSection() {
     if (_partenairesLoading) {
       return [
-        _buildGroupTitle('NOS PARTENAIRES'),
+        _buildGroupTitle(l10n.bqOurPartnersCaps),
         const Padding(
           padding: EdgeInsets.only(top: 30),
           child: Center(child: CircularProgressIndicator(color: _redAccent)),
@@ -637,35 +750,39 @@ class _BoutiquePageState extends State<BoutiquePage> {
     }
     if (_partenairesError) {
       return [
-        _buildGroupTitle('NOS PARTENAIRES'),
+        _buildGroupTitle(l10n.bqOurPartnersCaps),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
           child: Row(
             children: [
               Expanded(
-                child: Text('Impossible de charger les partenaires.',
-                    style: TextStyle(fontFamily: 'urbanist', fontSize: 13, color: Colors.white.withOpacity(0.6))),
+                child: Text(l10n.bqPartnersLoadFailed,
+                    style: TextStyle(
+                        fontFamily: tpFont,
+                        fontSize: 13,
+                        color: Colors.white.withOpacity(0.6))),
               ),
               TextButton.icon(
                 onPressed: _fetchPartenaires,
                 icon: const Icon(Icons.refresh, color: _gold, size: 18),
                 label: Text(l10n.retry,
-                    style: const TextStyle(fontFamily: 'urbanist', fontWeight: FontWeight.w700, color: _gold)),
+                    style: const TextStyle(
+                        fontFamily: tpFont,
+                        fontWeight: FontWeight.w700,
+                        color: _gold)),
               ),
             ],
           ),
         ),
       ];
     }
-    // Aucun partenaire → la section n'est pas affichée
     if (_partenaires.isEmpty) return [];
     return [
-      _buildGroupTitle('NOS PARTENAIRES'),
+      _buildGroupTitle(l10n.bqOurPartnersCaps),
       _buildItems(_partenaires),
     ];
   }
 
-  // ─── Affichage bannières : pleine largeur, empilées ───
   Widget _buildBanners(List<_StoreItem> list) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -714,7 +831,6 @@ class _BoutiquePageState extends State<BoutiquePage> {
     return _bannerFallback(item);
   }
 
-  /// Bannière de secours si pas d'image : logo + nom sur fond dégradé
   Widget _bannerFallback(_StoreItem item) {
     return Container(
       decoration: const BoxDecoration(
@@ -734,14 +850,16 @@ class _BoutiquePageState extends State<BoutiquePage> {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                    fontFamily: 'urbanist', fontSize: 20, fontWeight: FontWeight.w800, color: Colors.white)),
+                    fontFamily: tpTitleFont,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white)),
           ),
         ],
       ),
     );
   }
 
-  // ─── Affichage icônes : grille 3 colonnes façon écran d'apps ───
   Widget _buildIcons(List<_StoreItem> list) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
@@ -773,7 +891,7 @@ class _BoutiquePageState extends State<BoutiquePage> {
                             overflow: TextOverflow.ellipsis,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontFamily: 'urbanist',
+                              fontFamily: tpFont,
                               fontSize: 12.5,
                               fontWeight: FontWeight.w500,
                               color: Colors.white.withOpacity(0.88),
@@ -796,7 +914,6 @@ class _BoutiquePageState extends State<BoutiquePage> {
 // WIDGETS ANNEXES
 // ═══════════════════════════════════════════════════════════
 
-/// Tuile carrée avec le logo (fond propre à chaque marque)
 class _LogoTile extends StatelessWidget {
   final _StoreItem item;
   final double size;
@@ -816,7 +933,10 @@ class _LogoTile extends StatelessWidget {
     final fallback = Center(
       child: Text(initial,
           style: TextStyle(
-              fontFamily: 'urbanist', fontSize: size * 0.4, fontWeight: FontWeight.w900, color: _redAccent)),
+              fontFamily: tpTitleFont,
+              fontSize: size * 0.4,
+              fontWeight: FontWeight.w900,
+              color: _redAccent)),
     );
 
     Widget image;
@@ -841,7 +961,6 @@ class _LogoTile extends StatelessWidget {
             : null,
       ),
       clipBehavior: Clip.antiAlias,
-      // Logo plein cadre (Kappa) : pas de marge ; sinon logo centré avec marge
       padding: item.logoFill
           ? EdgeInsets.zero
           : EdgeInsets.symmetric(horizontal: size * 0.13, vertical: size * 0.19),
@@ -850,7 +969,6 @@ class _LogoTile extends StatelessWidget {
   }
 }
 
-/// Léger effet d'enfoncement au toucher
 class _PressScale extends StatefulWidget {
   final Widget child;
   final VoidCallback onTap;
@@ -880,9 +998,6 @@ class _PressScaleState extends State<_PressScale> {
   }
 }
 
-/// WebView pour le site d'une marque / d'un partenaire.
-/// Le bouton retour du téléphone navigue dans l'historique du site ;
-/// on ne quitte la WebView que s'il n'y a plus de page précédente.
 class _SiteWebViewPage extends StatefulWidget {
   final String url;
   final String title;
@@ -915,13 +1030,12 @@ class _SiteWebViewPageState extends State<_SiteWebViewPage> {
       ..loadRequest(Uri.parse(widget.url));
   }
 
-  /// Retour : page précédente du site si possible, sinon on quitte la WebView
   Future<bool> _handleBack() async {
     if (await _controller.canGoBack()) {
       await _controller.goBack();
-      return false; // on reste dans la WebView
+      return false;
     }
-    return true; // plus d'historique → on ferme
+    return true;
   }
 
   @override
@@ -933,7 +1047,6 @@ class _SiteWebViewPageState extends State<_SiteWebViewPage> {
         appBar: AppBar(
           backgroundColor: _bgMid,
           foregroundColor: Colors.white,
-          // Flèche : même comportement que le bouton retour du téléphone
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () async {
@@ -941,12 +1054,12 @@ class _SiteWebViewPageState extends State<_SiteWebViewPage> {
             },
           ),
           title: Text(widget.title,
-              style: const TextStyle(fontFamily: 'urbanist', fontWeight: FontWeight.w900)),
+              style: const TextStyle(
+                  fontFamily: tpTitleFont, fontWeight: FontWeight.w900)),
           actions: [
-            // Croix : quitter directement la WebView
             IconButton(
               icon: const Icon(Icons.close),
-              tooltip: 'Fermer',
+              tooltip: l10n.homeClose,
               onPressed: () => Navigator.pop(context),
             ),
           ],

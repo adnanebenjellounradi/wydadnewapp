@@ -8,6 +8,7 @@ import 'package:crypto/crypto.dart';
 import 'dart:math' show Random;
 import 'package:webview_flutter/webview_flutter.dart';
 import 'l10n/app_localizations.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 class CMIPaymentWebViewBoutique extends StatefulWidget {
   final double amount;
@@ -555,7 +556,7 @@ class _CMIPaymentWebViewBoutiqueState extends State<CMIPaymentWebViewBoutique> {
           l10n.cmiPayment,
           style: TextStyle(
             color: isDarkMode ? Colors.white : Colors.black,
-            fontFamily: 'Urbanist',
+            fontFamily: tpFont,
             fontSize: 18,
             fontWeight: FontWeight.w600,
           ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:webview_flutter/webview_flutter.dart';
 import 'l10n/app_localizations.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 class CMIPaymentWebViewTicket extends StatefulWidget {
   final double amount;
@@ -360,7 +361,7 @@ class _CMIPaymentWebViewTicketState extends State<CMIPaymentWebViewTicket> {
           color: isDarkMode ? Colors.white : Colors.black,
           fontWeight: FontWeight.w600,
           fontSize: 18,
-          fontFamily: 'Urbanist',
+          fontFamily: tpFont,
         ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),

@@ -1,22 +1,30 @@
-import 'dart:convert';
+// A3 — Récapitulatif et paiement (maquette vCheckout + feuilles PIN / Carte)
+// A4 — Paiement confirmé (maquette vBdone)
+import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:http/http.dart' as http;
-import '/cmi_payment_ticket.dart';          // ✅ relatif
-import '/wallet/wallet_service.dart';             // ✅ relatif
+import 'package:intl/intl.dart';
+import '/cmi_payment_ticket.dart';
+import '/wallet/wallet_service.dart';
 import 'ticketplace_service.dart';
-import '/l10n/app_localizations.dart';
+import 'tp_ui.dart';
+import '../l10n/l10n_global.dart';
+import 'baas_card_pay.dart';
+import 'pay_config.dart';
 
 class BuyListingScreen extends StatefulWidget {
   final String token;
   final int listingId;
   final String? currentOrganizationId;
+  final Map<String, dynamic>? listing; // ligne d'offre déjà chargée (optionnel)
+  final Map<String, dynamic>? event; // infos match (optionnel)
 
   const BuyListingScreen({
     Key? key,
     required this.token,
     required this.listingId,
     this.currentOrganizationId,
+    this.listing,
+    this.event,
   }) : super(key: key);
 
   @override
@@ -26,1233 +34,414 @@ class BuyListingScreen extends StatefulWidget {
 class _BuyListingScreenState extends State<BuyListingScreen> {
   Map<String, dynamic>? _listing;
   bool _loading = true;
-  bool _isProcessing = false;
+  bool _processing = false;
 
-  final Color primary = const Color(0xFFA8161F);
+  // Paiement
+  String _pay = 'wallet'; // wallet | card (CMI) | baas (carte Chari)
+  bool _cgv = false;
+  double? _walletBalance; // null = pas de Wydad Pay
+  bool _walletLoading = true;
 
-  final TextEditingController _cinController = TextEditingController();
-  final TextEditingController _fullNameController = TextEditingController();
-  final TextEditingController _walletPinController = TextEditingController();
 
-  bool _isCinValid = false;
-  bool _isFullNameValid = false;
+  // Réservation 10 min
+  late DateTime _resAt;
+  Timer? _timer;
 
-  double _walletBalance = 0.0;
-  bool _isWalletLoading = true;
-
-  AppLocalizations get l10n => AppLocalizations.of(context)!;
+  // Confirmation
+  bool _done = false;
+  String _orderNumber = '';
+  DateTime? _paidAt;
 
   @override
   void initState() {
     super.initState();
+    _listing = widget.listing;
+    _resAt = DateTime.now();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted && !_done) setState(() {});
+    });
     _load();
-    _fetchWalletBalance();
-    _cinController.addListener(_validateCin);
-    _fullNameController.addListener(_validateFullName);
+    _fetchWallet();
+    TpPayConfig.load().then((c) {
+      if (!mounted) return;
+      setState(() {
+        _cfg = c;
+        if (!_allowed(_pay)) _pay = _defaultPay();
+      });
+    });
+  }
+
+  // ─── Moyens de paiement activés (organisation) ───
+  TpPayConfig _cfg = TpPayConfig.cached;
+  String get _cmiLabel => _cfg.label.isNotEmpty ? _cfg.label : l10n.wpBankCard;
+  bool _allowed(String id) => switch (id) {
+        'wallet' => _cfg.wallet && _walletBalance != null,
+        'card' => _cfg.cmi,
+        'baas' => _cfg.chari,
+        _ => false,
+      };
+  bool get _anyPay => _cfg.wallet || _cfg.cmi || _cfg.chari;
+  String _defaultPay() {
+    for (final id in ['wallet', 'card', 'baas']) {
+      if (_allowed(id)) return id;
+    }
+    return 'none';
   }
 
   @override
   void dispose() {
-    _cinController.dispose();
-    _fullNameController.dispose();
-    _walletPinController.dispose();
+    _timer?.cancel();
     super.dispose();
   }
 
-  Future<void> _fetchWalletBalance() async {
-    try {
-      final info = await WalletService.getWalletInfo(widget.token);
-      if (mounted) {
-        setState(() {
-          _walletBalance = (info?['balance'] as num?)?.toDouble() ?? 0.0;
-          _isWalletLoading = false;
-        });
-      }
-    } catch (_) {
-      if (mounted) setState(() => _isWalletLoading = false);
-    }
-  }
-
-  void _validateCin() {
-    final cin = _cinController.text.trim();
-    setState(() {
-      _isCinValid = RegExp(r'^[A-Z][A-Za-z0-9]{0,7}$').hasMatch(cin);
-    });
-  }
-
-  void _validateFullName() {
-    final fullName = _fullNameController.text.trim();
-    setState(() {
-      _isFullNameValid = fullName.length >= 4 &&
-          RegExp(r'^[a-zA-ZÀ-ÿ\s\-]+$').hasMatch(fullName) &&
-          fullName.split(' ').length >= 2;
-    });
-  }
-
   Future<void> _load() async {
-    final l = await TicketplaceService.getListingDetail(
-      token: widget.token,
-      listingId: widget.listingId,
-    );
+    Map<String, dynamic>? l;
+    try {
+      l = await TicketplaceService.getListingDetail(token: widget.token, listingId: widget.listingId)
+          .timeout(const Duration(seconds: 13));
+    } catch (_) {}
     if (mounted) {
       setState(() {
-        _listing = l;
+        if (l != null) _listing = {...?widget.listing, ...l};
         _loading = false;
       });
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    if (_loading) {
-      return const Scaffold(
-        backgroundColor: Color(0xFF170205),
-        body: Center(child: CircularProgressIndicator(color: Colors.red)),
-      );
-    }
-    if (_listing == null) {
-      return const Scaffold(
-        backgroundColor: Color(0xFF170205),
-        body: Center(
-          child: Text('Annonce introuvable', style: TextStyle(color: Colors.white)),
-        ),
-      );
-    }
-
-    final price = _listing!['resale_price'] ?? 0;
-    final fee = _listing!['buyer_fee'] ?? 0;
-    final total = _listing!['total_buyer_amount'] ?? 0;
-    final count = _listing!['tickets_count'] ?? 1;
-    final subtotal = (price is int) ? price * count : (price as double) * count;
-
-    return Scaffold(
-      backgroundColor: const Color(0xFF170205),
-      body: Stack(
-        children: [
-          // Fond dégradé
-          Container(
-            width: double.infinity,
-            height: double.infinity,
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xFF4A0710), Color(0xFF23030A), Color(0xFF120104)],
-                stops: [0.0, 0.3, 1.0],
-              ),
-            ),
-          ),
-          // Halo rouge
-          Positioned(
-            top: -140,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Container(
-                width: 520,
-                height: 520,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      const Color(0xFFC8172A).withOpacity(0.55),
-                      const Color(0xFFC8172A).withOpacity(0.0),
-                    ],
-                    stops: const [0.0, 0.62],
-                  ),
-                ),
-              ),
-            ),
-          ),
-          SafeArea(
-            child: Column(
-              children: [
-                // --- HEADER ---
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                  child: SizedBox(
-                    height: 44,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        GestureDetector(
-                          onTap: () => Navigator.pop(context),
-                          child: Container(
-                            width: 44,
-                            height: 44,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              color: const Color(0x14FFFFFF),
-                              border: Border.all(color: const Color(0x24FFFFFF)),
-                            ),
-                            child: const Icon(Icons.chevron_left,
-                                color: Colors.white, size: 20),
-                          ),
-                        ),
-                        const Text(
-                          "Revente officielle",
-                          style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white),
-                        ),
-                        const SizedBox(width: 44),
-                      ],
-                    ),
-                  ),
-                ),
-
-                // --- CONTENU ---
-                Expanded(
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-                    children: [
-                      // 1. CARTE BILLET
-                      Container(
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [
-                              Color(0xFFA8161F),
-                              Color(0xFF7A0D17),
-                              Color(0xFF4A0710)
-                            ],
-                          ),
-                          borderRadius: BorderRadius.circular(22),
-                          border: Border.all(color: const Color(0x2EFFFFFF)),
-                          boxShadow: const [
-                            BoxShadow(
-                                color: Color(0x80000000),
-                                blurRadius: 40,
-                                offset: Offset(0, 20)),
-                          ],
-                        ),
-                        child: Stack(
-                          children: [
-                            Positioned(
-                              right: -80,
-                              top: -110,
-                              child: Container(
-                                width: 240,
-                                height: 240,
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Color(0x1AFFFFFF),
-                                ),
-                              ),
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
-                                  'BILLET EN REVENTE',
-                                  style: TextStyle(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w600,
-                                      letterSpacing: 1.4,
-                                      color: Color(0xC7FFFFFF)),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  _listing!['ticket_name'] ?? '',
-                                  style: const TextStyle(
-                                      fontSize: 19,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.white),
-                                ),
-                                const SizedBox(height: 16),
-                                Row(
-                                  children: [
-                                    _meta('Catégorie', _listing!['ticket_name'] ?? ''),
-                                    _meta('Billets', '$count'),
-                                    _meta('Zone', _listing!['zone'] ?? ''),
-                                  ],
-                                ),
-                                const SizedBox(height: 12),
-                                Row(
-                                  children: [
-                                    const Icon(Icons.verified_user,
-                                        size: 14, color: Color(0xDBFFFFFF)),
-                                    const SizedBox(width: 8),
-                                    Expanded(
-                                      child: Text(
-                                        'Vendu par ${_listing!['seller_name'] ?? ''} · compte vérifié',
-                                        style: const TextStyle(
-                                            fontSize: 12, color: Color(0xDBFFFFFF)),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      const SizedBox(height: 16),
-
-                      // 2. MONTANT
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 18, vertical: 16),
-                        decoration: BoxDecoration(
-                          color: const Color(0x0DFFFFFF),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: const Color(0x1AFFFFFF)),
-                        ),
-                        child: Column(
-                          children: [
-                            _row('Prix par billet', '$price MAD'),
-                            _row('Quantité', '× $count'),
-                            _row('Sous-total', '$subtotal MAD'),
-                            _row('Frais de service', '$fee MAD'),
-                            Container(
-                              height: 1,
-                              margin: const EdgeInsets.symmetric(vertical: 6),
-                              color: const Color(0x1AFFFFFF),
-                            ),
-                            _row('Total à payer', '$total MAD',
-                                bold: true, big: true),
-                          ],
-                        ),
-                      ),
-
-                      const SizedBox(height: 16),
-
-                      // 3. GARANTIES
-                      Column(
-                        children: [
-                          _buildGuarantee(
-                              "Le billet du vendeur est annulé et un nouveau QR code est émis à votre nom."),
-                          const SizedBox(height: 10),
-                          _buildGuarantee(
-                              "Vos billets apparaissent tout de suite dans « Mes billets »."),
-                        ],
-                      ),
-
-                      const SizedBox(height: 24),
-
-                      // 4. MÉTHODE DE PAIEMENT (info visuelle)
-                      const Text(
-                        "Payer avec",
-                        style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xDBFFFFFF)),
-                      ),
-                      const SizedBox(height: 10),
-                      _payOptionInfo('BAAS_WALLET', 'Wydad Pay',
-                          'Solde disponible · instantané',
-                          isWallet: true),
-                      const SizedBox(height: 8),
-                      _payOptionInfo('BAAS_CARD', 'Carte bancaire',
-                          'Visa, Mastercard · 3D Secure'),
-
-                      const SizedBox(height: 16),
-
-                      // 5. BOUTON PAYER (ouvre la popup)
-                      SizedBox(
-                        height: 54,
-                        child: ElevatedButton(
-                          onPressed: _isProcessing ? null : _showCinInputDialog,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            foregroundColor: primary,
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12)),
-                            elevation: 0,
-                          ),
-                          child: _isProcessing
-                              ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: Color(0xFFA8161F)))
-                              : Text(
-                            'Payer $total MAD',
-                            style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          if (_isProcessing) _buildProcessingOverlay(),
-        ],
-      ),
-    );
-  }
-
-  Widget _meta(String label, String value) => Expanded(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label,
-            style: const TextStyle(fontSize: 11, color: Color(0xB8FFFFFF))),
-        const SizedBox(height: 3),
-        Text(value,
-            style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: Colors.white)),
-      ],
-    ),
-  );
-
-  Widget _row(String l, String v, {bool bold = false, bool big = false}) =>
-      Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(l,
-                style: const TextStyle(color: Color(0xB8FFFFFF), fontSize: 14)),
-            Text(
-              v,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: big ? 22 : 14,
-                fontWeight: bold ? FontWeight.bold : FontWeight.normal,
-              ),
-            ),
-          ],
-        ),
-      );
-
-  Widget _buildGuarantee(String text) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Padding(
-          padding: EdgeInsets.only(top: 1),
-          child: Icon(Icons.check, size: 16, color: Color(0xFFF5CD52)),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Text(
-            text,
-            style: const TextStyle(
-                fontSize: 13, color: Color(0xC7FFFFFF), height: 1.4),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _payOptionInfo(String value, String title, String subtitle,
-      {bool isWallet = false}) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      height: 68,
-      decoration: BoxDecoration(
-        color: const Color(0x0FFFFFFF),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0x1FFFFFFF)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: isWallet ? Colors.transparent : const Color(0x1FFFFFFF),
-            ),
-            child: Icon(
-              isWallet ? Icons.account_balance_wallet : Icons.credit_card,
-              color: Colors.white,
-              size: isWallet ? 30 : 20,
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(title,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700)),
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                    color: isWallet
-                        ? const Color(0xFFF5CD52)
-                        : const Color(0xA6FFFFFF),
-                    fontSize: 12,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  // OVERLAY PROCESSING
-  // ═══════════════════════════════════════════════════════════
-  Widget _buildProcessingOverlay() {
-    return Positioned.fill(
-      child: AbsorbPointer(
-        child: Container(
-          color: Colors.black.withOpacity(0.65),
-          child: Center(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 32),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0xFF5E0A13), Color(0xFF2E0409)],
-                ),
-                border: Border.all(color: Colors.white.withOpacity(0.16)),
-                boxShadow: const [
-                  BoxShadow(
-                      color: Color(0x80000000),
-                      blurRadius: 40,
-                      offset: Offset(0, 20)),
-                ],
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const SizedBox(
-                    width: 46,
-                    height: 46,
-                    child: CircularProgressIndicator(
-                      valueColor:
-                      AlwaysStoppedAnimation<Color>(Color(0xFFF5CD52)),
-                      strokeWidth: 3.5,
-                    ),
-                  ),
-                  const SizedBox(height: 22),
-                  Text(
-                    l10n.processingTitle,
-                    style: const TextStyle(
-                        fontFamily: 'urbanist',
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    l10n.processingSubtitle,
-                    style: TextStyle(
-                        fontFamily: 'urbanist',
-                        fontSize: 12,
-                        color: Colors.white.withOpacity(0.7)),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  // DIALOG CIN / NOM / PAIEMENT
-  // ═══════════════════════════════════════════════════════════
-  void _showCinInputDialog() {
-    _cinController.clear();
-    _fullNameController.clear();
-    _walletPinController.clear();
-    setState(() {
-      _isCinValid = false;
-      _isFullNameValid = false;
-    });
-
-    String paymentMethod = 'CMI';
-    bool hasEnoughWallet = false;
-
-    final safeBottom = MediaQuery.of(context).padding.bottom;
-
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      barrierColor: Colors.black.withOpacity(0.75),
-      builder: (BuildContext context) {
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-            bool isCinValid = RegExp(r'^[A-Z][A-Za-z0-9]{0,7}$')
-                .hasMatch(_cinController.text);
-            bool isFullNameValid = _fullNameController.text.length >= 4 &&
-                RegExp(r'^[a-zA-ZÀ-ÿ\s\-]+$')
-                    .hasMatch(_fullNameController.text) &&
-                _fullNameController.text.split(' ').length >= 2;
-            bool allFieldsValid = isCinValid && isFullNameValid;
-            bool pinValid = _walletPinController.text.length == 4;
-
-            hasEnoughWallet = _walletBalance >=
-                ((_listing!['total_buyer_amount'] ?? 0) as num).toDouble();
-            bool canPay = allFieldsValid &&
-                (paymentMethod == 'CMI' ||
-                    (paymentMethod == 'WALLET' &&
-                        hasEnoughWallet &&
-                        pinValid));
-
-            return Dialog(
-              backgroundColor: Colors.transparent,
-              insetPadding: const EdgeInsets.symmetric(horizontal: 24),
-              child: SingleChildScrollView(
-                child: Container(
-                  padding: EdgeInsets.fromLTRB(24, 28, 24, 40 + safeBottom),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24),
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [Color(0xFF5E0A13), Color(0xFF2E0409)],
-                    ),
-                    border: Border.all(color: Colors.white.withOpacity(0.16)),
-                    boxShadow: const [
-                      BoxShadow(
-                          color: Color(0x80000000),
-                          blurRadius: 40,
-                          offset: Offset(0, 20)),
-                    ],
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 56,
-                            height: 56,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: const Color(0xFFE8B10E).withOpacity(0.14),
-                              border: Border.all(
-                                  color:
-                                  const Color(0xFFE8B10E).withOpacity(0.3)),
-                            ),
-                            child: const Icon(Icons.person_outline,
-                                color: Color(0xFFF5CD52), size: 28),
-                          ),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(l10n.personalInformation,
-                                    style: const TextStyle(
-                                        fontFamily: 'urbanist',
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w900,
-                                        color: Colors.white)),
-                                const SizedBox(height: 4),
-                                Text(l10n.enterPersonalInfoToFinalizeOrder,
-                                    style: TextStyle(
-                                        fontFamily: 'urbanist',
-                                        fontSize: 12,
-                                        height: 1.4,
-                                        color: Colors.white.withOpacity(0.7))),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 22),
-                      _darkField(
-                        label: l10n.fullNameRequired,
-                        hint: l10n.fullNameHint,
-                        controller: _fullNameController,
-                        icon: Icons.person_outline,
-                        onChanged: (_) =>
-                            setDialogState(() => _validateFullName()),
-                        errorText: _fullNameController.text.isNotEmpty &&
-                            !isFullNameValid
-                            ? l10n.fullNameInvalid
-                            : null,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(
-                              RegExp(r'[a-zA-ZÀ-ÿ\s\-]')),
-                          LengthLimitingTextInputFormatter(100),
-                        ],
-                        textCapitalization: TextCapitalization.words,
-                      ),
-                      const SizedBox(height: 14),
-                      _darkField(
-                        label: l10n.cinRequired,
-                        hint: l10n.cinHint,
-                        controller: _cinController,
-                        icon: Icons.badge_outlined,
-                        onChanged: (_) => setDialogState(() => _validateCin()),
-                        errorText:
-                        _cinController.text.isNotEmpty && !isCinValid
-                            ? l10n.cinInvalid
-                            : null,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(RegExp(r'[A-Z0-9]')),
-                          LengthLimitingTextInputFormatter(8),
-                        ],
-                        textCapitalization: TextCapitalization.characters,
-                      ),
-                      const SizedBox(height: 20),
-                      const Divider(color: Colors.white12),
-                      const SizedBox(height: 12),
-                      Text(l10n.paymentMethodLabel,
-                          style: const TextStyle(
-                              fontFamily: 'urbanist',
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white)),
-                      const SizedBox(height: 10),
-
-                      // Wallet
-                      GestureDetector(
-                        onTap: hasEnoughWallet
-                            ? () => setDialogState(
-                                () => paymentMethod = 'WALLET')
-                            : null,
-                        child: Container(
-                          padding: const EdgeInsets.all(12),
-                          margin: const EdgeInsets.only(bottom: 8),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
-                            color: paymentMethod == 'WALLET'
-                                ? Colors.white.withOpacity(0.15)
-                                : Colors.white.withOpacity(0.05),
-                            border: Border.all(
-                                color: paymentMethod == 'WALLET'
-                                    ? Colors.white
-                                    : Colors.white.withOpacity(0.1)),
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(Icons.account_balance_wallet,
-                                  color: hasEnoughWallet
-                                      ? const Color(0xFFF5CD52)
-                                      : Colors.grey,
-                                  size: 20),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(l10n.wydadPayLabel,
-                                        style: const TextStyle(
-                                            color: Colors.white,
-                                            fontFamily: 'urbanist',
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 13)),
-                                    Text(
-                                      hasEnoughWallet
-                                          ? '${l10n.balanceLabel}: ${_walletBalance.toStringAsFixed(2)} MAD'
-                                          : l10n.insufficientBalance,
-                                      style: TextStyle(
-                                          color: hasEnoughWallet
-                                              ? Colors.white54
-                                              : Colors.redAccent,
-                                          fontFamily: 'urbanist',
-                                          fontSize: 11),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              if (paymentMethod == 'WALLET')
-                                const Icon(Icons.check_circle,
-                                    color: Color(0xFFF5CD52), size: 18),
-                            ],
-                          ),
-                        ),
-                      ),
-
-                      // PIN
-                      if (paymentMethod == 'WALLET') ...[
-                        const SizedBox(height: 10),
-                        _darkField(
-                          label: l10n.pinCodeLabel,
-                          hint: l10n.pinCodeHint,
-                          controller: _walletPinController,
-                          icon: Icons.lock_outline,
-                          obscureText: true,
-                          onChanged: (_) => setDialogState(() {}),
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                            LengthLimitingTextInputFormatter(4),
-                          ],
-                        ),
-                      ],
-
-                      const SizedBox(height: 10),
-
-                      // CMI
-                      GestureDetector(
-                        onTap: () =>
-                            setDialogState(() => paymentMethod = 'CMI'),
-                        child: Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
-                            color: paymentMethod == 'CMI'
-                                ? Colors.white.withOpacity(0.15)
-                                : Colors.white.withOpacity(0.05),
-                            border: Border.all(
-                                color: paymentMethod == 'CMI'
-                                    ? Colors.white
-                                    : Colors.white.withOpacity(0.1)),
-                          ),
-                          child: Row(
-                            children: [
-                              const Icon(Icons.credit_card,
-                                  color: Colors.white, size: 20),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(l10n.cardBankLabel,
-                                        style: const TextStyle(
-                                            color: Colors.white,
-                                            fontFamily: 'urbanist',
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 13)),
-                                    Text(l10n.payByCard,
-                                        style: const TextStyle(
-                                            color: Colors.white54,
-                                            fontFamily: 'urbanist',
-                                            fontSize: 11)),
-                                  ],
-                                ),
-                              ),
-                              if (paymentMethod == 'CMI')
-                                const Icon(Icons.check_circle,
-                                    color: Color(0xFFF5CD52), size: 18),
-                            ],
-                          ),
-                        ),
-                      ),
-
-                      const SizedBox(height: 22),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: GestureDetector(
-                              onTap: () => Navigator.of(context).pop(),
-                              child: Container(
-                                height: 48,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(14),
-                                  color: Colors.white.withOpacity(0.08),
-                                  border: Border.all(
-                                      color: Colors.white.withOpacity(0.18)),
-                                ),
-                                child: Center(
-                                  child: Text(l10n.cancel,
-                                      style: TextStyle(
-                                          fontFamily: 'urbanist',
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w600,
-                                          color: Colors.white.withOpacity(0.9))),
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: GestureDetector(
-                              onTap: canPay
-                                  ? () {
-                                Navigator.of(context).pop();
-                                _processCheckout(
-                                  paymentMethod,
-                                  pin: paymentMethod == 'WALLET'
-                                      ? _walletPinController.text
-                                      : null,
-                                  customerName:
-                                  _fullNameController.text,
-                                  customerCin: _cinController.text,
-                                );
-                              }
-                                  : null,
-                              child: Container(
-                                height: 48,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(14),
-                                  gradient: LinearGradient(colors: canPay
-                                      ? [
-                                    const Color(0xFFD11A2A),
-                                    const Color(0xFFA8161F)
-                                  ]
-                                      : [
-                                    Colors.grey.withOpacity(0.3),
-                                    Colors.grey.withOpacity(0.3)
-                                  ]),
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    '${l10n.pay} ${((_listing!['total_buyer_amount'] ?? 0) as num).toDouble().toStringAsFixed(0)} MAD',
-                                    style: const TextStyle(
-                                        fontFamily: 'urbanist',
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w700,
-                                        color: Colors.white),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            );
-          },
-        );
-      },
-    );
-  }
-
-  Widget _darkField({
-    required String label,
-    required String hint,
-    required TextEditingController controller,
-    required IconData icon,
-    required ValueChanged<String> onChanged,
-    String? errorText,
-    List<TextInputFormatter>? inputFormatters,
-    TextCapitalization textCapitalization = TextCapitalization.none,
-    bool obscureText = false,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label,
-            style: TextStyle(
-                fontFamily: 'urbanist',
-                fontSize: 11,
-                fontWeight: FontWeight.w500,
-                color: Colors.white.withOpacity(0.72))),
-        const SizedBox(height: 5),
-        TextField(
-          controller: controller,
-          onChanged: onChanged,
-          inputFormatters: inputFormatters,
-          textCapitalization: textCapitalization,
-          obscureText: obscureText,
-          keyboardType: obscureText ? TextInputType.number : TextInputType.text,
-          cursorColor: Colors.white,
-          style: const TextStyle(
-              fontFamily: 'urbanist', fontSize: 13, color: Colors.white),
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: TextStyle(
-                fontFamily: 'urbanist',
-                fontSize: 13,
-                color: Colors.white.withOpacity(0.4)),
-            prefixIcon:
-            Icon(icon, color: Colors.white.withOpacity(0.6), size: 18),
-            filled: true,
-            fillColor: Colors.white.withOpacity(0.06),
-            contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-            errorText: errorText,
-            errorStyle: const TextStyle(
-                fontFamily: 'urbanist',
-                fontSize: 11,
-                color: Color(0xFFE5484D)),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Colors.white.withOpacity(0.14)),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Colors.white.withOpacity(0.14)),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Colors.white.withOpacity(0.6)),
-            ),
-            errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFE5484D)),
-            ),
-            focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFE5484D), width: 2),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  // APPEL API CHECKOUT (BAAS_WALLET ou BAAS_CARD)
-  // ═══════════════════════════════════════════════════════════
-  Future<void> _processCheckout(
-      String method, {
-        String? pin,
-        required String customerName,
-        required String customerCin,
-      }) async {
-    if (method == 'WALLET' && (pin == null || pin.length != 4)) {
-      _showErrorDialog(l10n.pinRequired);
-      return;
-    }
-
-    setState(() => _isProcessing = true);
-
+  Future<void> _fetchWallet() async {
     try {
-      final response = await TicketplaceService.checkoutListing(
+      final info = await WalletService.getWalletInfo(widget.token).timeout(const Duration(seconds: 13));
+      if (mounted) {
+        setState(() {
+          // Pas de portefeuille tant que le téléphone n'a pas été vérifié par SMS
+          final hasWallet = info != null && info['is_verified'] == true;
+          _walletBalance = hasWallet ? tpNum(info['balance']) : null;
+          if (!_allowed(_pay)) _pay = _defaultPay();
+          _walletLoading = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _walletLoading = false);
+    }
+  }
+
+  // ─── Montants ───
+  int get _n {
+    final n = tpInt(_listing?['tickets_count']);
+    return n > 0 ? n : 1;
+  }
+
+  // resale_price = prix total du lot (doc API)
+  double get _offer => tpNum(_listing?['resale_price']);
+
+  double get _fee => _listing?['buyer_fee'] != null ? tpNum(_listing!['buyer_fee']) : _offer * tpBuyFee;
+  double get _total =>
+      _listing?['total_buyer_amount'] != null ? tpNum(_listing!['total_buyer_amount']) : _offer + _fee;
+
+  int get _remaining => (600 - DateTime.now().difference(_resAt).inSeconds).clamp(0, 600);
+  bool get _expired => _remaining == 0;
+  bool get _low => _pay == 'wallet' && (_walletBalance ?? 0) < _total;
+
+  bool get _canPay => _cgv && _allowed(_pay) && !_low && !_expired && !_processing;
+
+  String get _matchName =>
+      (widget.event?['name'] ?? _listing?['event_name'] ?? _listing?['event']?['name'] ?? '').toString();
+
+  // ─── Paiement ───
+  Future<void> _payNow() async {
+    if (_pay == 'wallet') {
+      final pin = await showTpPinSheet(context, amount: _total);
+      if (pin == null || pin.length != 4) return;
+      await _checkout('BAAS_WALLET', pin: pin);
+    } else if (_pay == 'baas') {
+      await _checkout('BAAS_CARD', chari: true);
+    } else {
+      final go = await showTpSheet<bool>(context, builder: (ctx) {
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+          TpTitle(_cmiLabel, size: 18),
+          const SizedBox(height: 8),
+          Text.rich(
+            TextSpan(children: [
+              TextSpan(text: l10n.tpRedirectBank),
+              TextSpan(text: tpMad(_total), style: tpText(w: FontWeight.w800)),
+              const TextSpan(text: '.'),
+            ]),
+            style: tpText(size: 14, color: tpMuted, h: 1.5),
+          ),
+          const SizedBox(height: 16),
+          TpCta(label: l10n.tpContinueToPayment, onTap: () => Navigator.pop(ctx, true)),
+        ]);
+      });
+      if (go == true) await _checkout('BAAS_CARD');
+    }
+  }
+
+  Future<void> _checkout(String type, {String? pin, bool chari = false}) async {
+    setState(() => _processing = true);
+    try {
+      final res = await TicketplaceService.checkoutListing(
         token: widget.token,
         listingId: widget.listingId,
-        paymentType: method == 'WALLET' ? 'BAAS_WALLET' : 'BAAS_CARD',
-        customerName: customerName,
-        customerCin: customerCin,
+        paymentType: type,
+        // customer_name / customer_cin : facultatifs, l'API prend le profil du client
         pin: pin,
       );
-
-      if (response == null) {
-        _showErrorDialog(l10n.genericErrorMsg);
+      if (!mounted) return;
+      if (res == null || res['success'] != true) {
+        _error(res?['message']?.toString() ?? l10n.tpPaymentFailedRetry);
         return;
       }
-
-      if (response['success'] != true) {
-        _showErrorDialog(response['message'] ?? l10n.genericErrorMsg);
-        return;
-      }
-
-      final data = response['data'] as Map<String, dynamic>?;
-      if (data == null) {
-        _showErrorDialog(l10n.genericErrorMsg);
-        return;
-      }
-
-      if (method == 'WALLET') {
-        final isPaid = data['is_paid'] == true ||
-            (data['payment_status'] as num?)?.toInt() == 1;
-        if (!isPaid) {
-          _showErrorDialog(l10n.genericErrorMsg);
+      final data = (res['data'] as Map?)?.cast<String, dynamic>() ?? {};
+      if (type == 'BAAS_WALLET') {
+        final paid = data['is_paid'] == true || tpInt(data['payment_status']) == 1;
+        if (!paid) {
+          _error(l10n.tpPaymentNotConfirmed);
           return;
         }
-        await _fetchWalletBalance();
-        _showSuccessDialog();
+        setState(() {
+          _done = true;
+          _orderNumber = (data['order_number'] ?? data['order_id'] ?? '').toString();
+          _paidAt = DateTime.now();
+        });
       } else {
-        final orderId = data['order_id'];
-        if (orderId == null) {
-          _showErrorDialog(
-              'Erreur : Impossible de créer la commande pour le paiement CB.');
+        if (data['order_id'] == null) {
+          _error(l10n.tpCardOrderFailed);
           return;
         }
-
-        final orderNumber = data['order_number']?.toString() ?? '';
-        final amount = (_listing!['total_buyer_amount'] ?? 0).toDouble();
-
-        setState(() => _isProcessing = false);
-
-        Navigator.push(
+        setState(() => _processing = false);
+        if (chari) {
+          // Carte bancaire Chari : POST /payment/baas/{order_id} → 3D Secure → vérification
+          final paid = await tpPayWithBaasCard(context,
+              token: widget.token,
+              orderId: tpInt(data['order_id']),
+              amount: tpNum(data['amount'] ?? _total),
+              title: _matchName);
+          if (!mounted) return;
+          if (paid) {
+            setState(() {
+              _done = true;
+              _orderNumber = (data['order_number'] ?? data['order_id'] ?? '').toString();
+              _paidAt = DateTime.now();
+            });
+          } else {
+            _error(l10n.tpPaymentNotConfirmed);
+          }
+          return;
+        }
+        await Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => CMIPaymentWebViewTicket(
-              amount: amount,
+            builder: (_) => CMIPaymentWebViewTicket(
+              amount: _total,
               orderData: {
                 "token": widget.token,
                 "order": data,
-                "order_number": orderNumber,
-                "eventId": _listing!['event_id'],
+                "order_number": data['order_number']?.toString() ?? '',
+                "eventId": _listing?['event_id'],
                 "organizationId": widget.currentOrganizationId,
               },
               selectedTickets: const [],
             ),
           ),
         );
-        return;
       }
     } catch (e) {
-      _showErrorDialog('Une erreur est survenue: $e');
+      _error(l10n.tpErrorOccurred('${e}'));
     } finally {
-      if (mounted) setState(() => _isProcessing = false);
+      if (mounted) setState(() => _processing = false);
     }
   }
 
+  void _error(String msg) {
+    if (!mounted) return;
+    showTpSheet(context, builder: (ctx) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+        TpTitle(l10n.tpPaymentFailed, size: 18),
+        TpAlert(msg),
+        const SizedBox(height: 16),
+        TpCta(label: 'OK', onTap: () => Navigator.pop(ctx)),
+      ]);
+    });
+  }
+
+  void _myTickets() {
+    Navigator.pushReplacementNamed(context, '/ordersOfOneEvent', arguments: {
+      'token': widget.token,
+      'eventId': tpInt(_listing?['event_id'] ?? widget.event?['id']),
+      'organizationId': widget.currentOrganizationId,
+    });
+  }
+
   // ═══════════════════════════════════════════════════════════
-  // DIALOG SUCCÈS
-  // ═══════════════════════════════════════════════════════════
-  void _showSuccessDialog() {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => Dialog(
-        backgroundColor: Colors.transparent,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF5E0A13), Color(0xFF2E0409)],
+  @override
+  Widget build(BuildContext context) {
+    if (_done) return _buildDone();
+    if (_loading && _listing == null) {
+      return const TpScaffold(body: Center(child: CircularProgressIndicator(color: Colors.white)));
+    }
+    if (_listing == null) {
+      return TpScaffold(
+        body: Column(children: [
+          TpHeader(title: l10n.tpSummaryPayment),
+          Expanded(child: Center(child: Text(l10n.tpOfferNotFound, style: tpText(color: tpMuted)))),
+        ]),
+      );
+    }
+
+    final l = _listing!;
+    final mm = (_remaining ~/ 60).toString().padLeft(2, '0');
+    final ss = (_remaining % 60).toString().padLeft(2, '0');
+    final gate = (l['zone'] ?? l['gate'] ?? '').toString();
+
+    return TpScaffold(
+      body: ListView(padding: const EdgeInsets.only(bottom: 20), children: [
+        TpHeader(title: l10n.tpSummaryPayment),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            // Minuteur
+            Row(children: [
+              const Icon(Icons.schedule_rounded, size: 16, color: tpGold),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _expired
+                    ? Text(l10n.tpReservationExpired,
+                        style: tpText(size: 13, color: tpGold))
+                    : Text.rich(TextSpan(children: [
+                        TextSpan(text: l10n.tpReservedFor, style: tpText(size: 13, color: tpGold)),
+                        TextSpan(
+                            text: '$mm:$ss',
+                            style: tpText(size: 13, w: FontWeight.w800, color: tpGold)
+                                .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                      ])),
+              ),
+            ]),
+
+            TpSh2(l10n.tpYourOrder),
+            TpRecap(rows: [
+              if (_matchName.isNotEmpty) TpKv(l10n.tpMatch, _matchName),
+              TpKv(l10n.tpCategory, l['ticket_name']?.toString() ?? ''),
+              if (gate.isNotEmpty) TpKv(l10n.tpAccess, gate),
+              TpKv(l10n.tpTicketCount, '$_n'),
+              TpKv(l10n.tpOfferPrice, tpMad(_offer)),
+              TpKv(l10n.tpServiceFee7, tpMad(_fee)),
+            ], total: TpKv(l10n.tpTotalAmount, tpMad(_total))),
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(l10n.tpIssuedAfterPayment,
+                  style: tpText(size: 12, color: tpMuted, h: 1.45)),
             ),
-            border: Border.all(color: Colors.white.withOpacity(0.16)),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 68,
-                height: 68,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: const Color(0xFFF5CD52).withOpacity(0.14),
-                  border: Border.all(
-                      color: const Color(0xFFF5CD52).withOpacity(0.3)),
-                ),
-                child: const Icon(Icons.check_circle_outline,
-                    color: Color(0xFFF5CD52), size: 34),
-              ),
-              const SizedBox(height: 20),
-              Text(l10n.paymentSuccessTitle,
-                  style: const TextStyle(
-                      fontFamily: 'urbanist',
-                      fontSize: 20,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.white)),
-              const SizedBox(height: 10),
-              Text(
-                l10n.paymentSuccessMessage,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    fontFamily: 'urbanist',
-                    fontSize: 13,
-                    height: 1.45,
-                    color: Colors.white.withOpacity(0.75)),
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                child: GestureDetector(
-                  onTap: () {
-                    Navigator.pop(context); // ferme le dialog
-                    Navigator.pop(context); // quitte l'écran
-                  },
-                  child: Container(
-                    height: 48,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
-                      gradient: const LinearGradient(
-                          colors: [Color(0xFFD11A2A), Color(0xFFA8161F)]),
-                    ),
-                    child: Center(
-                      child: Text(l10n.backToEvents,
-                          style: const TextStyle(
-                              fontFamily: 'urbanist',
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white)),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
+
+            TpSh2(l10n.tpPaymentMethod),
+            if (!_anyPay) TpAlert(l10n.tpNoPaymentMethod),
+            if (_cfg.wallet)
+            _payOption(
+              'wallet',
+              'Wydad Pay',
+              _walletLoading
+                  ? l10n.tpLoadingBalance
+                  : _walletBalance == null
+                      ? l10n.tpWalletNotActive
+                      : l10n.wpAvailableBalanceX('${tpMad(_walletBalance!)}'),
+              Icons.account_balance_wallet_outlined,
+              subColor: (!_walletLoading && (_walletBalance ?? 0) < _total) ? tpErr : tpMuted,
+              enabled: _walletBalance != null,
+            ),
+            if (_cfg.cmi) _payOption('card', _cmiLabel, l10n.tpCardsSecure, Icons.credit_card_rounded),
+            if (_cfg.chari) _payOption('baas', l10n.tpBaasCard, l10n.tpBaasCardSub, Icons.credit_score_rounded),
+            if (_low && _walletBalance != null)
+              TpAlert(
+                  l10n.tpInsufficientMissing('${tpMad(_total - _walletBalance!)}')),
+
+            TpCheckRow(
+              card: false,
+              on: _cgv,
+              onTap: () => setState(() => _cgv = !_cgv),
+              leading: TpBox(_cgv),
+              child: Text(
+                  l10n.tpAcceptTerms,
+                  style: tpText(size: 13, color: const Color(0xD9FFFFFF), h: 1.45)),
+            ),
+          ]),
         ),
+      ]),
+      bottom: TpBottom(children: [
+        TpCta(
+          label: l10n.tpPayX('${tpMad(_total)}'),
+          enabled: _canPay,
+          loading: _processing,
+          onTap: _payNow,
+        ),
+        if (_expired) TpCta2(label: l10n.tpBackToOffers, onTap: () => Navigator.pop(context)),
+      ]),
+      overlay: _processing
+          ? Positioned.fill(
+              child: Container(
+                color: const Color(0x99000000),
+                child: const Center(child: CircularProgressIndicator(color: Colors.white)),
+              ),
+            )
+          : null,
+    );
+  }
+
+  Widget _payOption(String id, String title, String sub, IconData icon,
+      {Color subColor = tpMuted, bool enabled = true}) {
+    final on = _pay == id;
+    return Opacity(
+      opacity: enabled ? 1 : 0.5,
+      child: TpCheckRow(
+        on: on,
+        onTap: enabled ? () => setState(() => _pay = id) : null,
+        leading: TpRadio(on),
+        child: Row(children: [
+          TpTile(icon, size: 36),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title, style: tpText(size: 14.5, w: FontWeight.w800)),
+              const SizedBox(height: 2),
+              Text(sub, style: tpText(size: 12, color: subColor)),
+            ]),
+          ),
+        ]),
       ),
     );
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // DIALOG ERREUR
-  // ═══════════════════════════════════════════════════════════
-  void _showErrorDialog(String message) {
-    showDialog(
-      context: context,
-      barrierColor: Colors.black.withOpacity(0.75),
-      builder: (context) => Dialog(
-        backgroundColor: Colors.transparent,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF5E0A13), Color(0xFF2E0409)],
-            ),
-            border: Border.all(color: Colors.white.withOpacity(0.16)),
+  // ─── A4 : Paiement confirmé ───
+  Widget _buildDone() {
+    final l = _listing ?? {};
+    final cat = l['ticket_name']?.toString() ?? '';
+    return WillPopScope(
+      onWillPop: () async {
+        Navigator.pop(context, 'toTp');
+        return false;
+      },
+      child: TpScaffold(
+        body: ListView(children: [
+          TpHero(
+            title: l10n.tpPaymentConfirmed,
+            big: tpMad(_total),
+            text:
+                _n > 1 ? l10n.tpTicketsInYourName('${_n}', '${cat}') : l10n.tpTicketInYourName('${cat}'),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 68,
-                height: 68,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: const Color(0xFFE5484D).withOpacity(0.14),
-                  border: Border.all(
-                      color: const Color(0xFFE5484D).withOpacity(0.3)),
-                ),
-                child: const Icon(Icons.error_outline,
-                    color: Color(0xFFE5484D), size: 34),
-              ),
-              const SizedBox(height: 20),
-              Text(l10n.error,
-                  style: const TextStyle(
-                      fontFamily: 'urbanist',
-                      fontSize: 20,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.white)),
-              const SizedBox(height: 10),
-              Text(
-                message,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    fontFamily: 'urbanist',
-                    fontSize: 13,
-                    height: 1.45,
-                    color: Colors.white.withOpacity(0.75)),
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                child: GestureDetector(
-                  onTap: () => Navigator.of(context).pop(),
-                  child: Container(
-                    height: 48,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
-                      gradient: const LinearGradient(
-                          colors: [Color(0xFFD11A2A), Color(0xFFA8161F)]),
-                    ),
-                    child: Center(
-                      child: Text(l10n.ok,
-                          style: const TextStyle(
-                              fontFamily: 'urbanist',
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white)),
-                    ),
-                  ),
-                ),
-              ),
-            ],
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+            child: TpRecap(rows: [
+              if (_matchName.isNotEmpty) TpKv(l10n.tpMatch, _matchName),
+              if (_orderNumber.isNotEmpty) TpKv(l10n.tpOrder, '#$_orderNumber'),
+              TpKv(l10n.tpPaidWith, _pay == 'wallet' ? 'Wydad Pay' : _pay == 'baas' ? l10n.tpBaasCard : _cmiLabel),
+              TpKv(l10n.wpDate, DateFormat('dd/MM/yyyy · HH:mm').format(_paidAt ?? DateTime.now())),
+            ]),
           ),
-        ),
+        ]),
+        bottom: TpBottom(children: [
+          TpCta(label: l10n.tpSeeMyTickets, onTap: _myTickets),
+          TpCta2(label: l10n.tpBackToTicketplace, onTap: () => Navigator.pop(context, 'toTp')),
+        ]),
       ),
     );
   }
 }
+

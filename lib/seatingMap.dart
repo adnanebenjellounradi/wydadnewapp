@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:convert';
+import 'l10n/l10n_global.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 // ==================== MODÈLE DE DONNÉES ====================
 
@@ -514,7 +516,7 @@ class SeatPainter extends CustomPainter {
           color: Colors.white,
           fontSize: 8,
           fontWeight: FontWeight.bold,
-          fontFamily: 'Urbanist',
+          fontFamily: tpFont,
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -643,10 +645,10 @@ class SeatInfoModal extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Détails de la place',
+                  l10n.smSeatDetails,
                   style: TextStyle(
-                    fontFamily: 'Urbanist',
-                    fontSize: 20,
+                    fontFamily: tpTitleFont,
+                    fontSize: 20 * tpTitleFs,
                     fontWeight: FontWeight.bold,
                     color: const Color(0xFFE41E26),
                   ),
@@ -659,11 +661,11 @@ class SeatInfoModal extends StatelessWidget {
             ),
             const Divider(),
             const SizedBox(height: 16),
-            _buildInfoRow(Icons.chair, 'Numéro', seat.label),
+            _buildInfoRow(Icons.chair, l10n.smNumber, seat.label),
             const SizedBox(height: 12),
-            _buildInfoRow(Icons.price_change, 'Prix', '${seat.price.toStringAsFixed(2)} MAD'),
+            _buildInfoRow(Icons.price_change, l10n.tpPrice, '${seat.price.toStringAsFixed(2)} MAD'),
             const SizedBox(height: 12),
-            _buildInfoRow(Icons.category, 'Catégorie', seat.category),
+            _buildInfoRow(Icons.category, l10n.tpCategory, seat.category),
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
@@ -673,10 +675,10 @@ class SeatInfoModal extends StatelessWidget {
                   onBuy();
                 },
                 icon: const Icon(Icons.shopping_cart),
-                label: const Text(
-                  'Acheter cette place',
+                label: Text(
+                  l10n.smBuySeat,
                   style: TextStyle(
-                    fontFamily: 'Urbanist',
+                    fontFamily: tpFont,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -704,7 +706,7 @@ class SeatInfoModal extends StatelessWidget {
         Text(
           '$label:',
           style: const TextStyle(
-            fontFamily: 'Urbanist',
+            fontFamily: tpFont,
             fontWeight: FontWeight.w600,
             fontSize: 14,
           ),
@@ -713,7 +715,7 @@ class SeatInfoModal extends StatelessWidget {
         Text(
           value,
           style: const TextStyle(
-            fontFamily: 'Urbanist',
+            fontFamily: tpFont,
             fontSize: 14,
             fontWeight: FontWeight.w500,
           ),
@@ -796,8 +798,8 @@ class _SeatingMapWidgetState extends State<SeatingMapWidget> {
                         } else {
                           _showToast(
                             seat.status == 'reserved'
-                                ? 'Cette place est réservée'
-                                : 'Cette place n\'est pas disponible',
+                                ? l10n.smSeatReserved
+                                : l10n.smSeatUnavailable,
                           );
                         }
                       },
@@ -818,13 +820,13 @@ class _SeatingMapWidgetState extends State<SeatingMapWidget> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          _legendItem(const Color(0xFF3A5BD9), 'Disponible'),
+          _legendItem(const Color(0xFF3A5BD9), l10n.btAvailable),
           const SizedBox(width: 16),
-          _legendItem(const Color(0xFFFFC107), 'Réservée'),
+          _legendItem(const Color(0xFFFFC107), l10n.tpReserved),
           const SizedBox(width: 16),
-          _legendItem(const Color(0xFFF44336), 'Vendue'),
+          _legendItem(const Color(0xFFF44336), l10n.smSold),
           const SizedBox(width: 16),
-          _legendItem(const Color(0xFF4CAF50), 'Sélectionnée'),
+          _legendItem(const Color(0xFF4CAF50), l10n.smSelected),
         ],
       ),
     );
@@ -846,7 +848,7 @@ class _SeatingMapWidgetState extends State<SeatingMapWidget> {
           label,
           style: const TextStyle(
             fontSize: 8,
-            fontFamily: 'Urbanist',
+            fontFamily: tpFont,
           ),
         ),
       ],
@@ -915,7 +917,7 @@ class _SeatingMapPageState extends State<SeatingMapPage> {
   void _addToCart(Seat seat) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Place ${seat.label} ajoutée au panier'),
+        content: Text(l10n.smSeatAdded('${seat.label}')),
         backgroundColor: Colors.green,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -930,10 +932,10 @@ class _SeatingMapPageState extends State<SeatingMapPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Choisissez votre place',
+        title: Text(
+          l10n.smChooseSeat,
           style: TextStyle(
-            fontFamily: 'Urbanist',
+            fontFamily: tpFont,
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),

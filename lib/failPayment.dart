@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'l10n/l10n_global.dart';
 
 class FailPaymentPage extends StatefulWidget {
   final String token;
@@ -24,7 +25,7 @@ class _FailPaymentPageState extends State<FailPaymentPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Paiement échoué',
+          l10n.fpPaymentFailed,
           style: TextStyle(
               fontFamily: "Urbanist",
               fontWeight: FontWeight.bold,
@@ -49,7 +50,7 @@ class _FailPaymentPageState extends State<FailPaymentPage> {
               ),
               SizedBox(height: 20),
               Text(
-                'Paiement échoué !',
+                l10n.fpPaymentFailedExcl,
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -60,7 +61,7 @@ class _FailPaymentPageState extends State<FailPaymentPage> {
               ),
               SizedBox(height: 20),
               Text(
-                'Une erreur s\'est produite lors du paiement. Veuillez réessayer.',
+                l10n.fpPaymentErrorText,
                 style: TextStyle(
                   fontFamily: "Urbanist",
                   fontSize: 16,
@@ -91,7 +92,7 @@ class _FailPaymentPageState extends State<FailPaymentPage> {
                   );
                 },
                 child: Text(
-                  'Réessayer',
+                  l10n.btRetry,
                   style: TextStyle(
                     fontFamily: "Urbanist",
                     fontWeight: FontWeight.bold,
@@ -112,7 +113,7 @@ class _FailPaymentPageState extends State<FailPaymentPage> {
                   );
                 },
                 child: Text(
-                  'Retour aux événements',
+                  l10n.fpBackToEvents,
                   style: TextStyle(
                     fontFamily: "Urbanist",
                     fontSize: 16,

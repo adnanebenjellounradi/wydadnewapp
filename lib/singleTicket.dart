@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'dart:math';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'l10n/app_localizations.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 class SingleTicketPage extends StatefulWidget {
   final String token;
@@ -567,12 +568,11 @@ class _SingleTicketPageState extends State<SingleTicketPage>
       },
     );
 
-    if (response.statusCode == 200) {
+    if (response.statusCode == 200 || response.statusCode == 400 || response.statusCode == 404) {
       final data = jsonDecode(response.body);
       if (data["success"] == true && data["data"] != null) {
         final customer = data["data"];
-        if (customer["organization_id"].toString() ==
-            widget.currentOrganizationId.toString()) {
+        if ((widget.currentOrganizationId == null || "${widget.currentOrganizationId}".isEmpty || "${widget.currentOrganizationId}" == "null" || customer["organization_id"] == null || customer["organization_id"].toString() == widget.currentOrganizationId.toString())) {
           emailExists = true;
           customerId = customer["id"];
         }
@@ -1287,9 +1287,9 @@ class _SingleTicketPageState extends State<SingleTicketPage>
               Text(
                 event["name"],
                 style: TextStyle(
-                  fontFamily: 'Urbanist',
+                  fontFamily: tpTitleFont,
                   fontWeight: FontWeight.w700,
-                  fontSize: 27,
+                  fontSize: 27 * tpTitleFs,
                   color: theme.brightness == Brightness.dark
                       ? Colors.white
                       : const Color(0xFF030836),
@@ -1300,7 +1300,7 @@ class _SingleTicketPageState extends State<SingleTicketPage>
               Text(
                 formatDate(event["date"]),
                 style: TextStyle(
-                  fontFamily: 'Urbanist',
+                  fontFamily: tpFont,
                   fontWeight: FontWeight.w700,
                   fontSize: 18,
                   color: theme.brightness == Brightness.dark
@@ -1313,7 +1313,7 @@ class _SingleTicketPageState extends State<SingleTicketPage>
               Text(
                 event["address"],
                 style: TextStyle(
-                  fontFamily: 'Urbanist',
+                  fontFamily: tpFont,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: theme.brightness == Brightness.dark

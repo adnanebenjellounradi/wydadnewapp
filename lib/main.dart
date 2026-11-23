@@ -9,6 +9,9 @@ import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
 import 'package:screen_protector/screen_protector.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'l10n/l10n_global.dart';
+import 'authentification/profile_pages.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont;
 
 import 'AcheterTicketInEvent.dart';
 import 'loading.dart';
@@ -46,6 +49,7 @@ import 'authentification/editProfile.dart';
 import 'rateplayers.dart';
 import 'formation.dart';
 import 'wydadQuizz.dart';
+import 'fanzone.dart';
 import 'news_page.dart';
 import 'l10n/app_localizations.dart';
 import 'bottomnavigation.dart';
@@ -54,6 +58,9 @@ import 'ticketplace/my_listings_screen.dart';
 import 'ticketplace/event_listings_screen.dart';
 import 'ticketplace/buy_listing_screen.dart';
 import 'ticketplace/publish_resale_screen.dart';
+
+/// Échelle de toute l'interface (tailles + polices). 0.8 = −20 %. 1.0 = taille d'origine.
+const double kUiScale = 0.8;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -109,7 +116,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     final ThemeData lightTheme = ThemeData(
-      fontFamily: 'Urbanist',
+      fontFamily: tpFont,
       brightness: Brightness.light,
       scaffoldBackgroundColor: Colors.white,
       primaryColor: const Color(0xFFE41E26),
@@ -118,15 +125,16 @@ class _MyAppState extends State<MyApp> {
         iconTheme: IconThemeData(color: Color(0xFFE41E26)),
         titleTextStyle: TextStyle(
           color: Color(0xFFE41E26),
-          fontFamily: 'Urbanist',
-          fontWeight: FontWeight.bold,
+          fontFamily: tpTitleFont,
+          fontWeight: FontWeight.w700,
         ),
       ),
       cardColor: Colors.white.withOpacity(0.95),
-      textTheme: ThemeData.light().textTheme.apply(
+      textTheme: _wydadTextTheme(ThemeData.light().textTheme.apply(
+        fontFamily: tpFont,
         bodyColor: Colors.black,
         displayColor: Colors.black,
-      ),
+      )),
       colorScheme: const ColorScheme.light(
         primary: Color(0xFFE41E26),
         surface: Colors.white,
@@ -137,13 +145,13 @@ class _MyAppState extends State<MyApp> {
         selectedItemColor: const Color(0xFFE41E26),
         unselectedItemColor: Colors.grey[600],
         selectedLabelStyle:
-        const TextStyle(fontFamily: 'Urbanist', fontWeight: FontWeight.w600),
-        unselectedLabelStyle: const TextStyle(fontFamily: 'Urbanist'),
+        const TextStyle(fontFamily: tpFont, fontWeight: FontWeight.w600),
+        unselectedLabelStyle: const TextStyle(fontFamily: tpFont),
       ),
     );
 
     final ThemeData darkTheme = ThemeData(
-      fontFamily: 'Urbanist',
+      fontFamily: tpFont,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: Colors.black,
       primaryColor: const Color(0xFFE41E26),
@@ -152,15 +160,16 @@ class _MyAppState extends State<MyApp> {
         iconTheme: IconThemeData(color: Color(0xFFE41E26)),
         titleTextStyle: TextStyle(
           color: Color(0xFFE41E26),
-          fontFamily: 'Urbanist',
-          fontWeight: FontWeight.bold,
+          fontFamily: tpTitleFont,
+          fontWeight: FontWeight.w700,
         ),
       ),
       cardColor: Colors.grey[800]!.withOpacity(0.95),
-      textTheme: ThemeData.dark().textTheme.apply(
+      textTheme: _wydadTextTheme(ThemeData.dark().textTheme.apply(
+        fontFamily: tpFont,
         bodyColor: Colors.white,
         displayColor: Colors.white,
-      ),
+      )),
       colorScheme: const ColorScheme.dark(
         primary: Color(0xFFE41E26),
         surface: Colors.black,
@@ -171,8 +180,8 @@ class _MyAppState extends State<MyApp> {
         selectedItemColor: const Color(0xFFE41E26),
         unselectedItemColor: Colors.grey[400],
         selectedLabelStyle:
-        const TextStyle(fontFamily: 'Urbanist', fontWeight: FontWeight.w600),
-        unselectedLabelStyle: const TextStyle(fontFamily: 'Urbanist'),
+        const TextStyle(fontFamily: tpFont, fontWeight: FontWeight.w600),
+        unselectedLabelStyle: const TextStyle(fontFamily: tpFont),
       ),
     );
 
@@ -184,6 +193,39 @@ class _MyAppState extends State<MyApp> {
         supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
         theme: isDarkMode ? darkTheme : lightTheme,
+        builder: (context, child) {
+          // Traductions accessibles partout via `l10n` (l10n/l10n_global.dart)
+          setGlobalL10n(AppLocalizations.of(context));
+          // Taille de texte système plafonnée : évite les « RenderFlex overflowed »
+          final mq = MediaQuery.of(context);
+          final scale = (mq.textScaler.scale(10) / 10).clamp(0.9, 1.1);
+          final base = mq.copyWith(textScaler: TextScaler.linear(scale));
+          final app = child ?? const SizedBox.shrink();
+          if (kUiScale == 1.0) return MediaQuery(data: base, child: app);
+
+          // Échelle globale : l'app est dessinée comme sur un écran plus large
+          // (largeur / kUiScale) puis réduite → tailles, marges et polices × kUiScale.
+          const s = kUiScale;
+          final scaled = base.copyWith(
+            size: mq.size / s,
+            padding: mq.padding / s,
+            viewPadding: mq.viewPadding / s,
+            viewInsets: mq.viewInsets / s,
+            systemGestureInsets: mq.systemGestureInsets / s,
+            devicePixelRatio: mq.devicePixelRatio * s,
+          );
+          return SizedBox.expand(
+            child: FittedBox(
+              fit: BoxFit.fill,
+              alignment: Alignment.topLeft,
+              child: SizedBox(
+                width: mq.size.width / s,
+                height: mq.size.height / s,
+                child: MediaQuery(data: scaled, child: app),
+              ),
+            ),
+          );
+        },
         initialRoute: '/',
         onGenerateRoute: (settings) {
           final args = settings.arguments as Map<String, dynamic>? ?? {};
@@ -275,8 +317,10 @@ class _MyAppState extends State<MyApp> {
               );
             case '/walletTxDetail':
               return MaterialPageRoute(
-                builder: (_) =>
-                    WalletHistoryPage(token: args['token'] as String? ?? ''),
+                builder: (_) => WalletHistoryPage(
+                  token: args['token'] as String? ?? '',
+                  tx: args['tx'] is Map ? Map<String, dynamic>.from(args['tx'] as Map) : null,
+                ),
               );
             case '/walletAllServices':
               return MaterialPageRoute(
@@ -295,8 +339,8 @@ class _MyAppState extends State<MyApp> {
               );
             case '/walletChangePin':
               return MaterialPageRoute(
-                builder: (_) =>
-                    WalletAccountPage(token: args['token'] as String? ?? ''),
+                builder: (_) => WalletAccountPage(
+                    token: args['token'] as String? ?? '', changePin: true),
               );
 
           // ═══════════════════════════════════════════════════════
@@ -322,6 +366,38 @@ class _MyAppState extends State<MyApp> {
                   initialIndex: initialIndex,
                 ),
               );
+
+            // ═══════════════════════════════════════════════════════
+            // PROFIL (maquette WAC-Profil) — P1 = '/editProfile'
+            // ═══════════════════════════════════════════════════════
+            case '/profileQr':
+            case '/profileInfos':
+            case '/profileChangePassword':
+            case '/profileSecurity':
+              final pToken = args['token'] as String? ?? '';
+              final pProfile = args['profile'] is Map ? Map<String, dynamic>.from(args['profile'] as Map) : null;
+              return MaterialPageRoute(
+                builder: (_) => PfLoader(
+                  token: pToken,
+                  profile: pProfile,
+                  builder: (p) => switch (settings.name) {
+                    '/profileQr' => PfQrPage(token: pToken, profile: p),
+                    '/profileSecurity' => PfSecurityPage(token: pToken, profile: p),
+                    '/profileChangePassword' => PfInfosPage(token: pToken, profile: p, focusPassword: true),
+                    _ => PfInfosPage(token: pToken, profile: p),
+                  },
+                ),
+              );
+            case '/profileNotifications':
+              return MaterialPageRoute(builder: (_) => const PfNotificationsPage());
+            case '/profileHelp':
+              return MaterialPageRoute(builder: (_) => PfHelpPage(organizationId: args['organizationId']?.toString(), token: args['token']?.toString()));
+            case '/alreadyConnected':
+              return MaterialPageRoute(builder: (_) => PfAlreadyConnectedPage(serverMessage: args['message']?.toString()));
+            case '/sessionEnded':
+              return MaterialPageRoute(builder: (_) => const PfSessionEndedPage());
+            case '/profileTerms':
+              return MaterialPageRoute(builder: (_) => const PfTermsPage());
 
             case '/tickets':
               return MaterialPageRoute(
@@ -481,12 +557,20 @@ class _MyAppState extends State<MyApp> {
                 ),
               );
 
+            case '/fanzone':
+              return MaterialPageRoute(
+                builder: (_) => FanZonePage(
+                  token: args['token']?.toString(),
+                  organizationId: args['organizationId']?.toString(),
+                ),
+              );
+
             case '/wydadQuiz':
               return MaterialPageRoute(
                 builder: (_) => WydadQuizPage(
                   token: args['token'],
                   currentOrganizationId: args['organizationId'],
-                  userName: args['userName'] ?? 'Joueur',
+                  userName: args['userName'] ?? l10n.mnPlayer,
                 ),
               );
 
@@ -697,4 +781,18 @@ class _SecureAppState extends State<SecureApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) => widget.child;
+}
+
+/// Inter partout, Unbounded pour les titres (display / headline / title)
+TextTheme _wydadTextTheme(TextTheme t) {
+  TextStyle? u(TextStyle? x) => x?.copyWith(fontFamily: tpTitleFont, fontWeight: FontWeight.w700);
+  return t.copyWith(
+    displayLarge: u(t.displayLarge),
+    displayMedium: u(t.displayMedium),
+    displaySmall: u(t.displaySmall),
+    headlineLarge: u(t.headlineLarge),
+    headlineMedium: u(t.headlineMedium),
+    headlineSmall: u(t.headlineSmall),
+    titleLarge: u(t.titleLarge),
+  );
 }

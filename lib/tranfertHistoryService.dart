@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'l10n/l10n_global.dart';
 
 class TransferHistoryService {
   static Future<List<Map<String, dynamic>>> fetchTransferHistory({
@@ -55,13 +56,13 @@ class TransferHistoryService {
                 'orderId': order["id"],
                 'orderNumber': order["order_id"],
                 'eventId': event["id"],
-                'eventName': event["name"] ?? "Événement",
+                'eventName': event["name"] ?? l10n.thEvent,
                 'eventDate': event["date"],
                 'eventImage': event["image"],
                 'eventAddress': event["address"],
                 'receiverName': receiver["name"] != null && receiver["last_name"] != null
                     ? "${receiver["name"]} ${receiver["last_name"]}"
-                    : (receiver["email"] ?? "Inconnu"),
+                    : (receiver["email"] ?? l10n.trUnknown),
                 'receiverEmail': receiver["email"],
                 'receiverId': receiver["id"],
                 'transferDate': order["transfer_at"] ?? order["created_at"],
@@ -111,13 +112,13 @@ class TransferHistoryService {
               'orderId': order["id"],
               'orderNumber': order["order_id"],
               'eventId': event["id"],
-              'eventName': event["name"] ?? "Événement",
+              'eventName': event["name"] ?? l10n.thEvent,
               'eventDate': event["date"],
               'eventImage': event["image"],
               'eventAddress': event["address"],
               'receiverName': receiver["name"] != null && receiver["last_name"] != null
                   ? "${receiver["name"]} ${receiver["last_name"]}"
-                  : (receiver["email"] ?? "Inconnu"),
+                  : (receiver["email"] ?? l10n.trUnknown),
               'receiverEmail': receiver["email"],
               'receiverId': receiver["id"],
               'transferDate': order["transfer_at"] ?? order["created_at"],

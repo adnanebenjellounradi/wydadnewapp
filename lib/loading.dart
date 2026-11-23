@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'l10n/l10n_global.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
+import 'authentification/pf_common.dart' show PfApi;
+import 'authentification/profile_pages.dart' show PfSessionEndedPage;
 
 class LoadingPage extends StatefulWidget {
   @override
@@ -22,6 +26,17 @@ class _LoadingPageState extends State<LoadingPage> with SingleTickerProviderStat
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('token') ?? '';
       final organizationId = prefs.getString('organizationId');
+
+      // P7 — compte ouvert sur un autre téléphone (ou session expirée)
+      if (token.isNotEmpty) {
+        final r = await PfApi.profile(token);
+        if (!mounted) return;
+        if (r.code == 401) {
+          Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const PfSessionEndedPage()));
+          return;
+        }
+      }
+      if (!mounted) return;
 
       Navigator.pushReplacementNamed(context, '/acceuil', arguments: {
         'token': token,
@@ -65,10 +80,10 @@ class _LoadingPageState extends State<LoadingPage> with SingleTickerProviderStat
                   SizedBox(height: 40),
                   // Seulement le texte "Chargement..."
                   Text(
-                    'Chargement...',
+                    l10n.ldLoading,
                     style: TextStyle(
                       color: Colors.white,
-                      fontFamily: 'Urbanist',
+                      fontFamily: tpFont,
                       fontSize: 16,
                     ),
                   ),
@@ -84,7 +99,7 @@ class _LoadingPageState extends State<LoadingPage> with SingleTickerProviderStat
           'By PMG',
           style: TextStyle(
             color: Colors.white,
-            fontFamily: 'Urbanist',
+            fontFamily: tpFont,
             fontSize: 14,
           ),
           textAlign: TextAlign.center,

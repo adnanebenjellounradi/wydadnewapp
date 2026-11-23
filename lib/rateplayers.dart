@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:ui' show ImageFilter;
 import 'l10n/app_localizations.dart';
+import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 class PlayerRatingPage extends StatefulWidget {
   final String? token;
@@ -538,9 +539,9 @@ class _PlayerRatingPageState extends State<PlayerRatingPage> with TickerProvider
                       l10n.confirmVote,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 24,
+                        fontSize: 24 * tpTitleFs,
                         fontWeight: FontWeight.bold,
-                        fontFamily: 'Urbanist',
+                        fontFamily: tpTitleFont,
                         letterSpacing: 1,
                       ),
                     ),
@@ -586,7 +587,7 @@ class _PlayerRatingPageState extends State<PlayerRatingPage> with TickerProvider
                               color: Colors.white,
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              fontFamily: 'Urbanist',
+                              fontFamily: tpFont,
                             ),
                           ),
                         ],
@@ -620,7 +621,7 @@ class _PlayerRatingPageState extends State<PlayerRatingPage> with TickerProvider
                               style: TextStyle(
                                 color: Colors.white.withOpacity(0.8),
                                 fontSize: 13,
-                                fontFamily: 'Urbanist',
+                                fontFamily: tpFont,
                                 height: 1.4,
                               ),
                             ),

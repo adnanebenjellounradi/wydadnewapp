@@ -129,7 +129,7 @@
   "reset": "Reset",
   "loading": "Loading...",
   "noData": "No data",
-  "retry": "Try again",
+  "retry": "Retry",
   "success": "Success",
   "warning": "Warning",
   "info": "Info",
@@ -528,8 +528,8 @@
   "scannedAtBarrier": "Scanned at barrier",
   "scannedAtDoor": "Scanned at door",
   "updateRequired": "Update Required",
-  "updateRequiredMessage": "Please update the app to the latest version to view your tickets.",
-  "updateNow": "Update Now",
+  "updateRequiredMessage": "A new version of the application is available. Please update to continue.",
+  "updateNow": "Update now",
   "alreadyConnected": "You are already connected on another device.",
   "alreadyConnectedMessage": "You are already connected on another device.",
   "disconnectInstructions": "To reconnect, go to the site Wydad.ticketing.ma, then go to My Profile -> Security -> Log out from all devices.",
@@ -567,12 +567,13 @@
   "wacBrand": "WAC BRAND",
   "wacBrandSubtitle": "wacofficialbrand.com",
   "ticketplaceLabel": "Ticketplace",
-
   "howToTopUpQuestion": "How would you like to top up your account?",
   "currentBalanceFormat": "Current balance: {balance} MAD",
   "@currentBalanceFormat": {
     "placeholders": {
-      "balance": {"type": "String"}
+      "balance": {
+        "type": "String"
+      }
     }
   },
   "bankCardMethod": "Bank card",
@@ -582,7 +583,6 @@
   "cashAtAgency": "Cash at an agency",
   "cashAgencyMethodSubtitle": "Top up at an agency",
   "topUpMyAccount": "Top up my account",
-
   "bankTransferTitle": "Bank transfer",
   "bankTransferDescription": "Make a bank transfer to your Wydad Pay account.",
   "ribCopied": "Bank details copied",
@@ -596,7 +596,9 @@
   "ribWithLength": "Bank account number ({length} digits)",
   "@ribWithLength": {
     "placeholders": {
-      "length": {"type": "String"}
+      "length": {
+        "type": "String"
+      }
     }
   },
   "ribHint": "Enter your bank account number",
@@ -611,7 +613,9 @@
   "deleteAccountConfirmationMessage": "Are you sure you want to delete the account \"{name}\"?",
   "@deleteAccountConfirmationMessage": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "deleteFailed": "Failed to delete account",
@@ -622,7 +626,9 @@
   "ribMaskedFormat": "•••• {rib}",
   "@ribMaskedFormat": {
     "placeholders": {
-      "rib": {"type": "String"}
+      "rib": {
+        "type": "String"
+      }
     }
   },
   "myWalletRib": "My Wydad Pay bank details",
@@ -633,7 +639,6 @@
   "transferInfo1": "Use these bank details to transfer money to your Wydad Pay wallet.",
   "transferInfo2": "Check the bank details before confirming your transfer.",
   "transferInfo3": "The time required to receive the transfer depends on your bank.",
-
   "walletTransferInvalidPhone": "Invalid phone number",
   "walletTransferMinimumAmount": "The minimum amount is 10 MAD",
   "walletTransferPinFourDigits": "The PIN must contain 4 digits",
@@ -660,10 +665,11 @@
   "walletTransferToRecipient": "Transfer to {recipient}",
   "@walletTransferToRecipient": {
     "placeholders": {
-      "recipient": {"type": "String"}
+      "recipient": {
+        "type": "String"
+      }
     }
   },
-
   "walletWithdrawMyWydadPayAccount": "My Wydad Pay account",
   "walletWithdrawBankAccount": "Bank account",
   "walletWithdrawNoBankAccount": "No bank account registered",
@@ -675,7 +681,9 @@
   "walletWithdrawDeleteAccountMessage": "Are you sure you want to delete the account \"{name}\"?",
   "@walletWithdrawDeleteAccountMessage": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "walletWithdrawCancel": "Cancel",
@@ -688,7 +696,9 @@
   "walletWithdrawBalance": "Balance: {amount} MAD",
   "@walletWithdrawBalance": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "walletWithdrawEstimatedReception": "Estimated arrival",
@@ -696,14 +706,18 @@
   "walletWithdrawButton": "Withdraw {amount} MAD",
   "@walletWithdrawButton": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "walletWithdrawInMyName": "In my name",
   "walletWithdrawRib": "Bank details: {rib}",
   "@walletWithdrawRib": {
     "placeholders": {
-      "rib": {"type": "String"}
+      "rib": {
+        "type": "String"
+      }
     }
   },
   "walletWithdrawDefault": "Default",
@@ -712,7 +726,9 @@
   "walletWithdrawToAccount": "To account {name}",
   "@walletWithdrawToAccount": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "walletWithdrawStatus": "Status",
@@ -721,13 +737,14 @@
   "walletWithdrawEstimatedReceptionLabel": "Estimated processing time",
   "walletWithdrawEstimatedReceptionValue": "Depending on bank processing times",
   "walletWithdrawBackToWallet": "Back to wallet",
-
   "walletWithdrawCashTitle": "Cash withdrawal",
   "walletWithdrawAmountToWithdraw": "Amount to withdraw",
   "walletWithdrawCashBalance": "Balance: {balance} MAD",
   "@walletWithdrawCashBalance": {
     "placeholders": {
-      "balance": {"type": "String"}
+      "balance": {
+        "type": "String"
+      }
     }
   },
   "walletWithdrawCashDescription": "Withdraw your money at any Chaabi Cash, Damane Cash or Tashilat agency.",
@@ -740,38 +757,46 @@
   "walletWithdrawAmountLabel": "Amount",
   "walletWithdrawBlockedAmountInfo": "The amount is reserved from your balance. If you do not withdraw it before it expires, it will be returned to your balance.",
   "walletWithdrawBackToHome": "Back to home",
-
   "walletWithdrawChooseMethod": "Choose your withdrawal method",
   "walletWithdrawAvailableBalance": "Available balance: {balance} MAD",
   "@walletWithdrawAvailableBalance": {
     "placeholders": {
-      "balance": {"type": "String"}
+      "balance": {
+        "type": "String"
+      }
     }
   },
   "walletWithdrawBankSubtitle": "Receive the money in your bank account",
   "walletWithdrawCashAgency": "Cash withdrawal",
   "walletWithdrawCashSubtitle": "Withdraw money at a partner agency",
   "walletWithdrawTitle": "Withdraw money",
-
   "quizLoading": "Loading quiz...",
   "quizQuestionProgress": "Question {current} of {total}",
   "@quizQuestionProgress": {
     "placeholders": {
-      "current": {"type": "String"},
-      "total": {"type": "String"}
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
     }
   },
   "quizOfTheDay": "Quiz of the day",
   "quizQuestionsAboutClub": "{count} questions about the club",
   "@quizQuestionsAboutClub": {
     "placeholders": {
-      "count": {"type": "String"}
+      "count": {
+        "type": "String"
+      }
     }
   },
   "quizQuestionsCount": "{count} questions",
   "@quizQuestionsCount": {
     "placeholders": {
-      "count": {"type": "String"}
+      "count": {
+        "type": "String"
+      }
     }
   },
   "quizRewards": "Rewards",
@@ -782,7 +807,9 @@
   "quizMinutes": "{count} minutes",
   "@quizMinutes": {
     "placeholders": {
-      "count": {"type": "String"}
+      "count": {
+        "type": "String"
+      }
     }
   },
   "quizCorrectAnswerLabel": "Correct answer",
@@ -792,7 +819,9 @@
   "quizPoints": "{points} points",
   "@quizPoints": {
     "placeholders": {
-      "points": {"type": "String"}
+      "points": {
+        "type": "String"
+      }
     }
   },
   "quizParticipatingInDraw": "You are entered into the prize draw",
@@ -801,18 +830,23 @@
   "quizScoreSaved": "Your score of {score}/{total} has been saved",
   "@quizScoreSaved": {
     "placeholders": {
-      "score": {"type": "String"},
-      "total": {"type": "String"}
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
     }
   },
   "quizTomorrowAt": "Next quiz tomorrow at",
   "quizCorrectAnswerExplanation": "The correct answer is: {answer}",
   "@quizCorrectAnswerExplanation": {
     "placeholders": {
-      "answer": {"type": "String"}
+      "answer": {
+        "type": "String"
+      }
     }
   },
-
   "myAccount": "My account",
   "defaultAccountType": "Account",
   "namePlaceholder": "Full name",
@@ -822,7 +856,9 @@
   "accountLevelWithValue": "Level {level}",
   "@accountLevelWithValue": {
     "placeholders": {
-      "level": {"type": "String"}
+      "level": {
+        "type": "String"
+      }
     }
   },
   "accountLimit": "Limit",
@@ -835,7 +871,6 @@
   "changePin": "Change PIN",
   "logoutWalletSession": "Log out of wallet",
   "walletSessionClosed": "Wallet session closed",
-
   "addAccountInMyName": "Add an account in my name",
   "addAccountSubtitle": "Add a bank account in your name to perform your transactions easily.",
   "accountNameLabel": "Account name",
@@ -848,7 +883,6 @@
   "newBankAccount": "New bank account",
   "ribMustBe24Digits": "The bank account number must contain 24 digits",
   "addBeneficiaryFailed": "Failed to add account",
-
   "receivePayment": "Receive payment",
   "accountManagement": "Account management",
   "payBill": "Pay a bill",
@@ -861,7 +895,9 @@
   "comingSoonMessage": "{label} coming soon",
   "@comingSoonMessage": {
     "placeholders": {
-      "label": {"type": "String"}
+      "label": {
+        "type": "String"
+      }
     }
   },
   "allServices": "All services",
@@ -870,22 +906,24 @@
   "transferAction": "Transfer",
   "withdraw": "Withdraw",
   "history": "History",
-
   "myWalletAccounts": "My wallet accounts",
   "eachAccountLinkedToPhone": "Each account is linked to a phone number.",
   "phoneMaskPlaceholder": "•••• •••• ••",
   "accountHolderBalance": "{holder} · {balance} MAD",
   "@accountHolderBalance": {
     "placeholders": {
-      "holder": {"type": "String"},
-      "balance": {"type": "String"}
+      "holder": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      }
     }
   },
   "holder": "Account holder",
   "balancePlaceholder": "—",
   "accountAddSoon": "Adding another account will be available soon",
   "addWalletAccount": "Add wallet account",
-
   "historyTitle": "History",
   "today": "Today",
   "filterRecharges": "Top-ups",
@@ -893,7 +931,6 @@
   "filterReceived": "Received",
   "filterCashOut": "Cash out",
   "noTransactions": "No transactions",
-
   "levelLabel": "Level",
   "subscriptionComingSoonMessage": "Wydad Pay subscription will be available soon. Stay tuned!",
   "digitalWallet": "DIGITAL WALLET",
@@ -912,7 +949,6 @@
   "resellMatch": "Resell match",
   "subscriptionDetails": "Subscription details",
   "renewSubscription": "Renew subscription",
-
   "amountToDeposit": "Amount to deposit",
   "cashAgencyDescription": "Cash deposit at an agency",
   "minAmount50": "The minimum amount is 50 MAD",
@@ -924,7 +960,6 @@
   "depositCodeLabel": "DEPOSIT CODE",
   "amountLabel": "Amount",
   "balanceWillBeCredited": "The amount will be credited to your balance once the deposit is verified.",
-
   "cardsLoadFailed": "Failed to load cards",
   "amountBetween50And1000": "The amount must be between 50 and 1000 MAD",
   "loadingCardsInProgress": "Loading cards...",
@@ -945,7 +980,9 @@
   "selectCardToPay": "Select the card to pay {amount} MAD",
   "@selectCardToPay": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "noSavedCards": "No saved cards",
@@ -960,7 +997,6 @@
   "rechargeSuccessMessage": "Your wallet has been topped up successfully.",
   "rechargedAmount": "Recharged amount",
   "newBalance": "New balance",
-
   "later": "Later",
   "createYourAccount": "Create your account",
   "registerSubtitle": "Join the Wydad community and access all features",
@@ -981,7 +1017,6 @@
   "passwordHintLogin": "Enter your password",
   "noAccountYet": "Don't have an account? ",
   "createAccountLink": "Sign up",
-
   "onboardingSlide1Title": "All your tickets in one place",
   "onboardingSlide1Text": "Buy, transfer and manage your Wydad match tickets directly from the app.",
   "onboardingSlide2Title": "Wydad Pay, your digital wallet",
@@ -1012,35 +1047,40 @@
   "mockLive": "LIVE",
   "mockQuizOfDay": "Quiz of the day",
   "mockWinTickets": "Win tickets",
-
-  "storeTitle": "STORE",
   "chooseCategory": "Choose a category",
   "quantityRequestedExceedsStock": "Requested: {requested}, available: {available}",
   "@quantityRequestedExceedsStock": {
     "placeholders": {
-      "requested": {"type": "String"},
-      "available": {"type": "String"}
+      "requested": {
+        "type": "String"
+      },
+      "available": {
+        "type": "String"
+      }
     }
   },
   "productUnavailable": "Product unavailable",
   "maillotsOfficiel": "OFFICIAL JERSEY",
   "visaMastercard3ds": "Visa / Mastercard · 3D Secure",
   "wydadPayLabel": "Wydad Pay",
-
   "stadiumName": "Stade Mohammed V",
   "transfersButton": "Transfers",
   "matchPlaceholder": "Match",
   "pendingTransferLabel": "Pending transfers ({count})",
   "@pendingTransferLabel": {
     "placeholders": {
-      "count": {"type": "String"}
+      "count": {
+        "type": "String"
+      }
     }
   },
   "senderPlaceholder": "Supporter",
   "receivedTicketFrom": "Ticket received from {name}",
   "@receivedTicketFrom": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "inPendingLabel": "Pending",
@@ -1049,7 +1089,9 @@
   "myOrdersSection": "My orders ({count})",
   "@myOrdersSection": {
     "placeholders": {
-      "count": {"type": "String"}
+      "count": {
+        "type": "String"
+      }
     }
   },
   "paidLabel": "Paid",
@@ -1059,8 +1101,12 @@
   "paidOnPayment": "Paid on {date} · via {method}",
   "@paidOnPayment": {
     "placeholders": {
-      "date": {"type": "String"},
-      "method": {"type": "String"}
+      "date": {
+        "type": "String"
+      },
+      "method": {
+        "type": "String"
+      }
     }
   },
   "ticketFallback": "Ticket",
@@ -1068,10 +1114,11 @@
   "ticketNumberLabel": "N°{number}",
   "@ticketNumberLabel": {
     "placeholders": {
-      "number": {"type": "String"}
+      "number": {
+        "type": "String"
+      }
     }
   },
-
   "billetterie": "TICKETING",
   "maxPerAccount": "max per account",
   "available": "Available",
@@ -1090,91 +1137,88 @@
   "paymentSuccessTitle": "Payment successful",
   "paymentSuccessMessage": "Your payment has been processed successfully.",
   "backToEvents": "Back to events",
-
   "myInfoSection": "MY INFORMATION",
   "passwordSection": "PASSWORD",
   "supporterWac": "WAC Supporter",
   "cinHintFull": "Ex: BK123456",
   "newPasswordHintMin": "Minimum 8 characters, 1 uppercase, 1 lowercase, 1 number",
-    "inProgressSection": "IN PROGRESS",
-    "previousSection": "PREVIOUS",
-    "myOrdersTitle": "My Orders",
-    "orderLabel": "Order",
-    "itemsCount": "{count} item(s)",
-    "@itemsCount": {
-      "placeholders": { "count": {"type": "String"} }
-    },
-    "passedOn": "Placed on",
-    "deliveryExpected": "Estimated delivery",
-    "carrier": "Carrier",
-    "carrierName": "Wydad Express",
-    "deliveredStatus": "Delivered",
-    "stepConfirmed": "Confirmed",
-    "stepPrepared": "Prepared",
-    "stepShipped": "Shipped",
-    "stepDelivered": "Delivered",
-    "statusLabel": "Status",
-    "paymentLabel": "Payment",
-    "deliveryInfoSection": "DELIVERY INFO",
-
-    "daysShort": "d",
-    "hoursShort": "h",
-    "transferTicketTitle": "Transfer ticket",
-    "transferTicketPrompt": "Enter the recipient's email address",
-    "errorCustomerId": "Error: customer ID missing",
-    "transferDone": "Transfer completed",
-    "categoryLabel": "Category",
-    "ticketDetailTitle": "Ticket details",
-    "ticketStatusLabel": "Ticket status",
-    "transferTicket": "Transfer",
-
-    "wallet": "Wallet",
-
-    "referenceLabel": "Reference",
-    "maintenanceTitle": "Under maintenance",
-    "maintenanceMessage": "The application is currently under maintenance. Please try again later.",
-    "updateRequiredTitle": "Update required",
-    "updateRequiredMessage": "A new version of the application is available. Please update to continue.",
-    "updateNow": "Update now",
-    "updateOpenStore": "Opening store...",
-    "retry": "Retry",
-      "supportUnavailableTitle": "Support unavailable",
-      "supportUnavailableMessage": "Customer service is currently unavailable. Please try again later.",
-        "transferTicketsButton": "Transfer tickets",
-        "receivedTicketsSection": "Received tickets",
-        "receivedFrom": "Received from",
-        "transferTicketsTitle": "Transfer tickets",
-        "selectTicketsHint": "Check the tickets to send, one by one or a whole order at once.",
-        "selectAll": "Select all",
-        "deselectAll": "Deselect all",
-        "unavailable": "Unavailable",
-        "selectionLabel": "Selection",
-        "continueLabel": "Continue",
-        "selectAtLeastOneTicket": "Select at least one ticket",
-        "unselectableNotice": "Tickets already transferred or on resale cannot be selected.",
-        "qrWillAppear": "The QR code will appear 3 hours before the match",
-        "availableIn": "Available in",
-        "kickoffIn": "Kickoff in",
-        "matchStarted": "Match started",
-        "presentCodeAtEntrance": "Present this code at the entrance. Brightness increased automatically.",
-        "transferExplanation": "Free transfer to a close one. Once sent, it cannot be cancelled: only the recipient can accept or refuse it.",
-        "ticketsToTransfer": "Tickets to transfer",
-        "recipientEmail": "Recipient email",
-        "or": "or",
-        "scanProfileQR": "Scan their profile QR code",
-        "youWillSend": "You are about to send",
-        "irreversibleWarning": "Irreversible action. Once sent, you will not be able to cancel this transfer. Only the recipient will be able to accept or refuse it.",
-        "transferHistory": "Transfer history",
-        "sent": "Sent",
-        "received": "Received",
-        "noTransfers": "No transfers",
-        "transferHistoryExplanation": "A transfer remains \"pending\" until the recipient responds. Only they can accept or refuse it: a sent transfer cannot be cancelled. Once accepted, the ticket is reissued in their name and the old QR code is no longer valid. If refused, the ticket returns to you.",
-        "ticketSingularLower": "ticket",
-          "saleOpenLabel": "SALE OPEN",
-          "saleClosedLabel": "SALE CLOSED",
-          "readMore": "Read more",
-          "allEvents": "All events",
-          "allNews" : "All news",
+  "inProgressSection": "IN PROGRESS",
+  "previousSection": "PREVIOUS",
+  "myOrdersTitle": "My Orders",
+  "orderLabel": "Order",
+  "itemsCount": "{count} item(s)",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "passedOn": "Placed on",
+  "deliveryExpected": "Estimated delivery",
+  "carrier": "Carrier",
+  "carrierName": "Wydad Express",
+  "deliveredStatus": "Delivered",
+  "stepConfirmed": "Confirmed",
+  "stepPrepared": "Prepared",
+  "stepShipped": "Shipped",
+  "stepDelivered": "Delivered",
+  "statusLabel": "Status",
+  "paymentLabel": "Payment",
+  "deliveryInfoSection": "DELIVERY INFO",
+  "daysShort": "d",
+  "hoursShort": "h",
+  "transferTicketTitle": "Transfer ticket",
+  "transferTicketPrompt": "Enter the recipient's email address",
+  "errorCustomerId": "Error: customer ID missing",
+  "transferDone": "Transfer completed",
+  "categoryLabel": "Category",
+  "ticketDetailTitle": "Ticket details",
+  "ticketStatusLabel": "Ticket status",
+  "transferTicket": "Transfer",
+  "wallet": "Wallet",
+  "referenceLabel": "Reference",
+  "maintenanceTitle": "Under maintenance",
+  "maintenanceMessage": "The application is currently under maintenance. Please try again later.",
+  "updateRequiredTitle": "Update required",
+  "updateOpenStore": "Opening store...",
+  "supportUnavailableTitle": "Support unavailable",
+  "supportUnavailableMessage": "Customer service is currently unavailable. Please try again later.",
+  "transferTicketsButton": "Transfer tickets",
+  "receivedTicketsSection": "Received tickets",
+  "receivedFrom": "Received from",
+  "transferTicketsTitle": "Transfer tickets",
+  "selectTicketsHint": "Check the tickets to send, one by one or a whole order at once.",
+  "selectAll": "Select all",
+  "deselectAll": "Deselect all",
+  "unavailable": "Unavailable",
+  "selectionLabel": "Selection",
+  "continueLabel": "Continue",
+  "selectAtLeastOneTicket": "Select at least one ticket",
+  "unselectableNotice": "Tickets already transferred or on resale cannot be selected.",
+  "qrWillAppear": "The QR code will appear 3 hours before the match",
+  "availableIn": "Available in",
+  "kickoffIn": "Kickoff in",
+  "matchStarted": "Match started",
+  "presentCodeAtEntrance": "Present this code at the entrance. Brightness increased automatically.",
+  "transferExplanation": "Free transfer to a close one. Once sent, it cannot be cancelled: only the recipient can accept or refuse it.",
+  "ticketsToTransfer": "Tickets to transfer",
+  "recipientEmail": "Recipient email",
+  "or": "or",
+  "scanProfileQR": "Scan their profile QR code",
+  "youWillSend": "You are about to send",
+  "irreversibleWarning": "Irreversible action. Once sent, you will not be able to cancel this transfer. Only the recipient will be able to accept or refuse it.",
+  "transferHistory": "Transfer history",
+  "sent": "Sent",
+  "received": "Received",
+  "noTransfers": "No transfers",
+  "transferHistoryExplanation": "A transfer remains \"pending\" until the recipient responds. Only they can accept or refuse it: a sent transfer cannot be cancelled. Once accepted, the ticket is reissued in their name and the old QR code is no longer valid. If refused, the ticket returns to you.",
+  "ticketSingularLower": "ticket",
+  "saleOpenLabel": "SALE OPEN",
+  "saleClosedLabel": "SALE CLOSED",
+  "readMore": "Read more",
+  "allEvents": "All events",
+  "allNews": "All news",
   "wpPhoneNumber": "Phone number",
   "wpAll": "All",
   "wpCopy": "Copy",
@@ -1209,11 +1253,32 @@
   "wpErrUpgrade": "The upgrade failed.",
   "wpEnterAmount": "Enter an amount.",
   "wpMinAmount": "Minimum amount: {tpMad}.",
-  "@wpMinAmount": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@wpMinAmount": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "wpLimitPerOpLevel": "Limit per transaction: {tpMad} (level {level}).",
-  "@wpLimitPerOpLevel": {"placeholders": {"tpMad": {"type": "String"}, "level": {"type": "String"}}},
+  "@wpLimitPerOpLevel": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "wpInsufficientBalance": "Insufficient balance: you have {tpMad}.",
-  "@wpInsufficientBalance": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@wpInsufficientBalance": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "wpOpResale": "Ticketplace resale",
   "wpTickets": "Tickets",
   "wpTopup": "Top-up",
@@ -1235,7 +1300,13 @@
   "wpToday": "Today",
   "wpYesterday": "Yesterday",
   "wpPinWrongLeft": "Wrong PIN. {left} attempt(s) left.",
-  "@wpPinWrongLeft": {"placeholders": {"left": {"type": "String"}}},
+  "@wpPinWrongLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "wpPinWrong": "Wrong PIN.",
   "wpLockedLong": "Your wallet is temporarily locked after several wrong codes. Reset your PIN.",
   "wpPinWillBeAsked": "You will be asked for your PIN.",
@@ -1248,9 +1319,21 @@
   "wpForgotPin": "Forgot PIN",
   "wpSmsCode": "Code received by SMS",
   "wpEnterCodeSentTo": "Enter the 6-digit code sent to {wpMaskPhone}.",
-  "@wpEnterCodeSentTo": {"placeholders": {"wpMaskPhone": {"type": "String"}}},
+  "@wpEnterCodeSentTo": {
+    "placeholders": {
+      "wpMaskPhone": {
+        "type": "String"
+      }
+    }
+  },
   "wpEnterCodeSentToPretty": "Enter the 6-digit code sent to {wpPrettyPhone}.",
-  "@wpEnterCodeSentToPretty": {"placeholders": {"wpPrettyPhone": {"type": "String"}}},
+  "@wpEnterCodeSentToPretty": {
+    "placeholders": {
+      "wpPrettyPhone": {
+        "type": "String"
+      }
+    }
+  },
   "wpEnterSmsCode": "Enter the 6-digit code received by SMS.",
   "wpResendCode": "Resend code",
   "wpContinue": "Continue",
@@ -1288,16 +1371,34 @@
   "wpReady": "Your Wydad Pay is ready. Top it up to pay for your tickets.",
   "wpLastStep": "LAST STEP",
   "wpStepXof4": "STEP {confirm43} OF 4",
-  "@wpStepXof4": {"placeholders": {"confirm43": {"type": "String"}}},
+  "@wpStepXof4": {
+    "placeholders": {
+      "confirm43": {
+        "type": "String"
+      }
+    }
+  },
   "wpCreatePin": "Create your PIN",
   "wpPinUsage": "It will be required to confirm your transactions",
   "wpConnectedTo": "Connected to wallet {wpMaskPhone}.",
-  "@wpConnectedTo": {"placeholders": {"wpMaskPhone": {"type": "String"}}},
+  "@wpConnectedTo": {
+    "placeholders": {
+      "wpMaskPhone": {
+        "type": "String"
+      }
+    }
+  },
   "wpLockedShort": "Wallet temporarily locked. Use “Forgot your PIN?”.",
   "wpVerificationCaps": "VERIFICATION",
   "wpYourPin": "Your PIN",
   "wpEnterPinOf": "Enter the PIN of your Wydad Pay {wpMaskPhone}",
-  "@wpEnterPinOf": {"placeholders": {"wpMaskPhone": {"type": "String"}}},
+  "@wpEnterPinOf": {
+    "placeholders": {
+      "wpMaskPhone": {
+        "type": "String"
+      }
+    }
+  },
   "wpLoginTitle": "Sign in to your wallet",
   "wpLoginSub": "Enter the phone number linked to your Wydad Pay.",
   "wpNoWalletYet": "No wallet yet? ",
@@ -1308,11 +1409,35 @@
   "wpFromYourBank": "From your bank, to the wallet’s RIB",
   "wpCashAtAgency": "Cash at an agency",
   "wpLimitAtLevel": "Limit per transaction: {tpMad} at level {level}.",
-  "@wpLimitAtLevel": {"placeholders": {"tpMad": {"type": "String"}, "level": {"type": "String"}}},
+  "@wpLimitAtLevel": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "wpAvailableBalanceX": "Available balance: {tpMad}",
-  "@wpAvailableBalanceX": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@wpAvailableBalanceX": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "wpLimitPerOpLevel2": "Limit per transaction: {tpMad} (level {level})",
-  "@wpLimitPerOpLevel2": {"placeholders": {"tpMad": {"type": "String"}, "level": {"type": "String"}}},
+  "@wpLimitPerOpLevel2": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "wpByCard": "By bank card",
   "wpAmountToTopup": "Amount to top up",
   "wpPayWith": "Pay with",
@@ -1320,10 +1445,22 @@
   "wpCardNextStep": "Enter your card or choose a saved card in the next step.",
   "wpPaymentCancelled": "The payment was cancelled or declined by your bank.",
   "wpCardEnding": "Card •••• {substring}",
-  "@wpCardEnding": {"placeholders": {"substring": {"type": "String"}}},
+  "@wpCardEnding": {
+    "placeholders": {
+      "substring": {
+        "type": "String"
+      }
+    }
+  },
   "wpTopupDone": "Top-up complete",
   "wpNewBalanceX": "New balance: {tpMad}",
-  "@wpNewBalanceX": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@wpNewBalanceX": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "wpDate": "Date",
   "wpMethod": "Method",
   "wpReference": "Reference",
@@ -1331,7 +1468,13 @@
   "wpTotalToTopup": "Total to top up",
   "wpMyCards": "My cards",
   "wpExpiresOn": "Expires {ccardExpiryDate}",
-  "@wpExpiresOn": {"placeholders": {"ccardExpiryDate": {"type": "String"}}},
+  "@wpExpiresOn": {
+    "placeholders": {
+      "ccardExpiryDate": {
+        "type": "String"
+      }
+    }
+  },
   "wpNewCard": "New card",
   "wpEnterAnotherCard": "Enter another card",
   "wpCardNumber": "Card number",
@@ -1349,7 +1492,16 @@
   "wpRibPending": "RIB being assigned",
   "wpRibCopied": "RIB copied",
   "wpRibShare": "My Wydad Pay RIB ({fullName}): {wpPrettyRib}",
-  "@wpRibShare": {"placeholders": {"fullName": {"type": "String"}, "wpPrettyRib": {"type": "String"}}},
+  "@wpRibShare": {
+    "placeholders": {
+      "fullName": {
+        "type": "String"
+      },
+      "wpPrettyRib": {
+        "type": "String"
+      }
+    }
+  },
   "wpPaymentRefCaps": "PAYMENT REFERENCE",
   "wpShowRefPay": "Show this reference at an agency and pay ",
   "wpInCash": " in cash.",
@@ -1402,9 +1554,21 @@
   "wpFullNameHint": "Full name",
   "wpRib24": "RIB (24 digits)",
   "wpDigitsOf24": "{n} digit(s) out of 24",
-  "@wpDigitsOf24": {"placeholders": {"n": {"type": "String"}}},
+  "@wpDigitsOf24": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "wpDigitsOf24b": "{length} digit(s) out of 24",
-  "@wpDigitsOf24b": {"placeholders": {"length": {"type": "String"}}},
+  "@wpDigitsOf24b": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "wpEnter24Digits": "Enter the 24 digits of the RIB.",
   "wpAmountToTransfer": "Amount to transfer",
   "wpReviewTransfer": "Review transfer",
@@ -1419,7 +1583,13 @@
   "wpConfirmWithdraw": "Confirm withdrawal",
   "wpYouWithdraw": "You are withdrawing",
   "wpWithdrawX": "Withdraw {tpMad}",
-  "@wpWithdrawX": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@wpWithdrawX": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "wpTo": "To",
   "wpDependsOnYourBank": "Depends on your bank",
   "wpBalanceAfterWithdraw": "Balance after withdrawal",
@@ -1461,9 +1631,21 @@
   "wpLimitUpgradeText": "Go from 1,000 MAD to 4,000 MAD or 20,000 MAD with biometric identity verification.",
   "wpUpgradeVerb": "Upgrade",
   "wpLevelReviewCaps": "LEVEL {level} · UNDER REVIEW",
-  "@wpLevelReviewCaps": {"placeholders": {"level": {"type": "String"}}},
+  "@wpLevelReviewCaps": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "wpLevelCaps": "LEVEL {level}",
-  "@wpLevelCaps": {"placeholders": {"level": {"type": "String"}}},
+  "@wpLevelCaps": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "wpSecretPin": "Secret PIN",
   "wpChangePinText": "Change your 4-digit PIN, used to secure and confirm your transactions.",
   "wpChangePinBtn": "Change PIN",
@@ -1481,7 +1663,13 @@
   "wpLevel3Req": "Full biometric verification",
   "wpKycLinkMissing": "The verification link was not received. Try again.",
   "wpNowLevel": "Congratulations! You are now at level {target}.",
-  "@wpNowLevel": {"placeholders": {"target": {"type": "String"}}},
+  "@wpNowLevel": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
   "wpKycSent": "Verification sent. We will notify you as soon as it is approved.",
   "wpUpgrade": "Upgrade",
   "wpRaiseLimit": "Raise your limit",
@@ -1492,30 +1680,72 @@
   "wpMaxLevel": "Maximum level reached",
   "wpVerificationPending": "Verification in progress",
   "wpGoToLevel": "Go to level {level1}",
-  "@wpGoToLevel": {"placeholders": {"level1": {"type": "String"}}},
+  "@wpGoToLevel": {
+    "placeholders": {
+      "level1": {
+        "type": "String"
+      }
+    }
+  },
   "wpIdVerification": "Identity verification",
   "wpKycDone": "I have finished the verification",
   "wpPinDifferent": "Choose a code different from the current one.",
   "wpLockedTooMany": "Wallet locked after too many attempts. Reset your PIN.",
   "wpCurrentPinWrong": "Current PIN is wrong. {remainingAttempts} attempt(s) left.",
-  "@wpCurrentPinWrong": {"placeholders": {"remainingAttempts": {"type": "String"}}},
+  "@wpCurrentPinWrong": {
+    "placeholders": {
+      "remainingAttempts": {
+        "type": "String"
+      }
+    }
+  },
   "wpEnter4DigitPin": "Enter your 4-digit PIN",
   "wpCurrentPin": "Current PIN",
   "wpChangeMyPin": "Change my PIN",
   "wpStepXof3": "STEP {step} OF 3",
-  "@wpStepXof3": {"placeholders": {"step": {"type": "String"}}},
+  "@wpStepXof3": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
   "wpDeleteCardQ": "Delete this card?",
   "wpCardWillBeRemoved": "{cardschemeCarte} {cardmaskedPan} will no longer be offered for your top-ups.",
-  "@wpCardWillBeRemoved": {"placeholders": {"cardschemeCarte": {"type": "String"}, "cardmaskedPan": {"type": "String"}}},
+  "@wpCardWillBeRemoved": {
+    "placeholders": {
+      "cardschemeCarte": {
+        "type": "String"
+      },
+      "cardmaskedPan": {
+        "type": "String"
+      }
+    }
+  },
   "wpCardWillBeRemoved2": "{cardscheme} {cardmaskedPan} will no longer be offered for your top-ups.",
-  "@wpCardWillBeRemoved2": {"placeholders": {"cardscheme": {"type": "String"}, "cardmaskedPan": {"type": "String"}}},
+  "@wpCardWillBeRemoved2": {
+    "placeholders": {
+      "cardscheme": {
+        "type": "String"
+      },
+      "cardmaskedPan": {
+        "type": "String"
+      }
+    }
+  },
   "wpDeleteCard": "Delete card",
   "wpCardDeleted": "Card deleted.",
   "wpSavedCardsSub": "Bank cards saved for your top-ups.",
   "wpNoSavedCard": "No saved card",
   "wpEnterCardNextTopup": "You will enter your card at your next top-up.",
   "wpExpiresOn2": "Expires {cardcardExpiryDate}",
-  "@wpExpiresOn2": {"placeholders": {"cardcardExpiryDate": {"type": "String"}}},
+  "@wpExpiresOn2": {
+    "placeholders": {
+      "cardcardExpiryDate": {
+        "type": "String"
+      }
+    }
+  },
   "wpDelete": "Delete",
   "wpCardNotStored": "The full card number is never stored in the app.",
   "wpChoosePinToFinish": "Choose your PIN to finish activation.",
@@ -1525,7 +1755,16 @@
   "wpTopupToStart": "Top up your wallet to get started.",
   "wpAvailableBalanceCaps": "AVAILABLE BALANCE",
   "wpLevelLimit": "Level {level} · limit {tpMad} ›",
-  "@wpLevelLimit": {"placeholders": {"level": {"type": "String"}, "tpMad": {"type": "String"}}},
+  "@wpLevelLimit": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "wpMore": "More",
   "wpTopups": "Top-ups",
   "wpSends": "Sent",
@@ -1541,7 +1780,13 @@
   "wpTicketsNote": "Your tickets are in the match’s “My tickets”, from Events.",
   "wpReportProblem": "Report a problem",
   "wpComplaintBody": "Wydad Pay complaint\n{receipt}",
-  "@wpComplaintBody": {"placeholders": {"receipt": {"type": "String"}}},
+  "@wpComplaintBody": {
+    "placeholders": {
+      "receipt": {
+        "type": "String"
+      }
+    }
+  },
   "wpComplaint": "Wydad Pay complaint",
   "wpTransferInitiated": "Transfer initiated",
   "wpBankProcessing": "Being processed by the bank",
@@ -1560,21 +1805,54 @@
   "wpReceivePayment": "Receive a payment",
   "wpSoonCaps": "COMING SOON",
   "wpSoonAvailable": "{s1}: coming soon to your Wallet.",
-  "@wpSoonAvailable": {"placeholders": {"s1": {"type": "String"}}},
+  "@wpSoonAvailable": {
+    "placeholders": {
+      "s1": {
+        "type": "String"
+      }
+    }
+  },
   "wpReceiveText": "To get paid, give your loved ones the phone number linked to your wallet or its RIB.",
   "wpMyNumber": "My number",
   "wpMyRib": "My RIB",
   "wpMyWalletNumberCaps": "MY WALLET NUMBER",
   "wpNumberCopied": "Number copied",
   "wpSendMeMoney": "Send me money on my Wydad Pay: {wpPrettyPhone}",
-  "@wpSendMeMoney": {"placeholders": {"wpPrettyPhone": {"type": "String"}}},
+  "@wpSendMeMoney": {
+    "placeholders": {
+      "wpPrettyPhone": {
+        "type": "String"
+      }
+    }
+  },
   "wpReceivePhoneNote": "Instant from another Wydad Pay: the sender chooses “Transfer › By phone number”.",
   "wpReceiveRibNote": "From any bank, by transfer. Timing depends on the sender’s bank.",
   "wpNotifiedMoneyArrives": "You are notified as soon as the money reaches your balance.",
   "wpOpsRange": "Transactions {v} to {v2} of {total}",
-  "@wpOpsRange": {"placeholders": {"v": {"type": "String"}, "v2": {"type": "String"}, "total": {"type": "String"}}},
+  "@wpOpsRange": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      },
+      "v2": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "wpCardWillBeRemoved3": "{wpCard} {cardmaskedPan} will no longer be offered for your top-ups.",
-  "@wpCardWillBeRemoved3": {"placeholders": {"wpCard": {"type": "String"}, "cardmaskedPan": {"type": "String"}}},
+  "@wpCardWillBeRemoved3": {
+    "placeholders": {
+      "wpCard": {
+        "type": "String"
+      },
+      "cardmaskedPan": {
+        "type": "String"
+      }
+    }
+  },
   "wpOperation": "Transaction",
   "wpLevel1": "Level 1",
   "wpLevel2": "Level 2",
@@ -1599,12 +1877,33 @@
   "tpRemoveOfferFailed": "Unable to remove the listing (already sold or reserved).",
   "tpEnterValidAmount": "Enter a valid amount.",
   "tpMinimumX": "Minimum {tpMad}.",
-  "@tpMinimumX": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpMinimumX": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpMaximumX": "Maximum {tpMad} (2 × the price paid).",
-  "@tpMaximumX": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpMaximumX": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpEditPrice": "Change price",
   "tpBetweenXY": "between {tpMad} and {tpMad2}",
-  "@tpBetweenXY": {"placeholders": {"tpMad": {"type": "String"}, "tpMad2": {"type": "String"}}},
+  "@tpBetweenXY": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      },
+      "tpMad2": {
+        "type": "String"
+      }
+    }
+  },
   "tpServiceFee5": "Service fee (5%)",
   "tpYouWillReceive": "You will receive",
   "tpSavePrice": "Save price",
@@ -1624,7 +1923,13 @@
   "tpLater": "Later",
   "tpMatchesOnResale": "Matches on resale",
   "tpNMatches": "{length} match(es)",
-  "@tpNMatches": {"placeholders": {"length": {"type": "String"}}},
+  "@tpNMatches": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "tpNoMatchOnResale": "No matches on resale at the moment.",
   "tpNoMatchTypeOnResale": "No matches of this type on resale at the moment.",
   "tpOfficialResale": "Official resale",
@@ -1637,7 +1942,13 @@
   "tpProtectedPayment": "Protected payment",
   "tpSeeOffers": "See listings",
   "tpResaleUntil": "Resale until {close}",
-  "@tpResaleUntil": {"placeholders": {"close": {"type": "String"}}},
+  "@tpResaleUntil": {
+    "placeholders": {
+      "close": {
+        "type": "String"
+      }
+    }
+  },
   "tpSupporter": "Fan",
   "tpASupporter": "a fan",
   "tpSortRecent": "Most recent",
@@ -1652,7 +1963,13 @@
   "tpMaxBudgetCaps": "MAXIMUM BUDGET (WHOLE LISTING)",
   "tpNoLimit": "No limit",
   "tpShowNOffers": "Show {length} listing(s)",
-  "@tpShowNOffers": {"placeholders": {"length": {"type": "String"}}},
+  "@tpShowNOffers": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "tpReset": "Reset",
   "tpOfferDetails": "Listing details",
   "tpMatch": "Match",
@@ -1661,36 +1978,90 @@
   "tpTicketCount": "Number of tickets",
   "tpSeller": "Seller",
   "tpSellerVerified": "{tpSupporter} · verified",
-  "@tpSellerVerified": {"placeholders": {"tpSupporter": {"type": "String"}}},
+  "@tpSellerVerified": {
+    "placeholders": {
+      "tpSupporter": {
+        "type": "String"
+      }
+    }
+  },
   "tpOfferPrice": "Listing price",
   "tpServiceFee7": "Service fee (7%)",
   "tpTotalAmount": "Total amount",
   "tpWholeOfferNote": "The listing is bought as a whole. The tickets are reissued in your name and the seller’s are deactivated.",
   "tpBuy": "Buy",
   "tpResaleOpenUntil": "Resale open until {close}",
-  "@tpResaleOpenUntil": {"placeholders": {"close": {"type": "String"}}},
+  "@tpResaleOpenUntil": {
+    "placeholders": {
+      "close": {
+        "type": "String"
+      }
+    }
+  },
   "tpNoOfferForMatch": "No listings for this match yet.",
   "tpNoOfferFilters": "No listings match your filters.",
   "tpResetFilters": "Reset filters",
   "tpFilters": "Filters",
   "tpNOffers": "{count} listings",
-  "@tpNOffers": {"placeholders": {"count": {"type": "String"}}},
+  "@tpNOffers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "tpNOffer": "{count} listing",
-  "@tpNOffer": {"placeholders": {"count": {"type": "String"}}},
+  "@tpNOffer": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "tpBySeller": "by {tpASupporter}",
-  "@tpBySeller": {"placeholders": {"tpASupporter": {"type": "String"}}},
+  "@tpBySeller": {
+    "placeholders": {
+      "tpASupporter": {
+        "type": "String"
+      }
+    }
+  },
   "tpPerTicket": "{tpMad} / ticket",
-  "@tpPerTicket": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpPerTicket": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpOneTicket": "1 ticket",
   "tpOffersRange": "Listings {v} to {v2} of {total}",
-  "@tpOffersRange": {"placeholders": {"v": {"type": "String"}, "v2": {"type": "String"}, "total": {"type": "String"}}},
+  "@tpOffersRange": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      },
+      "v2": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "tpRedirectBank": "You will be redirected to the bank’s secure payment page to pay ",
   "tpContinueToPayment": "Continue to payment",
   "tpPaymentFailedRetry": "The payment did not go through. Try again.",
   "tpPaymentNotConfirmed": "The payment was not confirmed.",
   "tpCardOrderFailed": "Unable to create the order for card payment.",
   "tpErrorOccurred": "An error occurred: {e}",
-  "@tpErrorOccurred": {"placeholders": {"e": {"type": "String"}}},
+  "@tpErrorOccurred": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
   "tpPaymentFailed": "Payment failed",
   "tpSummaryPayment": "Summary and payment",
   "tpOfferNotFound": "Listing not found",
@@ -1703,98 +2074,248 @@
   "tpWalletNotActive": "Wydad Pay not activated",
   "tpCardsSecure": "Visa, Mastercard · secure payment",
   "tpInsufficientMissing": "Insufficient balance: {tpMad} missing. Top up your Wydad Pay or pay by card.",
-  "@tpInsufficientMissing": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpInsufficientMissing": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpAcceptTerms": "I accept the Ticketplace terms. Tickets bought on resale can be neither exchanged nor refunded.",
   "tpPayX": "Pay {tpMad}",
-  "@tpPayX": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpPayX": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpBackToOffers": "Back to listings",
   "tpPaymentConfirmed": "Payment confirmed",
   "tpTicketsInYourName": "Your {n} {cat} tickets are in your name. Find them in this match’s “My tickets”.",
-  "@tpTicketsInYourName": {"placeholders": {"n": {"type": "String"}, "cat": {"type": "String"}}},
+  "@tpTicketsInYourName": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
   "tpTicketInYourName": "Your {cat} ticket is in your name. Find it in this match’s “My tickets”.",
-  "@tpTicketInYourName": {"placeholders": {"cat": {"type": "String"}}},
+  "@tpTicketInYourName": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
   "tpOrder": "Order",
   "tpPaidWith": "Paid with",
   "tpSeeMyTickets": "See my tickets",
   "tpBackToTicketplace": "Back to the Ticketplace",
   "tpNewPriceSaved": "New price saved: {tpMad}.",
-  "@tpNewPriceSaved": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpNewPriceSaved": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpOfferRemoved": "Listing removed. Your tickets are valid again.",
   "tpMyListingsSub": "The tickets you resell on the Ticketplace.",
   "tpActiveN": "Active ({length})",
-  "@tpActiveN": {"placeholders": {"length": {"type": "String"}}},
+  "@tpActiveN": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "tpEndedN": "Ended ({length})",
-  "@tpEndedN": {"placeholders": {"length": {"type": "String"}}},
+  "@tpEndedN": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "tpNoActiveListing": "No active listings",
   "tpNoEndedListing": "No ended listings",
   "tpHowToResell": "To resell tickets, open “My tickets” from your match card in Ticketing.",
   "tpGoToTicketing": "Go to Ticketing",
   "tpReserved": "Reserved",
   "tpListedOn": "Listed on {d}",
-  "@tpListedOn": {"placeholders": {"d": {"type": "String"}}},
+  "@tpListedOn": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
   "tpSoldPaid": "Sold · paid",
   "tpSoldOn": "Sold on {d}",
-  "@tpSoldOn": {"placeholders": {"d": {"type": "String"}}},
+  "@tpSoldOn": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
   "tpRemoved": "Removed",
   "tpRemovedOn": "Removed on {d}",
-  "@tpRemovedOn": {"placeholders": {"d": {"type": "String"}}},
+  "@tpRemovedOn": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
   "tpExpired": "Expired",
   "tpNoBuyerRemovedOn": "No buyer, removed on {d}",
-  "@tpNoBuyerRemovedOn": {"placeholders": {"d": {"type": "String"}}},
+  "@tpNoBuyerRemovedOn": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
   "tpOnSale": "On sale",
   "tpAutoRemoveOn": "auto-removal on {replaceAll}",
-  "@tpAutoRemoveOn": {"placeholders": {"replaceAll": {"type": "String"}}},
+  "@tpAutoRemoveOn": {
+    "placeholders": {
+      "replaceAll": {
+        "type": "String"
+      }
+    }
+  },
   "tpRemove": "Remove",
   "tpSeeOrder": "See order ›",
   "tpBeingPaid": "A fan is paying for your listing. It cannot be edited in the meantime (10 min maximum).",
   "tpTicketNName": "Ticket {i1} · {ticketName}",
-  "@tpTicketNName": {"placeholders": {"i1": {"type": "String"}, "ticketName": {"type": "String"}}},
+  "@tpTicketNName": {
+    "placeholders": {
+      "i1": {
+        "type": "String"
+      },
+      "ticketName": {
+        "type": "String"
+      }
+    }
+  },
   "tpTicketN": "Ticket {i1}",
-  "@tpTicketN": {"placeholders": {"i1": {"type": "String"}}},
+  "@tpTicketN": {
+    "placeholders": {
+      "i1": {
+        "type": "String"
+      }
+    }
+  },
   "tpMinPricePl": "The amount cannot be lower than {tpMad}, the price paid for these tickets.",
-  "@tpMinPricePl": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpMinPricePl": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpMinPriceSg": "The amount cannot be lower than {tpMad}, the price paid for this ticket.",
-  "@tpMinPriceSg": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpMinPriceSg": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpMaxPrice": "The amount cannot exceed {tpMad}, i.e. twice the price paid.",
-  "@tpMaxPrice": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpMaxPrice": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpListingFailed": "Listing failed. Try again.",
   "tpContinueWithN": "Continue with {n} tickets",
-  "@tpContinueWithN": {"placeholders": {"n": {"type": "String"}}},
+  "@tpContinueWithN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "tpContinueWith1": "Continue with 1 ticket",
   "tpChooseAtLeastOne": "Choose at least one ticket",
   "tpPutOnSale": "Put on sale",
   "tpSeeMyOrder": "See my order",
   "tpWhichTickets": "Which tickets do you want to resell?",
   "tpOrderX": "Order {orderRef}",
-  "@tpOrderX": {"placeholders": {"orderRef": {"type": "String"}}},
+  "@tpOrderX": {
+    "placeholders": {
+      "orderRef": {
+        "type": "String"
+      }
+    }
+  },
   "tpTicketsToResell": "Tickets to resell",
   "tpOneOfferNote": "The chosen tickets form a single listing, bought as a whole.",
   "tpPricePaid": "Price paid",
   "tpMaximum": "Maximum",
   "tpAtWhatPrice": "At what price?",
   "tpOriginalPriceNCaps": "ORIGINAL PRICE · {n} TICKETS",
-  "@tpOriginalPriceNCaps": {"placeholders": {"n": {"type": "String"}}},
+  "@tpOriginalPriceNCaps": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "tpOriginalPrice1Caps": "ORIGINAL PRICE · 1 TICKET",
   "tpMaxAllowedCaps": "MAXIMUM ALLOWED AMOUNT",
   "tpOfferTotal": "Total listing amount",
   "tpBetween": "Between ",
   "tpAnd": " and ",
   "tpForTheseN": " for these {n} tickets.",
-  "@tpForTheseN": {"placeholders": {"n": {"type": "String"}}},
+  "@tpForTheseN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "tpForThisTicket": " for this ticket.",
   "tpWhatYouGet": "What you receive",
   "tpServiceFeeX": "Service fee ({feePct})",
-  "@tpServiceFeeX": {"placeholders": {"feePct": {"type": "String"}}},
+  "@tpServiceFeeX": {
+    "placeholders": {
+      "feePct": {
+        "type": "String"
+      }
+    }
+  },
   "tpYouGetAfterResale": "You will receive after the resale",
   "tpPricePerTicket": "Price per ticket",
   "tpBlockedDuringSale": "During the sale, these tickets are locked: QR code hidden, transfer disabled.",
   "tpNoBuyerAt": "If there is no buyer by {close} (2 h before kick-off), the listing is removed and my tickets become valid again.",
-  "@tpNoBuyerAt": {"placeholders": {"close": {"type": "String"}}},
+  "@tpNoBuyerAt": {
+    "placeholders": {
+      "close": {
+        "type": "String"
+      }
+    }
+  },
   "tpNoBuyer2h": "If there is no buyer 2 h before kick-off, the listing is removed and my tickets become valid again.",
   "tpCheckYourOffer": "Check your listing",
   "tpSeats": "Seats",
   "tpNTicketsOnSale": "Your {n} tickets are on sale",
-  "@tpNTicketsOnSale": {"placeholders": {"n": {"type": "String"}}},
+  "@tpNTicketsOnSale": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "tpTicketOnSale": "Your ticket is on sale",
   "tpOfferVisible": "Your listing is visible on the Ticketplace. You will be notified as soon as a fan buys it.",
   "tpAutoRemoval": "Automatic removal",
@@ -1802,7 +2323,13 @@
   "btOrderFailed": "The order could not be created. Try again.",
   "btServerCheckTickets": "The server is not responding. Check “My tickets” before trying again.",
   "btTopupX": "Top up {tpMad}",
-  "@btTopupX": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@btTopupX": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "btBackToMatches": "Back to matches",
   "btBuyTickets": "Buy tickets",
   "btMatchLoadFailed": "Unable to load this match.",
@@ -1813,14 +2340,26 @@
   "btFewSeats": "Few seats left",
   "btAvailable": "Available",
   "btMaxPerFan": "{maxQty} maximum per fan per match",
-  "@btMaxPerFan": {"placeholders": {"maxQty": {"type": "String"}}},
+  "@btMaxPerFan": {
+    "placeholders": {
+      "maxQty": {
+        "type": "String"
+      }
+    }
+  },
   "btPayment": "Payment",
   "btUnitPrice": "Unit price",
   "btTotalToPay": "Total to pay",
   "btCreateWalletOneTap": "Create your Wydad Pay to pay in one tap.",
   "btCreate": "Create",
   "btMissingOnWallet": "{tpMad} is missing on your Wydad Pay.",
-  "@btMissingOnWallet": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@btMissingOnWallet": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "btCashReservedNote": "Your tickets are reserved while you pay at the agency. Without payment within the stated time, the reservation is cancelled.",
   "btCashPayment": "Cash payment",
   "btYourPaymentRefCaps": "YOUR PAYMENT REFERENCE",
@@ -1828,11 +2367,23 @@
   "btReservedUntil": "Tickets reserved until ",
   "btToPayAtAgency": "To pay at the agency",
   "btTicketCatCaps": "TICKET · {toUpperCase}",
-  "@btTicketCatCaps": {"placeholders": {"toUpperCase": {"type": "String"}}},
+  "@btTicketCatCaps": {
+    "placeholders": {
+      "toUpperCase": {
+        "type": "String"
+      }
+    }
+  },
   "btConfirmed": "Confirmed",
   "btBooked": "You’re booked!",
   "btNTicketsInMyTickets": "Your {qty} tickets are in “My tickets”. The QR code will activate before kick-off.",
-  "@btNTicketsInMyTickets": {"placeholders": {"qty": {"type": "String"}}},
+  "@btNTicketsInMyTickets": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
   "btTicketInMyTickets": "Your ticket is in “My tickets”. The QR code will activate before kick-off.",
   "btTicketForSomeone": "Is a ticket for someone else?",
   "btTransferIt": "Transfer it, they will receive it in their app.",
@@ -1843,13 +2394,37 @@
   "btClosed": "Closed",
   "btTransfers": "Transfers",
   "btGateX": "Gate {porte}",
-  "@btGateX": {"placeholders": {"porte": {"type": "String"}}},
+  "@btGateX": {
+    "placeholders": {
+      "porte": {
+        "type": "String"
+      }
+    }
+  },
   "btBlockX": "Block {bloc}",
-  "@btBlockX": {"placeholders": {"bloc": {"type": "String"}}},
+  "@btBlockX": {
+    "placeholders": {
+      "bloc": {
+        "type": "String"
+      }
+    }
+  },
   "btRowX": "Row {rang}",
-  "@btRowX": {"placeholders": {"rang": {"type": "String"}}},
+  "@btRowX": {
+    "placeholders": {
+      "rang": {
+        "type": "String"
+      }
+    }
+  },
   "btSeatX": "Seat {place}",
-  "@btSeatX": {"placeholders": {"place": {"type": "String"}}},
+  "@btSeatX": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "btTransferAccepted": "Transfer accepted: the tickets are in your name.",
   "btTransferRejected": "Transfer declined.",
   "btYourFanId": "Your Fan ID",
@@ -1859,23 +2434,62 @@
   "btChooseTicketsNext": "You choose the tickets in the next step.",
   "btBoughtOnTicketplace": "Bought on the Ticketplace",
   "btOrderRef": "Order {ref}",
-  "@btOrderRef": {"placeholders": {"ref": {"type": "String"}}},
+  "@btOrderRef": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
   "btTicketNName": "Ticket {indexOf} · {ticketName}",
-  "@btTicketNName": {"placeholders": {"indexOf": {"type": "String"}, "ticketName": {"type": "String"}}},
+  "@btTicketNName": {
+    "placeholders": {
+      "indexOf": {
+        "type": "String"
+      },
+      "ticketName": {
+        "type": "String"
+      }
+    }
+  },
   "btTicketN": "Ticket {indexOf}",
-  "@btTicketN": {"placeholders": {"indexOf": {"type": "String"}}},
+  "@btTicketN": {
+    "placeholders": {
+      "indexOf": {
+        "type": "String"
+      }
+    }
+  },
   "btOnResale": "On resale",
   "btOrderRefCaps": "ORDER {ref}",
-  "@btOrderRefCaps": {"placeholders": {"ref": {"type": "String"}}},
+  "@btOrderRefCaps": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
   "btChooseTicketsPriceNext": "You choose the tickets and price in the next step.",
   "btOnSaleNCaps": "ON SALE ON THE TICKETPLACE · {n} TICKETS",
-  "@btOnSaleNCaps": {"placeholders": {"n": {"type": "String"}}},
+  "@btOnSaleNCaps": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "btOnSale1Caps": "ON SALE ON THE TICKETPLACE · 1 TICKET",
   "btSalePriceCaps": "SALE PRICE",
   "btYouWillReceiveCaps": "YOU WILL RECEIVE",
   "btBeingPaid": "A fan is paying for your listing. It cannot be edited in the meantime.",
   "btAutoRemoveAt": "Automatic removal on {close} if there is no buyer. Your tickets will then become valid again.",
-  "@btAutoRemoveAt": {"placeholders": {"close": {"type": "String"}}},
+  "@btAutoRemoveAt": {
+    "placeholders": {
+      "close": {
+        "type": "String"
+      }
+    }
+  },
   "btAutoRemove2h": "Automatic removal 2 h before the match if there is no buyer. Your tickets will then become valid again.",
   "btCannotResellBought": "Tickets bought on the Ticketplace cannot be resold.",
   "btResaleClosed": "Resale is closed for this match (it ends 2 h before kick-off).",
@@ -1891,23 +2505,68 @@
   "trCannotAccept": "Unable to accept this transfer.",
   "trCannotReject": "Unable to decline this transfer.",
   "trOrderX": "Order {startsWith}",
-  "@trOrderX": {"placeholders": {"startsWith": {"type": "String"}}},
+  "@trOrderX": {
+    "placeholders": {
+      "startsWith": {
+        "type": "String"
+      }
+    }
+  },
   "trBlockX": "Block {secteur}",
-  "@trBlockX": {"placeholders": {"secteur": {"type": "String"}}},
+  "@trBlockX": {
+    "placeholders": {
+      "secteur": {
+        "type": "String"
+      }
+    }
+  },
   "trTicketNCat": "Ticket {counter} · {cat}",
-  "@trTicketNCat": {"placeholders": {"counter": {"type": "String"}, "cat": {"type": "String"}}},
+  "@trTicketNCat": {
+    "placeholders": {
+      "counter": {
+        "type": "String"
+      },
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
   "trTicketN": "Ticket {counter}",
-  "@trTicketN": {"placeholders": {"counter": {"type": "String"}}},
+  "@trTicketN": {
+    "placeholders": {
+      "counter": {
+        "type": "String"
+      }
+    }
+  },
   "trNoAccountEmail": "No Wydad account uses this email.",
   "trConfirmQ": "Confirm the transfer?",
   "trYouWillSend": "You are about to send ",
   "trNTickets": "{n} tickets",
-  "@trNTickets": {"placeholders": {"n": {"type": "String"}}},
+  "@trNTickets": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "trIrreversible": "Irreversible action. ",
   "trOnceSent": "Once sent, you can no longer cancel this transfer. Only the recipient can accept or decline it.",
   "trConfirm": "Confirm transfer",
   "trSeatLine": "Gate {dataporte} · Block {datasecteur} · Seat {dataplace}",
-  "@trSeatLine": {"placeholders": {"dataporte": {"type": "String"}, "datasecteur": {"type": "String"}, "dataplace": {"type": "String"}}},
+  "@trSeatLine": {
+    "placeholders": {
+      "dataporte": {
+        "type": "String"
+      },
+      "datasecteur": {
+        "type": "String"
+      },
+      "dataplace": {
+        "type": "String"
+      }
+    }
+  },
   "trTransferTickets": "Transfer tickets",
   "trFreeNote": "Free transfer to someone close to you. Once sent, it cannot be cancelled: only the recipient can accept or decline it.",
   "trTicketsToTransfer": "Tickets to transfer",
@@ -1915,12 +2574,24 @@
   "trRecipientEmail": "Recipient’s email",
   "trEmailHint": "example@mail.com",
   "trRecipientVerifiedX": "Recipient verified: {recipientName}",
-  "@trRecipientVerifiedX": {"placeholders": {"recipientName": {"type": "String"}}},
+  "@trRecipientVerifiedX": {
+    "placeholders": {
+      "recipientName": {
+        "type": "String"
+      }
+    }
+  },
   "trRecipientVerified": "Recipient verified",
   "trScanQr": "Scan their profile QR code",
   "trSelectTicket": "Select a ticket",
   "trTransferN": "Transfer {n} tickets",
-  "@trTransferN": {"placeholders": {"n": {"type": "String"}}},
+  "@trTransferN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "trTransfer1": "Transfer 1 ticket",
   "trUnknownDate": "Unknown date",
   "trPendingStatus": "Pending",
@@ -1933,15 +2604,48 @@
   "trDate": "Transfer date",
   "trTicketCount": "Number of tickets",
   "trTransferredCaps": "TRANSFERRED TICKETS · {length}",
-  "@trTransferredCaps": {"placeholders": {"length": {"type": "String"}}},
+  "@trTransferredCaps": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "trUnknownNumber": "Unknown No.",
   "trSeatLine2": "Gate {porte} • Sector {secteur} • Seat {place}",
-  "@trSeatLine2": {"placeholders": {"porte": {"type": "String"}, "secteur": {"type": "String"}, "place": {"type": "String"}}},
+  "@trSeatLine2": {
+    "placeholders": {
+      "porte": {
+        "type": "String"
+      },
+      "secteur": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "trMustRegisterFirst": " - The user must sign up first",
   "trServerError": "Server error: {statusCode}",
-  "@trServerError": {"placeholders": {"statusCode": {"type": "String"}}},
+  "@trServerError": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
   "homeVersionLine": "Current version: {currentAppVersion}  •  Required: {versionRequired}",
-  "@homeVersionLine": {"placeholders": {"currentAppVersion": {"type": "String"}, "versionRequired": {"type": "String"}}},
+  "@homeVersionLine": {
+    "placeholders": {
+      "currentAppVersion": {
+        "type": "String"
+      },
+      "versionRequired": {
+        "type": "String"
+      }
+    }
+  },
   "homeSeeAll": "See all",
   "homeNews": "News",
   "homeWalletTagline": "Pay · Transfer · Top up",
@@ -1971,19 +2675,61 @@
   "nwLoadingVideo": "Loading video...",
   "nwNoDescription": "No description",
   "nwErrorCode": "Error: {statusCode}",
-  "@nwErrorCode": {"placeholders": {"statusCode": {"type": "String"}}},
+  "@nwErrorCode": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
   "nwErrorX": "Error: {e}",
-  "@nwErrorX": {"placeholders": {"e": {"type": "String"}}},
+  "@nwErrorX": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
   "nwYears": "{y} years",
-  "@nwYears": {"placeholders": {"y": {"type": "String"}}},
+  "@nwYears": {
+    "placeholders": {
+      "y": {
+        "type": "String"
+      }
+    }
+  },
   "nwYear": "{y} year",
-  "@nwYear": {"placeholders": {"y": {"type": "String"}}},
+  "@nwYear": {
+    "placeholders": {
+      "y": {
+        "type": "String"
+      }
+    }
+  },
   "nwMonths": "{v} months",
-  "@nwMonths": {"placeholders": {"v": {"type": "String"}}},
+  "@nwMonths": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
   "nwDays": "{inDays} days",
-  "@nwDays": {"placeholders": {"inDays": {"type": "String"}}},
+  "@nwDays": {
+    "placeholders": {
+      "inDays": {
+        "type": "String"
+      }
+    }
+  },
   "nwDay": "{inDays} day",
-  "@nwDay": {"placeholders": {"inDays": {"type": "String"}}},
+  "@nwDay": {
+    "placeholders": {
+      "inDays": {
+        "type": "String"
+      }
+    }
+  },
   "nwJustNow": "just now",
   "nwWydadNews": "Wydad news",
   "nwSearchNews": "Search the news...",
@@ -1991,7 +2737,13 @@
   "nwCannotLoadNews": "Unable to load the news",
   "nwNoNews": "No news found",
   "nwNoResultFor": "No results for \"{searchQuery}\"",
-  "@nwNoResultFor": {"placeholders": {"searchQuery": {"type": "String"}}},
+  "@nwNoResultFor": {
+    "placeholders": {
+      "searchQuery": {
+        "type": "String"
+      }
+    }
+  },
   "nwNoPostsYet": "The Wydad page has not published any news yet",
   "nwClearSearch": "Clear search",
   "nwNewsItem": "News",
@@ -2000,15 +2752,42 @@
   "nwSeeOnFacebook": "See on Facebook",
   "qzQuiz": "Quiz",
   "qzCorrectAnswerX": "Correct answer: {qcorrectAnswer}",
-  "@qzCorrectAnswerX": {"placeholders": {"qcorrectAnswer": {"type": "String"}}},
+  "@qzCorrectAnswerX": {
+    "placeholders": {
+      "qcorrectAnswer": {
+        "type": "String"
+      }
+    }
+  },
   "qzLoading": "Loading quiz...",
   "qzQuestionXofY": "Question {currentQuestionIndex1} / {length}",
-  "@qzQuestionXofY": {"placeholders": {"currentQuestionIndex1": {"type": "String"}, "length": {"type": "String"}}},
+  "@qzQuestionXofY": {
+    "placeholders": {
+      "currentQuestionIndex1": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "qzToday": "Quiz of the day",
   "qzNQuestionsClub": "{length} questions about the club",
-  "@qzNQuestionsClub": {"placeholders": {"length": {"type": "String"}}},
+  "@qzNQuestionsClub": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "qzNQuestions": "{length} questions",
-  "@qzNQuestions": {"placeholders": {"length": {"type": "String"}}},
+  "@qzNQuestions": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "qzRewards": "Rewards",
   "qzQuestions": "Questions",
   "qzPerQuestion": "Per question",
@@ -2018,12 +2797,30 @@
   "qzAnswerFast": "Answer quickly: the faster you are, the more points you earn.",
   "qzCorrectAnswers": "correct answers",
   "qzPlusPoints": "+{score30} points",
-  "@qzPlusPoints": {"placeholders": {"score30": {"type": "String"}}},
+  "@qzPlusPoints": {
+    "placeholders": {
+      "score30": {
+        "type": "String"
+      }
+    }
+  },
   "qzInDraw": "You are entered in the draw",
   "qz2Tickets": "2 tickets for the next match",
   "qzBackHome": "Back to home",
   "qzScoreSaved": "Score saved · {yourScoreOf} {score}/{length}",
-  "@qzScoreSaved": {"placeholders": {"yourScoreOf": {"type": "String"}, "score": {"type": "String"}, "length": {"type": "String"}}},
+  "@qzScoreSaved": {
+    "placeholders": {
+      "yourScoreOf": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "qzNewTomorrow": "New quiz tomorrow at 12:00",
   "cbCustomer": "Customer",
   "cbServiceUnavailable": "Service temporarily unavailable.",
@@ -2043,9 +2840,21 @@
   "bqOfficialBrand": "Official brand",
   "bqOfficialKit": "Official kit supplier · Official WAC Store",
   "bqLeavingApp": "You are leaving the WAC app to open the {nom} website.",
-  "@bqLeavingApp": {"placeholders": {"nom": {"type": "String"}}},
+  "@bqLeavingApp": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
   "bqSiteUnavailable": "The {nom} website is not available yet.",
-  "@bqSiteUnavailable": {"placeholders": {"nom": {"type": "String"}}},
+  "@bqSiteUnavailable": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
   "bqOpenSite": "Open the website",
   "bqStayInApp": "Stay in the app",
   "bqWelcome": "Welcome to the Wydad Store. Find the club’s official shops and our partners’ offers.",
@@ -2062,7 +2871,13 @@
   "smSold": "Sold",
   "smSelected": "Selected",
   "smSeatAdded": "Seat {label} added to cart",
-  "@smSeatAdded": {"placeholders": {"label": {"type": "String"}}},
+  "@smSeatAdded": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "smChooseSeat": "Choose your seat",
   "epNamePlaceholder": "[FIRST LAST NAME]",
   "prSlide1Title": "Your matches, in your pocket",
@@ -2093,7 +2908,13 @@
   "fmNationality": "Nationality",
   "fmAge": "Age",
   "fmAgeYears": "{player} years",
-  "@fmAgeYears": {"placeholders": {"player": {"type": "String"}}},
+  "@fmAgeYears": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "fmRate": "Rate",
   "fmReplace": "Replace",
   "fpPaymentFailed": "Payment failed",
@@ -2103,26 +2924,83 @@
   "thEvent": "Event",
   "ldLoading": "Loading...",
   "fmAgeYears2": "{playerage} years",
-  "@fmAgeYears2": {"placeholders": {"playerage": {"type": "String"}}},
+  "@fmAgeYears2": {
+    "placeholders": {
+      "playerage": {
+        "type": "String"
+      }
+    }
+  },
   "mnPlayer": "Player",
   "swShowCode": "Show this code at the entrance. Brightness is increased automatically.",
   "swKickoffDH": "Kick-off in {inDays} d {remainder} h",
-  "@swKickoffDH": {"placeholders": {"inDays": {"type": "String"}, "remainder": {"type": "String"}}},
+  "@swKickoffDH": {
+    "placeholders": {
+      "inDays": {
+        "type": "String"
+      },
+      "remainder": {
+        "type": "String"
+      }
+    }
+  },
   "swKickoffHM": "Kick-off in {inHours} h {remainder}",
-  "@swKickoffHM": {"placeholders": {"inHours": {"type": "String"}, "remainder": {"type": "String"}}},
+  "@swKickoffHM": {
+    "placeholders": {
+      "inHours": {
+        "type": "String"
+      },
+      "remainder": {
+        "type": "String"
+      }
+    }
+  },
   "swKickoffM": "Kick-off in {inMinutes} min",
-  "@swKickoffM": {"placeholders": {"inMinutes": {"type": "String"}}},
+  "@swKickoffM": {
+    "placeholders": {
+      "inMinutes": {
+        "type": "String"
+      }
+    }
+  },
   "swKickoffSoon": "Kick-off imminent",
   "swHolder": "{holder} · holder",
-  "@swHolder": {"placeholders": {"holder": {"type": "String"}}},
+  "@swHolder": {
+    "placeholders": {
+      "holder": {
+        "type": "String"
+      }
+    }
+  },
   "swAvailableIn": "Available in {remaining}",
-  "@swAvailableIn": {"placeholders": {"remaining": {"type": "String"}}},
+  "@swAvailableIn": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
   "swAccessCaps": "ENTRANCE",
   "swTicketXofY": "Ticket {currentIndex1} / {total}",
-  "@swTicketXofY": {"placeholders": {"currentIndex1": {"type": "String"}, "total": {"type": "String"}}},
+  "@swTicketXofY": {
+    "placeholders": {
+      "currentIndex1": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "swIndividualTicket": "Each ticket is individual and admits one person only. Each accompanied child must have their own ticket.",
   "swResellN": "Resell {length}",
-  "@swResellN": {"placeholders": {"length": {"type": "String"}}},
+  "@swResellN": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "swResell": "Resell",
   "swResaleClosed": "Resale is closed (less than 2 h before the match).",
   "swNowOnSale": "Your tickets are now on sale on the Ticketplace!",
@@ -2134,11 +3012,41 @@
   "swSat": "Sat.",
   "swSun": "Sun.",
   "swCountDHM": "{days}d {hours}h {minutes}min",
-  "@swCountDHM": {"placeholders": {"days": {"type": "String"}, "hours": {"type": "String"}, "minutes": {"type": "String"}}},
+  "@swCountDHM": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
   "swCountHM": "{hours}h {minutes}min",
-  "@swCountHM": {"placeholders": {"hours": {"type": "String"}, "minutes": {"type": "String"}}},
+  "@swCountHM": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
   "swCountMS": "{minutes}min {seconds}s",
-  "@swCountMS": {"placeholders": {"minutes": {"type": "String"}, "seconds": {"type": "String"}}},
+  "@swCountMS": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "swNothingToResell": "No ticket in this order can be resold.",
   "pfErrLoad": "Unable to load your profile.",
   "pfErrSave": "Your details could not be saved.",
@@ -2147,7 +3055,13 @@
   "pfAppLanguage": "App language",
   "pfLangArabic": "Language: العربية. The app switches to right-to-left display.",
   "pfLangX": "Language: {value}.",
-  "@pfLangX": {"placeholders": {"value": {"type": "String"}}},
+  "@pfLangX": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "pfArabicRtl": "In Arabic, the whole app is displayed right to left.",
   "pfLogoutQ": "Sign out?",
   "pfLogoutText": "Your tickets stay on your account. To show them on match day, sign in again with your email and password.",
@@ -2170,12 +3084,30 @@
   "pfLogout": "Sign out",
   "pfAppWac": "WAC app",
   "pfAppVersion": "WAC app · version {version}",
-  "@pfAppVersion": {"placeholders": {"version": {"type": "String"}}},
+  "@pfAppVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "pfIdX": "ID · WAC-{id}",
-  "@pfIdX": {"placeholders": {"id": {"type": "String"}}},
+  "@pfIdX": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "pfQrText": "Have someone close to you scan this code to transfer you a ticket. You will then need to accept the transfer.",
   "pfShareIdText": "My WAC ID to receive a ticket: {mail}",
-  "@pfShareIdText": {"placeholders": {"mail": {"type": "String"}}},
+  "@pfShareIdText": {
+    "placeholders": {
+      "mail": {
+        "type": "String"
+      }
+    }
+  },
   "pfShareId": "Share my ID",
   "pfEnterFirstName": "Enter your first name.",
   "pfEnterLastName": "Enter your last name.",
@@ -2207,10 +3139,22 @@
   "pfConnectedDevice": "Connected device",
   "pfThisDevice": "This device",
   "pfDeviceThis": "{device} · this device",
-  "@pfDeviceThis": {"placeholders": {"device": {"type": "String"}}},
+  "@pfDeviceThis": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
   "pfActiveSession": "Active session",
   "pfConnectedSince": "Signed in since {since}",
-  "@pfConnectedSince": {"placeholders": {"since": {"type": "String"}}},
+  "@pfConnectedSince": {
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
   "pfLogoutOthersTitle": "Sign out of other devices",
   "pfLogoutOthersText": "Ends all your active sessions on other phones and browsers.",
   "pfOthersClosed": "All other sessions have been closed.",
@@ -2330,14 +3274,69 @@
   "fzPlay": "Play",
   "fzPotmTitle": "Player of the month",
   "fzPotmBadge": "VOTE · {month}",
-  "@fzPotmBadge": {"placeholders": {"month": {"type": "String"}}},
+  "@fzPotmBadge": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "fzPotmSub": "Vote for your player of the month",
   "fzPotmSoon": "Player of the month voting is coming to the app very soon.",
   "fzMoreTitle": "More games are coming",
   "fzMoreSub": "Predictions, challenges, contests… stay tuned so you don't miss anything.",
   "fzUnavailable": "{game} is not available at the moment. Come back soon!",
-  "@fzUnavailable": {"placeholders": {"game": {"type": "String"}}},
+  "@fzUnavailable": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
   "fzNoMatchVote": "No vote is open right now. Man of the match voting opens during every Wydad match.",
   "tpMatchesRange": "Matches {v} to {v2} of {total}",
-  "@tpMatchesRange": {"placeholders": {"v": {"type": "String"}, "v2": {"type": "String"}, "total": {"type": "String"}}}
+  "@tpMatchesRange": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      },
+      "v2": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "tpBaasNoSavedCard": "No card saved on your account. Enter your card: it will be saved after the first successful payment.",
+  "hmDiscover": "Discover",
+  "hmOfficialPageCaps": "· OFFICIAL PAGE",
+  "hmSeeArticle": "Read the news",
+  "nwFeaturedCaps": "FEATURED",
+  "nwFacebookCaps": "ON FACEBOOK",
+  "nwOfficialCaps": "OFFICIAL NEWS",
+  "tkEventEndedMsg": "This event is over: you can no longer resell or transfer these tickets.",
+  "hmEventEndedCaps": "EVENT OVER",
+  "obSelectHint": "Tick tickets to transfer or resell them",
+  "obSelectedCount": "{n} ticket(s) selected",
+  "@obSelectedCount": {"placeholders": {"n": {"type": "String"}}},
+  "obNotTransferable": "Some selected tickets cannot be transferred.",
+  "obNotResellable": "Some selected tickets cannot be resold.",
+  "obResellSameCategory": "Select tickets from the same category to resell them.",
+  "obCannotResellX": "{ticket} cannot be resold: {reason}",
+  "@obCannotResellX": {"placeholders": {"ticket": {"type": "String"}, "reason": {"type": "String"}}},
+  "obReasonEnded": "the event is over.",
+  "obReasonClosed": "resale is closed (less than 2 h before the match).",
+  "obReasonTicketplace": "it was bought on the Ticketplace.",
+  "obReasonSentTransfer": "you transferred it to someone else.",
+  "obReasonOnResale": "it is already on resale.",
+  "obReasonPrinted": "it has already been printed.",
+  "obReasonUsed": "it has already been used.",
+  "obReasonTransferPending": "a transfer is pending for this ticket.",
+  "obReasonTransferRejected": "its transfer was rejected.",
+  "obReasonInvalid": "this ticket is not valid.",
+  "wpTransferShareMsg": "Hi 👋\nI just sent you {amount} to your Wydad Pay wallet.\nThe amount is already available in your account.\n📅 {date} at {time}\n— {sender}\nOpen Wydad Pay in the Wydad Ticketing app.",
+  "@wpTransferShareMsg": {"placeholders": {"amount": {"type": "String"}, "date": {"type": "String"}, "time": {"type": "String"}, "sender": {"type": "String"}}},
+  "hmHighlightsTitle": "WAC HIGHLIGHTS",
+  "hmBook": "Book"
 }

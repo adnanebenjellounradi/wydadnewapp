@@ -10,6 +10,7 @@ import 'transfertHistory.dart';
 import 'swipetickets.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/l10n_global.dart';
+import 'ticket_rules.dart';
 import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 class TicketsPage extends StatefulWidget {
@@ -296,24 +297,10 @@ class _TicketsPageState extends State<TicketsPage> {
     }
   }
 
-  bool canStillTransfer(String rawDate, Map<String, dynamic> event) {
-    try {
-      String localDateString = rawDate.replaceAll('Z', '');
-      DateTime eventLocal = DateTime.parse(localDateString);
-      DateTime nowLocal = DateTime.now();
+  bool canStillTransfer(String rawDate, Map<String, dynamic> event) =>
+      tkCanStillTransferQr(rawDate, event["date_qr_code"]);
 
-      if (event["date_qr_code"] != null && event["date_qr_code"].toString().isNotEmpty) {
-        DateTime qrCodeDateTime = DateTime.parse(event["date_qr_code"].toString());
-        return nowLocal.isBefore(qrCodeDateTime);
-      }
-
-      DateTime sixHoursBefore = eventLocal.subtract(const Duration(hours: 5));
-      return nowLocal.isBefore(sixHoursBefore);
-    } catch (e) {
-      return false;
-    }
-  }
-
+  /// Règles communes (ticket_rules.dart) : événement terminé → non, sinon règles de transfert
   bool isTransferAllowed(
       String eventDate,
       int ticketStatus,
@@ -321,15 +308,15 @@ class _TicketsPageState extends State<TicketsPage> {
       int transferStatus,
       int orderTransferStatus,
       Map<String, dynamic> event,
-      ) {
-    if (shouldShowQRCode(eventDate, event)) return false;
-    if (ticketStatus == 3) return false;
-    if (ticketStatus == 1) return false;
-    if (transferStatus == 1 || orderTransferStatus == 1) return true;
-    if (isTransferable == 0) return false;
-    if (transferStatus == 0 || transferStatus == 2) return false;
-    return canStillTransfer(eventDate, event);
-  }
+      ) =>
+      tkTransferAllowed(
+        eventDate: eventDate,
+        ticketStatus: ticketStatus,
+        isTransferable: isTransferable,
+        transferStatus: transferStatus,
+        orderTransferStatus: orderTransferStatus,
+        event: event,
+      );
 
   bool get isSender {
     if (orderData == null || userEmail == null) return true;

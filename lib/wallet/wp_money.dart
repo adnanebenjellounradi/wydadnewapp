@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:intl/intl.dart';
 import '/cmi_payment_wallet.dart';
 import 'wp_api.dart';
 import 'wp_ui.dart';
@@ -754,6 +755,15 @@ class _WpSendAmountPageState extends State<WpSendAmountPage> with WpAmountState 
             amount: a,
             sub: 'à ${name.isNotEmpty ? name : wpMaskPhone(widget.phone)}',
             share: true,
+            shareText: l10n.wpTransferShareMsg(
+              tpMad(a),
+              DateFormat('dd/MM/yyyy').format(DateTime.now()),
+              DateFormat('HH:mm').format(DateTime.now()),
+              [
+                if (widget.c.fullName.isNotEmpty) widget.c.fullName,
+                if (widget.c.phone.isNotEmpty) '(${wpPrettyPhone(widget.c.phone)})',
+              ].join(' '),
+            ),
             lines: [
               TpKv(l10n.wpDate, wpNow()),
               TpKv(l10n.wpPhone, wpMaskPhone(widget.phone)),

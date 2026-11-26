@@ -481,7 +481,6 @@ class WpOpPage extends StatelessWidget {
       if (dateStr.isNotEmpty) TpKv(l10n.wpDate, dateStr),
       if (o.ref.isNotEmpty) TpKv(l10n.wpReference, o.ref),
     ];
-    final receipt = ['Wydad Pay · ${o.kindLabel}', wpSigned(o.a), for (final l in lines) '${l.k} : ${l.v}'].join('\n');
     return TpScaffold(
       body: ListView(children: [
         TpHeader(title: l10n.wpDetail),
@@ -505,13 +504,6 @@ class WpOpPage extends StatelessWidget {
                       ? l10n.wpResaleNote
                       : l10n.wpTicketsNote),
           ]),
-        ),
-      ]),
-      bottom: TpBottom(children: [
-        TpCta(label: l10n.wpDownloadReceipt, onTap: () => Share.share(receipt, subject: l10n.wpReceiptTitle)),
-        TpCta2(
-          label: l10n.wpReportProblem,
-          onTap: () => Share.share(l10n.wpComplaintBody('${receipt}'), subject: l10n.wpComplaint),
         ),
       ]),
     );

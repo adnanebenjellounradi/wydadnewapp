@@ -336,7 +336,7 @@ class _MatchCard extends StatelessWidget {
                 // « Voir les offres » : juste sous le lieu du match, aligné sur le texte
                 const SizedBox(height: 8),
                 FractionallySizedBox(
-                  widthFactor: 0.75,
+                  widthFactor: 1.0,
                   alignment: AlignmentDirectional.centerStart,
                   child: TpWhiteBtn(label: l10n.tpSeeOffers, onTap: onOffers, height: 38, fontSize: 13),
                 ),

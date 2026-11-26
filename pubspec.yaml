@@ -101,8 +101,58 @@ flutter:
           weight: 600
         - asset: assets/fonts/Unbounded/Unbounded-Bold.ttf
           weight: 700
+    # Maquette WAC (titres « display ») : Barlow Condensed
+    - family: BarlowCondensed
+      fonts:
+        - asset: assets/fonts/Barlow_Condensed/BarlowCondensed-Regular.ttf
+        - asset: assets/fonts/Barlow_Condensed/BarlowCondensed-Italic.ttf
+          style: italic
+        - asset: assets/fonts/Barlow_Condensed/BarlowCondensed-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Barlow_Condensed/BarlowCondensed-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/Barlow_Condensed/BarlowCondensed-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Barlow_Condensed/BarlowCondensed-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: assets/fonts/Barlow_Condensed/BarlowCondensed-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Barlow_Condensed/BarlowCondensed-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: assets/fonts/Barlow_Condensed/BarlowCondensed-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/Barlow_Condensed/BarlowCondensed-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: assets/fonts/Barlow_Condensed/BarlowCondensed-Black.ttf
+          weight: 900
+        - asset: assets/fonts/Barlow_Condensed/BarlowCondensed-BlackItalic.ttf
+          weight: 900
+          style: italic
   assets:
+    - assets/placeholder.jpg
+    - assets/wac_launch.mp4
+    - assets/wac_launch_poster.jpg
+    - assets/wac_crest.png
+    - assets/onboarding_1.jpg
+    - assets/onboarding_2.jpg
+    - assets/onboarding_3.jpg
+    - assets/home_hero.jpg
+    - assets/home_actu_1.jpg
+    - assets/home_actu_2.jpg
+    - assets/home_wallet.jpg
+    - assets/home_ticketplace.jpg
+    - assets/home_store_1.jpg
+    - assets/home_store_2.jpg
+    - assets/home_store_3.jpg
+    - assets/home_fanzone.jpg
+    - assets/home_wacbrand.jpg
     - assets/hands.png
+    - assets/banneryoutube.png
+    - assets/actus.png
     - assets/fz_homme_du_match.jpg
     - assets/fz_quiz_du_jour.jpg
     - assets/fz_joueur_du_mois.jpg

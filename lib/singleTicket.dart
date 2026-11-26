@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'dart:math';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'l10n/app_localizations.dart';
+import 'ticket_rules.dart';
 import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 class SingleTicketPage extends StatefulWidget {
@@ -175,19 +176,7 @@ class _SingleTicketPageState extends State<SingleTicketPage>
     }
   }
 
-  bool canStillTransfer(String rawDate) {
-    try {
-      String localDateString = rawDate.replaceAll('Z', '');
-      DateTime eventLocal = DateTime.parse(localDateString);
-      DateTime nowLocal = DateTime.now();
-
-      DateTime sixHoursBefore = eventLocal.subtract(const Duration(hours: 6));
-
-      return nowLocal.isBefore(sixHoursBefore);
-    } catch (e) {
-      return false;
-    }
-  }
+  bool canStillTransfer(String rawDate) => tkCanStillTransfer(rawDate);
 
   bool isEventPast(String rawDate) {
     try {
@@ -259,19 +248,19 @@ class _SingleTicketPageState extends State<SingleTicketPage>
     }
   }
 
+  /// Règles communes (ticket_rules.dart) : événement terminé → non, sinon règles de transfert
   bool isTransferAllowed(
       String eventDate,
       int ticketStatus,
       int isTransferable,
-      ) {
-    if (isTransferable == 0) {
-      return false;
-    }
-    if (ticketStatus == 1 || ticketStatus == 2 || ticketStatus == 3) {
-      return false;
-    }
-    return canStillTransfer(eventDate);
-  }
+      ) =>
+      tkTransferAllowed(
+        eventDate: eventDate,
+        ticketStatus: ticketStatus,
+        isTransferable: isTransferable,
+        transferStatus: widget.ticket["transfer_status"] ?? widget.transferStatus,
+        orderTransferStatus: widget.orderData?["transfer_status"],
+      );
 
   Future<void> acceptTransfer() async {
     showDialog(

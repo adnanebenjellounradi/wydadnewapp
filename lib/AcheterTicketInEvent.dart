@@ -19,6 +19,7 @@ import 'ticketplace/tp_ui.dart';
 import 'l10n/l10n_global.dart';
 import 'ticketplace/baas_card_pay.dart';
 import 'ticketplace/pay_config.dart';
+import 'net_log.dart';
 
 class AcheterTicketInEventPage extends StatefulWidget {
   final String token;
@@ -201,22 +202,25 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
   Future<void> _createOrder(String type, {String? pin}) async {
     setState(() => _processing = true);
     try {
-      final res = await http.post(
-        Uri.parse('https://ticketing.ma/api/customer/orders'),
-        headers: {
-          'Authorization': 'Bearer ${widget.token}',
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: jsonEncode({
-          'event_id': widget.eventId,
-          'ticket_id': _catId,
-          'quantity': _qty,
-          'payment_type': type,
-          'platform': 'mobile',
-          if (pin != null) 'pin': pin,
-        }),
-      ).timeout(const Duration(seconds: 30));
+      const url = 'https://ticketing.ma/api/customer/orders';
+      final headers = {
+        'Authorization': 'Bearer ${widget.token}',
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      };
+      final reqBody = {
+        'event_id': widget.eventId,
+        'ticket_id': _catId,
+        'quantity': _qty,
+        'payment_type': type,
+        'platform': 'mobile',
+        if (pin != null) 'pin': pin,
+      };
+      apiLogReq('POST', url, headers: headers, body: reqBody);
+      final res = await http
+          .post(Uri.parse(url), headers: headers, body: jsonEncode(reqBody))
+          .timeout(const Duration(seconds: 30));
+      apiLogRes('POST', url, res.statusCode, res.body);
       dynamic data;
       try {
         data = jsonDecode(res.body);
@@ -425,7 +429,9 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
 
   // ─── B2 : catégorie et quantité ───
   Widget _catView() {
-    final tickets = _tickets;
+    // Catégories disponibles en premier (ordre d'origine conservé), puis les épuisées
+    final all = _tickets;
+    final tickets = [...all.where((t) => !_out(t)), ...all.where(_out)];
     return ListView(padding: const EdgeInsets.only(bottom: 20), children: [
       TpHeader(title: l10n.btBuyTickets, onBack: _back),
       Padding(

@@ -14,6 +14,7 @@ import 'ticketplace/publish_resale_screen.dart';
 import 'ticketplace/tp_ui.dart' show tpEnsureWallet, tpCloseDate, tpNum;
 import 'select_tickets_to_transfer_page.dart';
 import 'l10n/l10n_global.dart';
+import 'ticket_rules.dart';
 
 class SwipeTicketsPage extends StatefulWidget {
   final String token;
@@ -122,41 +123,24 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
     return tickets;
   }
 
+  /// Règles communes (ticket_rules.dart) : événement terminé → non, sinon règles de transfert
   bool isTransferAllowed(
       String eventDate,
       int ticketStatus,
       int isTransferable,
       int transferStatus,
       int orderTransferStatus,
-      ) {
-    if (shouldShowQRCode(eventDate)) return false;
-    if (ticketStatus == 3) return false;
-    if (ticketStatus == 1) return false;
-    if (transferStatus == 1 || orderTransferStatus == 1) return true;
-    if (isTransferable == 0) return false;
-    if (transferStatus == 0 || transferStatus == 2) return false;
-    return canStillTransfer(eventDate);
-  }
+      ) =>
+      tkTransferAllowed(
+        eventDate: eventDate,
+        ticketStatus: ticketStatus,
+        isTransferable: isTransferable,
+        transferStatus: transferStatus,
+        orderTransferStatus: orderTransferStatus,
+        event: widget.event,
+      );
 
-  bool canStillTransfer(String rawDate) {
-    try {
-      String localDateString = rawDate.replaceAll('Z', '');
-      DateTime eventLocal = DateTime.parse(localDateString);
-      DateTime nowLocal = DateTime.now();
-
-      if (widget.event["date_qr_code"] != null &&
-          widget.event["date_qr_code"].toString().isNotEmpty) {
-        DateTime qrCodeDateTime =
-        DateTime.parse(widget.event["date_qr_code"].toString());
-        return nowLocal.isBefore(qrCodeDateTime);
-      }
-
-      DateTime sixHoursBefore = eventLocal.subtract(const Duration(hours: 5));
-      return nowLocal.isBefore(sixHoursBefore);
-    } catch (e) {
-      return false;
-    }
-  }
+  bool canStillTransfer(String rawDate) => tkCanStillTransferQr(rawDate, widget.event["date_qr_code"]);
 
   void _toggleTicketSelection(int ticketId, String eventDate, int ticketStatus,
       int isTransferable, int transferStatus, int orderTransferStatus) {
@@ -867,9 +851,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
                               // Note personnelle
                               _buildPersonalNote(),
                               const SizedBox(height: 14),
-                              // Boutons d'action
-                              _buildActionButtons(),
-                              const SizedBox(height: 20),
+                              const SizedBox(height: 6),
                               // Pied de page
                               Text(
                                 l10n.swShowCode,
@@ -1060,8 +1042,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
         title: l10n.receivedTransferPending,
       );
     } else if (!shouldShowQRCode(widget.event["date"])) {
-      final remaining = getTimeRemaining(widget.event["date"]);
-      qrBlock = _qrCountdownBlock(remaining);
+      qrBlock = _qrCountdownBlock(_qrOpensIn(widget.event["date"]));
     } else if (widget.isQrCode == 0) {
       qrBlock = _qrPlaceholderMessage(
         icon: Icons.qr_code,
@@ -1566,6 +1547,10 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
       _snack(l10n.btCannotResellBought, error: true);
       return;
     }
+    if (tkEventEnded(widget.event["date"])) {
+      _snack(l10n.tkEventEndedMsg, error: true);
+      return;
+    }
     final close = tpCloseDate(widget.event["date"]);
     if (close != null && !DateTime.now().isBefore(close)) {
       _snack(l10n.swResaleClosed, error: true);
@@ -1614,7 +1599,8 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
       MaterialPageRoute(
         builder: (_) => PublishResaleScreen(
           token: widget.token,
-          orderChildIds: tickets.map((t) => t.id).toList(),
+          // Billet(s) en cours (ou cochés) présélectionnés dans la page de revente
+          orderChildIds: tickets.map((t) => t.id).where(_ticketsForAction.contains).toList(),
           originalPrice: tickets.fold(0.0, (a, t) => a + t.price),
           matchName: widget.event["name"]?.toString() ?? "",
           tickets: tickets,
@@ -1644,27 +1630,45 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
   }
 
   Future<void> _openTransferSelection() async {
+    if (tkEventEnded(widget.event["date"])) {
+      _snack(l10n.tkEventEndedMsg, error: true);
+      return;
+    }
+    // Règles de transfert (QR code affiché, date_qr_code / 5 h avant, statut…)
+    final ids = _ticketsForAction;
+    final blocked = widget.tickets.where((t) {
+      final id = int.tryParse('${t["id"]}') ?? 0;
+      if (!ids.contains(id)) return false;
+      return !isTransferAllowed(
+        widget.event["date"]?.toString() ?? '',
+        int.tryParse('${t["status"]}') ?? 0,
+        widget.isTransferable,
+        int.tryParse('${t["transfer_status"] ?? 20}') ?? 20,
+        int.tryParse('${widget.orderData["transfer_status"] ?? 20}') ?? 20,
+      );
+    });
+    if (ids.isEmpty || blocked.isNotEmpty) {
+      _snack(l10n.obNotTransferable, error: true);
+      return;
+    }
     final order = Map<String, dynamic>.from(widget.orderData);
     order["event"] ??= widget.event;
     order["order_child"] ??= widget.tickets;
     final eventId = int.tryParse('${widget.event["id"] ?? order["event_id"] ?? 0}') ?? 0;
-    final changed = await Navigator.push(
+    // Feuille « destinataire » → confirmation → envoi, sans page de sélection
+    final changed = await openTicketTransfer(
       context,
-      MaterialPageRoute(
-        builder: (_) => SelectTicketsToTransferPage(
-          token: widget.token,
-          eventId: eventId,
-          currentOrganizationId: widget.currentOrganizationId,
-          eventName: widget.event["name"]?.toString() ?? '',
-          eventDate: widget.event["date"]?.toString() ?? '',
-          orders: [order],
-          userEmail: widget.userEmail,
-          preselectedIds: _ticketsForAction,
-        ),
-      ),
+      token: widget.token,
+      eventId: eventId,
+      currentOrganizationId: widget.currentOrganizationId,
+      eventName: widget.event["name"]?.toString() ?? '',
+      eventDate: widget.event["date"]?.toString() ?? '',
+      orders: [order],
+      userEmail: widget.userEmail,
+      preselectedIds: _ticketsForAction,
     );
     // Transfert envoyé : retour à la commande, qui se rafraîchit
-    if (changed == true && mounted) Navigator.pop(context, true);
+    if (changed && mounted) Navigator.pop(context, true);
   }
 
   // Vérifie qu'on est encore dans la fenêtre de revente (> 2h avant match)
@@ -1773,12 +1777,6 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
         scanHistory != null && scanHistory["device_id"] != null;
     final scanStatus = scanHistory != null ? scanHistory["status"] : null;
 
-    if (_cachedQRCodeWidget != null &&
-        _cachedQRCodeTicketIndex == _currentIndex &&
-        _cachedQRCodeTicketNumber == ticketNumber &&
-        _cachedQRCodeScanHistory == scanHistory) {
-      return _cachedQRCodeWidget!;
-    }
 
     Widget result;
     if (hasBeenScanned) {
@@ -1802,7 +1800,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
             final isSameDevice = currentDeviceId == scannedDeviceId;
 
             if (isSameDevice) {
-              Color borderColor = primary;
+              Color borderColor = const Color(0xFFFEE15A);
               String? scanMessage;
 
               if (scanStatus != null) {
@@ -1844,40 +1842,32 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
       String ticketNumber,
       int ticketStatus,
       String eventDate, {
-        Color borderColor = const Color(0xFFA8161F),
+        Color borderColor = const Color(0xFFFEE15A),
         String? scanMessage,
       }) {
+    // Compte à rebours jusqu'au coup d'envoi (à la place de l'heure) ; après le coup d'envoi : heure actuelle
     final now = DateTime.now();
-    final timeString =
+    String timeString =
         "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}";
+    try {
+      final ev = DateTime.parse(eventDate.replaceAll('Z', ''));
+      final d = ev.difference(now);
+      if (!d.isNegative) timeString = _formatCountdown(d);
+    } catch (_) {}
 
-    return Container(
-      padding: const EdgeInsets.all(5),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+    // Ruban animé qui circule autour du QR code (_FourNDottedBorderPainter)
+    return CustomPaint(
+      painter: _FourNDottedBorderPainter(
+        animation: _controller,
+        radius: 20,
+        color: borderColor,
+        strokeWidth: 15,
       ),
+      child: Padding(
+      padding: const EdgeInsets.all(7),
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // Effet de bordure rotative
-          Container(
-            width: 300,
-            height: 300,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: SweepGradient(
-                startAngle: 0,
-                endAngle: 2 * math.pi,
-                colors: [
-                  Color(0xFFFEE15A),
-                  Colors.transparent,
-                  Color(0xFFFEE15A),
-                  Colors.transparent,
-                ],
-                stops: [0.0, 0.3, 0.5, 0.8],
-              ),
-            ),
-          ),
           // Bloc QR principal
           Container(
             padding: const EdgeInsets.fromLTRB(18, 12, 18, 18),
@@ -1948,6 +1938,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
           ),
         ],
       ),
+    ),
     );
   }
 
@@ -2135,6 +2126,80 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
     } else {
       return "${seconds}s";
     }
+  }
+
+  /// Compte à rebours actif (règle d'origine) :
+  ///   date_qr_code → de date_qr_code à 1 h après le match ; sinon de 5 h avant à la fin du jour du match
+  bool shouldShowCountdown(String eventDate) {
+    try {
+      final now = DateTime.now();
+      final ev = DateTime.parse(eventDate);
+      final q = widget.event["date_qr_code"]?.toString() ?? '';
+      if (q.isNotEmpty) {
+        final qr = DateTime.parse(q);
+        return now.isAfter(qr) && now.isBefore(ev.add(const Duration(hours: 1)));
+      }
+      final endOfDay = DateTime(ev.year, ev.month, ev.day + 1);
+      return now.isAfter(ev.subtract(const Duration(hours: 5))) && now.isBefore(endOfDay);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Temps restant avant l'apparition du QR code (date_qr_code, sinon 5 h avant le match)
+  String _qrOpensIn(String eventDate) {
+    try {
+      final q = widget.event["date_qr_code"]?.toString() ?? '';
+      final open = q.isNotEmpty
+          ? DateTime.parse(q)
+          : DateTime.parse(eventDate.replaceAll('Z', '')).subtract(const Duration(hours: 5));
+      final d = open.difference(DateTime.now());
+      return _formatCountdown(d.isNegative ? Duration.zero : d);
+    } catch (_) {
+      return '';
+    }
+  }
+
+  /// 2 jours 03h 12min · 03h 12min 05s · 12min 05s · 05s
+  String _formatCountdown(Duration d) {
+    String two(int n) => n.toString().padLeft(2, '0');
+    final days = d.inDays, h = d.inHours.remainder(24), m = d.inMinutes.remainder(60), sec = d.inSeconds.remainder(60);
+    if (days > 0) return '$days ${l10n.days} ${two(h)}${l10n.hours} ${two(m)}${l10n.min}';
+    if (h > 0) return '${two(h)}${l10n.hours} ${two(m)}${l10n.min} ${two(sec)}${l10n.sec}';
+    if (m > 0) return '${two(m)}${l10n.min} ${two(sec)}${l10n.sec}';
+    return '${two(sec)}${l10n.sec}';
+  }
+
+  /// Compte à rebours jusqu'au coup d'envoi (mis à jour chaque seconde par _timer)
+  Widget _buildCountdown(String eventDate) {
+    String remaining;
+    try {
+      final ev = DateTime.parse(eventDate.replaceAll('Z', ''));
+      final d = ev.difference(DateTime.now());
+      if (d.isNegative) return const SizedBox.shrink();
+      remaining = _formatCountdown(d);
+    } catch (_) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(children: [
+        Text(
+          l10n.eventStartsIn,
+          textAlign: TextAlign.center,
+          style: TextStyle(fontFamily: 'Inter', fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white.withOpacity(0.8)),
+        ),
+        const SizedBox(height: 4),
+        Row(mainAxisSize: MainAxisSize.min, children: [
+          const Icon(Icons.access_time, color: Color(0xFFFEE15A), size: 20),
+          const SizedBox(width: 6),
+          Text(
+            remaining,
+            style: const TextStyle(fontFamily: 'Inter', fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFFFEE15A)),
+          ),
+        ]),
+      ]),
+    );
   }
 
   bool isEventPast(String rawDate) {
@@ -2380,4 +2445,55 @@ class _BlinkingDotState extends State<_BlinkingDot>
       ),
     );
   }
+}
+
+/// Ruban animé : 4 segments qui tournent autour du bloc QR (repris de la page d'origine)
+class _FourNDottedBorderPainter extends CustomPainter {
+  final Animation<double> animation;
+  final double radius;
+  final Color color;
+  final double strokeWidth;
+
+  _FourNDottedBorderPainter({
+    required this.animation,
+    required this.radius,
+    required this.color,
+    required this.strokeWidth,
+  }) : super(repaint: animation);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Rect.fromLTWH(0, 0, size.width, size.height);
+    final path = Path()..addRRect(RRect.fromRectAndRadius(rect, Radius.circular(radius)));
+    final metric = path.computeMetrics().first;
+    final total = metric.length;
+    final offset = (animation.value * total * 0.5) % total;
+    final segment = total / 4;
+    final dash = segment * 0.7;
+    final dashPath = Path();
+    for (int i = 0; i < 4; i++) {
+      final start = (i * segment + offset) % total;
+      dashPath.addPath(metric.extractPath(start, start + dash), Offset.zero);
+      // segment qui passe le point de départ du tracé
+      if (start + dash > total) dashPath.addPath(metric.extractPath(0, start + dash - total), Offset.zero);
+    }
+    final paint = Paint()
+      ..shader = LinearGradient(
+        colors: [color.withOpacity(0.4), color.withOpacity(0.9), color.withOpacity(0.4)],
+        stops: const [0.0, 0.5, 1.0],
+      ).createShader(rect)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth
+      ..strokeCap = StrokeCap.round;
+    canvas.drawPath(dashPath, paint);
+    final glow = Paint()
+      ..color = color.withOpacity(0.12)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth * 1.3
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2);
+    canvas.drawPath(dashPath, glow);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 }

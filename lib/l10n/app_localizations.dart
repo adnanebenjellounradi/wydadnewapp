@@ -12228,6 +12228,174 @@ abstract class AppLocalizations {
   /// **'Matches {v} to {v2} of {total}'**
   String tpMatchesRange(String v, String v2, String total);
 
+  /// No description provided for @tpBaasNoSavedCard.
+  ///
+  /// In en, this message translates to:
+  /// **'No card saved on your account. Enter your card: it will be saved after the first successful payment.'**
+  String get tpBaasNoSavedCard;
+
+  /// No description provided for @hmDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get hmDiscover;
+
+  /// No description provided for @hmOfficialPageCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'· OFFICIAL PAGE'**
+  String get hmOfficialPageCaps;
+
+  /// No description provided for @hmSeeArticle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the news'**
+  String get hmSeeArticle;
+
+  /// No description provided for @nwFeaturedCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'FEATURED'**
+  String get nwFeaturedCaps;
+
+  /// No description provided for @nwFacebookCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'ON FACEBOOK'**
+  String get nwFacebookCaps;
+
+  /// No description provided for @nwOfficialCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'OFFICIAL NEWS'**
+  String get nwOfficialCaps;
+
+  /// No description provided for @tkEventEndedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'This event is over: you can no longer resell or transfer these tickets.'**
+  String get tkEventEndedMsg;
+
+  /// No description provided for @hmEventEndedCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'EVENT OVER'**
+  String get hmEventEndedCaps;
+
+  /// No description provided for @obSelectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick tickets to transfer or resell them'**
+  String get obSelectHint;
+
+  /// No description provided for @obSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} ticket(s) selected'**
+  String obSelectedCount(String n);
+
+  /// No description provided for @obNotTransferable.
+  ///
+  /// In en, this message translates to:
+  /// **'Some selected tickets cannot be transferred.'**
+  String get obNotTransferable;
+
+  /// No description provided for @obNotResellable.
+  ///
+  /// In en, this message translates to:
+  /// **'Some selected tickets cannot be resold.'**
+  String get obNotResellable;
+
+  /// No description provided for @obResellSameCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Select tickets from the same category to resell them.'**
+  String get obResellSameCategory;
+
+  /// No description provided for @obCannotResellX.
+  ///
+  /// In en, this message translates to:
+  /// **'{ticket} cannot be resold: {reason}'**
+  String obCannotResellX(String ticket, String reason);
+
+  /// No description provided for @obReasonEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'the event is over.'**
+  String get obReasonEnded;
+
+  /// No description provided for @obReasonClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'resale is closed (less than 2 h before the match).'**
+  String get obReasonClosed;
+
+  /// No description provided for @obReasonTicketplace.
+  ///
+  /// In en, this message translates to:
+  /// **'it was bought on the Ticketplace.'**
+  String get obReasonTicketplace;
+
+  /// No description provided for @obReasonSentTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'you transferred it to someone else.'**
+  String get obReasonSentTransfer;
+
+  /// No description provided for @obReasonOnResale.
+  ///
+  /// In en, this message translates to:
+  /// **'it is already on resale.'**
+  String get obReasonOnResale;
+
+  /// No description provided for @obReasonPrinted.
+  ///
+  /// In en, this message translates to:
+  /// **'it has already been printed.'**
+  String get obReasonPrinted;
+
+  /// No description provided for @obReasonUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'it has already been used.'**
+  String get obReasonUsed;
+
+  /// No description provided for @obReasonTransferPending.
+  ///
+  /// In en, this message translates to:
+  /// **'a transfer is pending for this ticket.'**
+  String get obReasonTransferPending;
+
+  /// No description provided for @obReasonTransferRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'its transfer was rejected.'**
+  String get obReasonTransferRejected;
+
+  /// No description provided for @obReasonInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'this ticket is not valid.'**
+  String get obReasonInvalid;
+
+  /// No description provided for @wpTransferShareMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi 👋 I just sent you {amount} to your Wydad Pay wallet. The amount is already available in your account. 📅 {date} at {time} — {sender} Open Wydad Pay in the Wydad Ticketing app.'**
+  String wpTransferShareMsg(String amount, String date, String time, String sender);
+
+  /// No description provided for @hmHighlightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'WAC HIGHLIGHTS'**
+  String get hmHighlightsTitle;
+
+  /// No description provided for @hmBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get hmBook;
+
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

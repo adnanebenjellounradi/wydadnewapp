@@ -6411,4 +6411,94 @@ class AppLocalizationsEn extends AppLocalizations {
   String tpMatchesRange(String v, String v2, String total) {
     return 'Matches ${v} to ${v2} of ${total}';
   }
+
+  @override
+  String get tpBaasNoSavedCard => 'No card saved on your account. Enter your card: it will be saved after the first successful payment.';
+
+  @override
+  String get hmDiscover => 'Discover';
+
+  @override
+  String get hmOfficialPageCaps => '· OFFICIAL PAGE';
+
+  @override
+  String get hmSeeArticle => 'Read the news';
+
+  @override
+  String get nwFeaturedCaps => 'FEATURED';
+
+  @override
+  String get nwFacebookCaps => 'ON FACEBOOK';
+
+  @override
+  String get nwOfficialCaps => 'OFFICIAL NEWS';
+
+  @override
+  String get tkEventEndedMsg => 'This event is over: you can no longer resell or transfer these tickets.';
+
+  @override
+  String get hmEventEndedCaps => 'EVENT OVER';
+
+  @override
+  String get obSelectHint => 'Tick tickets to transfer or resell them';
+
+  @override
+  String obSelectedCount(String n) {
+    return '${n} ticket(s) selected';
+  }
+
+  @override
+  String get obNotTransferable => 'Some selected tickets cannot be transferred.';
+
+  @override
+  String get obNotResellable => 'Some selected tickets cannot be resold.';
+
+  @override
+  String get obResellSameCategory => 'Select tickets from the same category to resell them.';
+
+  @override
+  String obCannotResellX(String ticket, String reason) {
+    return '${ticket} cannot be resold: ${reason}';
+  }
+
+  @override
+  String get obReasonEnded => 'the event is over.';
+
+  @override
+  String get obReasonClosed => 'resale is closed (less than 2 h before the match).';
+
+  @override
+  String get obReasonTicketplace => 'it was bought on the Ticketplace.';
+
+  @override
+  String get obReasonSentTransfer => 'you transferred it to someone else.';
+
+  @override
+  String get obReasonOnResale => 'it is already on resale.';
+
+  @override
+  String get obReasonPrinted => 'it has already been printed.';
+
+  @override
+  String get obReasonUsed => 'it has already been used.';
+
+  @override
+  String get obReasonTransferPending => 'a transfer is pending for this ticket.';
+
+  @override
+  String get obReasonTransferRejected => 'its transfer was rejected.';
+
+  @override
+  String get obReasonInvalid => 'this ticket is not valid.';
+
+  @override
+  String wpTransferShareMsg(String amount, String date, String time, String sender) {
+    return 'Hi 👋\nI just sent you ${amount} to your Wydad Pay wallet.\nThe amount is already available in your account.\n📅 ${date} at ${time}\n— ${sender}\nOpen Wydad Pay in the Wydad Ticketing app.';
+  }
+
+  @override
+  String get hmHighlightsTitle => 'WAC HIGHLIGHTS';
+
+  @override
+  String get hmBook => 'Book';
 }

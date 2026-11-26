@@ -12,6 +12,8 @@ import 'ticketplace/publish_resale_screen.dart';
 import 'ticketplace/tp_ui.dart';
 import 'transfer_api.dart';
 import 'l10n/l10n_global.dart';
+import 'ticket_rules.dart';
+import 'net_log.dart';
 
 const Duration kTpTimeout = Duration(seconds: 13);
 
@@ -187,12 +189,15 @@ class OrdersOfOneEventPage extends StatefulWidget {
   final String token;
   final int eventId;
   final String? currentOrganizationId;
+  /// Mode « Mes billets » : billets d'une seule commande (sélection, transfert, revente)
+  final dynamic order;
 
   OrdersOfOneEventPage({
     Key? key,
     required this.token,
     required this.eventId,
     this.currentOrganizationId,
+    this.order,
   }) : super(key: key);
 
   @override
@@ -204,15 +209,49 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
   bool isLoading = false;
   String eventName = '';
   String eventDate = '';
+  dynamic _eventRawDate; // date brute de l'événement (règles transfert / revente)
+  final Set<int> _sel = {}; // billets cochés (transfert / revente groupés)
+  // Détail des commandes (GET /orders/{id}) : la liste ne contient pas les billets
+  final Map<String, Map<String, dynamic>> _details = {};
+  final Set<String> _detailLoading = {};
+  final Set<String> _detailTried = {}; // un seul essai par commande (pas de boucle si l'API échoue)
+  Set<String>? _openOrders; // accordéons ouverts (null = pas encore initialisé → 1re commande ouverte)
   String? userEmail;
 
   AppLocalizations get l10n => AppLocalizations.of(context)!;
+
+  /// true = page « Mes billets » d'une commande
+  bool get _single => widget.order != null;
 
   @override
   void initState() {
     super.initState();
     _loadUserEmail();
+    if (_single) {
+      orders = [widget.order];
+      final event = widget.order["event"];
+      eventName = event?["name"]?.toString() ?? '';
+      eventDate = _formatDate(event?["date"]?.toString(), pattern: 'dd/MM/yyyy · HH:mm');
+      _eventRawDate = event?["date"];
+      _openOrders = {_orderKey(widget.order)};
+    }
     fetchOrders();
+  }
+
+  /// Ouvre la page « Mes billets » de la commande
+  Future<void> _openOrderTickets(dynamic order) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => OrdersOfOneEventPage(
+          token: widget.token,
+          eventId: widget.eventId,
+          currentOrganizationId: widget.currentOrganizationId,
+          order: order,
+        ),
+      ),
+    );
+    if (mounted) fetchOrders();
   }
 
   Future<void> _loadUserEmail() async {
@@ -234,6 +273,13 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
   List<dynamic> get _normalOrders => orders.where((o) => !_isPendingReceived(o)).toList();
 
   Future<void> fetchOrders() async {
+    _details.clear();
+    _detailTried.clear();
+    if (_single) {
+      // Page d'une commande : on recharge seulement ses billets
+      await _loadDetail(orders.first);
+      return;
+    }
     setState(() => isLoading = true);
     try {
       final uri = Uri.parse("https://ticketing.ma/api/customer/orders").replace(queryParameters: {
@@ -262,6 +308,7 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
               final event = orders.first["event"];
               eventName = event?["name"]?.toString() ?? '';
               eventDate = _formatDate(event?["date"]?.toString(), pattern: 'dd/MM/yyyy · HH:mm');
+              _eventRawDate = event?["date"];
             }
           });
         }
@@ -337,24 +384,6 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
     });
   }
 
-  void _openTransferSelection() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => SelectTicketsToTransferPage(
-          token: widget.token,
-          eventId: widget.eventId,
-          currentOrganizationId: widget.currentOrganizationId,
-          eventName: eventName,
-          eventDate: eventDate,
-          orders: _normalOrders,
-          userEmail: userEmail,
-        ),
-      ),
-    ).then((changed) {
-      if (changed == true) fetchOrders();
-    });
-  }
 
   void _openTransferHistory() {
     Navigator.push(
@@ -369,24 +398,7 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
     );
   }
 
-  void _openOrder(dynamic order) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => _OrderDetailPage(
-          token: widget.token,
-          organizationId: widget.currentOrganizationId,
-          order: Map<String, dynamic>.from(order),
-          eventName: eventName,
-          eventDate: eventDate,
-          userEmail: userEmail,
-          isReceiver: isUserReceiver(order),
-        ),
-      ),
-    ).then((changed) {
-      if (changed == true) fetchOrders();
-    });
-  }
+
 
   void _showUpdateRequiredDialog() {
     showDialog(
@@ -447,7 +459,7 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
               onRefresh: fetchOrders,
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: EdgeInsets.only(bottom: normal.isNotEmpty ? 200 : 40),
+                padding: EdgeInsets.only(bottom: _single && normal.isNotEmpty ? 200 : 40),
                 children: [
                   _InnerHeader(
                     title: '',
@@ -484,9 +496,11 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
 
                         // Commandes
                         const SizedBox(height: 22),
-                        _Lab('${normal.length} ${normal.length > 1 ? 'COMMANDES' : 'COMMANDE'}'),
+                        if (!_single) _Lab('${normal.length} ${normal.length > 1 ? 'COMMANDES' : 'COMMANDE'}'),
                         const SizedBox(height: 4),
-                        for (final o in normal) _orderRow(o),
+                        const SizedBox(height: 8),
+                        for (var k = 0; k < normal.length; k++)
+                          _single ? _orderAccordion(normal[k], k) : _orderCard(normal[k]),
                       ],
                     ),
                   ),
@@ -494,14 +508,13 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
               ),
             ),
           ),
-          // Bouton fixe en bas : transférer des billets
-          if (!isLoading && normal.isNotEmpty)
+          // Barre du bas : transférer / revendre les billets cochés (pas si l'événement est terminé)
+          if (_single && !isLoading && normal.isNotEmpty && !tkEventEnded(_eventRawDate))
             Positioned(
               left: 0,
               right: 0,
               bottom: 0,
               child: Container(
-                // 50 px au-dessus de la barre système du téléphone
                 padding: EdgeInsets.fromLTRB(20, 26, 20, 50 + MediaQuery.of(context).viewPadding.bottom),
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
@@ -511,20 +524,36 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
                     stops: [0.0, 0.38],
                   ),
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _Cta(
-                      label: l10n.transferTicketsButton,
-                      icon: Icons.send_rounded,
-                      onTap: _openTransferSelection,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(l10n.btChooseTicketsNext,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontFamily: _font, fontSize: 12 * tpFs, color: _faint)),
-                  ],
-                ),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Text(
+                    _sel.isEmpty ? l10n.obSelectHint : l10n.obSelectedCount('${_sel.length}'),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        fontFamily: _font,
+                        fontSize: 12.5 * tpFs,
+                        fontWeight: _sel.isEmpty ? FontWeight.w500 : FontWeight.w800,
+                        color: _sel.isEmpty ? _faint : Colors.white),
+                  ),
+                  const SizedBox(height: 10),
+                  Opacity(
+                    opacity: _sel.isEmpty ? 0.45 : 1,
+                    child: Row(children: [
+                      Expanded(
+                        child: _WhiteButton(
+                          label: '${l10n.wpTransferVerb}${_sel.isEmpty ? '' : ' (${_sel.length})'}',
+                          onTap: _transferSelected,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _YellowButton(
+                          label: '${l10n.swResell}${_sel.isEmpty ? '' : ' (${_sel.length})'}',
+                          onTap: _resellSelected,
+                        ),
+                      ),
+                    ]),
+                  ),
+                ]),
               ),
             ),
         ],
@@ -532,9 +561,442 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
     );
   }
 
-  /// Ligne de commande (.row) : tuile + infos + statut + chevron
-  Widget _orderRow(dynamic order) {
-    final count = _ticketCount(order);
+  String _orderKey(dynamic o) => '${o["id"] ?? o["order_id"]}';
+
+  /// Commande complète : liste + détail (billets) une fois chargé
+  Map<String, dynamic> _full(dynamic o) {
+    final d = _details[_orderKey(o)];
+    final base = Map<String, dynamic>.from(o as Map);
+    return d == null ? base : {...base, ...d};
+  }
+
+  /// Charge les billets d'une commande (une seule fois)
+  Future<void> _loadDetail(dynamic o) async {
+    final key = _orderKey(o);
+    final id = _asInt(o["id"]);
+    if (id <= 0 || _details.containsKey(key) || _detailLoading.contains(key) || _detailTried.contains(key)) return;
+    _detailTried.add(key);
+    _detailLoading.add(key);
+    if (mounted) setState(() {});
+    try {
+      final url = "https://ticketing.ma/api/customer/orders/$id";
+      final headers = {
+        "Authorization": "Bearer ${widget.token}",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+      };
+      apiLogReq('GET', url, headers: headers);
+      final res = await http.get(Uri.parse(url), headers: headers).timeout(const Duration(seconds: 15));
+      apiLogRes('GET', url, res.statusCode, res.body);
+      if (res.statusCode == 200) {
+        final data = jsonDecode(res.body);
+        if (data["success"] == true && data["data"] is Map) {
+          _details[key] = Map<String, dynamic>.from(data["data"]);
+          _logTickets(_details[key]!);
+        }
+      }
+    } catch (e) {
+      debugPrint("fetchOrderDetail error: $e");
+    } finally {
+      _detailLoading.remove(key);
+      if (mounted) setState(() {});
+    }
+  }
+
+  /// Statuts connus (0 non imprimé · 1 imprimé · 2 revente/transféré · 3 utilisé)
+  bool _knownStatus(dynamic c) {
+    final raw = c?["status"];
+    if (raw == null) return false;
+    final st = raw is int ? raw : int.tryParse('$raw');
+    return st != null && st >= 0 && st <= 3;
+  }
+
+  /// Billets affichés d'une commande : ceux au statut inconnu sont masqués
+  List<dynamic> _visibleChildren(dynamic order) =>
+      (order["order_child"] as List<dynamic>? ?? []).where(_knownStatus).toList();
+
+  /// Console : billets affichés pour une commande (id, n°, statut, transfert, place)
+  void _logTickets(Map<String, dynamic> order) {
+    final all = order["order_child"] as List<dynamic>? ?? [];
+    final ch = _visibleChildren(order);
+    final ref = order["order_id"] ?? '#${order["id"]}';
+    debugPrint('🎫 Commande $ref — ${ch.length} billet(s) affiché(s) · ${order["ticket"]?["name"] ?? ''}');
+    for (final c in all.where((c) => !_knownStatus(c))) {
+      debugPrint('   ✗ masqué (statut inconnu) : id=${c?["id"]} n°=${c?["ticket_number"] ?? '-'} status=${c?["status"]}');
+    }
+    for (var i = 0; i < ch.length; i++) {
+      final c = ch[i];
+      final (label, _) = _childState(c);
+      debugPrint('   ${i + 1}. id=${c?["id"]} n°=${c?["ticket_number"] ?? '-'} '
+          'status=${c?["status"]} transfer_status=${c?["transfer_status"]} → $label · '
+          '${_placeLabel(c?["ticket_data"], fallbackSeat: c?["seat"])} · '
+          'transférable=${_canTransferChild(order, c)} revendable=${_canResellChild(order, c)}');
+    }
+  }
+
+  /// Statut d'un billet dans la liste (Non imprimé, Imprimé, Transféré, Utilisé…) + couleur
+  (String, Color) _childState(dynamic c) {
+    final st = _asInt(c?["status"]);
+    final ts = c?["transfer_status"] == null ? 20 : _asInt(c?["transfer_status"]);
+    if (ts == 0) return (l10n.inPendingLabel, _gold); // transfert en attente
+    if (ts == 2) return (l10n.statusRejected, const Color(0x80FFFFFF)); // transfert refusé
+    switch (st) {
+      case 0:
+        return (l10n.statusNotPrinted, Colors.white);
+      case 1:
+        return (l10n.statusPrinted, const Color(0xB3FFFFFF));
+      case 2:
+        return ts == 1 ? (l10n.statusTransferred, const Color(0x80FFFFFF)) : (l10n.btOnResale, _gold);
+      case 3:
+        return (l10n.statusUsed, const Color(0x80FFFFFF));
+      default:
+        return (l10n.statusUnknown, const Color(0x80FFFFFF));
+    }
+  }
+
+
+  /// Commande en accordéon : en-tête + billets à cocher (transfert / revente groupés) + bouton QR
+  Widget _orderAccordion(dynamic listOrder, int index) {
+    final key = _orderKey(listOrder);
+    _openOrders ??= {key}; // première commande ouverte par défaut
+    final open = _openOrders!.contains(key);
+    final order = _full(listOrder);
+    final hasDetail = _details.containsKey(key);
+    // Billets en cours de chargement : pas encore de détail et premier essai pas terminé
+    final loadingTickets = !hasDetail && !(_detailTried.contains(key) && !_detailLoading.contains(key));
+    if (open && !hasDetail && !_detailTried.contains(key)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _loadDetail(listOrder));
+    }
+    final children = _visibleChildren(order);
+    final ticketName = order["ticket"]?["name"]?.toString() ?? l10n.ticketFallback;
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        color: Colors.white.withOpacity(0.07),
+        border: Border.all(color: Colors.white.withOpacity(open ? 0.22 : 0.14)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(children: [
+        // En-tête (ouvre / ferme) — absent de la page « Mes billets » : billets directement
+        if (!_single)
+        InkWell(
+          onTap: _single ? null : () => setState(() {
+            if (open) {
+              _openOrders!.remove(key);
+            } else {
+              _openOrders!.add(key);
+            }
+          }),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.04),
+              border: open ? Border(bottom: BorderSide(color: Colors.white.withOpacity(0.08))) : null,
+            ),
+            child: _orderRow(order,
+                chevron: _single ? const SizedBox.shrink() : AnimatedRotation(
+                  turns: open ? 0.25 : 0,
+                  duration: const Duration(milliseconds: 200),
+                  child: const Icon(Icons.chevron_right, color: Color(0x99FFFFFF), size: 20),
+                )),
+          ),
+        ),
+        // Billets de la commande, affichés directement
+        AnimatedSize(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.topCenter,
+          child: !open
+              ? const SizedBox(width: double.infinity)
+              : loadingTickets
+                  ? const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 22),
+                      child: Center(
+                        child: SizedBox(
+                            width: 24,
+                            height: 24,
+                            child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white)),
+                      ),
+                    )
+                  : children.isEmpty
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 18),
+                          child: Center(
+                            child: Text(l10n.noTicketFound,
+                                style: const TextStyle(fontFamily: _font, fontSize: 13 * tpFs, color: _muted)),
+                          ),
+                        )
+                      : Column(children: [
+                          for (var i = 0; i < children.length; i++) _ticketLine(order, children[i], i, ticketName),
+                        ]),
+        ),
+      ]),
+    );
+  }
+
+  /// Commande dans la liste : un clic ouvre « Mes billets » de cette commande
+  Widget _orderCard(dynamic order) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        color: Colors.white.withOpacity(0.07),
+        border: Border.all(color: Colors.white.withOpacity(0.14)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _openOrderTickets(order),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+          child: _orderRow(order),
+        ),
+      ),
+    );
+  }
+
+  /// Ligne d'un billet : case à cocher · billet · place · état · bouton QR
+  Widget _ticketLine(dynamic order, dynamic c, int i, String ticketName) {
+    final id = _asInt(c?["id"]);
+    final selectable = id > 0 && (_canTransferChild(order, c) || _canResellChild(order, c));
+    final checked = _sel.contains(id);
+    final (label, color) = _childState(c);
+    final place = _placeLabel(c?["ticket_data"], fallbackSeat: c?["seat"]);
+    final ts = c?["transfer_status"] == null ? 20 : _asInt(c?["transfer_status"]);
+    final showQr = ts != 0; // pas de QR pour un billet en cours de transfert
+
+    return InkWell(
+      onTap: selectable
+          ? () => setState(() {
+                if (checked) {
+                  _sel.remove(id);
+                } else {
+                  _sel.add(id);
+                }
+              })
+          : null,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(16, 10, 10, 10),
+        decoration: BoxDecoration(
+          color: checked ? Colors.white.withOpacity(0.07) : null,
+          border: i == 0 ? null : Border(top: BorderSide(color: Colors.white.withOpacity(0.05))),
+        ),
+        child: Row(children: [
+          _SelBox(checked: checked, disabled: !selectable),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l10n.btTicketNName('${i + 1}', ticketName),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                      fontFamily: _font,
+                      fontSize: 14 * tpFs,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white.withOpacity(selectable ? 1 : 0.6))),
+              if (place.isNotEmpty)
+                Text(place,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontFamily: _font, fontSize: 12 * tpFs, color: _muted)),
+              const SizedBox(height: 2),
+              Text(label,
+                  style: TextStyle(fontFamily: _font, fontSize: 11 * tpFs, fontWeight: FontWeight.w700, color: color)),
+            ]),
+          ),
+          if (showQr) ...[
+            const SizedBox(width: 8),
+            GestureDetector(
+              onTap: () => _openQr(order, c),
+              child: Container(
+                height: 34,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(9),
+                ),
+                child: const Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(Icons.qr_code_2_rounded, color: _brand, size: 18),
+                  SizedBox(width: 4),
+                  Text('QR',
+                      style: TextStyle(fontFamily: _font, fontSize: 12.5, fontWeight: FontWeight.w800, color: _brand)),
+                ]),
+              ),
+            ),
+          ],
+        ]),
+      ),
+    );
+  }
+
+  // ─── Sélection : règles, transfert et revente groupés ───
+
+  /// Le billet peut-il être transféré ? (règles communes ticket_rules.dart)
+  bool _canTransferChild(dynamic order, dynamic c) => tkTransferAllowed(
+        eventDate: order["event"]?["date"] ?? _eventRawDate,
+        ticketStatus: c?["status"],
+        isTransferable: order["ticket"]?["is_transferable"] ?? order["is_transferable"],
+        transferStatus: c?["transfer_status"],
+        orderTransferStatus: order["transfer_status"],
+      );
+
+  /// Pourquoi le billet ne peut pas être revendu (null = revendable)
+  String? _resellBlockReason(dynamic order, dynamic c) {
+    final d = order["event"]?["date"] ?? _eventRawDate;
+    if (tkEventEnded(d)) return l10n.obReasonEnded;
+    final close = tpCloseDate(d);
+    if (close != null && !DateTime.now().isBefore(close)) return l10n.obReasonClosed;
+    if (_fromTicketplace(order)) return l10n.obReasonTicketplace;
+    if (order["order_type"] == "Transfer" && !isUserReceiver(order)) return l10n.obReasonSentTransfer;
+    final ts = c?["transfer_status"] == null ? 20 : _asInt(c?["transfer_status"]);
+    if (ts == 0) return l10n.obReasonTransferPending;
+    if (ts == 2) return l10n.obReasonTransferRejected;
+    switch (_asInt(c?["status"])) {
+      case 0:
+        return null;
+      case 1:
+        return l10n.obReasonPrinted;
+      case 2:
+        return l10n.obReasonOnResale;
+      case 3:
+        return l10n.obReasonUsed;
+      default:
+        return l10n.obReasonInvalid;
+    }
+  }
+
+  /// Le billet peut-il être revendu ? (événement non terminé, revente ouverte, billet valide)
+  bool _canResellChild(dynamic order, dynamic c) => _resellBlockReason(order, c) == null;
+
+  /// Billets sélectionnés avec leur commande : [(commande, billet, index dans la commande)]
+  List<(dynamic, dynamic, int)> get _selectedItems {
+    final out = <(dynamic, dynamic, int)>[];
+    for (final o in _normalOrders.map(_full)) {
+      final ch = _visibleChildren(o);
+      for (var i = 0; i < ch.length; i++) {
+        if (_sel.contains(_asInt(ch[i]?["id"]))) out.add((o, ch[i], i));
+      }
+    }
+    return out;
+  }
+
+  void _snack(String m) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(m, style: const TextStyle(fontFamily: _font)),
+      backgroundColor: const Color(0xFF3A050C),
+      behavior: SnackBarBehavior.floating,
+    ));
+  }
+
+  /// Ouvre le billet en plein écran (QR code)
+  Future<void> _openQr(dynamic order, dynamic child) async {
+    final changed = await _openSwipeTickets(
+      context: context,
+      token: widget.token,
+      organizationId: widget.currentOrganizationId,
+      order: order,
+      userEmail: userEmail,
+      eventName: eventName,
+      child: child,
+    );
+    // Retour (bouton du téléphone ou flèche) depuis le billet → liste des commandes
+    // (la page « Mes billets » se ferme aussi ; la liste se recharge à son retour)
+    if (_single && mounted) {
+      Navigator.pop(context, changed);
+      return;
+    }
+    if (changed == true) {
+      _sel.clear();
+      fetchOrders();
+    }
+  }
+
+  /// Transfert groupé des billets cochés
+  Future<void> _transferSelected() async {
+    final items = _selectedItems;
+    if (items.isEmpty) return _snack(l10n.obSelectHint);
+    if (items.any((x) => !_canTransferChild(x.$1, x.$2))) return _snack(l10n.obNotTransferable);
+    // Feuille « destinataire » → confirmation → envoi, directement sur cette page
+    final changed = await openTicketTransfer(
+      context,
+      token: widget.token,
+      eventId: widget.eventId,
+      currentOrganizationId: widget.currentOrganizationId,
+      eventName: eventName,
+      eventDate: eventDate,
+      orders: _normalOrders.map(_full).toList(),
+      userEmail: userEmail,
+      preselectedIds: Set<int>.from(_sel),
+    );
+    if (changed && mounted) {
+      setState(() => _sel.clear());
+      fetchOrders();
+    }
+  }
+
+  /// Revente groupée des billets cochés (une même catégorie)
+  Future<void> _resellSelected() async {
+    final items = _selectedItems;
+    if (items.isEmpty) return _snack(l10n.obSelectHint);
+    // Premier billet bloquant : on affiche lequel et pourquoi
+    for (final (o, c, i) in items) {
+      final why = _resellBlockReason(o, c);
+      if (why != null) {
+        final name = o["ticket"]?["name"]?.toString();
+        final label = name != null ? l10n.btTicketNName('${i + 1}', name) : l10n.btTicketN('${i + 1}');
+        return _snack(l10n.obCannotResellX(label, why));
+      }
+    }
+    final cats = items.map((x) => '${x.$1["ticket"]?["id"] ?? x.$1["ticket"]?["name"]}').toSet();
+    if (cats.length > 1) return _snack(l10n.obResellSameCategory);
+
+    final ok = await tpEnsureWallet(context, token: widget.token, organizationId: widget.currentOrganizationId);
+    if (!ok || !mounted) return;
+
+    final first = items.first.$1;
+    final ticketName = first["ticket"]?["name"]?.toString();
+    final tickets = <TpResaleTicket>[];
+    for (final (o, c, i) in items) {
+      final cp = c?["price"] ?? c?["amount"];
+      final tp = o["ticket"]?["price"];
+      final n = _ticketCount(o);
+      final unit = tp != null && tpNum(tp) > 0 ? tpNum(tp) : (n > 0 ? _orderTotal(o) / n : 0.0);
+      tickets.add(TpResaleTicket(
+        id: _asInt(c?["id"]),
+        label: ticketName != null ? l10n.btTicketNName('${i + 1}', ticketName) : l10n.btTicketN('${i + 1}'),
+        ref: (c?["ticket_number"] ?? '').toString(),
+        place: _placeLabel(c?["ticket_data"], fallbackSeat: c?["seat"]),
+        price: cp != null && tpNum(cp) > 0 ? tpNum(cp) : unit,
+      ));
+    }
+    final refs = items.map((x) => x.$1["order_id"]?.toString() ?? '#${x.$1["id"]}').toSet().join(', ');
+    final r = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => PublishResaleScreen(
+          token: widget.token,
+          orderChildIds: tickets.map((t) => t.id).where((id) => id > 0).toList(),
+          originalPrice: tickets.fold(0.0, (a, t) => a + t.price),
+          matchName: eventName,
+          tickets: tickets,
+          ticketName: ticketName,
+          orderRef: refs,
+          eventDate: first["event"]?["date"] ?? _eventRawDate,
+          organizationId: int.tryParse(widget.currentOrganizationId ?? ''),
+        ),
+      ),
+    );
+    if (r == true && mounted) {
+      setState(() => _sel.clear());
+      fetchOrders();
+    }
+  }
+
+  /// En-tête de commande : tuile + infos + statut + chevron
+  Widget _orderRow(dynamic order, {Widget? chevron}) {
+    // Nombre de billets affichés (statut inconnu exclu) dès que le détail est chargé
+    final count = _details.containsKey(_orderKey(order)) ? _visibleChildren(order).length : _ticketCount(order);
     final ticketName = order["ticket"]?["name"]?.toString() ?? l10n.ticketFallback;
     final children = order["order_child"] as List<dynamic>? ?? [];
     // Variable intermédiaire : l’accès null-safe dans un ternaire est mal interprété par Dart
@@ -568,9 +1030,7 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
       if (listed > 0) tag = '$listed ${listed > 1 ? 'billets en revente' : 'billet en revente'}';
     }
 
-    return _RowTap(
-      onTap: () => _openOrder(order),
-      child: Row(
+    return Row(
         children: [
           const _Tile(icon: Icons.receipt_long_outlined),
           const SizedBox(width: 12),
@@ -612,9 +1072,8 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
             ),
           ),
           const SizedBox(width: 8),
-          const Icon(Icons.chevron_right, color: Color(0x99FFFFFF), size: 18),
+          chevron ?? const Icon(Icons.chevron_right, color: Color(0x99FFFFFF), size: 18),
         ],
-      ),
     );
   }
 
@@ -709,431 +1168,6 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
 // V3 — COMMANDE ET BILLETS
 // ═══════════════════════════════════════════════════════════
 
-class _OrderDetailPage extends StatefulWidget {
-  final String token;
-  final String? organizationId;
-  final Map<String, dynamic> order;
-  final String eventName;
-  final String eventDate;
-  final String? userEmail;
-  final bool isReceiver;
-
-  const _OrderDetailPage({
-    required this.token,
-    required this.organizationId,
-    required this.order,
-    required this.eventName,
-    required this.eventDate,
-    required this.userEmail,
-    required this.isReceiver,
-  });
-
-  @override
-  State<_OrderDetailPage> createState() => _OrderDetailPageState();
-}
-
-class _OrderDetailPageState extends State<_OrderDetailPage> {
-  late Map<String, dynamic> _order;
-  bool _loading = true;
-  bool _changed = false;
-  Map<String, dynamic>? _listing; // annonce active (Ticketplace) liée à cette commande
-  String _toast = '';
-
-  AppLocalizations get l10n => AppLocalizations.of(context)!;
-
-  @override
-  void initState() {
-    super.initState();
-    _order = widget.order;
-    _fetchDetail();
-    _fetchListing();
-  }
-
-  int get _eventId => _asInt(_order["event"]?["id"] ?? _order["event_id"]);
-  int get _ticketId => _asInt(_order["ticket"]?["id"] ?? _order["ticket_id"]);
-
-  /// Annonce active (status 0 / 3) pour ce match et cette catégorie
-  Future<void> _fetchListing() async {
-    try {
-      final all = await TicketplaceService.getMyListings(token: widget.token).timeout(kTpTimeout);
-      Map<String, dynamic>? found;
-      for (final l in all) {
-        if (!tpListingActive(l)) continue;
-        if (_eventId > 0 && tpListingEventId(l) != _eventId) continue;
-        final tid = _asInt(l['ticket']?['id'] ?? l['ticket_id']);
-        if (_ticketId > 0 && tid > 0 && tid != _ticketId) continue;
-        found = l;
-        break;
-      }
-      if (mounted) setState(() => _listing = found);
-    } catch (e) {
-      debugPrint("fetchListing error: $e");
-    }
-  }
-
-  List<dynamic> get _children => (_order["order_child"] as List<dynamic>?) ?? <dynamic>[];
-  List<dynamic> get _listedChildren => _children.where((c) => _asInt(c?["status"]) == 2).toList();
-  bool get _hasActiveListing => _listing != null && _listedChildren.isNotEmpty;
-
-  double get _unitPrice {
-    final p = _order["ticket"]?["price"];
-    if (p != null && tpNum(p) > 0) return tpNum(p);
-    final n = _ticketCount(_order);
-    return n > 0 ? _orderTotal(_order) / n : 0;
-  }
-
-  /// Billets encore revendables : valides, pas en revente, pas transférés
-  List<dynamic> get _resellable => _children.where((c) => _ticketState(c).viewable && _asInt(c?["status"]) != 2).toList();
-
-  bool get _resaleOpen {
-    final close = tpCloseDate(_order["event"]?["date"]);
-    return close == null || DateTime.now().isBefore(close);
-  }
-
-  bool get _canResell =>
-      !_loading &&
-      !_fromTicketplace(_order) &&
-      !_hasActiveListing &&
-      _resaleOpen &&
-      _resellable.isNotEmpty;
-
-  void _refresh() {
-    _changed = true;
-    setState(() => _loading = true);
-    _fetchDetail();
-    _fetchListing();
-  }
-
-  Future<void> _resell() async {
-    final ok = await tpEnsureWallet(context, token: widget.token, organizationId: widget.organizationId);
-    if (!ok || !mounted) return;
-    final ticketName = _order["ticket"]?["name"]?.toString();
-    final list = _resellable;
-    final tickets = <TpResaleTicket>[];
-    for (var i = 0; i < list.length; i++) {
-      final c = list[i];
-      final cp = c?["price"] ?? c?["amount"];
-      tickets.add(TpResaleTicket(
-        id: _asInt(c?["id"]),
-        label: ticketName != null ? l10n.btTicketNName('${_children.indexOf(c) + 1}', '${ticketName}') : l10n.btTicketN('${_children.indexOf(c) + 1}'),
-        ref: (c?["ticket_number"] ?? '').toString(),
-        place: _placeLabel(c?["ticket_data"], fallbackSeat: c?["seat"]),
-        price: cp != null && tpNum(cp) > 0 ? tpNum(cp) : _unitPrice,
-      ));
-    }
-    final ids = tickets.map((t) => t.id).where((id) => id > 0).toList();
-    final r = await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => PublishResaleScreen(
-          token: widget.token,
-          orderChildIds: ids,
-          originalPrice: tickets.fold(0.0, (a, t) => a + t.price),
-          matchName: widget.eventName,
-          tickets: tickets,
-          ticketName: ticketName,
-          orderRef: _order["order_id"]?.toString() ?? '#${_order["id"]}',
-          eventDate: _order["event"]?["date"],
-          organizationId: int.tryParse(widget.organizationId ?? ''),
-        ),
-      ),
-    );
-    if (r == true && mounted) _refresh();
-  }
-
-  Future<void> _editPrice() async {
-    final l = _listing;
-    if (l == null) return;
-    final ids = _listedChildren.map((c) => _asInt(c?["id"])).where((id) => id > 0).toList();
-    final v = await tpEditListingPrice(context,
-        token: widget.token,
-        listing: l,
-        title: widget.eventName,
-        known: TpListingTickets(ids, _unitPrice > 0 ? _unitPrice * ids.length : null));
-    if (v != null && mounted) {
-      setState(() => _toast = l10n.tpNewPriceSaved('${tpMad(v)}'));
-      _refresh();
-    }
-  }
-
-  Future<void> _cancelOffer() async {
-    final l = _listing;
-    if (l == null) return;
-    final ok = await tpCancelListing(context, token: widget.token, listing: l);
-    if (ok && mounted) {
-      setState(() => _toast = l10n.tpOfferRemoved);
-      _refresh();
-    }
-  }
-
-  /// Le détail contient order_child = la vraie liste des billets
-  Future<void> _fetchDetail() async {
-    final id = _asInt(widget.order["id"]);
-    if (id <= 0) {
-      setState(() => _loading = false);
-      return;
-    }
-    try {
-      final res = await http.get(
-        Uri.parse("https://ticketing.ma/api/customer/orders/$id"),
-        headers: {
-          "Authorization": "Bearer ${widget.token}",
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-        },
-      );
-      if (res.statusCode == 200) {
-        final data = jsonDecode(res.body);
-        if (data["success"] == true && data["data"] is Map && mounted) {
-          setState(() => _order = {...widget.order, ...Map<String, dynamic>.from(data["data"])});
-        }
-      }
-    } catch (e) {
-      debugPrint("fetchOrderDetail error: $e");
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
-
-  Future<void> _openTicket(dynamic child) async {
-    final changed = await _openSwipeTickets(
-      context: context,
-      token: widget.token,
-      organizationId: widget.organizationId,
-      order: _order,
-      userEmail: widget.userEmail,
-      eventName: widget.eventName,
-      child: child,
-    );
-    if (changed == true) {
-      _changed = true;
-      setState(() => _loading = true);
-      _fetchDetail();
-    }
-  }
-
-  /// Statut d'un billet : libellé, couleur, billet consultable ?
-  _TicketState _ticketState(dynamic child) {
-    final isTransfer = _order["order_type"] == "Transfer";
-    final orderStatus = _order["transfer_status"] as int?;
-    final childStatus = child?["transfer_status"] as int?;
-
-    if (isTransfer && widget.isReceiver) {
-      if (orderStatus == 0) return _TicketState(l10n.inPendingLabel, _gold, false);
-      return _TicketState(l10n.validLabel, Colors.white, true);
-    }
-    if (isTransfer || childStatus == 0) {
-      return _TicketState(l10n.transferredLabel, const Color(0x80FFFFFF), false);
-    }
-    if (_asInt(child?["status"]) == 2 && _listing != null) {
-      return _TicketState(l10n.btOnResale, _gold, false);
-    }
-    return _TicketState(l10n.validLabel, Colors.white, true);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final ref = _order["order_id"]?.toString() ?? '#${_order["id"]}';
-    final ticketName = _order["ticket"]?["name"]?.toString() ?? l10n.ticketFallback;
-    final children = (_order["order_child"] as List<dynamic>?) ?? <dynamic>[];
-    final tickets = children.isNotEmpty ? children : <dynamic>[null];
-    final created = _formatDate(_order["created_at"]?.toString());
-    final payment = _order["payment_method"]?.toString() ?? l10n.walletLabel;
-    final meta = [if (created.isNotEmpty) created, _formatMad(_orderTotal(_order)), payment].join(' · ');
-
-    return WillPopScope(
-      onWillPop: () async {
-        Navigator.pop(context, _changed);
-        return false;
-      },
-      child: Scaffold(
-        backgroundColor: const Color(0xFF0B0103),
-        body: Stack(
-          children: [
-            const _Background(),
-            SafeArea(
-              child: ListView(
-                padding: EdgeInsets.only(bottom: _canResell ? 220 : 40),
-                children: [
-                  _InnerHeader(
-                    title: l10n.myTickets,
-                    onBack: () => Navigator.pop(context, _changed),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _Lab(l10n.btOrderRefCaps('${ref}').toUpperCase()),
-                        const SizedBox(height: 6),
-                        _Title(widget.eventName.isNotEmpty ? widget.eventName : l10n.matchPlaceholder),
-                        const SizedBox(height: 8),
-                        Text(
-                          widget.eventDate.isNotEmpty
-                              ? '${widget.eventDate} · ${l10n.stadiumName}'
-                              : l10n.stadiumName,
-                          style: const TextStyle(fontFamily: _font, fontSize: 13 * tpFs, color: Color(0xCCFFFFFF)),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(meta, style: const TextStyle(fontFamily: _font, fontSize: 12 * tpFs, color: _muted)),
-                        if (_toast.isNotEmpty) TpToast(_toast),
-                        const SizedBox(height: 22),
-                        if (_loading)
-                          const Padding(
-                            padding: EdgeInsets.only(top: 30),
-                            child: Center(child: CircularProgressIndicator(color: Colors.white)),
-                          )
-                        else ...[
-                          _Lab('${tickets.length} ${tickets.length > 1 ? 'BILLETS' : 'BILLET'}'),
-                          const SizedBox(height: 4),
-                          for (var i = 0; i < tickets.length; i++) _ticketRow(tickets[i], i, ticketName),
-                          ..._resaleSection(),
-                        ],
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (_canResell)
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0, // TpBottom ajoute déjà les 50 px
-                child: TpBottom(children: [
-                  TpCta(label: l10n.tpResellTickets, icon: Icons.sell_outlined, onTap: _resell),
-                  TpHint(l10n.btChooseTicketsPriceNext),
-                ]),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// Encadré revente (offre en cours, achat Ticketplace, revente fermée)
-  List<Widget> _resaleSection() {
-    if (_hasActiveListing) {
-      final l = _listing!;
-      final n = _listedChildren.length;
-      final reserved = tpListingStatus(l) == 3;
-      final close = tpCloseLong(_order["event"]?["date"]);
-      return [
-        Container(
-          margin: const EdgeInsets.only(top: 20),
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: _gold.withOpacity(0.08),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: _gold.withOpacity(0.3)),
-          ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            _Lab(n > 1 ? l10n.btOnSaleNCaps('${n}') : l10n.btOnSale1Caps, color: _gold),
-            const SizedBox(height: 12),
-            Row(children: [
-              _kv(l10n.btSalePriceCaps, tpMad(tpListingTotal(l))),
-              const SizedBox(width: 24),
-              _kv(l10n.btYouWillReceiveCaps, tpMad(tpListingNet(l))),
-            ]),
-            const SizedBox(height: 12),
-            Text(
-                reserved
-                    ? l10n.btBeingPaid
-                    : close.isNotEmpty ? l10n.btAutoRemoveAt('${close}') : l10n.btAutoRemove2h,
-                style: const TextStyle(fontFamily: _font, fontSize: 12.5 * tpFs, height: 1.45, color: _muted)),
-            if (!reserved) ...[
-              const SizedBox(height: 6),
-              Row(children: [
-                TpLink(label: l10n.tpEditPrice, onTap: _editPrice),
-                const SizedBox(width: 22),
-                TpLink(label: l10n.tpRemoveOffer, color: tpErr, onTap: _cancelOffer),
-              ]),
-            ],
-          ]),
-        ),
-      ];
-    }
-    if (_fromTicketplace(_order)) {
-      return [TpNote(l10n.btCannotResellBought)];
-    }
-    if (!_resaleOpen && _order["order_type"] != "Transfer") {
-      return [TpNote(l10n.btResaleClosed)];
-    }
-    return const [];
-  }
-
-  Widget _kv(String k, String v) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(k,
-            style: const TextStyle(
-                fontFamily: _font, fontSize: 10 * tpFs, fontWeight: FontWeight.w800, letterSpacing: 1, color: _faint)),
-        const SizedBox(height: 3),
-        Text(v, style: const TextStyle(fontFamily: 'Unbounded', fontSize: 16 * tpTitleFs, fontWeight: FontWeight.w700, color: Colors.white)),
-      ]);
-
-  /// Ligne de billet : tuile + nom/place/numéro + statut + « Voir le billet »
-  Widget _ticketRow(dynamic child, int index, String ticketName) {
-    final state = _ticketState(child);
-    final label = state.label;
-    final color = state.color;
-    final viewable = state.viewable;
-    final place = _placeLabel(child?["ticket_data"] ?? _order["ticket_data"], fallbackSeat: child?["seat"]);
-    final number = (child?["ticket_number"] ?? _order["ticket_number"])?.toString() ?? '';
-
-    return _RowTap(
-      onTap: viewable ? () => _openTicket(child) : null,
-      child: Row(
-        children: [
-          const _Tile(icon: Icons.confirmation_number_outlined),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('${l10n.ticket} ${index + 1} · $ticketName',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        fontFamily: _font, fontSize: 14.5 * tpFs, fontWeight: FontWeight.w800, color: Colors.white)),
-                if (place.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Text(place,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontFamily: _font, fontSize: 12 * tpFs, color: Color(0xA6FFFFFF))),
-                ],
-                if (number.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Text('N° $number', style: const TextStyle(fontFamily: _font, fontSize: 11.5 * tpFs, color: _faint)),
-                ],
-              ],
-            ),
-          ),
-          const SizedBox(width: 10),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(label,
-                  style: TextStyle(fontFamily: _font, fontSize: 12 * tpFs, fontWeight: FontWeight.w700, color: color)),
-              if (viewable) ...[
-                const SizedBox(height: 8),
-                Text(l10n.btSeeTicket,
-                    style: TextStyle(
-                        fontFamily: _font, fontSize: 12.5 * tpFs, fontWeight: FontWeight.w700, color: Colors.white)),
-              ],
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TicketState {
-  final String label;
-  final Color color;
-  final bool viewable;
-  const _TicketState(this.label, this.color, this.viewable);
-}
 
 // ═══════════════════════════════════════════════════════════
 // WIDGETS (style maquette)
@@ -1329,6 +1363,27 @@ class _Cta extends StatelessWidget {
   }
 }
 
+/// Case à cocher (même style que « Transférer des billets »)
+class _SelBox extends StatelessWidget {
+  final bool checked;
+  final bool disabled;
+  const _SelBox({required this.checked, this.disabled = false});
+  @override
+  Widget build(BuildContext context) => Opacity(
+        opacity: disabled ? 0.35 : 1,
+        child: Container(
+          width: 22,
+          height: 22,
+          decoration: BoxDecoration(
+            color: checked ? Colors.white : Colors.transparent,
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(color: Colors.white.withOpacity(checked ? 1 : 0.45), width: 2),
+          ),
+          child: checked ? const Icon(Icons.check_rounded, size: 15, color: _brand) : null,
+        ),
+      );
+}
+
 /// Bouton blanc compact (.wbtn)
 class _WhiteButton extends StatelessWidget {
   final String label;
@@ -1345,6 +1400,27 @@ class _WhiteButton extends StatelessWidget {
         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
         child: Text(label,
             style: const TextStyle(fontFamily: _font, fontSize: 14 * tpFs, fontWeight: FontWeight.w800, color: _brand)),
+      ),
+    );
+  }
+}
+
+/// Bouton jaune (Revendre) : fond jaune, texte noir
+class _YellowButton extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+  const _YellowButton({required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 42,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: const Color(0xFFFEE15A), borderRadius: BorderRadius.circular(10)),
+        child: Text(label,
+            style: const TextStyle(fontFamily: _font, fontSize: 14 * tpFs, fontWeight: FontWeight.w800, color: Colors.black)),
       ),
     );
   }

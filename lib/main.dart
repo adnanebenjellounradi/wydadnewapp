@@ -59,8 +59,8 @@ import 'ticketplace/event_listings_screen.dart';
 import 'ticketplace/buy_listing_screen.dart';
 import 'ticketplace/publish_resale_screen.dart';
 
-/// Échelle de toute l'interface (tailles + polices). 0.8 = −20 %. 1.0 = taille d'origine.
-const double kUiScale = 0.8;
+/// Échelle de toute l'interface (tailles + polices). 0.9 = −10 %. 1.0 = taille d'origine.
+const double kUiScale = 0.9;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

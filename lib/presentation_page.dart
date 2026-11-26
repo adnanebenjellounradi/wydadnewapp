@@ -22,17 +22,18 @@ class _SlideData {
   });
 }
 
+// Images et cadrages : prototype wac-prototype (4).html, écran d2
 final List<_SlideData> _slidesData = [
   _SlideData(
-    image: 'assets/firstimage.jpg',
-    objectPosition: Alignment(0, 1),        // 50% 100%
-    topFraction: -0.517,                    // top: -51.7%
-    heightFactor: 1.53,                     // h: 153%
+    image: 'assets/onboarding_1.jpg',
+    objectPosition: Alignment(0, -0.2),     // 50% 40%
+    topFraction: -0.06,                     // top: -6%
+    heightFactor: 1.12,                     // h: 112%
     title: l10n.prSlide1Title,
     text: l10n.prSlide1Text,
   ),
   _SlideData(
-    image: 'assets/secondimage.jpg',
+    image: 'assets/onboarding_2.jpg',
     objectPosition: Alignment(0.5, -0.4),   // 75% 30%
     topFraction: -0.047,                    // top: -4.7%
     heightFactor: 1.36,                     // h: 136%
@@ -40,10 +41,10 @@ final List<_SlideData> _slidesData = [
     text: l10n.prSlide2Text,
   ),
   _SlideData(
-    image: 'assets/thirdimage.jpg',
-    objectPosition: Alignment(-0.16, 0),    // 42% 50%
-    topFraction: -0.355,                    // top: -35.5%
-    heightFactor: 1.36,                     // h: 136%
+    image: 'assets/onboarding_3.jpg',
+    objectPosition: Alignment(0, -0.56),    // 50% 22%
+    topFraction: -0.03,                     // top: -3%
+    heightFactor: 1.10,                     // h: 110%
     title: l10n.prSlide3Title,
     text: l10n.prSlide3Text,
   ),

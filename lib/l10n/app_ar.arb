@@ -528,7 +528,7 @@
   "scannedAtBarrier": "تم التحقق من التذكرة عند الحاجز",
   "scannedAtDoor": "تم التحقق من التذكرة عند الباب",
   "updateRequired": "التحديث مطلوب",
-  "updateRequiredMessage": " يرجى تحديث التطبيق إلى أحدث إصدار لعرض تذاكرك.",
+  "updateRequiredMessage": "تتوفر نسخة جديدة من التطبيق. يرجى التحديث للمتابعة.",
   "updateNow": "تحديث الآن",
   "alreadyConnected": "أنت متصل بالفعل على جهاز آخر.",
   "alreadyConnectedMessage": "أنت متصل بالفعل على جهاز آخر.",
@@ -546,7 +546,6 @@
   "bankCard": "بطاقة بنكية",
   "totalInclDelivery": "المجموع، شامل التوصيل",
   "payOrder": "ادفع الطلب",
-
   "wydadAc": "WYDAD AC",
   "officialTicketing": "التذاكر الرسمية",
   "eventsTitle": "المبارايات",
@@ -568,12 +567,13 @@
   "wacBrand": "WAC BRAND",
   "wacBrandSubtitle": "wacofficialbrand.com",
   "ticketplaceLabel": "إعادة بيع التذاكر",
-
   "howToTopUpQuestion": "كيف تريد تعبئة حسابك؟",
   "currentBalanceFormat": "الرصيد الحالي: {balance} درهم",
   "@currentBalanceFormat": {
     "placeholders": {
-      "balance": {"type": "String"}
+      "balance": {
+        "type": "String"
+      }
     }
   },
   "bankCardMethod": "بطاقة بنكية",
@@ -583,7 +583,6 @@
   "cashAtAgency": "نقداً في الوكالة",
   "cashAgencyMethodSubtitle": "اشحن رصيدك في إحدى الوكالات",
   "topUpMyAccount": "إعادة شحن حسابي",
-
   "bankTransferTitle": "تحويل بنكي",
   "bankTransferDescription": "قم بتحويل بنكي إلى حسابك في Wydad Pay.",
   "ribCopied": "تم نسخ المعلومات البنكية",
@@ -597,7 +596,9 @@
   "ribWithLength": "رقم الحساب البنكي ({length} رقماً)",
   "@ribWithLength": {
     "placeholders": {
-      "length": {"type": "String"}
+      "length": {
+        "type": "String"
+      }
     }
   },
   "ribHint": "أدخل رقم حسابك البنكي",
@@ -612,7 +613,9 @@
   "deleteAccountConfirmationMessage": "هل أنت متأكد أنك تريد حذف الحساب \"{name}\"؟",
   "@deleteAccountConfirmationMessage": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "deleteFailed": "تعذر حذف الحساب",
@@ -623,7 +626,9 @@
   "ribMaskedFormat": "•••• {rib}",
   "@ribMaskedFormat": {
     "placeholders": {
-      "rib": {"type": "String"}
+      "rib": {
+        "type": "String"
+      }
     }
   },
   "myWalletRib": "معلومات حسابي البنكي في Wydad Pay",
@@ -634,7 +639,6 @@
   "transferInfo1": "استخدم هذه المعلومات البنكية لتحويل الأموال إلى محفظتك في Wydad Pay.",
   "transferInfo2": "تحقق من المعلومات البنكية قبل تأكيد التحويل.",
   "transferInfo3": "تعتمد مدة استلام التحويل على البنك الذي تتعامل معه.",
-
   "walletTransferInvalidPhone": "رقم الهاتف غير صالح",
   "walletTransferMinimumAmount": "الحد الأدنى للمبلغ هو 10 دراهم",
   "walletTransferPinFourDigits": "يجب أن يتكون رمز PIN من 4 أرقام",
@@ -661,10 +665,11 @@
   "walletTransferToRecipient": "تحويل إلى {recipient}",
   "@walletTransferToRecipient": {
     "placeholders": {
-      "recipient": {"type": "String"}
+      "recipient": {
+        "type": "String"
+      }
     }
   },
-
   "walletWithdrawMyWydadPayAccount": "حسابي في Wydad Pay",
   "walletWithdrawBankAccount": "حساب بنكي",
   "walletWithdrawNoBankAccount": "لا يوجد حساب بنكي مسجل",
@@ -676,7 +681,9 @@
   "walletWithdrawDeleteAccountMessage": "هل أنت متأكد أنك تريد حذف الحساب \"{name}\"؟",
   "@walletWithdrawDeleteAccountMessage": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "walletWithdrawCancel": "إلغاء",
@@ -689,7 +696,9 @@
   "walletWithdrawBalance": "الرصيد: {amount} درهم",
   "@walletWithdrawBalance": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "walletWithdrawEstimatedReception": "موعد الاستلام المتوقع",
@@ -697,14 +706,18 @@
   "walletWithdrawButton": "سحب {amount} درهم",
   "@walletWithdrawButton": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "walletWithdrawInMyName": "باسمي",
   "walletWithdrawRib": "رقم الحساب البنكي: {rib}",
   "@walletWithdrawRib": {
     "placeholders": {
-      "rib": {"type": "String"}
+      "rib": {
+        "type": "String"
+      }
     }
   },
   "walletWithdrawDefault": "افتراضي",
@@ -713,7 +726,9 @@
   "walletWithdrawToAccount": "إلى الحساب {name}",
   "@walletWithdrawToAccount": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "walletWithdrawStatus": "الحالة",
@@ -722,13 +737,14 @@
   "walletWithdrawEstimatedReceptionLabel": "مدة المعالجة المتوقعة",
   "walletWithdrawEstimatedReceptionValue": "حسب مدة المعالجة لدى البنك",
   "walletWithdrawBackToWallet": "العودة إلى المحفظة",
-
   "walletWithdrawCashTitle": "السحب نقداً",
   "walletWithdrawAmountToWithdraw": "المبلغ المراد سحبه",
   "walletWithdrawCashBalance": "الرصيد: {balance} درهم",
   "@walletWithdrawCashBalance": {
     "placeholders": {
-      "balance": {"type": "String"}
+      "balance": {
+        "type": "String"
+      }
     }
   },
   "walletWithdrawCashDescription": "اسحب أموالك من أي وكالة Chaabi Cash أو Damane Cash أو Tashilat.",
@@ -741,38 +757,46 @@
   "walletWithdrawAmountLabel": "المبلغ",
   "walletWithdrawBlockedAmountInfo": "تم حجز المبلغ من رصيدك. إذا لم تسحبه قبل انتهاء صلاحيته، فسيتم إرجاعه إلى رصيدك.",
   "walletWithdrawBackToHome": "العودة إلى الصفحة الرئيسية",
-
   "walletWithdrawChooseMethod": "اختر طريقة السحب",
   "walletWithdrawAvailableBalance": "الرصيد المتاح: {balance} درهم",
   "@walletWithdrawAvailableBalance": {
     "placeholders": {
-      "balance": {"type": "String"}
+      "balance": {
+        "type": "String"
+      }
     }
   },
   "walletWithdrawBankSubtitle": "استلام الأموال في حسابك البنكي",
   "walletWithdrawCashAgency": "السحب نقداً",
   "walletWithdrawCashSubtitle": "اسحب أموالك من وكالة شريكة",
   "walletWithdrawTitle": "سحب الأموال",
-
   "quizLoading": "جارٍ تحميل الاختبار...",
   "quizQuestionProgress": "السؤال {current} من {total}",
   "@quizQuestionProgress": {
     "placeholders": {
-      "current": {"type": "String"},
-      "total": {"type": "String"}
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
     }
   },
   "quizOfTheDay": "اختبار اليوم",
   "quizQuestionsAboutClub": "{count} أسئلة حول النادي",
   "@quizQuestionsAboutClub": {
     "placeholders": {
-      "count": {"type": "String"}
+      "count": {
+        "type": "String"
+      }
     }
   },
   "quizQuestionsCount": "{count} أسئلة",
   "@quizQuestionsCount": {
     "placeholders": {
-      "count": {"type": "String"}
+      "count": {
+        "type": "String"
+      }
     }
   },
   "quizRewards": "المكافآت",
@@ -783,7 +807,9 @@
   "quizMinutes": "{count} دقائق",
   "@quizMinutes": {
     "placeholders": {
-      "count": {"type": "String"}
+      "count": {
+        "type": "String"
+      }
     }
   },
   "quizCorrectAnswerLabel": "الإجابة الصحيحة",
@@ -793,7 +819,9 @@
   "quizPoints": "{points} نقطة",
   "@quizPoints": {
     "placeholders": {
-      "points": {"type": "String"}
+      "points": {
+        "type": "String"
+      }
     }
   },
   "quizParticipatingInDraw": "أنت الآن مشارك في السحب على الجوائز",
@@ -802,18 +830,23 @@
   "quizScoreSaved": "تم حفظ نتيجتك: {score}/{total}",
   "@quizScoreSaved": {
     "placeholders": {
-      "score": {"type": "String"},
-      "total": {"type": "String"}
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
     }
   },
   "quizTomorrowAt": "الاختبار القادم غداً على الساعة",
   "quizCorrectAnswerExplanation": "الإجابة الصحيحة هي: {answer}",
   "@quizCorrectAnswerExplanation": {
     "placeholders": {
-      "answer": {"type": "String"}
+      "answer": {
+        "type": "String"
+      }
     }
   },
-
   "myAccount": "حسابي",
   "defaultAccountType": "حساب",
   "namePlaceholder": "الاسم الكامل",
@@ -823,7 +856,9 @@
   "accountLevelWithValue": "المستوى {level}",
   "@accountLevelWithValue": {
     "placeholders": {
-      "level": {"type": "String"}
+      "level": {
+        "type": "String"
+      }
     }
   },
   "accountLimit": "الحد الأقصى",
@@ -836,7 +871,6 @@
   "changePin": "تغيير رمز PIN",
   "logoutWalletSession": "تسجيل الخروج من المحفظة",
   "walletSessionClosed": "تم إغلاق جلسة المحفظة",
-
   "addAccountInMyName": "إضافة حساب باسمي",
   "addAccountSubtitle": "أضف حساباً بنكياً باسمك لإجراء عملياتك بسهولة.",
   "accountNameLabel": "اسم الحساب",
@@ -849,7 +883,6 @@
   "newBankAccount": "حساب بنكي جديد",
   "ribMustBe24Digits": "يجب أن يتكون رقم الحساب البنكي من 24 رقماً",
   "addBeneficiaryFailed": "تعذرت إضافة الحساب",
-
   "receivePayment": "استلام دفعة",
   "accountManagement": "إدارة الحساب",
   "payBill": "دفع فاتورة",
@@ -862,7 +895,9 @@
   "comingSoonMessage": "{label} قادم قريباً",
   "@comingSoonMessage": {
     "placeholders": {
-      "label": {"type": "String"}
+      "label": {
+        "type": "String"
+      }
     }
   },
   "allServices": "جميع الخدمات",
@@ -871,22 +906,24 @@
   "transferAction": "تحويل",
   "withdraw": "سحب",
   "history": "السجل",
-
   "myWalletAccounts": "حسابات محفظتي",
   "eachAccountLinkedToPhone": "كل حساب مرتبط برقم هاتف.",
   "phoneMaskPlaceholder": "•••• •••• ••",
   "accountHolderBalance": "{holder} · {balance} درهم",
   "@accountHolderBalance": {
     "placeholders": {
-      "holder": {"type": "String"},
-      "balance": {"type": "String"}
+      "holder": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      }
     }
   },
   "holder": "صاحب الحساب",
   "balancePlaceholder": "—",
   "accountAddSoon": "إضافة حساب آخر ستكون متاحة قريباً",
   "addWalletAccount": "إضافة حساب محفظة",
-
   "historyTitle": "السجل",
   "today": "اليوم",
   "filterRecharges": "إعادة الشحن",
@@ -894,7 +931,6 @@
   "filterReceived": "المستلمة",
   "filterCashOut": "السحب",
   "noTransactions": "لا توجد عمليات",
-
   "levelLabel": "المستوى",
   "subscriptionComingSoonMessage": "الاشتراك في Wydad Pay سيصبح متاحاً قريباً. ابقَ على اطلاع!",
   "digitalWallet": "المحفظة الرقمية",
@@ -913,7 +949,6 @@
   "resellMatch": "إعادة بيع المباراة",
   "subscriptionDetails": "تفاصيل الاشتراك",
   "renewSubscription": "تجديد الاشتراك",
-
   "amountToDeposit": "المبلغ المراد إيداعه",
   "cashAgencyDescription": "إيداع نقدي في الوكالة",
   "minAmount50": "الحد الأدنى للمبلغ هو 50 درهماً",
@@ -925,7 +960,6 @@
   "depositCodeLabel": "رمز الإيداع",
   "amountLabel": "المبلغ",
   "balanceWillBeCredited": "سيتم إضافة المبلغ إلى رصيدك بعد التحقق من الإيداع.",
-
   "cardsLoadFailed": "تعذر تحميل البطاقات",
   "amountBetween50And1000": "يجب أن يكون المبلغ بين 50 و 1000 درهم",
   "loadingCardsInProgress": "جاري تحميل البطاقات...",
@@ -946,7 +980,9 @@
   "selectCardToPay": "اختر البطاقة لدفع {amount} درهم",
   "@selectCardToPay": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "noSavedCards": "لا توجد بطاقات محفوظة",
@@ -961,7 +997,6 @@
   "rechargeSuccessMessage": "تمت إعادة شحن محفظتك بنجاح.",
   "rechargedAmount": "المبلغ المشحون",
   "newBalance": "الرصيد الجديد",
-
   "later": "لاحقاً",
   "createYourAccount": "أنشئ حسابك",
   "registerSubtitle": "انضم إلى مجتمع الوداد واستفد من جميع الميزات",
@@ -982,7 +1017,6 @@
   "passwordHintLogin": "أدخل كلمة المرور",
   "noAccountYet": "ليس لديك حساب؟ ",
   "createAccountLink": "سجل الآن",
-
   "onboardingSlide1Title": "جميع تذاكرك في مكان واحد",
   "onboardingSlide1Text": "اشترِ، حوّل، وأدر تذاكر مباريات الوداد مباشرة من التطبيق.",
   "onboardingSlide2Title": "Wydad Pay، محفظتك الرقمية",
@@ -1013,34 +1047,40 @@
   "mockLive": "مباشر",
   "mockQuizOfDay": "اختبار اليوم",
   "mockWinTickets": "اربح تذاكر",
-
   "chooseCategory": "اختر فئة",
   "quantityRequestedExceedsStock": "المطلوب: {requested}، المتاح: {available}",
   "@quantityRequestedExceedsStock": {
     "placeholders": {
-      "requested": {"type": "String"},
-      "available": {"type": "String"}
+      "requested": {
+        "type": "String"
+      },
+      "available": {
+        "type": "String"
+      }
     }
   },
   "productUnavailable": "المنتج غير متاح",
   "maillotsOfficiel": "القميص الرسمي",
   "visaMastercard3ds": "Visa / Mastercard · 3D Secure",
   "wydadPayLabel": "Wydad Pay",
-
   "stadiumName": "ملعب محمد الخامس",
   "transfersButton": "التحويلات",
   "matchPlaceholder": "مباراة",
   "pendingTransferLabel": "التحويلات المعلقة ({count})",
   "@pendingTransferLabel": {
     "placeholders": {
-      "count": {"type": "String"}
+      "count": {
+        "type": "String"
+      }
     }
   },
   "senderPlaceholder": "مشجع",
   "receivedTicketFrom": "تذكرة مستلمة من {name}",
   "@receivedTicketFrom": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "inPendingLabel": "قيد الانتظار",
@@ -1049,7 +1089,9 @@
   "myOrdersSection": "طلباتي ({count})",
   "@myOrdersSection": {
     "placeholders": {
-      "count": {"type": "String"}
+      "count": {
+        "type": "String"
+      }
     }
   },
   "paidLabel": "مدفوع",
@@ -1059,8 +1101,12 @@
   "paidOnPayment": "تم الدفع في {date} · عبر {method}",
   "@paidOnPayment": {
     "placeholders": {
-      "date": {"type": "String"},
-      "method": {"type": "String"}
+      "date": {
+        "type": "String"
+      },
+      "method": {
+        "type": "String"
+      }
     }
   },
   "ticketFallback": "تذكرة",
@@ -1068,10 +1114,11 @@
   "ticketNumberLabel": "رقم {number}",
   "@ticketNumberLabel": {
     "placeholders": {
-      "number": {"type": "String"}
+      "number": {
+        "type": "String"
+      }
     }
   },
-
   "billetterie": "التذاكر",
   "maxPerAccount": "الأقصى لكل حساب",
   "available": "متاح",
@@ -1090,91 +1137,88 @@
   "paymentSuccessTitle": "تم الدفع بنجاح",
   "paymentSuccessMessage": "تمت معالجة دفعتك بنجاح.",
   "backToEvents": "العودة إلى المبارايات",
-
   "myInfoSection": "معلوماتي",
   "passwordSection": "كلمة المرور",
   "supporterWac": "مشجع الوداد",
   "cinHintFull": "مثال: BK123456",
   "newPasswordHintMin": "8 أحرف على الأقل، حرف كبير، حرف صغير، ورقم",
-    "inProgressSection": "قيد المعالجة",
-    "previousSection": "السابقة",
-    "myOrdersTitle": "طلباتي",
-    "orderLabel": "طلب",
-    "itemsCount": "{count} عنصر",
-    "@itemsCount": {
-      "placeholders": { "count": {"type": "String"} }
-    },
-    "passedOn": "تم في",
-    "deliveryExpected": "التوصيل المتوقع",
-    "carrier": "الناقل",
-    "carrierName": "Wydad Express",
-    "deliveredStatus": "تم التوصيل",
-    "stepConfirmed": "مؤكد",
-    "stepPrepared": "تم التجهيز",
-    "stepShipped": "تم الإرسال",
-    "stepDelivered": "تم التوصيل",
-    "statusLabel": "الحالة",
-    "paymentLabel": "الدفع",
-    "deliveryInfoSection": "معلومات التوصيل",
-
-    "daysShort": "ي",
-    "hoursShort": "س",
-    "transferTicketTitle": "تحويل التذكرة",
-    "transferTicketPrompt": "أدخل بريد المستلم",
-    "errorCustomerId": "خطأ: معرف العميل مفقود",
-    "transferDone": "تم التحويل",
-    "categoryLabel": "الفئة",
-    "ticketDetailTitle": "تفاصيل التذكرة",
-    "ticketStatusLabel": "حالة التذكرة",
-    "transferTicket": "تحويل",
-
-    "wallet": "المحفظة",
-
-    "referenceLabel": "المرجع",
-    "maintenanceTitle": "صيانة جارية",
-    "maintenanceMessage": "التطبيق حالياً في وضع الصيانة. يرجى المحاولة لاحقاً.",
-    "updateRequiredTitle": "تحديث مطلوب",
-    "updateRequiredMessage": "تتوفر نسخة جديدة من التطبيق. يرجى التحديث للمتابعة.",
-    "updateNow": "تحديث الآن",
-    "updateOpenStore": "جارٍ فتح المتجر...",
-    "retry": "إعادة المحاولة",
-      "supportUnavailableTitle": "الدعم غير متوفر",
-      "supportUnavailableMessage": "خدمة العملاء غير متوفرة حالياً. يرجى المحاولة لاحقاً.",
-        "transferTicketsButton": "نقل التذاكر",
-        "receivedTicketsSection": "التذاكر المستلمة",
-        "receivedFrom": "مستلمة من",
-        "transferTicketsTitle": "نقل التذاكر",
-        "selectTicketsHint": "حدد التذاكر المراد إرسالها، واحدة تلو الأخرى أو طلبًا كاملًا دفعة واحدة.",
-        "selectAll": "تحديد الكل",
-        "deselectAll": "إلغاء تحديد الكل",
-        "unavailable": "غير متوفر",
-        "selectionLabel": "التحديد",
-        "continueLabel": "متابعة",
-        "selectAtLeastOneTicket": "اختر تذكرة واحدة على الأقل",
-        "unselectableNotice": "لا يمكن اختيار التذاكر التي تم نقلها بالفعل أو المعروضة لإعادة البيع.",
-        "qrWillAppear": "سيظهر رمز QR قبل المباراة بثلاث ساعات",
-        "availableIn": "متاح في غضون",
-        "kickoffIn": "انطلاق المباراة بعد",
-        "matchStarted": "بدأت المباراة",
-        "presentCodeAtEntrance": "اعرض هذا الرمز عند المدخل. يتم رفع السطوع تلقائيًا.",
-        "transferExplanation": "نقل مجاني إلى شخص قريب. بمجرد الإرسال، لا يمكن إلغاؤه: يمكن للمستلم فقط قبوله أو رفضه.",
-        "ticketsToTransfer": "التذاكر المراد نقلها",
-        "recipientEmail": "بريد المستلم الإلكتروني",
-        "or": "أو",
-        "scanProfileQR": "مسح رمز QR الخاص بملفه الشخصي",
-        "youWillSend": "أنت على وشك إرسال",
-        "irreversibleWarning": "إجراء لا رجعة فيه. بمجرد الإرسال، لن تتمكن من إلغاء هذا النقل. يمكن للمستلم فقط قبوله أو رفضه.",
-        "transferHistory": "سجل النقل",
-        "sent": "المرسلة",
-        "received": "المستلمة",
-        "noTransfers": "لا توجد عمليات نقل",
-        "transferHistoryExplanation": "يبقى النقل \"قيد الانتظار\" حتى يرد المستلم. هو الوحيد الذي يمكنه قبوله أو رفضه: لا يمكن إلغاء النقل المرسل. بمجرد القبول، تُصدر التذكرة باسمه ولن يعود رمز QR القديم صالحًا. في حالة الرفض، تعود التذكرة إليك.",
-        "ticketSingularLower": "تذكرة",
-         "saleOpenLabel": "التذاكر متوفرة",
-          "saleClosedLabel": "التذاكر مغلقة",
-          "readMore": "اقرأ الخبر",
-          "allEvents": "كل المباريات",
-          "allNews": " الخبر",
+  "inProgressSection": "قيد المعالجة",
+  "previousSection": "السابقة",
+  "myOrdersTitle": "طلباتي",
+  "orderLabel": "طلب",
+  "itemsCount": "{count} عنصر",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "passedOn": "تم في",
+  "deliveryExpected": "التوصيل المتوقع",
+  "carrier": "الناقل",
+  "carrierName": "Wydad Express",
+  "deliveredStatus": "تم التوصيل",
+  "stepConfirmed": "مؤكد",
+  "stepPrepared": "تم التجهيز",
+  "stepShipped": "تم الإرسال",
+  "stepDelivered": "تم التوصيل",
+  "statusLabel": "الحالة",
+  "paymentLabel": "الدفع",
+  "deliveryInfoSection": "معلومات التوصيل",
+  "daysShort": "ي",
+  "hoursShort": "س",
+  "transferTicketTitle": "تحويل التذكرة",
+  "transferTicketPrompt": "أدخل بريد المستلم",
+  "errorCustomerId": "خطأ: معرف العميل مفقود",
+  "transferDone": "تم التحويل",
+  "categoryLabel": "الفئة",
+  "ticketDetailTitle": "تفاصيل التذكرة",
+  "ticketStatusLabel": "حالة التذكرة",
+  "transferTicket": "تحويل",
+  "wallet": "المحفظة",
+  "referenceLabel": "المرجع",
+  "maintenanceTitle": "صيانة جارية",
+  "maintenanceMessage": "التطبيق حالياً في وضع الصيانة. يرجى المحاولة لاحقاً.",
+  "updateRequiredTitle": "تحديث مطلوب",
+  "updateOpenStore": "جارٍ فتح المتجر...",
+  "supportUnavailableTitle": "الدعم غير متوفر",
+  "supportUnavailableMessage": "خدمة العملاء غير متوفرة حالياً. يرجى المحاولة لاحقاً.",
+  "transferTicketsButton": "نقل التذاكر",
+  "receivedTicketsSection": "التذاكر المستلمة",
+  "receivedFrom": "مستلمة من",
+  "transferTicketsTitle": "نقل التذاكر",
+  "selectTicketsHint": "حدد التذاكر المراد إرسالها، واحدة تلو الأخرى أو طلبًا كاملًا دفعة واحدة.",
+  "selectAll": "تحديد الكل",
+  "deselectAll": "إلغاء تحديد الكل",
+  "unavailable": "غير متوفر",
+  "selectionLabel": "التحديد",
+  "continueLabel": "متابعة",
+  "selectAtLeastOneTicket": "اختر تذكرة واحدة على الأقل",
+  "unselectableNotice": "لا يمكن اختيار التذاكر التي تم نقلها بالفعل أو المعروضة لإعادة البيع.",
+  "qrWillAppear": "سيظهر رمز QR قبل المباراة بثلاث ساعات",
+  "availableIn": "متاح في غضون",
+  "kickoffIn": "انطلاق المباراة بعد",
+  "matchStarted": "بدأت المباراة",
+  "presentCodeAtEntrance": "اعرض هذا الرمز عند المدخل. يتم رفع السطوع تلقائيًا.",
+  "transferExplanation": "نقل مجاني إلى شخص قريب. بمجرد الإرسال، لا يمكن إلغاؤه: يمكن للمستلم فقط قبوله أو رفضه.",
+  "ticketsToTransfer": "التذاكر المراد نقلها",
+  "recipientEmail": "بريد المستلم الإلكتروني",
+  "or": "أو",
+  "scanProfileQR": "مسح رمز QR الخاص بملفه الشخصي",
+  "youWillSend": "أنت على وشك إرسال",
+  "irreversibleWarning": "إجراء لا رجعة فيه. بمجرد الإرسال، لن تتمكن من إلغاء هذا النقل. يمكن للمستلم فقط قبوله أو رفضه.",
+  "transferHistory": "سجل النقل",
+  "sent": "المرسلة",
+  "received": "المستلمة",
+  "noTransfers": "لا توجد عمليات نقل",
+  "transferHistoryExplanation": "يبقى النقل \"قيد الانتظار\" حتى يرد المستلم. هو الوحيد الذي يمكنه قبوله أو رفضه: لا يمكن إلغاء النقل المرسل. بمجرد القبول، تُصدر التذكرة باسمه ولن يعود رمز QR القديم صالحًا. في حالة الرفض، تعود التذكرة إليك.",
+  "ticketSingularLower": "تذكرة",
+  "saleOpenLabel": "التذاكر متوفرة",
+  "saleClosedLabel": "التذاكر مغلقة",
+  "readMore": "اقرأ الخبر",
+  "allEvents": "كل المباريات",
+  "allNews": " الخبر",
   "wpPhoneNumber": "رقم الهاتف",
   "wpAll": "الكل",
   "wpCopy": "نسخ",
@@ -1209,11 +1253,32 @@
   "wpErrUpgrade": "فشلت الترقية.",
   "wpEnterAmount": "أدخل مبلغًا.",
   "wpMinAmount": "الحد الأدنى للمبلغ: {tpMad}.",
-  "@wpMinAmount": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@wpMinAmount": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "wpLimitPerOpLevel": "الحد لكل عملية: {tpMad} (المستوى {level}).",
-  "@wpLimitPerOpLevel": {"placeholders": {"tpMad": {"type": "String"}, "level": {"type": "String"}}},
+  "@wpLimitPerOpLevel": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "wpInsufficientBalance": "رصيد غير كافٍ: لديك {tpMad}.",
-  "@wpInsufficientBalance": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@wpInsufficientBalance": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "wpOpResale": "إعادة بيع Ticketplace",
   "wpTickets": "التذاكر",
   "wpTopup": "شحن",
@@ -1235,7 +1300,13 @@
   "wpToday": "اليوم",
   "wpYesterday": "أمس",
   "wpPinWrongLeft": "رمز سري غير صحيح. تبقى {left} محاولة.",
-  "@wpPinWrongLeft": {"placeholders": {"left": {"type": "String"}}},
+  "@wpPinWrongLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "wpPinWrong": "رمز سري غير صحيح.",
   "wpLockedLong": "تم قفل محفظتك مؤقتًا بعد عدة رموز خاطئة. أعد تعيين رمزك السري.",
   "wpPinWillBeAsked": "سيُطلب منك رمزك السري.",
@@ -1248,9 +1319,21 @@
   "wpForgotPin": "نسيت الرمز السري",
   "wpSmsCode": "الرمز المستلم عبر SMS",
   "wpEnterCodeSentTo": "أدخل الرمز المكون من 6 أرقام المرسل إلى {wpMaskPhone}.",
-  "@wpEnterCodeSentTo": {"placeholders": {"wpMaskPhone": {"type": "String"}}},
+  "@wpEnterCodeSentTo": {
+    "placeholders": {
+      "wpMaskPhone": {
+        "type": "String"
+      }
+    }
+  },
   "wpEnterCodeSentToPretty": "أدخل الرمز المكون من 6 أرقام المرسل إلى {wpPrettyPhone}.",
-  "@wpEnterCodeSentToPretty": {"placeholders": {"wpPrettyPhone": {"type": "String"}}},
+  "@wpEnterCodeSentToPretty": {
+    "placeholders": {
+      "wpPrettyPhone": {
+        "type": "String"
+      }
+    }
+  },
   "wpEnterSmsCode": "أدخل الرمز المكون من 6 أرقام المستلم عبر SMS.",
   "wpResendCode": "إعادة إرسال الرمز",
   "wpContinue": "متابعة",
@@ -1288,16 +1371,34 @@
   "wpReady": "Wydad Pay الخاص بك جاهز. اشحنه لدفع ثمن تذاكرك.",
   "wpLastStep": "الخطوة الأخيرة",
   "wpStepXof4": "الخطوة {confirm43} من 4",
-  "@wpStepXof4": {"placeholders": {"confirm43": {"type": "String"}}},
+  "@wpStepXof4": {
+    "placeholders": {
+      "confirm43": {
+        "type": "String"
+      }
+    }
+  },
   "wpCreatePin": "أنشئ رمزك السري",
   "wpPinUsage": "سيُطلب لتأكيد عملياتك",
   "wpConnectedTo": "متصل بالمحفظة {wpMaskPhone}.",
-  "@wpConnectedTo": {"placeholders": {"wpMaskPhone": {"type": "String"}}},
+  "@wpConnectedTo": {
+    "placeholders": {
+      "wpMaskPhone": {
+        "type": "String"
+      }
+    }
+  },
   "wpLockedShort": "المحفظة مقفلة مؤقتًا. استخدم «نسيت الرمز السري؟».",
   "wpVerificationCaps": "التحقق",
   "wpYourPin": "رمزك السري",
   "wpEnterPinOf": "أدخل الرمز السري لـ Wydad Pay {wpMaskPhone}",
-  "@wpEnterPinOf": {"placeholders": {"wpMaskPhone": {"type": "String"}}},
+  "@wpEnterPinOf": {
+    "placeholders": {
+      "wpMaskPhone": {
+        "type": "String"
+      }
+    }
+  },
   "wpLoginTitle": "الدخول إلى محفظتك",
   "wpLoginSub": "أدخل رقم الهاتف المرتبط بـ Wydad Pay الخاص بك.",
   "wpNoWalletYet": "لا تملك محفظة بعد؟ ",
@@ -1308,11 +1409,35 @@
   "wpFromYourBank": "من بنكك إلى RIB المحفظة",
   "wpCashAtAgency": "نقدًا في وكالة",
   "wpLimitAtLevel": "الحد لكل عملية: {tpMad} في المستوى {level}.",
-  "@wpLimitAtLevel": {"placeholders": {"tpMad": {"type": "String"}, "level": {"type": "String"}}},
+  "@wpLimitAtLevel": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "wpAvailableBalanceX": "الرصيد المتاح: {tpMad}",
-  "@wpAvailableBalanceX": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@wpAvailableBalanceX": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "wpLimitPerOpLevel2": "الحد لكل عملية: {tpMad} (المستوى {level})",
-  "@wpLimitPerOpLevel2": {"placeholders": {"tpMad": {"type": "String"}, "level": {"type": "String"}}},
+  "@wpLimitPerOpLevel2": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "wpByCard": "بالبطاقة البنكية",
   "wpAmountToTopup": "المبلغ المراد شحنه",
   "wpPayWith": "الدفع بـ",
@@ -1320,10 +1445,22 @@
   "wpCardNextStep": "أدخل بطاقتك أو اختر بطاقة محفوظة في الخطوة التالية.",
   "wpPaymentCancelled": "تم إلغاء الدفع أو رفضه من قبل بنكك.",
   "wpCardEnding": "بطاقة •••• {substring}",
-  "@wpCardEnding": {"placeholders": {"substring": {"type": "String"}}},
+  "@wpCardEnding": {
+    "placeholders": {
+      "substring": {
+        "type": "String"
+      }
+    }
+  },
   "wpTopupDone": "تم الشحن",
   "wpNewBalanceX": "الرصيد الجديد: {tpMad}",
-  "@wpNewBalanceX": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@wpNewBalanceX": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "wpDate": "التاريخ",
   "wpMethod": "الوسيلة",
   "wpReference": "المرجع",
@@ -1331,7 +1468,13 @@
   "wpTotalToTopup": "المجموع المراد شحنه",
   "wpMyCards": "بطاقاتي",
   "wpExpiresOn": "تنتهي في {ccardExpiryDate}",
-  "@wpExpiresOn": {"placeholders": {"ccardExpiryDate": {"type": "String"}}},
+  "@wpExpiresOn": {
+    "placeholders": {
+      "ccardExpiryDate": {
+        "type": "String"
+      }
+    }
+  },
   "wpNewCard": "بطاقة جديدة",
   "wpEnterAnotherCard": "إدخال بطاقة أخرى",
   "wpCardNumber": "رقم البطاقة",
@@ -1349,7 +1492,16 @@
   "wpRibPending": "RIB قيد التخصيص",
   "wpRibCopied": "تم نسخ RIB",
   "wpRibShare": "RIB الخاص بـ Wydad Pay ({fullName}): {wpPrettyRib}",
-  "@wpRibShare": {"placeholders": {"fullName": {"type": "String"}, "wpPrettyRib": {"type": "String"}}},
+  "@wpRibShare": {
+    "placeholders": {
+      "fullName": {
+        "type": "String"
+      },
+      "wpPrettyRib": {
+        "type": "String"
+      }
+    }
+  },
   "wpPaymentRefCaps": "مرجع الدفع",
   "wpShowRefPay": "قدّم هذا المرجع في الوكالة وادفع ",
   "wpInCash": " نقدًا.",
@@ -1402,9 +1554,21 @@
   "wpFullNameHint": "الاسم الكامل",
   "wpRib24": "RIB (24 رقمًا)",
   "wpDigitsOf24": "{n} رقم من 24",
-  "@wpDigitsOf24": {"placeholders": {"n": {"type": "String"}}},
+  "@wpDigitsOf24": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "wpDigitsOf24b": "{length} رقم من 24",
-  "@wpDigitsOf24b": {"placeholders": {"length": {"type": "String"}}},
+  "@wpDigitsOf24b": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "wpEnter24Digits": "أدخل أرقام RIB الـ 24.",
   "wpAmountToTransfer": "المبلغ المراد تحويله",
   "wpReviewTransfer": "مراجعة التحويل",
@@ -1419,7 +1583,13 @@
   "wpConfirmWithdraw": "تأكيد السحب",
   "wpYouWithdraw": "أنت تسحب",
   "wpWithdrawX": "سحب {tpMad}",
-  "@wpWithdrawX": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@wpWithdrawX": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "wpTo": "إلى",
   "wpDependsOnYourBank": "حسب بنكك",
   "wpBalanceAfterWithdraw": "الرصيد بعد السحب",
@@ -1461,9 +1631,21 @@
   "wpLimitUpgradeText": "انتقل من 1000 درهم إلى 4000 أو 20000 درهم بفضل التحقق البيومتري من هويتك.",
   "wpUpgradeVerb": "ترقية",
   "wpLevelReviewCaps": "المستوى {level} · قيد التحقق",
-  "@wpLevelReviewCaps": {"placeholders": {"level": {"type": "String"}}},
+  "@wpLevelReviewCaps": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "wpLevelCaps": "المستوى {level}",
-  "@wpLevelCaps": {"placeholders": {"level": {"type": "String"}}},
+  "@wpLevelCaps": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "wpSecretPin": "الرمز السري",
   "wpChangePinText": "غيّر رمزك السري المكون من 4 أرقام، المستخدم لتأمين عملياتك وتأكيدها.",
   "wpChangePinBtn": "تغيير الرمز السري",
@@ -1481,7 +1663,13 @@
   "wpLevel3Req": "تحقق بيومتري كامل",
   "wpKycLinkMissing": "لم يتم استلام رابط التحقق. حاول مرة أخرى.",
   "wpNowLevel": "تهانينا! أنت الآن في المستوى {target}.",
-  "@wpNowLevel": {"placeholders": {"target": {"type": "String"}}},
+  "@wpNowLevel": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
   "wpKycSent": "تم إرسال التحقق. سنُعلمك فور الموافقة عليه.",
   "wpUpgrade": "الترقية",
   "wpRaiseLimit": "ارفع حدك",
@@ -1492,30 +1680,72 @@
   "wpMaxLevel": "تم بلوغ أعلى مستوى",
   "wpVerificationPending": "التحقق قيد المعالجة",
   "wpGoToLevel": "الانتقال إلى المستوى {level1}",
-  "@wpGoToLevel": {"placeholders": {"level1": {"type": "String"}}},
+  "@wpGoToLevel": {
+    "placeholders": {
+      "level1": {
+        "type": "String"
+      }
+    }
+  },
   "wpIdVerification": "التحقق من الهوية",
   "wpKycDone": "أنهيت التحقق",
   "wpPinDifferent": "اختر رمزًا مختلفًا عن الحالي.",
   "wpLockedTooMany": "تم قفل المحفظة بعد محاولات كثيرة. أعد تعيين رمزك السري.",
   "wpCurrentPinWrong": "الرمز السري الحالي غير صحيح. تبقى {remainingAttempts} محاولة.",
-  "@wpCurrentPinWrong": {"placeholders": {"remainingAttempts": {"type": "String"}}},
+  "@wpCurrentPinWrong": {
+    "placeholders": {
+      "remainingAttempts": {
+        "type": "String"
+      }
+    }
+  },
   "wpEnter4DigitPin": "أدخل رمزك السري المكون من 4 أرقام",
   "wpCurrentPin": "الرمز السري الحالي",
   "wpChangeMyPin": "تغيير رمزي السري",
   "wpStepXof3": "الخطوة {step} من 3",
-  "@wpStepXof3": {"placeholders": {"step": {"type": "String"}}},
+  "@wpStepXof3": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
   "wpDeleteCardQ": "حذف هذه البطاقة؟",
   "wpCardWillBeRemoved": "لن تُقترح {cardschemeCarte} {cardmaskedPan} بعد الآن لعمليات الشحن.",
-  "@wpCardWillBeRemoved": {"placeholders": {"cardschemeCarte": {"type": "String"}, "cardmaskedPan": {"type": "String"}}},
+  "@wpCardWillBeRemoved": {
+    "placeholders": {
+      "cardschemeCarte": {
+        "type": "String"
+      },
+      "cardmaskedPan": {
+        "type": "String"
+      }
+    }
+  },
   "wpCardWillBeRemoved2": "لن تُقترح {cardscheme} {cardmaskedPan} بعد الآن لعمليات الشحن.",
-  "@wpCardWillBeRemoved2": {"placeholders": {"cardscheme": {"type": "String"}, "cardmaskedPan": {"type": "String"}}},
+  "@wpCardWillBeRemoved2": {
+    "placeholders": {
+      "cardscheme": {
+        "type": "String"
+      },
+      "cardmaskedPan": {
+        "type": "String"
+      }
+    }
+  },
   "wpDeleteCard": "حذف البطاقة",
   "wpCardDeleted": "تم حذف البطاقة.",
   "wpSavedCardsSub": "البطاقات البنكية المحفوظة لعمليات الشحن.",
   "wpNoSavedCard": "لا توجد بطاقة محفوظة",
   "wpEnterCardNextTopup": "ستدخل بطاقتك عند الشحن القادم.",
   "wpExpiresOn2": "تنتهي في {cardcardExpiryDate}",
-  "@wpExpiresOn2": {"placeholders": {"cardcardExpiryDate": {"type": "String"}}},
+  "@wpExpiresOn2": {
+    "placeholders": {
+      "cardcardExpiryDate": {
+        "type": "String"
+      }
+    }
+  },
   "wpDelete": "حذف",
   "wpCardNotStored": "لا يُحفظ رقم البطاقة الكامل أبدًا في التطبيق.",
   "wpChoosePinToFinish": "اختر رمزك السري لإكمال التفعيل.",
@@ -1525,7 +1755,16 @@
   "wpTopupToStart": "اشحن محفظتك للبدء.",
   "wpAvailableBalanceCaps": "الرصيد المتاح",
   "wpLevelLimit": "المستوى {level} · الحد {tpMad} ›",
-  "@wpLevelLimit": {"placeholders": {"level": {"type": "String"}, "tpMad": {"type": "String"}}},
+  "@wpLevelLimit": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "wpMore": "المزيد",
   "wpTopups": "الشحنات",
   "wpSends": "المرسلة",
@@ -1541,7 +1780,13 @@
   "wpTicketsNote": "تذاكرك موجودة في «تذاكري» الخاصة بالمباراة، من قسم الأحداث.",
   "wpReportProblem": "الإبلاغ عن مشكلة",
   "wpComplaintBody": "شكوى Wydad Pay\n{receipt}",
-  "@wpComplaintBody": {"placeholders": {"receipt": {"type": "String"}}},
+  "@wpComplaintBody": {
+    "placeholders": {
+      "receipt": {
+        "type": "String"
+      }
+    }
+  },
   "wpComplaint": "شكوى Wydad Pay",
   "wpTransferInitiated": "تم بدء التحويل",
   "wpBankProcessing": "قيد المعالجة من طرف البنك",
@@ -1560,21 +1805,54 @@
   "wpReceivePayment": "استلام دفعة",
   "wpSoonCaps": "قريبًا",
   "wpSoonAvailable": "{s1}: متاح قريبًا في محفظتك.",
-  "@wpSoonAvailable": {"placeholders": {"s1": {"type": "String"}}},
+  "@wpSoonAvailable": {
+    "placeholders": {
+      "s1": {
+        "type": "String"
+      }
+    }
+  },
   "wpReceiveText": "لتتلقى المال، أعطِ أحباءك رقم الهاتف المرتبط بمحفظتك أو RIB الخاص بها.",
   "wpMyNumber": "رقمي",
   "wpMyRib": "RIB الخاص بي",
   "wpMyWalletNumberCaps": "رقم محفظتي",
   "wpNumberCopied": "تم نسخ الرقم",
   "wpSendMeMoney": "أرسل لي المال على Wydad Pay الخاص بي: {wpPrettyPhone}",
-  "@wpSendMeMoney": {"placeholders": {"wpPrettyPhone": {"type": "String"}}},
+  "@wpSendMeMoney": {
+    "placeholders": {
+      "wpPrettyPhone": {
+        "type": "String"
+      }
+    }
+  },
   "wpReceivePhoneNote": "فوري من Wydad Pay آخر: يختار المرسل «تحويل › برقم الهاتف».",
   "wpReceiveRibNote": "من أي بنك، عبر التحويل. المدة حسب بنك المرسل.",
   "wpNotifiedMoneyArrives": "يتم إشعارك فور وصول المال إلى رصيدك.",
   "wpOpsRange": "العمليات {v} إلى {v2} من {total}",
-  "@wpOpsRange": {"placeholders": {"v": {"type": "String"}, "v2": {"type": "String"}, "total": {"type": "String"}}},
+  "@wpOpsRange": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      },
+      "v2": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "wpCardWillBeRemoved3": "لن تُقترح {wpCard} {cardmaskedPan} بعد الآن لعمليات الشحن.",
-  "@wpCardWillBeRemoved3": {"placeholders": {"wpCard": {"type": "String"}, "cardmaskedPan": {"type": "String"}}},
+  "@wpCardWillBeRemoved3": {
+    "placeholders": {
+      "wpCard": {
+        "type": "String"
+      },
+      "cardmaskedPan": {
+        "type": "String"
+      }
+    }
+  },
   "wpOperation": "عملية",
   "wpLevel1": "المستوى 1",
   "wpLevel2": "المستوى 2",
@@ -1599,12 +1877,33 @@
   "tpRemoveOfferFailed": "تعذر سحب العرض (تم بيعه أو حجزه).",
   "tpEnterValidAmount": "أدخل مبلغًا صحيحًا.",
   "tpMinimumX": "الحد الأدنى {tpMad}.",
-  "@tpMinimumX": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpMinimumX": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpMaximumX": "الحد الأقصى {tpMad} (2 × السعر المدفوع).",
-  "@tpMaximumX": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpMaximumX": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpEditPrice": "تعديل السعر",
   "tpBetweenXY": "بين {tpMad} و{tpMad2}",
-  "@tpBetweenXY": {"placeholders": {"tpMad": {"type": "String"}, "tpMad2": {"type": "String"}}},
+  "@tpBetweenXY": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      },
+      "tpMad2": {
+        "type": "String"
+      }
+    }
+  },
   "tpServiceFee5": "رسوم الخدمة (5٪)",
   "tpYouWillReceive": "ستتلقى",
   "tpSavePrice": "حفظ السعر",
@@ -1624,7 +1923,13 @@
   "tpLater": "لاحقًا",
   "tpMatchesOnResale": "مباريات معروضة لإعادة البيع",
   "tpNMatches": "{length} مباراة",
-  "@tpNMatches": {"placeholders": {"length": {"type": "String"}}},
+  "@tpNMatches": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "tpNoMatchOnResale": "لا توجد مباريات معروضة لإعادة البيع حاليًا.",
   "tpNoMatchTypeOnResale": "لا توجد مباريات من هذا النوع معروضة لإعادة البيع حاليًا.",
   "tpOfficialResale": "إعادة البيع الرسمية",
@@ -1637,7 +1942,13 @@
   "tpProtectedPayment": "دفع مؤطر",
   "tpSeeOffers": "عرض العروض",
   "tpResaleUntil": "إعادة البيع حتى {close}",
-  "@tpResaleUntil": {"placeholders": {"close": {"type": "String"}}},
+  "@tpResaleUntil": {
+    "placeholders": {
+      "close": {
+        "type": "String"
+      }
+    }
+  },
   "tpSupporter": "مشجع",
   "tpASupporter": "مشجع",
   "tpSortRecent": "الأحدث",
@@ -1652,7 +1963,13 @@
   "tpMaxBudgetCaps": "الميزانية القصوى (العرض كاملًا)",
   "tpNoLimit": "بدون حد",
   "tpShowNOffers": "عرض {length} عرض",
-  "@tpShowNOffers": {"placeholders": {"length": {"type": "String"}}},
+  "@tpShowNOffers": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "tpReset": "إعادة التعيين",
   "tpOfferDetails": "تفاصيل العرض",
   "tpMatch": "المباراة",
@@ -1661,36 +1978,90 @@
   "tpTicketCount": "عدد التذاكر",
   "tpSeller": "البائع",
   "tpSellerVerified": "{tpSupporter} · موثق",
-  "@tpSellerVerified": {"placeholders": {"tpSupporter": {"type": "String"}}},
+  "@tpSellerVerified": {
+    "placeholders": {
+      "tpSupporter": {
+        "type": "String"
+      }
+    }
+  },
   "tpOfferPrice": "سعر العرض",
   "tpServiceFee7": "رسوم الخدمة (7٪)",
   "tpTotalAmount": "المبلغ الإجمالي",
   "tpWholeOfferNote": "يُشترى العرض كاملًا. يُعاد إصدار التذاكر باسمك وتُلغى تذاكر البائع.",
   "tpBuy": "شراء",
   "tpResaleOpenUntil": "إعادة البيع مفتوحة حتى {close}",
-  "@tpResaleOpenUntil": {"placeholders": {"close": {"type": "String"}}},
+  "@tpResaleOpenUntil": {
+    "placeholders": {
+      "close": {
+        "type": "String"
+      }
+    }
+  },
   "tpNoOfferForMatch": "لا توجد عروض لهذه المباراة حاليًا.",
   "tpNoOfferFilters": "لا توجد عروض تطابق مرشحاتك.",
   "tpResetFilters": "إعادة تعيين المرشحات",
   "tpFilters": "المرشحات",
   "tpNOffers": "{count} عروض",
-  "@tpNOffers": {"placeholders": {"count": {"type": "String"}}},
+  "@tpNOffers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "tpNOffer": "{count} عرض",
-  "@tpNOffer": {"placeholders": {"count": {"type": "String"}}},
+  "@tpNOffer": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "tpBySeller": "من {tpASupporter}",
-  "@tpBySeller": {"placeholders": {"tpASupporter": {"type": "String"}}},
+  "@tpBySeller": {
+    "placeholders": {
+      "tpASupporter": {
+        "type": "String"
+      }
+    }
+  },
   "tpPerTicket": "{tpMad} / تذكرة",
-  "@tpPerTicket": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpPerTicket": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpOneTicket": "تذكرة واحدة",
   "tpOffersRange": "العروض {v} إلى {v2} من {total}",
-  "@tpOffersRange": {"placeholders": {"v": {"type": "String"}, "v2": {"type": "String"}, "total": {"type": "String"}}},
+  "@tpOffersRange": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      },
+      "v2": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "tpRedirectBank": "ستتم إعادة توجيهك إلى صفحة الدفع الآمن للبنك لأداء ",
   "tpContinueToPayment": "المتابعة إلى الدفع",
   "tpPaymentFailedRetry": "لم يكتمل الدفع. حاول مرة أخرى.",
   "tpPaymentNotConfirmed": "لم يتم تأكيد الدفع.",
   "tpCardOrderFailed": "تعذر إنشاء الطلب للدفع بالبطاقة.",
   "tpErrorOccurred": "حدث خطأ: {e}",
-  "@tpErrorOccurred": {"placeholders": {"e": {"type": "String"}}},
+  "@tpErrorOccurred": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
   "tpPaymentFailed": "لم يكتمل الدفع",
   "tpSummaryPayment": "الملخص والدفع",
   "tpOfferNotFound": "العرض غير موجود",
@@ -1703,98 +2074,248 @@
   "tpWalletNotActive": "Wydad Pay غير مفعّل",
   "tpCardsSecure": "Visa، Mastercard · دفع آمن",
   "tpInsufficientMissing": "رصيد غير كافٍ: ينقص {tpMad}. اشحن Wydad Pay أو ادفع بالبطاقة.",
-  "@tpInsufficientMissing": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpInsufficientMissing": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpAcceptTerms": "أوافق على شروط Ticketplace. التذاكر المشتراة عبر إعادة البيع لا تُستبدل ولا تُسترد.",
   "tpPayX": "ادفع {tpMad}",
-  "@tpPayX": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpPayX": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpBackToOffers": "العودة إلى العروض",
   "tpPaymentConfirmed": "تم تأكيد الدفع",
   "tpTicketsInYourName": "تذاكرك الـ {n} ({cat}) باسمك. تجدها في «تذاكري» الخاصة بهذه المباراة.",
-  "@tpTicketsInYourName": {"placeholders": {"n": {"type": "String"}, "cat": {"type": "String"}}},
+  "@tpTicketsInYourName": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
   "tpTicketInYourName": "تذكرتك ({cat}) باسمك. تجدها في «تذاكري» الخاصة بهذه المباراة.",
-  "@tpTicketInYourName": {"placeholders": {"cat": {"type": "String"}}},
+  "@tpTicketInYourName": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
   "tpOrder": "الطلب",
   "tpPaidWith": "تم الدفع بـ",
   "tpSeeMyTickets": "عرض تذاكري",
   "tpBackToTicketplace": "العودة إلى Ticketplace",
   "tpNewPriceSaved": "تم حفظ السعر الجديد: {tpMad}.",
-  "@tpNewPriceSaved": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpNewPriceSaved": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpOfferRemoved": "تم سحب العرض. تذاكرك صالحة من جديد.",
   "tpMyListingsSub": "التذاكر التي تعيد بيعها على Ticketplace.",
   "tpActiveN": "جارية ({length})",
-  "@tpActiveN": {"placeholders": {"length": {"type": "String"}}},
+  "@tpActiveN": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "tpEndedN": "منتهية ({length})",
-  "@tpEndedN": {"placeholders": {"length": {"type": "String"}}},
+  "@tpEndedN": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "tpNoActiveListing": "لا توجد إعلانات جارية",
   "tpNoEndedListing": "لا توجد إعلانات منتهية",
   "tpHowToResell": "لإعادة بيع التذاكر، افتح «تذاكري» من بطاقة مباراتك في شباك التذاكر.",
   "tpGoToTicketing": "الذهاب إلى شباك التذاكر",
   "tpReserved": "محجوز",
   "tpListedOn": "عُرض للبيع في {d}",
-  "@tpListedOn": {"placeholders": {"d": {"type": "String"}}},
+  "@tpListedOn": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
   "tpSoldPaid": "مباع · مدفوع",
   "tpSoldOn": "بيع في {d}",
-  "@tpSoldOn": {"placeholders": {"d": {"type": "String"}}},
+  "@tpSoldOn": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
   "tpRemoved": "مسحوب",
   "tpRemovedOn": "سُحب في {d}",
-  "@tpRemovedOn": {"placeholders": {"d": {"type": "String"}}},
+  "@tpRemovedOn": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
   "tpExpired": "منتهي",
   "tpNoBuyerRemovedOn": "بدون مشترٍ، سُحب في {d}",
-  "@tpNoBuyerRemovedOn": {"placeholders": {"d": {"type": "String"}}},
+  "@tpNoBuyerRemovedOn": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
   "tpOnSale": "معروض للبيع",
   "tpAutoRemoveOn": "سحب تلقائي في {replaceAll}",
-  "@tpAutoRemoveOn": {"placeholders": {"replaceAll": {"type": "String"}}},
+  "@tpAutoRemoveOn": {
+    "placeholders": {
+      "replaceAll": {
+        "type": "String"
+      }
+    }
+  },
   "tpRemove": "سحب",
   "tpSeeOrder": "عرض الطلب ›",
   "tpBeingPaid": "يقوم مشجع بدفع ثمن عرضك. لا يمكن تعديله خلال ذلك (10 دقائق كحد أقصى).",
   "tpTicketNName": "تذكرة {i1} · {ticketName}",
-  "@tpTicketNName": {"placeholders": {"i1": {"type": "String"}, "ticketName": {"type": "String"}}},
+  "@tpTicketNName": {
+    "placeholders": {
+      "i1": {
+        "type": "String"
+      },
+      "ticketName": {
+        "type": "String"
+      }
+    }
+  },
   "tpTicketN": "تذكرة {i1}",
-  "@tpTicketN": {"placeholders": {"i1": {"type": "String"}}},
+  "@tpTicketN": {
+    "placeholders": {
+      "i1": {
+        "type": "String"
+      }
+    }
+  },
   "tpMinPricePl": "لا يمكن أن يقل المبلغ عن {tpMad}، وهو السعر المدفوع لهذه التذاكر.",
-  "@tpMinPricePl": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpMinPricePl": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpMinPriceSg": "لا يمكن أن يقل المبلغ عن {tpMad}، وهو السعر المدفوع لهذه التذكرة.",
-  "@tpMinPriceSg": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpMinPriceSg": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpMaxPrice": "لا يمكن أن يتجاوز المبلغ {tpMad}، أي ضعف السعر المدفوع.",
-  "@tpMaxPrice": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@tpMaxPrice": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "tpListingFailed": "فشل العرض للبيع. حاول مرة أخرى.",
   "tpContinueWithN": "المتابعة بـ {n} تذاكر",
-  "@tpContinueWithN": {"placeholders": {"n": {"type": "String"}}},
+  "@tpContinueWithN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "tpContinueWith1": "المتابعة بتذكرة واحدة",
   "tpChooseAtLeastOne": "اختر تذكرة واحدة على الأقل",
   "tpPutOnSale": "عرض للبيع",
   "tpSeeMyOrder": "عرض طلبي",
   "tpWhichTickets": "ما التذاكر التي تريد إعادة بيعها؟",
   "tpOrderX": "الطلب {orderRef}",
-  "@tpOrderX": {"placeholders": {"orderRef": {"type": "String"}}},
+  "@tpOrderX": {
+    "placeholders": {
+      "orderRef": {
+        "type": "String"
+      }
+    }
+  },
   "tpTicketsToResell": "التذاكر المراد إعادة بيعها",
   "tpOneOfferNote": "تشكل التذاكر المختارة عرضًا واحدًا يُشترى كاملًا.",
   "tpPricePaid": "السعر المدفوع",
   "tpMaximum": "الحد الأقصى",
   "tpAtWhatPrice": "بأي سعر؟",
   "tpOriginalPriceNCaps": "السعر الأصلي · {n} تذاكر",
-  "@tpOriginalPriceNCaps": {"placeholders": {"n": {"type": "String"}}},
+  "@tpOriginalPriceNCaps": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "tpOriginalPrice1Caps": "السعر الأصلي · تذكرة واحدة",
   "tpMaxAllowedCaps": "أقصى مبلغ مسموح",
   "tpOfferTotal": "المبلغ الإجمالي للعرض",
   "tpBetween": "بين ",
   "tpAnd": " و",
   "tpForTheseN": " لهذه التذاكر الـ {n}.",
-  "@tpForTheseN": {"placeholders": {"n": {"type": "String"}}},
+  "@tpForTheseN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "tpForThisTicket": " لهذه التذكرة.",
   "tpWhatYouGet": "ما ستتلقاه",
   "tpServiceFeeX": "رسوم الخدمة ({feePct})",
-  "@tpServiceFeeX": {"placeholders": {"feePct": {"type": "String"}}},
+  "@tpServiceFeeX": {
+    "placeholders": {
+      "feePct": {
+        "type": "String"
+      }
+    }
+  },
   "tpYouGetAfterResale": "ستتلقى بعد إعادة البيع",
   "tpPricePerTicket": "السعر لكل تذكرة",
   "tpBlockedDuringSale": "خلال البيع، تكون هذه التذاكر مقفلة: رمز QR مخفي والتحويل غير ممكن.",
   "tpNoBuyerAt": "إذا لم يوجد مشترٍ بحلول {close} (ساعتان قبل انطلاق المباراة)، يُسحب العرض وتعود تذاكري صالحة.",
-  "@tpNoBuyerAt": {"placeholders": {"close": {"type": "String"}}},
+  "@tpNoBuyerAt": {
+    "placeholders": {
+      "close": {
+        "type": "String"
+      }
+    }
+  },
   "tpNoBuyer2h": "إذا لم يوجد مشترٍ قبل ساعتين من انطلاق المباراة، يُسحب العرض وتعود تذاكري صالحة.",
   "tpCheckYourOffer": "تحقق من عرضك",
   "tpSeats": "المقاعد",
   "tpNTicketsOnSale": "تذاكرك الـ {n} معروضة للبيع",
-  "@tpNTicketsOnSale": {"placeholders": {"n": {"type": "String"}}},
+  "@tpNTicketsOnSale": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "tpTicketOnSale": "تذكرتك معروضة للبيع",
   "tpOfferVisible": "عرضك ظاهر على Ticketplace. ستتلقى إشعارًا فور شراء أحد المشجعين له.",
   "tpAutoRemoval": "السحب التلقائي",
@@ -1802,7 +2323,13 @@
   "btOrderFailed": "تعذر إنشاء الطلب. حاول مرة أخرى.",
   "btServerCheckTickets": "الخادم لا يستجيب. تحقق من «تذاكري» قبل إعادة المحاولة.",
   "btTopupX": "شحن {tpMad}",
-  "@btTopupX": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@btTopupX": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "btBackToMatches": "العودة إلى المباريات",
   "btBuyTickets": "شراء التذاكر",
   "btMatchLoadFailed": "تعذر تحميل هذه المباراة.",
@@ -1813,14 +2340,26 @@
   "btFewSeats": "مقاعد قليلة",
   "btAvailable": "متاح",
   "btMaxPerFan": "{maxQty} كحد أقصى لكل مشجع ولكل مباراة",
-  "@btMaxPerFan": {"placeholders": {"maxQty": {"type": "String"}}},
+  "@btMaxPerFan": {
+    "placeholders": {
+      "maxQty": {
+        "type": "String"
+      }
+    }
+  },
   "btPayment": "الدفع",
   "btUnitPrice": "سعر الوحدة",
   "btTotalToPay": "المجموع المراد دفعه",
   "btCreateWalletOneTap": "أنشئ Wydad Pay لتدفع بلمسة واحدة.",
   "btCreate": "إنشاء",
   "btMissingOnWallet": "ينقص {tpMad} في Wydad Pay الخاص بك.",
-  "@btMissingOnWallet": {"placeholders": {"tpMad": {"type": "String"}}},
+  "@btMissingOnWallet": {
+    "placeholders": {
+      "tpMad": {
+        "type": "String"
+      }
+    }
+  },
   "btCashReservedNote": "تذاكرك محجوزة ريثما تدفع في الوكالة. إذا لم يتم الدفع في الأجل المحدد، يُلغى الحجز.",
   "btCashPayment": "الدفع نقدًا",
   "btYourPaymentRefCaps": "مرجع الدفع الخاص بك",
@@ -1828,11 +2367,23 @@
   "btReservedUntil": "التذاكر محجوزة حتى ",
   "btToPayAtAgency": "للدفع في الوكالة",
   "btTicketCatCaps": "تذكرة · {toUpperCase}",
-  "@btTicketCatCaps": {"placeholders": {"toUpperCase": {"type": "String"}}},
+  "@btTicketCatCaps": {
+    "placeholders": {
+      "toUpperCase": {
+        "type": "String"
+      }
+    }
+  },
   "btConfirmed": "مؤكد",
   "btBooked": "تم الحجز!",
   "btNTicketsInMyTickets": "تذاكرك الـ {qty} موجودة في «تذاكري». سيتفعل رمز QR قبل انطلاق المباراة.",
-  "@btNTicketsInMyTickets": {"placeholders": {"qty": {"type": "String"}}},
+  "@btNTicketsInMyTickets": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
   "btTicketInMyTickets": "تذكرتك موجودة في «تذاكري». سيتفعل رمز QR قبل انطلاق المباراة.",
   "btTicketForSomeone": "هل التذكرة لشخص قريب؟",
   "btTransferIt": "حوّلها، وسيستلمها في تطبيقه.",
@@ -1843,13 +2394,37 @@
   "btClosed": "مغلق",
   "btTransfers": "التحويلات",
   "btGateX": "الباب {porte}",
-  "@btGateX": {"placeholders": {"porte": {"type": "String"}}},
+  "@btGateX": {
+    "placeholders": {
+      "porte": {
+        "type": "String"
+      }
+    }
+  },
   "btBlockX": "المربع {bloc}",
-  "@btBlockX": {"placeholders": {"bloc": {"type": "String"}}},
+  "@btBlockX": {
+    "placeholders": {
+      "bloc": {
+        "type": "String"
+      }
+    }
+  },
   "btRowX": "الصف {rang}",
-  "@btRowX": {"placeholders": {"rang": {"type": "String"}}},
+  "@btRowX": {
+    "placeholders": {
+      "rang": {
+        "type": "String"
+      }
+    }
+  },
   "btSeatX": "المقعد {place}",
-  "@btSeatX": {"placeholders": {"place": {"type": "String"}}},
+  "@btSeatX": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "btTransferAccepted": "تم قبول التحويل: التذاكر باسمك.",
   "btTransferRejected": "تم رفض التحويل.",
   "btYourFanId": "Fan ID الخاص بك",
@@ -1859,23 +2434,62 @@
   "btChooseTicketsNext": "تختار التذاكر في الخطوة التالية.",
   "btBoughtOnTicketplace": "تم شراؤها على Ticketplace",
   "btOrderRef": "الطلب {ref}",
-  "@btOrderRef": {"placeholders": {"ref": {"type": "String"}}},
+  "@btOrderRef": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
   "btTicketNName": "تذكرة {indexOf} · {ticketName}",
-  "@btTicketNName": {"placeholders": {"indexOf": {"type": "String"}, "ticketName": {"type": "String"}}},
+  "@btTicketNName": {
+    "placeholders": {
+      "indexOf": {
+        "type": "String"
+      },
+      "ticketName": {
+        "type": "String"
+      }
+    }
+  },
   "btTicketN": "تذكرة {indexOf}",
-  "@btTicketN": {"placeholders": {"indexOf": {"type": "String"}}},
+  "@btTicketN": {
+    "placeholders": {
+      "indexOf": {
+        "type": "String"
+      }
+    }
+  },
   "btOnResale": "معروض لإعادة البيع",
   "btOrderRefCaps": "الطلب {ref}",
-  "@btOrderRefCaps": {"placeholders": {"ref": {"type": "String"}}},
+  "@btOrderRefCaps": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
   "btChooseTicketsPriceNext": "تختار التذاكر والسعر في الخطوة التالية.",
   "btOnSaleNCaps": "معروضة على Ticketplace · {n} تذاكر",
-  "@btOnSaleNCaps": {"placeholders": {"n": {"type": "String"}}},
+  "@btOnSaleNCaps": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "btOnSale1Caps": "معروضة على Ticketplace · تذكرة واحدة",
   "btSalePriceCaps": "سعر البيع",
   "btYouWillReceiveCaps": "ستتلقى",
   "btBeingPaid": "يقوم مشجع بدفع ثمن عرضك. لا يمكن تعديله خلال ذلك.",
   "btAutoRemoveAt": "سحب تلقائي في {close} إذا لم يوجد مشترٍ. ستعود تذاكرك صالحة حينها.",
-  "@btAutoRemoveAt": {"placeholders": {"close": {"type": "String"}}},
+  "@btAutoRemoveAt": {
+    "placeholders": {
+      "close": {
+        "type": "String"
+      }
+    }
+  },
   "btAutoRemove2h": "سحب تلقائي قبل ساعتين من المباراة إذا لم يوجد مشترٍ. ستعود تذاكرك صالحة حينها.",
   "btCannotResellBought": "التذاكر المشتراة من Ticketplace لا يمكن إعادة بيعها.",
   "btResaleClosed": "إعادة البيع مغلقة لهذه المباراة (تنتهي قبل ساعتين من انطلاقها).",
@@ -1891,23 +2505,68 @@
   "trCannotAccept": "تعذر قبول هذا التحويل.",
   "trCannotReject": "تعذر رفض هذا التحويل.",
   "trOrderX": "الطلب {startsWith}",
-  "@trOrderX": {"placeholders": {"startsWith": {"type": "String"}}},
+  "@trOrderX": {
+    "placeholders": {
+      "startsWith": {
+        "type": "String"
+      }
+    }
+  },
   "trBlockX": "المربع {secteur}",
-  "@trBlockX": {"placeholders": {"secteur": {"type": "String"}}},
+  "@trBlockX": {
+    "placeholders": {
+      "secteur": {
+        "type": "String"
+      }
+    }
+  },
   "trTicketNCat": "تذكرة {counter} · {cat}",
-  "@trTicketNCat": {"placeholders": {"counter": {"type": "String"}, "cat": {"type": "String"}}},
+  "@trTicketNCat": {
+    "placeholders": {
+      "counter": {
+        "type": "String"
+      },
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
   "trTicketN": "تذكرة {counter}",
-  "@trTicketN": {"placeholders": {"counter": {"type": "String"}}},
+  "@trTicketN": {
+    "placeholders": {
+      "counter": {
+        "type": "String"
+      }
+    }
+  },
   "trNoAccountEmail": "لا يوجد حساب Wydad يستخدم هذا البريد الإلكتروني.",
   "trConfirmQ": "تأكيد التحويل؟",
   "trYouWillSend": "أنت على وشك إرسال ",
   "trNTickets": "{n} تذاكر",
-  "@trNTickets": {"placeholders": {"n": {"type": "String"}}},
+  "@trNTickets": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "trIrreversible": "إجراء لا رجعة فيه. ",
   "trOnceSent": "بمجرد الإرسال، لن تتمكن من إلغاء هذا التحويل. وحده المستلم يمكنه قبوله أو رفضه.",
   "trConfirm": "تأكيد التحويل",
   "trSeatLine": "الباب {dataporte} · المربع {datasecteur} · المقعد {dataplace}",
-  "@trSeatLine": {"placeholders": {"dataporte": {"type": "String"}, "datasecteur": {"type": "String"}, "dataplace": {"type": "String"}}},
+  "@trSeatLine": {
+    "placeholders": {
+      "dataporte": {
+        "type": "String"
+      },
+      "datasecteur": {
+        "type": "String"
+      },
+      "dataplace": {
+        "type": "String"
+      }
+    }
+  },
   "trTransferTickets": "تحويل التذاكر",
   "trFreeNote": "تحويل مجاني إلى شخص قريب. بمجرد إرساله لا يمكن إلغاؤه: وحده المستلم يمكنه قبوله أو رفضه.",
   "trTicketsToTransfer": "التذاكر المراد تحويلها",
@@ -1915,12 +2574,24 @@
   "trRecipientEmail": "البريد الإلكتروني للمستلم",
   "trEmailHint": "example@mail.com",
   "trRecipientVerifiedX": "تم التحقق من المستلم: {recipientName}",
-  "@trRecipientVerifiedX": {"placeholders": {"recipientName": {"type": "String"}}},
+  "@trRecipientVerifiedX": {
+    "placeholders": {
+      "recipientName": {
+        "type": "String"
+      }
+    }
+  },
   "trRecipientVerified": "تم التحقق من المستلم",
   "trScanQr": "امسح رمز QR الخاص بملفه",
   "trSelectTicket": "اختر تذكرة",
   "trTransferN": "تحويل {n} تذاكر",
-  "@trTransferN": {"placeholders": {"n": {"type": "String"}}},
+  "@trTransferN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "trTransfer1": "تحويل تذكرة واحدة",
   "trUnknownDate": "تاريخ غير معروف",
   "trPendingStatus": "في الانتظار",
@@ -1933,15 +2604,48 @@
   "trDate": "تاريخ التحويل",
   "trTicketCount": "عدد التذاكر",
   "trTransferredCaps": "التذاكر المحولة · {length}",
-  "@trTransferredCaps": {"placeholders": {"length": {"type": "String"}}},
+  "@trTransferredCaps": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "trUnknownNumber": "رقم غير معروف",
   "trSeatLine2": "الباب {porte} • القطاع {secteur} • المقعد {place}",
-  "@trSeatLine2": {"placeholders": {"porte": {"type": "String"}, "secteur": {"type": "String"}, "place": {"type": "String"}}},
+  "@trSeatLine2": {
+    "placeholders": {
+      "porte": {
+        "type": "String"
+      },
+      "secteur": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "trMustRegisterFirst": " - يجب على المستخدم التسجيل أولًا",
   "trServerError": "خطأ في الخادم: {statusCode}",
-  "@trServerError": {"placeholders": {"statusCode": {"type": "String"}}},
+  "@trServerError": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
   "homeVersionLine": "الإصدار الحالي: {currentAppVersion}  •  المطلوب: {versionRequired}",
-  "@homeVersionLine": {"placeholders": {"currentAppVersion": {"type": "String"}, "versionRequired": {"type": "String"}}},
+  "@homeVersionLine": {
+    "placeholders": {
+      "currentAppVersion": {
+        "type": "String"
+      },
+      "versionRequired": {
+        "type": "String"
+      }
+    }
+  },
   "homeSeeAll": "عرض الكل",
   "homeNews": "الأخبار",
   "homeWalletTagline": "ادفع · حوّل · اشحن",
@@ -1971,19 +2675,61 @@
   "nwLoadingVideo": "جارٍ تحميل الفيديو...",
   "nwNoDescription": "لا يوجد وصف",
   "nwErrorCode": "خطأ: {statusCode}",
-  "@nwErrorCode": {"placeholders": {"statusCode": {"type": "String"}}},
+  "@nwErrorCode": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
   "nwErrorX": "خطأ: {e}",
-  "@nwErrorX": {"placeholders": {"e": {"type": "String"}}},
+  "@nwErrorX": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
   "nwYears": "{y} سنوات",
-  "@nwYears": {"placeholders": {"y": {"type": "String"}}},
+  "@nwYears": {
+    "placeholders": {
+      "y": {
+        "type": "String"
+      }
+    }
+  },
   "nwYear": "{y} سنة",
-  "@nwYear": {"placeholders": {"y": {"type": "String"}}},
+  "@nwYear": {
+    "placeholders": {
+      "y": {
+        "type": "String"
+      }
+    }
+  },
   "nwMonths": "{v} أشهر",
-  "@nwMonths": {"placeholders": {"v": {"type": "String"}}},
+  "@nwMonths": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
   "nwDays": "{inDays} أيام",
-  "@nwDays": {"placeholders": {"inDays": {"type": "String"}}},
+  "@nwDays": {
+    "placeholders": {
+      "inDays": {
+        "type": "String"
+      }
+    }
+  },
   "nwDay": "{inDays} يوم",
-  "@nwDay": {"placeholders": {"inDays": {"type": "String"}}},
+  "@nwDay": {
+    "placeholders": {
+      "inDays": {
+        "type": "String"
+      }
+    }
+  },
   "nwJustNow": "الآن",
   "nwWydadNews": "أخبار الوداد",
   "nwSearchNews": "البحث في الأخبار...",
@@ -1991,7 +2737,13 @@
   "nwCannotLoadNews": "تعذر تحميل الأخبار",
   "nwNoNews": "لم يتم العثور على أخبار",
   "nwNoResultFor": "لا توجد نتائج لـ \"{searchQuery}\"",
-  "@nwNoResultFor": {"placeholders": {"searchQuery": {"type": "String"}}},
+  "@nwNoResultFor": {
+    "placeholders": {
+      "searchQuery": {
+        "type": "String"
+      }
+    }
+  },
   "nwNoPostsYet": "لم تنشر صفحة الوداد أي أخبار بعد",
   "nwClearSearch": "مسح البحث",
   "nwNewsItem": "خبر",
@@ -2000,15 +2752,42 @@
   "nwSeeOnFacebook": "عرض على فيسبوك",
   "qzQuiz": "مسابقة",
   "qzCorrectAnswerX": "الإجابة الصحيحة: {qcorrectAnswer}",
-  "@qzCorrectAnswerX": {"placeholders": {"qcorrectAnswer": {"type": "String"}}},
+  "@qzCorrectAnswerX": {
+    "placeholders": {
+      "qcorrectAnswer": {
+        "type": "String"
+      }
+    }
+  },
   "qzLoading": "جارٍ تحميل المسابقة...",
   "qzQuestionXofY": "السؤال {currentQuestionIndex1} / {length}",
-  "@qzQuestionXofY": {"placeholders": {"currentQuestionIndex1": {"type": "String"}, "length": {"type": "String"}}},
+  "@qzQuestionXofY": {
+    "placeholders": {
+      "currentQuestionIndex1": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "qzToday": "مسابقة اليوم",
   "qzNQuestionsClub": "{length} أسئلة حول النادي",
-  "@qzNQuestionsClub": {"placeholders": {"length": {"type": "String"}}},
+  "@qzNQuestionsClub": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "qzNQuestions": "{length} أسئلة",
-  "@qzNQuestions": {"placeholders": {"length": {"type": "String"}}},
+  "@qzNQuestions": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "qzRewards": "المكافآت",
   "qzQuestions": "الأسئلة",
   "qzPerQuestion": "لكل سؤال",
@@ -2018,12 +2797,30 @@
   "qzAnswerFast": "أجب بسرعة: كلما كنت أسرع، ربحت نقاطًا أكثر.",
   "qzCorrectAnswers": "إجابات صحيحة",
   "qzPlusPoints": "+{score30} نقطة",
-  "@qzPlusPoints": {"placeholders": {"score30": {"type": "String"}}},
+  "@qzPlusPoints": {
+    "placeholders": {
+      "score30": {
+        "type": "String"
+      }
+    }
+  },
   "qzInDraw": "أنت مشارك في السحب",
   "qz2Tickets": "تذكرتان للمباراة القادمة",
   "qzBackHome": "العودة إلى الرئيسية",
   "qzScoreSaved": "تم حفظ النتيجة · {yourScoreOf} {score}/{length}",
-  "@qzScoreSaved": {"placeholders": {"yourScoreOf": {"type": "String"}, "score": {"type": "String"}, "length": {"type": "String"}}},
+  "@qzScoreSaved": {
+    "placeholders": {
+      "yourScoreOf": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "qzNewTomorrow": "مسابقة جديدة غدًا على الساعة 12:00",
   "cbCustomer": "زبون",
   "cbServiceUnavailable": "الخدمة غير متاحة مؤقتًا.",
@@ -2043,9 +2840,21 @@
   "bqOfficialBrand": "العلامة الرسمية",
   "bqOfficialKit": "المورد الرسمي للمعدات · Official WAC Store",
   "bqLeavingApp": "ستغادر تطبيق الوداد لفتح موقع {nom}.",
-  "@bqLeavingApp": {"placeholders": {"nom": {"type": "String"}}},
+  "@bqLeavingApp": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
   "bqSiteUnavailable": "موقع {nom} غير متاح بعد.",
-  "@bqSiteUnavailable": {"placeholders": {"nom": {"type": "String"}}},
+  "@bqSiteUnavailable": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
   "bqOpenSite": "فتح الموقع",
   "bqStayInApp": "البقاء في التطبيق",
   "bqWelcome": "مرحبًا بك في متجر الوداد. اكتشف المتاجر الرسمية للنادي وعروض شركائنا.",
@@ -2062,7 +2871,13 @@
   "smSold": "مباع",
   "smSelected": "محدد",
   "smSeatAdded": "تمت إضافة المقعد {label} إلى السلة",
-  "@smSeatAdded": {"placeholders": {"label": {"type": "String"}}},
+  "@smSeatAdded": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "smChooseSeat": "اختر مقعدك",
   "epNamePlaceholder": "[الاسم الكامل]",
   "prSlide1Title": "مبارياتك في جيبك",
@@ -2093,7 +2908,13 @@
   "fmNationality": "الجنسية",
   "fmAge": "العمر",
   "fmAgeYears": "{player} سنة",
-  "@fmAgeYears": {"placeholders": {"player": {"type": "String"}}},
+  "@fmAgeYears": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "fmRate": "تقييم",
   "fmReplace": "استبدال",
   "fpPaymentFailed": "فشل الدفع",
@@ -2103,26 +2924,83 @@
   "thEvent": "حدث",
   "ldLoading": "جارٍ التحميل...",
   "fmAgeYears2": "{playerage} سنة",
-  "@fmAgeYears2": {"placeholders": {"playerage": {"type": "String"}}},
+  "@fmAgeYears2": {
+    "placeholders": {
+      "playerage": {
+        "type": "String"
+      }
+    }
+  },
   "mnPlayer": "لاعب",
   "swShowCode": "قدّم هذا الرمز عند الدخول. يتم رفع السطوع تلقائيًا.",
   "swKickoffDH": "انطلاق المباراة بعد {inDays} ي {remainder} س",
-  "@swKickoffDH": {"placeholders": {"inDays": {"type": "String"}, "remainder": {"type": "String"}}},
+  "@swKickoffDH": {
+    "placeholders": {
+      "inDays": {
+        "type": "String"
+      },
+      "remainder": {
+        "type": "String"
+      }
+    }
+  },
   "swKickoffHM": "انطلاق المباراة بعد {inHours} س {remainder}",
-  "@swKickoffHM": {"placeholders": {"inHours": {"type": "String"}, "remainder": {"type": "String"}}},
+  "@swKickoffHM": {
+    "placeholders": {
+      "inHours": {
+        "type": "String"
+      },
+      "remainder": {
+        "type": "String"
+      }
+    }
+  },
   "swKickoffM": "انطلاق المباراة بعد {inMinutes} د",
-  "@swKickoffM": {"placeholders": {"inMinutes": {"type": "String"}}},
+  "@swKickoffM": {
+    "placeholders": {
+      "inMinutes": {
+        "type": "String"
+      }
+    }
+  },
   "swKickoffSoon": "انطلاق المباراة وشيك",
   "swHolder": "{holder} · صاحب التذكرة",
-  "@swHolder": {"placeholders": {"holder": {"type": "String"}}},
+  "@swHolder": {
+    "placeholders": {
+      "holder": {
+        "type": "String"
+      }
+    }
+  },
   "swAvailableIn": "متاح بعد {remaining}",
-  "@swAvailableIn": {"placeholders": {"remaining": {"type": "String"}}},
+  "@swAvailableIn": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
   "swAccessCaps": "المدخل",
   "swTicketXofY": "تذكرة {currentIndex1} / {total}",
-  "@swTicketXofY": {"placeholders": {"currentIndex1": {"type": "String"}, "total": {"type": "String"}}},
+  "@swTicketXofY": {
+    "placeholders": {
+      "currentIndex1": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "swIndividualTicket": "كل تذكرة فردية وتسمح بدخول شخص واحد فقط. يجب أن يكون لكل طفل مرافق تذكرته الخاصة.",
   "swResellN": "إعادة بيع {length}",
-  "@swResellN": {"placeholders": {"length": {"type": "String"}}},
+  "@swResellN": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "swResell": "إعادة البيع",
   "swResaleClosed": "إعادة البيع مغلقة (أقل من ساعتين قبل المباراة).",
   "swNowOnSale": "تذاكرك معروضة الآن للبيع على Ticketplace!",
@@ -2134,11 +3012,41 @@
   "swSat": "السبت",
   "swSun": "الأحد",
   "swCountDHM": "{days}ي {hours}س {minutes}د",
-  "@swCountDHM": {"placeholders": {"days": {"type": "String"}, "hours": {"type": "String"}, "minutes": {"type": "String"}}},
+  "@swCountDHM": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
   "swCountHM": "{hours}س {minutes}د",
-  "@swCountHM": {"placeholders": {"hours": {"type": "String"}, "minutes": {"type": "String"}}},
+  "@swCountHM": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
   "swCountMS": "{minutes}د {seconds}ث",
-  "@swCountMS": {"placeholders": {"minutes": {"type": "String"}, "seconds": {"type": "String"}}},
+  "@swCountMS": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "swNothingToResell": "لا توجد تذكرة في هذا الطلب يمكن إعادة بيعها.",
   "pfErrLoad": "تعذر تحميل ملفك الشخصي.",
   "pfErrSave": "تعذر حفظ معلوماتك.",
@@ -2147,7 +3055,13 @@
   "pfAppLanguage": "لغة التطبيق",
   "pfLangArabic": "اللغة: العربية. يتحول التطبيق إلى العرض من اليمين إلى اليسار.",
   "pfLangX": "اللغة: {value}.",
-  "@pfLangX": {"placeholders": {"value": {"type": "String"}}},
+  "@pfLangX": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "pfArabicRtl": "بالعربية، يُعرض التطبيق كله من اليمين إلى اليسار.",
   "pfLogoutQ": "تسجيل الخروج؟",
   "pfLogoutText": "تبقى تذاكرك في حسابك. لعرضها يوم المباراة، سجّل الدخول من جديد ببريدك الإلكتروني وكلمة المرور.",
@@ -2170,12 +3084,30 @@
   "pfLogout": "تسجيل الخروج",
   "pfAppWac": "تطبيق الوداد",
   "pfAppVersion": "تطبيق الوداد · الإصدار {version}",
-  "@pfAppVersion": {"placeholders": {"version": {"type": "String"}}},
+  "@pfAppVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "pfIdX": "المعرف · WAC-{id}",
-  "@pfIdX": {"placeholders": {"id": {"type": "String"}}},
+  "@pfIdX": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "pfQrText": "اطلب من أحد المقربين مسح هذا الرمز ليحوّل لك تذكرة. سيتعين عليك بعد ذلك قبول التحويل.",
   "pfShareIdText": "معرّفي في الوداد لاستلام تذكرة: {mail}",
-  "@pfShareIdText": {"placeholders": {"mail": {"type": "String"}}},
+  "@pfShareIdText": {
+    "placeholders": {
+      "mail": {
+        "type": "String"
+      }
+    }
+  },
   "pfShareId": "مشاركة معرّفي",
   "pfEnterFirstName": "أدخل اسمك الشخصي.",
   "pfEnterLastName": "أدخل اسمك العائلي.",
@@ -2207,10 +3139,22 @@
   "pfConnectedDevice": "الجهاز المتصل",
   "pfThisDevice": "هذا الجهاز",
   "pfDeviceThis": "{device} · هذا الجهاز",
-  "@pfDeviceThis": {"placeholders": {"device": {"type": "String"}}},
+  "@pfDeviceThis": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
   "pfActiveSession": "جلسة نشطة",
   "pfConnectedSince": "متصل منذ {since}",
-  "@pfConnectedSince": {"placeholders": {"since": {"type": "String"}}},
+  "@pfConnectedSince": {
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
   "pfLogoutOthersTitle": "تسجيل الخروج من الأجهزة الأخرى",
   "pfLogoutOthersText": "ينهي جميع جلساتك النشطة على الهواتف والمتصفحات الأخرى.",
   "pfOthersClosed": "تم إغلاق جميع الجلسات الأخرى.",
@@ -2330,14 +3274,69 @@
   "fzPlay": "العب",
   "fzPotmTitle": "لاعب الشهر",
   "fzPotmBadge": "تصويت · {month}",
-  "@fzPotmBadge": {"placeholders": {"month": {"type": "String"}}},
+  "@fzPotmBadge": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "fzPotmSub": "صوّت للاعب الشهر المفضل لديك",
   "fzPotmSoon": "التصويت على لاعب الشهر سيصل قريبا جدا إلى التطبيق.",
   "fzMoreTitle": "ألعاب أخرى قادمة",
   "fzMoreSub": "توقعات، تحديات، مسابقات… ابق على اطلاع حتى لا يفوتك شيء.",
   "fzUnavailable": "{game} غير متاح حاليا. عد قريبا!",
-  "@fzUnavailable": {"placeholders": {"game": {"type": "String"}}},
+  "@fzUnavailable": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
   "fzNoMatchVote": "لا يوجد تصويت مفتوح حاليا. يفتح التصويت على رجل المباراة خلال كل مباراة للوداد.",
   "tpMatchesRange": "المباريات {v} إلى {v2} من {total}",
-  "@tpMatchesRange": {"placeholders": {"v": {"type": "String"}, "v2": {"type": "String"}, "total": {"type": "String"}}}
+  "@tpMatchesRange": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      },
+      "v2": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "tpBaasNoSavedCard": "لا توجد بطاقة محفوظة في حسابك. أدخل بطاقتك: سيتم حفظها بعد أول عملية دفع ناجحة.",
+  "hmDiscover": "اكتشف",
+  "hmOfficialPageCaps": "· الصفحة الرسمية",
+  "hmSeeArticle": "عرض الخبر",
+  "nwFeaturedCaps": "في الواجهة",
+  "nwFacebookCaps": "على فيسبوك",
+  "nwOfficialCaps": "خبر رسمي",
+  "tkEventEndedMsg": "انتهى هذا الحدث: لم يعد بإمكانك إعادة بيع هذه التذاكر أو تحويلها.",
+  "hmEventEndedCaps": "انتهى الحدث",
+  "obSelectHint": "حدد التذاكر لتحويلها أو إعادة بيعها",
+  "obSelectedCount": "{n} تذكرة محددة",
+  "@obSelectedCount": {"placeholders": {"n": {"type": "String"}}},
+  "obNotTransferable": "بعض التذاكر المحددة لا يمكن تحويلها.",
+  "obNotResellable": "بعض التذاكر المحددة لا يمكن إعادة بيعها.",
+  "obResellSameCategory": "اختر تذاكر من نفس الفئة لإعادة بيعها.",
+  "obCannotResellX": "لا يمكن إعادة بيع {ticket}: {reason}",
+  "@obCannotResellX": {"placeholders": {"ticket": {"type": "String"}, "reason": {"type": "String"}}},
+  "obReasonEnded": "انتهى الحدث.",
+  "obReasonClosed": "إعادة البيع مغلقة (أقل من ساعتين قبل المباراة).",
+  "obReasonTicketplace": "تم شراؤه من Ticketplace.",
+  "obReasonSentTransfer": "لقد قمت بتحويله إلى شخص آخر.",
+  "obReasonOnResale": "إنه معروض لإعادة البيع بالفعل.",
+  "obReasonPrinted": "تمت طباعته بالفعل.",
+  "obReasonUsed": "تم استخدامه بالفعل.",
+  "obReasonTransferPending": "هناك تحويل قيد الانتظار لهذه التذكرة.",
+  "obReasonTransferRejected": "تم رفض تحويلها.",
+  "obReasonInvalid": "هذه التذكرة غير صالحة.",
+  "wpTransferShareMsg": "مرحبا 👋\nلقد أرسلت لك للتو {amount} إلى محفظتك Wydad Pay.\nالمبلغ متوفر الآن في حسابك.\n📅 {date} على الساعة {time}\n— {sender}\nافتح Wydad Pay في تطبيق Wydad Ticketing.",
+  "@wpTransferShareMsg": {"placeholders": {"amount": {"type": "String"}, "date": {"type": "String"}, "time": {"type": "String"}, "sender": {"type": "String"}}},
+  "hmHighlightsTitle": "WAC HIGHLIGHTS",
+  "hmBook": "احجز"
 }

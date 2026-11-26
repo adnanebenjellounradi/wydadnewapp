@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import '../net_log.dart';
 
 class TicketplaceService {
   static const String baseUrl = 'https://ticketing.ma/api/customer/ticketplace';
@@ -219,19 +220,20 @@ class TicketplaceService {
     String? pin,
   }) async {
     try {
-      final res = await http.post(
-        Uri.parse('$baseUrl/listings/$listingId/checkout'),
-        headers: {
-          'Authorization': 'Bearer $token',
-          'Content-Type': 'application/json',
-        },
-        body: jsonEncode({
-          'payment_type': paymentType,
-          if (customerName != null) 'customer_name': customerName,
-          if (customerCin != null) 'customer_cin': customerCin,
-          if (pin != null) 'pin': pin,
-        }),
-      );
+      final url = '$baseUrl/listings/$listingId/checkout';
+      final headers = {
+        'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json',
+      };
+      final reqBody = {
+        'payment_type': paymentType,
+        if (customerName != null) 'customer_name': customerName,
+        if (customerCin != null) 'customer_cin': customerCin,
+        if (pin != null) 'pin': pin,
+      };
+      apiLogReq('POST', url, headers: headers, body: reqBody);
+      final res = await http.post(Uri.parse(url), headers: headers, body: jsonEncode(reqBody));
+      apiLogRes('POST', url, res.statusCode, res.body);
       return jsonDecode(res.body);
     } catch (e) {
       debugPrint('checkoutListing error: $e');

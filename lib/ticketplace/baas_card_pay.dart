@@ -17,8 +17,9 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../wallet/wp_api.dart';
 import '../wallet/wp_ui.dart';
 import '../l10n/l10n_global.dart';
+import '../net_log.dart';
 
-const String _baasReturn = 'https://ticketing.ma/api/customer/payment/baas/return';
+const String _baasReturn = 'https://store.ticketing.test/user/profile';
 
 /// Ouvre l'écran de paiement par carte Chari. Renvoie true si la commande est payée.
 Future<bool> tpPayWithBaasCard(
@@ -38,10 +39,11 @@ Future<bool> tpPayWithBaasCard(
 /// La commande est-elle payée ? (GET /api/customer/orders/{id})
 Future<bool> tpOrderIsPaid(String token, int orderId) async {
   try {
-    final r = await http.get(
-      Uri.parse('https://ticketing.ma/api/customer/orders/$orderId'),
-      headers: {'Authorization': 'Bearer $token', 'Accept': 'application/json'},
-    ).timeout(const Duration(seconds: 15));
+    final url = 'https://ticketing.ma/api/customer/orders/$orderId';
+    final headers = {'Authorization': 'Bearer $token', 'Accept': 'application/json'};
+    apiLogReq('GET', url, headers: headers);
+    final r = await http.get(Uri.parse(url), headers: headers).timeout(const Duration(seconds: 15));
+    apiLogRes('GET', url, r.statusCode, r.body);
     final b = jsonDecode(r.body);
     final d = b is Map ? b['data'] : null;
     if (d is Map) return d['is_paid'] == true || tpInt(d['payment_status']) == 1;
@@ -63,7 +65,6 @@ class TpBaasCardPage extends StatefulWidget {
 class _TpBaasCardPageState extends State<TpBaasCardPage> {
   final _fn = TextEditingController(), _ln = TextEditingController(), _num = TextEditingController();
   final _exp = TextEditingController(), _cvv = TextEditingController();
-  List<Map<String, dynamic>> _cards = [];
   int? _cardId; // carte enregistrée choisie (null = nouvelle carte)
   bool _busy = false;
   String _error = '';
@@ -71,15 +72,7 @@ class _TpBaasCardPageState extends State<TpBaasCardPage> {
   @override
   void initState() {
     super.initState();
-    // Cartes enregistrées du wallet (si le wallet n'est pas actif, on saisit une nouvelle carte)
-    WpApi.cards(widget.token).then((r) {
-      if (!mounted || !r.ok) return;
-      final list = WpApi.listOf(r.data);
-      setState(() {
-        _cards = list;
-        if (list.isNotEmpty) _cardId = tpInt(list.first['customerTokenizedCardId'] ?? list.first['id']);
-      });
-    });
+    // Paiement Chari : uniquement par saisie d'une nouvelle carte (pas de cartes enregistrées)
   }
 
   @override
@@ -107,7 +100,7 @@ class _TpBaasCardPageState extends State<TpBaasCardPage> {
     });
     final body = <String, dynamic>{
       'baas_card_cvv': _cvv.text,
-      'redirect_url': '$_baasReturn?order=${widget.orderId}',
+      'redirect_url': _baasReturn,
       if (_cardId != null) 'customerTokenizedCardId': _cardId,
       if (_cardId == null) ...{
         'baas_card_first_name': _fn.text.trim(),
@@ -120,17 +113,17 @@ class _TpBaasCardPageState extends State<TpBaasCardPage> {
     String msg = '';
     bool ok = false;
     try {
+      final url = 'https://ticketing.ma/api/customer/payment/baas/${widget.orderId}';
+      final headers = {
+        'Authorization': 'Bearer ${widget.token}',
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      };
+      apiLogReq('POST', url, headers: headers, body: body);
       final r = await http
-          .post(
-            Uri.parse('https://ticketing.ma/api/customer/payment/baas/${widget.orderId}'),
-            headers: {
-              'Authorization': 'Bearer ${widget.token}',
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
-            },
-            body: jsonEncode(body),
-          )
+          .post(Uri.parse(url), headers: headers, body: jsonEncode(body))
           .timeout(const Duration(seconds: 30));
+      apiLogRes('POST', url, r.statusCode, r.body);
       final b = jsonDecode(r.body);
       if (b is Map) {
         ok = r.statusCode >= 200 && r.statusCode < 300 && b['success'] != false;
@@ -194,26 +187,6 @@ class _TpBaasCardPageState extends State<TpBaasCardPage> {
             TpRecap(rows: [
               if (widget.title != null && widget.title!.isNotEmpty) TpKv(l10n.tpOrder, widget.title!),
             ], total: TpKv(l10n.wpAmountToPay, tpMad(widget.amount))),
-            if (_cards.isNotEmpty) ...[
-              TpSh2(l10n.wpMyCards),
-              for (final c in _cards)
-                WpPm(
-                  icon: Icons.credit_card_rounded,
-                  title: '${c['scheme'] ?? ''} ${c['maskedPan'] ?? ''}'.trim(),
-                  sub: l10n.wpExpiresOn('${c['cardExpiryDate'] ?? '—'}'),
-                  on: _cardId == tpInt(c['customerTokenizedCardId'] ?? c['id']),
-                  trailing: TpRadio(_cardId == tpInt(c['customerTokenizedCardId'] ?? c['id'])),
-                  onTap: () => setState(() => _cardId = tpInt(c['customerTokenizedCardId'] ?? c['id'])),
-                ),
-              WpPm(
-                icon: Icons.add_rounded,
-                title: l10n.wpNewCard,
-                sub: l10n.wpEnterAnotherCard,
-                on: n,
-                trailing: TpRadio(n),
-                onTap: () => setState(() => _cardId = null),
-              ),
-            ],
             if (n) ...[
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Expanded(
@@ -332,8 +305,10 @@ class _TpBaas3dsPageState extends State<TpBaas3dsPage> {
           return NavigationDecision.navigate;
         },
         onPageStarted: (u) {
+          debugPrint('⇢ 3DS webview: $u');
           if (_isReturn(u)) _close();
         },
+        onWebResourceError: (e) => debugPrint('⇠ 3DS webview erreur ${e.errorCode}: ${e.description} (${e.url})'),
         onPageFinished: (u) {
           if (mounted) setState(() => _loading = false);
           if (_isReturn(u)) _close();

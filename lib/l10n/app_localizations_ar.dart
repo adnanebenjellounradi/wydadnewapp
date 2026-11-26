@@ -6411,4 +6411,94 @@ class AppLocalizationsAr extends AppLocalizations {
   String tpMatchesRange(String v, String v2, String total) {
     return 'المباريات ${v} إلى ${v2} من ${total}';
   }
+
+  @override
+  String get tpBaasNoSavedCard => 'لا توجد بطاقة محفوظة في حسابك. أدخل بطاقتك: سيتم حفظها بعد أول عملية دفع ناجحة.';
+
+  @override
+  String get hmDiscover => 'اكتشف';
+
+  @override
+  String get hmOfficialPageCaps => '· الصفحة الرسمية';
+
+  @override
+  String get hmSeeArticle => 'عرض الخبر';
+
+  @override
+  String get nwFeaturedCaps => 'في الواجهة';
+
+  @override
+  String get nwFacebookCaps => 'على فيسبوك';
+
+  @override
+  String get nwOfficialCaps => 'خبر رسمي';
+
+  @override
+  String get tkEventEndedMsg => 'انتهى هذا الحدث: لم يعد بإمكانك إعادة بيع هذه التذاكر أو تحويلها.';
+
+  @override
+  String get hmEventEndedCaps => 'انتهى الحدث';
+
+  @override
+  String get obSelectHint => 'حدد التذاكر لتحويلها أو إعادة بيعها';
+
+  @override
+  String obSelectedCount(String n) {
+    return '${n} تذكرة محددة';
+  }
+
+  @override
+  String get obNotTransferable => 'بعض التذاكر المحددة لا يمكن تحويلها.';
+
+  @override
+  String get obNotResellable => 'بعض التذاكر المحددة لا يمكن إعادة بيعها.';
+
+  @override
+  String get obResellSameCategory => 'اختر تذاكر من نفس الفئة لإعادة بيعها.';
+
+  @override
+  String obCannotResellX(String ticket, String reason) {
+    return 'لا يمكن إعادة بيع ${ticket}: ${reason}';
+  }
+
+  @override
+  String get obReasonEnded => 'انتهى الحدث.';
+
+  @override
+  String get obReasonClosed => 'إعادة البيع مغلقة (أقل من ساعتين قبل المباراة).';
+
+  @override
+  String get obReasonTicketplace => 'تم شراؤه من Ticketplace.';
+
+  @override
+  String get obReasonSentTransfer => 'لقد قمت بتحويله إلى شخص آخر.';
+
+  @override
+  String get obReasonOnResale => 'إنه معروض لإعادة البيع بالفعل.';
+
+  @override
+  String get obReasonPrinted => 'تمت طباعته بالفعل.';
+
+  @override
+  String get obReasonUsed => 'تم استخدامه بالفعل.';
+
+  @override
+  String get obReasonTransferPending => 'هناك تحويل قيد الانتظار لهذه التذكرة.';
+
+  @override
+  String get obReasonTransferRejected => 'تم رفض تحويلها.';
+
+  @override
+  String get obReasonInvalid => 'هذه التذكرة غير صالحة.';
+
+  @override
+  String wpTransferShareMsg(String amount, String date, String time, String sender) {
+    return 'مرحبا 👋\nلقد أرسلت لك للتو ${amount} إلى محفظتك Wydad Pay.\nالمبلغ متوفر الآن في حسابك.\n📅 ${date} على الساعة ${time}\n— ${sender}\nافتح Wydad Pay في تطبيق Wydad Ticketing.';
+  }
+
+  @override
+  String get hmHighlightsTitle => 'WAC HIGHLIGHTS';
+
+  @override
+  String get hmBook => 'احجز';
 }

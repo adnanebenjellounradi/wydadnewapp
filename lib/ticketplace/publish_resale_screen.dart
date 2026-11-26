@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'ticketplace_service.dart';
 import 'tp_ui.dart';
 import '../l10n/l10n_global.dart';
+import '../ticket_rules.dart';
 
 /// Billet proposé à la revente (étape 1)
 class TpResaleTicket {
@@ -72,7 +73,10 @@ class _PublishResaleScreenState extends State<PublishResaleScreen> {
             ),
         ];
     if (widget.tickets != null && widget.tickets!.length > 1) {
-      _firstStep = 1; // l'utilisateur choisit ses billets (aucun coché au départ)
+      _firstStep = 1; // l'utilisateur choisit ses billets
+      // Billets déjà sélectionnés avant d'arriver ici : cochés d'office
+      final ids = _tickets.map((t) => t.id).toSet();
+      _sel.addAll(widget.orderChildIds.where(ids.contains));
     } else {
       _firstStep = 2;
       _sel.addAll(_tickets.map((t) => t.id));
@@ -169,6 +173,10 @@ class _PublishResaleScreenState extends State<PublishResaleScreen> {
   }
 
   Future<void> _publish() async {
+    if (tkEventEnded(widget.eventDate)) {
+      setState(() => _error = l10n.tkEventEndedMsg);
+      return;
+    }
     setState(() {
       _publishing = true;
       _error = '';

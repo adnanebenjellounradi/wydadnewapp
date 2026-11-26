@@ -395,7 +395,8 @@ class WpDonePage extends StatelessWidget {
   final bool plus;
   final String? sub;
   final List<TpKv> lines;
-  final bool share; // « Partager le reçu » (sinon « Télécharger le reçu »)
+  final bool share; // « Partager le reçu » (pas de « Télécharger le reçu »)
+  final String? shareText; // message partagé (sinon le récapitulatif)
 
   const WpDonePage({
     Key? key,
@@ -406,6 +407,7 @@ class WpDonePage extends StatelessWidget {
     this.sub,
     required this.lines,
     this.share = false,
+    this.shareText,
   }) : super(key: key);
 
   String get _receipt => [
@@ -446,10 +448,11 @@ class WpDonePage extends StatelessWidget {
         ]),
         bottom: TpBottom(children: [
           TpCta(label: l10n.wpBackToWallet, onTap: () => wpBackToWallet(context)),
+          if (share)
           TextButton.icon(
-            onPressed: () => Share.share(_receipt, subject: l10n.wpReceiptTitle),
-            icon: Icon(share ? WpI.share : WpI.dl, size: 16, color: const Color(0xCCFFFFFF)),
-            label: Text(share ? l10n.wpShareReceipt : l10n.wpDownloadReceipt,
+            onPressed: () => Share.share(shareText ?? _receipt, subject: l10n.wpReceiptTitle),
+            icon: const Icon(WpI.share, size: 16, color: Color(0xCCFFFFFF)),
+            label: Text(l10n.wpShareReceipt,
                 style: tpText(size: 14, w: FontWeight.w600, color: const Color(0xCCFFFFFF))),
           ),
         ]),

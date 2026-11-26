@@ -5,6 +5,7 @@ import 'transfer_api.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/l10n_global.dart';
+import 'ticket_rules.dart';
 
 // ═══════════════════════════════════════════════════════════
 // Billet affiché dans la bottom sheet / la confirmation
@@ -25,6 +26,39 @@ class _TicketItem {
   String get sub => seat.isNotEmpty ? '$orderLabel · $seat' : orderLabel;
 }
 
+/// Lance le transfert des billets [preselectedIds] (feuille destinataire → confirmation → envoi),
+/// sans afficher de page. Renvoie true si le transfert a été effectué.
+Future<bool> openTicketTransfer(
+  BuildContext context, {
+  required String token,
+  required int eventId,
+  String? currentOrganizationId,
+  required String eventName,
+  required String eventDate,
+  required List<dynamic> orders,
+  String? userEmail,
+  required Set<int> preselectedIds,
+}) async {
+  final r = await Navigator.of(context).push<bool>(PageRouteBuilder(
+    opaque: false,
+    barrierColor: Colors.transparent,
+    transitionDuration: Duration.zero,
+    reverseTransitionDuration: Duration.zero,
+    pageBuilder: (_, __, ___) => SelectTicketsToTransferPage(
+      token: token,
+      eventId: eventId,
+      currentOrganizationId: currentOrganizationId,
+      eventName: eventName,
+      eventDate: eventDate,
+      orders: orders,
+      userEmail: userEmail,
+      preselectedIds: preselectedIds,
+      autoContinue: true,
+    ),
+  ));
+  return r == true;
+}
+
 class SelectTicketsToTransferPage extends StatefulWidget {
   final String token;
   final int eventId;
@@ -35,6 +69,9 @@ class SelectTicketsToTransferPage extends StatefulWidget {
   final String? userEmail;
   /// Billets à cocher d'office (ex. sélection faite dans SwipeTicketsPage)
   final Set<int>? preselectedIds;
+  /// Ouvre directement la feuille de transfert avec les billets présélectionnés
+  /// (et revient en arrière si elle est fermée sans transférer)
+  final bool autoContinue;
 
   const SelectTicketsToTransferPage({
     Key? key,
@@ -46,6 +83,7 @@ class SelectTicketsToTransferPage extends StatefulWidget {
     required this.orders,
     this.userEmail,
     this.preselectedIds,
+    this.autoContinue = false,
   }) : super(key: key);
 
   @override
@@ -118,6 +156,16 @@ class _SelectTicketsToTransferPageState
         }
       }
     });
+    // Pas d'écran de sélection : on passe directement à la feuille « destinataire »
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (_selected.isEmpty) {
+        _snack(l10n.obNotTransferable, error: true);
+        Navigator.pop(context, false);
+      } else {
+        _continue();
+      }
+    });
   }
 
   /// Prépare les libellés "Billet N · Catégorie" utilisés par E8 / E8b
@@ -182,25 +230,9 @@ class _SelectTicketsToTransferPageState
     }
   }
 
-  bool canStillTransfer(String rawDate, Map<String, dynamic> event) {
-    try {
-      String localDateString = rawDate.replaceAll('Z', '');
-      DateTime eventLocal = DateTime.parse(localDateString);
-      DateTime nowLocal = DateTime.now();
+  bool canStillTransfer(String rawDate, Map<String, dynamic> event) => tkCanStillTransfer(rawDate);
 
-      if (event["date_qr_code"] != null &&
-          event["date_qr_code"].toString().isNotEmpty) {
-        DateTime qrCodeDateTime =
-        DateTime.parse(event["date_qr_code"].toString());
-        return nowLocal.isBefore(qrCodeDateTime);
-      }
-      DateTime sixHoursBefore = eventLocal.subtract(const Duration(hours: 5));
-      return nowLocal.isBefore(sixHoursBefore);
-    } catch (e) {
-      return false;
-    }
-  }
-
+  /// Règles communes (ticket_rules.dart) : événement terminé → non, sinon règles de transfert
   bool isTransferAllowed(
       String eventDate,
       int ticketStatus,
@@ -208,15 +240,14 @@ class _SelectTicketsToTransferPageState
       int transferStatus,
       int orderTransferStatus,
       Map<String, dynamic> event,
-      ) {
-    if (shouldShowQRCode(eventDate, event)) return false;
-    if (ticketStatus == 3) return false;
-    if (ticketStatus == 1) return false;
-    if (transferStatus == 1 || orderTransferStatus == 1) return true;
-    if (isTransferable == 0) return false;
-    if (transferStatus == 0 || transferStatus == 2) return false;
-    return canStillTransfer(eventDate, event);
-  }
+      ) =>
+      tkTransferAllowed(
+        eventDate: eventDate,
+        ticketStatus: ticketStatus,
+        isTransferable: isTransferable,
+        transferStatus: transferStatus,
+        orderTransferStatus: orderTransferStatus,
+      );
 
   bool _isTicketSelectable(dynamic child, dynamic order) {
     final event = order["event"] as Map<String, dynamic>?;
@@ -600,7 +631,11 @@ class _SelectTicketsToTransferPageState
         ),
       );
 
-      if (sheetResult == null) return; // fermé / "Modifier" → retour sélection
+      if (sheetResult == null) {
+        // Feuille fermée : retour à la page d'où l'on vient
+        if (mounted) Navigator.pop(context, false);
+        return;
+      }
 
       final email = sheetResult['email'] as String;
       final customerId = sheetResult['customerId'];
@@ -873,373 +908,19 @@ class _SelectTicketsToTransferPageState
   // BUILD (E5b)
   // ═══════════════════════════════════════════════════════════
 
+  /// Aucun écran de sélection : seul un indicateur s'affiche pendant le chargement / l'envoi,
+  /// la feuille « Transférer des billets » s'ouvre par-dessus la page d'origine.
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF170205),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF4A0710), Color(0xFF23030A), Color(0xFF120104)],
-            stops: [0.0, 0.3, 1.0],
-          ),
-        ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                child: _buildHeader(),
-              ),
-              const SizedBox(height: 14),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(
-                  l10n.selectTicketsHint,
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 13,
-                    height: 1.5,
-                    color: Colors.white.withOpacity(0.75),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 14),
-              Expanded(
-                child: _loading
-                    ? const Center(
-                    child: CircularProgressIndicator(color: gold))
-                    : ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-                  children: [
-                    ..._freshOrders.map(_buildOrderSection),
-                    const SizedBox(height: 6),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: Text(
-                        l10n.unselectableNotice,
-                        style: TextStyle(
-                          fontFamily: 'Inter',
-                          fontSize: 12,
-                          height: 1.5,
-                          color: Colors.white.withOpacity(0.55),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              _buildFooter(),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return SizedBox(
-      height: 44,
-      child: Row(
-        children: [
-          GestureDetector(
-            onTap: () => Navigator.maybePop(context, false),
-            child: Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                color: Colors.white.withOpacity(0.07),
-                border: Border.all(color: Colors.white.withOpacity(0.14)),
-              ),
-              child: const Icon(Icons.chevron_left,
-                  color: Colors.white, size: 20),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  l10n.transferTicketsTitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontFamily: 'Unbounded',
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                  ),
-                ),
-                Text(
-                  widget.eventName.isNotEmpty
-                      ? '${widget.eventName} · ${widget.eventDate}'
-                      : '',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 12,
-                    color: Colors.white.withOpacity(0.65),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildOrderSection(dynamic order) {
-    final avail = _availableTickets(order);
-    final allIds = avail.map(_ticketId).where((id) => id != 0).toSet();
-    final allSelected = allIds.isNotEmpty && allIds.every(_selected.contains);
-    final someSelected = allIds.any(_selected.contains);
-    final orderChildren = order["order_child"] as List<dynamic>? ?? [];
-    final orderRef = order["order_id"] ?? '#${order["id"]}';
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        color: Colors.white.withOpacity(0.07),
-        border: Border.all(color: Colors.white.withOpacity(0.14)),
-      ),
-      child: Column(
-        children: [
-          InkWell(
-            onTap: avail.isEmpty ? null : () => _toggleAll(order, !allSelected),
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.04),
-                border: Border(
-                  bottom: BorderSide(color: Colors.white.withOpacity(0.08)),
-                ),
-              ),
-              child: Row(
-                children: [
-                  _CheckBox(
-                    checked: allSelected,
-                    partial: someSelected && !allSelected,
-                    disabled: avail.isEmpty,
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${l10n.order} $orderRef',
-                          style: const TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 14,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
-                          ),
-                        ),
-                        Text(
-                          '${order["ticket"]?["name"] ?? ""} · '
-                              '${orderChildren.length} '
-                              '${orderChildren.length > 1 ? l10n.ticketPlural : l10n.ticket}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 12,
-                            color: Colors.white.withOpacity(0.6),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Text(
-                    avail.isEmpty
-                        ? l10n.unavailable
-                        : (allSelected ? l10n.deselectAll : l10n.selectAll),
-                    style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: avail.isEmpty
-                          ? Colors.white.withOpacity(0.4)
-                          : Colors.white.withOpacity(0.8),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          ...orderChildren.map((child) => _buildTicketRow(child, order)),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTicketRow(dynamic child, dynamic order) {
-    final id = _ticketId(child);
-    final isAvail = _isTicketSelectable(child, order);
-    final checked = _selected.contains(id);
-    final data = child["ticket_data"] ?? {};
-    final seat = data["place"] != null
-        ? l10n.trSeatLine('${data["porte"] ?? ""}', '${data["secteur"] ?? ""}', '${data["place"] ?? ""}')
-        : '';
-    final ticketName = order["ticket"]?["name"]?.toString() ?? '';
-
-    String? disabledLabel;
-    if (!isAvail) {
-      final status = (child["status"] is int)
-          ? child["status"] as int
-          : int.tryParse(child["status"]?.toString() ?? '0') ?? 0;
-      final transferStatus = (child["transfer_status"] is int)
-          ? child["transfer_status"] as int
-          : int.tryParse(child["transfer_status"]?.toString() ?? '20') ?? 20;
-
-      if (transferStatus == 0) {
-        disabledLabel = l10n.inPendingLabel;
-      } else if (status == 2 || transferStatus == 1) {
-        disabledLabel = l10n.transferredLabel;
-      } else if (status == 3) {
-        disabledLabel = l10n.statusUsed;
-      } else if (status == 1) {
-        disabledLabel = l10n.statusPrinted;
-      } else {
-        disabledLabel = l10n.unavailable;
-      }
-    }
-
-    return InkWell(
-      onTap: isAvail ? () => _toggleOne(child, order) : null,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(22, 12, 14, 12),
-        decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(color: Colors.white.withOpacity(0.05)),
-          ),
-          color: checked ? Colors.white.withOpacity(0.07) : null,
-        ),
-        child: Row(
-          children: [
-            _CheckBox(checked: checked, disabled: !isAvail),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${l10n.ticket} ${child["id"] ?? ""} · $ticketName',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white.withOpacity(isAvail ? 1 : 0.5),
-                    ),
-                  ),
-                  if (seat.isNotEmpty)
-                    Text(
-                      seat,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: 'Inter',
-                        fontSize: 12,
-                        color: Colors.white.withOpacity(0.6),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            if (disabledLabel != null)
-              Text(
-                disabledLabel,
-                style: const TextStyle(
-                  fontFamily: 'Inter',
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: amber,
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFooter() {
-    final count = _selected.length;
-    final hasSelection = count > 0;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 50), // 50 px vides sous le bouton
-      decoration: BoxDecoration(
-        color: const Color(0xEB120104),
-        border: Border(
-          top: BorderSide(color: Colors.white.withOpacity(0.10)),
-        ),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                l10n.selectionLabel,
-                style: TextStyle(
-                  fontFamily: 'Inter',
-                  fontSize: 13,
-                  color: Colors.white.withOpacity(0.72),
-                ),
-              ),
-              Text(
-                '$count ${count > 1 ? l10n.ticketPlural : l10n.ticket}',
-                style: const TextStyle(
-                  fontFamily: 'Unbounded',
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          GestureDetector(
-            onTap: hasSelection ? _continue : null,
-            child: Container(
-              height: 54,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                color: hasSelection
-                    ? Colors.white
-                    : Colors.white.withOpacity(0.10),
-              ),
-              child: Center(
-                child: Text(
-                  hasSelection
-                      ? l10n.continueLabel
-                      : l10n.selectAtLeastOneTicket,
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color:
-                    hasSelection ? primary : Colors.white.withOpacity(0.5),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+    return Material(
+      type: MaterialType.transparency,
+      child: (_loading || _busy)
+          ? Container(
+              color: Colors.black.withOpacity(0.35),
+              alignment: Alignment.center,
+              child: const CircularProgressIndicator(color: Colors.white),
+            )
+          : const SizedBox.expand(),
     );
   }
 }

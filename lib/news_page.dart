@@ -11,6 +11,7 @@ import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
 import 'package:flutter/gestures.dart';
 import 'l10n/l10n_global.dart';
 import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
+import 'url_webview.dart';
 
 // ==================== LINK TEXT WITH WEBVIEW ====================
 
@@ -736,6 +737,8 @@ class WydadNewsPage extends StatefulWidget {
   final String? facebookPageId;
   final String? facebookPageToken;
   final String? graphApiVersion;
+  /// Actus de départ (facultatif) : remplacées par celles de l'API quizzbackoff.ma
+  final List<Map<String, String>> featured;
 
   const WydadNewsPage({
     Key? key,
@@ -744,6 +747,7 @@ class WydadNewsPage extends StatefulWidget {
     this.facebookPageId,
     this.facebookPageToken,
     this.graphApiVersion,
+    this.featured = const [],
   }) : super(key: key);
 
   @override
@@ -761,10 +765,55 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
 
   final Color primary = const Color(0xFFA8161F);
 
+  /// Actus de l'organisation (API quizzbackoff.ma) : {title, image, url}
+  late List<Map<String, String>> _orgActus = List.of(widget.featured);
+
   @override
   void initState() {
     super.initState();
+    _loadOrgActus();
     _loadFacebookPosts();
+  }
+
+  Future<void> _refreshAll() => Future.wait([_loadOrgActus(), _loadFacebookPosts()]);
+
+  /// firstactualite* / secondactualite* de GET quizzbackoff.ma/api/public/organisation/{id}
+  Future<void> _loadOrgActus() async {
+    String media(dynamic p) {
+      final v = (p ?? '').toString().trim();
+      if (v.isEmpty) return '';
+      return v.startsWith('http') ? v : 'https://quizzbackoff.ma$v';
+    }
+
+    try {
+      final uri = Uri.parse('https://quizzbackoff.ma/api/public/organisation/5')
+          .replace(queryParameters: {'mobileApp': 'true', 'unique_id': 'dsqqqqqlkkkkljlkwwwwwww'});
+      final r = await http.get(uri).timeout(const Duration(seconds: 13));
+      if (r.statusCode != 200) return;
+      final j = jsonDecode(r.body);
+      if (j is! Map || j['success'] != true || j['data'] is! Map) return;
+      final d = j['data'] as Map;
+      // availabilityactualite à false → pas d'actualités de l'organisation
+      final av = d['availabilityactualite'];
+      if (av == false || '$av' == '0' || '$av'.toLowerCase() == 'false') {
+        if (mounted) setState(() => _orgActus = []);
+        return;
+      }
+      final list = <Map<String, String>>[];
+      void add(dynamic title, dynamic image, dynamic url) {
+        final t = (title ?? '').toString().trim();
+        final i = media(image);
+        if (t.isEmpty && i.isEmpty) return;
+        list.add({'title': t, 'image': i, 'url': (url ?? '').toString().trim()});
+      }
+
+      add(d['firstactualitetitle'], d['firstactualiteimage'], d['firstactualiteurlbtn']);
+      add(d['secondactualitetitle'], d['secondactualiteimage'],
+          d['secondactualiteurlbtn'] ?? d['secondactualiteurlbutton']);
+      if (mounted) setState(() => _orgActus = list);
+    } catch (e) {
+      debugPrint('Actus organisation : $e');
+    }
   }
 
   @override
@@ -798,6 +847,122 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
         _isLoading = false;
       });
     }
+  }
+
+  /// Actus de l'organisation (filtrées par la recherche)
+  List<Map<String, String>> get _featured {
+    final q = _searchQuery.toLowerCase();
+    return _orgActus
+        .where((f) => (f['title'] ?? '').isNotEmpty || (f['image'] ?? '').isNotEmpty)
+        .where((f) => q.isEmpty || (f['title'] ?? '').toLowerCase().contains(q))
+        .toList();
+  }
+
+  void _openFeatured(Map<String, String> f) {
+    final url = (f['url'] ?? '').trim();
+    if (url.isNotEmpty) AppUrlWebViewPage.open(context, url, title: l10n.homeNews);
+  }
+
+  Widget _sectionLabel(String t) => Padding(
+        padding: const EdgeInsets.fromLTRB(2, 4, 0, 10),
+        child: Text(t,
+            style: const TextStyle(
+                fontFamily: tpFont, fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1.4, color: Colors.white70)),
+      );
+
+  /// Carte d'une actu de l'organisation
+  Widget _buildFeaturedCard(Map<String, String> f) {
+    final img = f['image'] ?? '';
+    final url = (f['url'] ?? '').trim();
+    Widget ph() => Image.asset('assets/placeholder.jpg', fit: BoxFit.cover);
+    return GestureDetector(
+      onTap: url.isEmpty ? null : () => _openFeatured(f),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 14),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          color: const Color(0xFF1A0207),
+          border: Border.all(color: Colors.white.withOpacity(0.09)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          SizedBox(
+            height: 190,
+            child: Stack(fit: StackFit.expand, children: [
+              img.isEmpty
+                  ? ph()
+                  : Image.network(img,
+                      fit: BoxFit.cover,
+                      loadingBuilder: (_, child, p) => p == null ? child : ph(),
+                      errorBuilder: (_, __, ___) => ph()),
+              Positioned(
+                left: 12,
+                top: 12,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                  color: const Color(0xFF120104),
+                  child: Text(l10n.nwOfficialCaps,
+                      style: const TextStyle(
+                          fontFamily: tpFont, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1, color: Colors.white)),
+                ),
+              ),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Text(f['title'] ?? '',
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      fontFamily: tpFont, fontSize: 16, fontWeight: FontWeight.w800, height: 1.3, color: Colors.white)),
+              if (url.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                GestureDetector(
+                  onTap: () => _openFeatured(f),
+                  child: Container(
+                    height: 42,
+                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+                    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      Text(l10n.hmSeeArticle,
+                          style: TextStyle(
+                              fontFamily: tpFont, fontSize: 14, fontWeight: FontWeight.w800, color: primary)),
+                      const SizedBox(width: 6),
+                      Icon(Icons.arrow_forward_rounded, color: primary, size: 16),
+                    ]),
+                  ),
+                ),
+              ],
+            ]),
+          ),
+        ]),
+      ),
+    );
+  }
+
+  /// En-tête de liste : actus de l'organisation, puis libellé Facebook, chargement ou erreur Facebook
+  List<Widget> get _featuredHead {
+    final f = _featured;
+    if (f.isEmpty) return const [];
+    return [
+      _sectionLabel(l10n.nwFeaturedCaps),
+      for (final x in f) _buildFeaturedCard(x),
+      if (_filteredPosts.isNotEmpty || _isLoading || _errorMessage != null) ...[
+        const SizedBox(height: 6),
+        _sectionLabel(l10n.nwFacebookCaps),
+      ],
+      if (_isLoading)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 24),
+          child: Center(child: CircularProgressIndicator(color: primary)),
+        ),
+      if (!_isLoading && _errorMessage != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Text(_errorMessage!,
+              style: TextStyle(fontFamily: tpFont, fontSize: 13, color: Colors.white.withOpacity(0.6))),
+        ),
+    ];
   }
 
   List<FacebookPost> get _filteredPosts {
@@ -893,7 +1058,9 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
 
                   // Content
                   Expanded(
-                    child: _isLoading
+                    child: _featured.isNotEmpty
+                        ? (_isGridView ? _buildGridView() : _buildListView())
+                        : _isLoading
                         ? Center(
                       child: CircularProgressIndicator(color: primary),
                     )
@@ -1127,34 +1294,48 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
 
   Widget _buildListView() {
     return RefreshIndicator(
-      onRefresh: _loadFacebookPosts,
+      onRefresh: _refreshAll,
       color: primary,
-      child: ListView.builder(
+      child: ListView(
         controller: _scrollController,
+        physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 40),
-        itemCount: _filteredPosts.length,
-        itemBuilder: (context, index) =>
-            _buildPostCard(_filteredPosts[index]),
+        children: [
+          ..._featuredHead,
+          for (final p in _filteredPosts) _buildPostCard(p),
+        ],
       ),
     );
   }
 
   Widget _buildGridView() {
     return RefreshIndicator(
-      onRefresh: _loadFacebookPosts,
+      onRefresh: _refreshAll,
       color: primary,
-      child: GridView.builder(
+      child: CustomScrollView(
         controller: _scrollController,
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 40),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          childAspectRatio: 0.85,
-          crossAxisSpacing: 12,
-          mainAxisSpacing: 12,
-        ),
-        itemCount: _filteredPosts.length,
-        itemBuilder: (context, index) =>
-            _buildPostGridCard(_filteredPosts[index]),
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+            sliver: SliverList(delegate: SliverChildListDelegate(_featuredHead)),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 40),
+            sliver: SliverGrid(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                childAspectRatio: 0.85,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+              ),
+              delegate: SliverChildBuilderDelegate(
+                (context, index) => _buildPostGridCard(_filteredPosts[index]),
+                childCount: _filteredPosts.length,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

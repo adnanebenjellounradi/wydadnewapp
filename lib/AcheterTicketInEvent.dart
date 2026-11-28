@@ -562,7 +562,18 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
     ]);
   }
 
-  Map<int, Color> get _colors => stadiumCategoryColors(_tickets, salesClosed: _salesClosed);
+  /// Couleurs des catégories : celles des zones du plan 2D quand le plan est affiché
+  Map<int, Color> get _colors {
+    final base = stadiumCategoryColors(_tickets, salesClosed: _salesClosed);
+    final l = _layout;
+    if (l == null || !l.matches(_tickets)) return base;
+    final zone = l.mv5Colors();
+    for (final t in _tickets) {
+      final id = tpInt(t['id']);
+      if (zone[id] != null && stadiumTicketState(t, salesClosed: _salesClosed) == 'bookable') base[id] = zone[id]!;
+    }
+    return base;
+  }
 
   Widget _catRow(Map<String, dynamic> t) {
     final id = tpInt(t['id']);

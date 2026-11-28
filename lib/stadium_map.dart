@@ -162,6 +162,17 @@ class StadiumLayout {
     return tickets.every((t) => onPlan.contains(tpInt(t['id'])));
   }
 
+  /// Couleur de zone du plan 2D (plan de référence) pour chaque catégorie rattachée à une zone
+  Map<int, Color> mv5Colors() {
+    final m = _Mv5.i, ids = m.ticketsFor(this);
+    final out = <int, Color>{};
+    for (var k = 0; k < m.blocks.length; k++) {
+      final id = ids[k];
+      if (id != null) out.putIfAbsent(id, () => m.blocks[k].color);
+    }
+    return out;
+  }
+
   /// stadium_map de l'événement ; à défaut, plan par défaut (comme le site)
   static StadiumLayout fromEvent(Map? event, List<Map<String, dynamic>> tickets) {
     dynamic raw = event?['stadium_map'];

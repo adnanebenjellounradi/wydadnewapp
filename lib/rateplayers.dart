@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:ui' show ImageFilter;
 import 'l10n/app_localizations.dart';
-import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
+import 'ticketplace/tp_ui.dart';
 
 class PlayerRatingPage extends StatefulWidget {
   final String? token;
@@ -446,13 +445,100 @@ class _PlayerRatingPageState extends State<PlayerRatingPage> with TickerProvider
     return sorted.take(3).toList();
   }
 
+  /// « Achraf Hakimi » → « A. Hakimi »
   String _getShortName(String fullName) {
-    final parts = fullName.split(' ');
-    if (parts.length > 1) {
-      return "${parts[0][0]}. ${parts.last}";
-    }
-    return fullName;
+    final parts = fullName.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    if (parts.length > 1) return "${parts.first[0]}. ${parts.last}";
+    return fullName.trim();
   }
+  // ═══════════════════════════════════════════════════════════════
+  // UI — charte de l'app : fond rouge sombre (TpScaffold), Inter / Unbounded,
+  // boutons blancs, cartes translucides, accents or pour le vote
+  // ═══════════════════════════════════════════════════════════════
+  static const _gold = tpGold;
+  static const _silver = Color(0xFFD9DDE3);
+  static const _bronze = Color(0xFFD69A62);
+
+  bool get _canVote => !hasVoteBeenSubmitted && votedPlayerId == null && widget.token != null && !isEventFinished;
+
+  int _votes(Map p) => (p["number_of_votes"] as num?)?.toInt() ?? 0;
+  String _name(Map p) => (p['name'] ?? '').toString();
+
+  Map<String, dynamic> _playerById(String id, String name) {
+    for (final p in [...players, ...substitutions]) {
+      if (p['id'].toString() == id) return Map<String, dynamic>.from(p);
+    }
+    return {'name': name};
+  }
+
+  /// URL de la photo. L'API renvoie parfois une URL S3 signée « emballée » dans une autre :
+  ///   https://bucket.s3…amazonaws.com/https%3A/bucket…/player/x.png%3FX-Amz-…?X-Amz-…
+  /// → on extrait et décode l'URL intérieure (seule valide).
+  String _imageUrl(dynamic raw) {
+    var url = (raw ?? '').toString().trim();
+    if (url.isEmpty || url == 'null') return '';
+    final m = RegExp(r'/(https?)%3A', caseSensitive: false).firstMatch(url);
+    if (m != null) {
+      var inner = url.substring(m.start + 1);
+      final q = inner.indexOf('?');
+      if (q >= 0) inner = inner.substring(0, q);
+      try {
+        inner = Uri.decodeComponent(inner);
+      } catch (_) {}
+      // « https:/hote » → « https://hote »
+      url = inner.replaceFirstMapped(RegExp(r'^(https?):/+'), (g) => '${g[1]}://');
+    }
+    return url;
+  }
+
+  /// Photo du joueur (ou son numéro sur fond rouge)
+  Widget _photo(Map p, {double size = 56, double? radius, double numSize = 18}) {
+    Widget fallback() => Container(
+          color: tpBrand,
+          alignment: Alignment.center,
+          child: Text(p['number']?.toString() ?? '?', style: tpTitleText(size: numSize)),
+        );
+    final img = _imageUrl(p['image']);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius ?? size / 2),
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: img.isEmpty
+            ? fallback()
+            : Image.network(img,
+                fit: BoxFit.cover, alignment: Alignment.topCenter, errorBuilder: (_, __, ___) => fallback()),
+      ),
+    );
+  }
+
+  Widget _pill(String text, {Color color = Colors.white}) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: const Color(0x14FFFFFF),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: const Color(0x26FFFFFF)),
+        ),
+        child: Text(text, style: tpText(size: 12.5, w: FontWeight.w700, color: color)),
+      );
+
+  Widget _stat(IconData icon, String label, String value) => Container(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+        decoration: BoxDecoration(color: const Color(0x0FFFFFFF), borderRadius: BorderRadius.circular(14)),
+        child: Column(children: [
+          Icon(icon, size: 18, color: Colors.white70),
+          const SizedBox(height: 6),
+          Text(value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: tpText(size: 14, w: FontWeight.w800)),
+          const SizedBox(height: 2),
+          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: tpText(size: 11, color: tpMuted)),
+        ]),
+      );
+
+  // ─── Confirmation du vote ───
   Future<void> _voteForPlayer(String playerId, String playerName) async {
     final l10n = AppLocalizations.of(context)!;
 
@@ -460,370 +546,102 @@ class _PlayerRatingPageState extends State<PlayerRatingPage> with TickerProvider
       _showSnackBar(l10n.loginRequiredToVote, isError: true);
       return;
     }
-
     if (hasVoteBeenSubmitted) {
       _showSnackBar(l10n.alreadyVotedForEvent, isError: true);
       return;
     }
-
     if (votedPlayerId != null) {
       _showSnackBar(l10n.alreadySelectedPlayer, isError: true);
       return;
     }
 
-    final confirm = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => Dialog(
-        backgroundColor: Colors.transparent,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 20),
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                const Color(0xFF1A2E24),
-                const Color(0xFF0A1F1A),
-              ],
-            ),
-            borderRadius: BorderRadius.circular(32),
-            border: Border.all(
-              color: primaryRed.withOpacity(0.3),
-              width: 1,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: primaryRed.withOpacity(0.2),
-                blurRadius: 30,
-                spreadRadius: 5,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // En-tête avec icône
-              Container(
-                padding: const EdgeInsets.only(top: 32),
-                child: Column(
-                  children: [
-                    Container(
-                      width: 70,
-                      height: 70,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            primaryRed,
-                            primaryRed.withOpacity(0.7),
-                          ],
-                        ),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: primaryRed.withOpacity(0.5),
-                            blurRadius: 20,
-                            spreadRadius: 2,
-                          ),
-                        ],
-                      ),
-                      child: const Icon(
-                        Icons.thumb_up_alt_rounded,
-                        color: Colors.white,
-                        size: 35,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Text(
-                      l10n.confirmVote,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 24 * tpTitleFs,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: tpTitleFont,
-                        letterSpacing: 1,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              // Contenu
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Column(
-                  children: [
-                    // Nom du joueur
-                    Container(
-                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            primaryRed.withOpacity(0.2),
-                            primaryRed.withOpacity(0.05),
-                          ],
-                        ),
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: primaryRed.withOpacity(0.4),
-                          width: 1,
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.person_outline,
-                            color: Colors.white70,
-                            size: 20,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            playerName,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              fontFamily: tpFont,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 24),
-
-                    // Message de confirmation
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: primaryRed.withOpacity(0.08),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: primaryRed.withOpacity(0.2),
-                          width: 1,
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.info_outline_rounded,
-                            color: primaryRed,
-                            size: 22,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              l10n.voteConfirmationMessage,
-                              style: TextStyle(
-                                color: Colors.white.withOpacity(0.8),
-                                fontSize: 13,
-                                fontFamily: tpFont,
-                                height: 1.4,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 24),
-
-                    // Badge d'avertissement
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      decoration: BoxDecoration(
-                        color: Colors.orange.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: Colors.orange.withOpacity(0.3),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.warning_amber_rounded,
-                            color: Colors.orange,
-                            size: 16,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            l10n.irreversibleAction,
-                            style: TextStyle(
-                              color: Colors.orange,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 32),
-
-              // Boutons
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () => Navigator.of(context).pop(false),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: Colors.white70,
-                          side: BorderSide(
-                            color: Colors.white.withOpacity(0.3),
-                          ),
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                        ),
-                        child: Text(
-                          l10n.cancel,
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: () => Navigator.of(context).pop(true),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: primaryRed,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          elevation: 0,
-                          shadowColor: Colors.transparent,
-                        ),
-                        child: Text(
-                          l10n.confirm,
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 16),
-            ],
+    final player = _playerById(playerId, playerName);
+    final confirm = await showTpSheet<bool>(context, builder: (ctx) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+        Center(
+          child: Container(
+            padding: const EdgeInsets.all(3),
+            decoration: const BoxDecoration(shape: BoxShape.circle, color: _gold),
+            child: _photo(player, size: 88, numSize: 28),
           ),
         ),
-      ),
-    );
+        const SizedBox(height: 14),
+        Text(l10n.confirmVote, textAlign: TextAlign.center, style: tpTitleText(size: 20)),
+        const SizedBox(height: 6),
+        Text(playerName, textAlign: TextAlign.center, style: tpText(size: 15, w: FontWeight.w700)),
+        TpInfo(l10n.voteConfirmationMessage),
+        const SizedBox(height: 12),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          const Icon(Icons.warning_amber_rounded, size: 15, color: _gold),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(l10n.irreversibleAction, style: tpText(size: 12, w: FontWeight.w600, color: _gold)),
+          ),
+        ]),
+        const SizedBox(height: 20),
+        TpCta(label: l10n.confirm, icon: Icons.how_to_vote_rounded, onTap: () => Navigator.pop(ctx, true)),
+        TpCta2(label: l10n.cancel, onTap: () => Navigator.pop(ctx, false)),
+      ]);
+    });
 
     if (confirm == true) {
       await _submitVote(playerId);
     }
   }
 
+  bool _isPlayerVoted(String playerId) => votedPlayerId == playerId;
 
-
-  bool _isPlayerVoted(String playerId) {
-    return votedPlayerId == playerId;
-  }
-
+  // ─── Merci pour le vote ───
   void _showSuccessDialog() {
     final l10n = AppLocalizations.of(context)!;
-    final votedPlayer = players.firstWhere(
-          (p) => p["id"].toString() == votedPlayerId,
-      orElse: () => {"name": l10n.unknown},
-    );
+    final votedPlayer = _playerById(votedPlayerId ?? '', l10n.unknown);
 
     showGeneralDialog(
       context: context,
       barrierDismissible: false,
       barrierLabel: '',
-      barrierColor: Colors.black.withOpacity(0.6),
-      transitionDuration: const Duration(milliseconds: 400),
-      pageBuilder: (context, anim1, anim2) {
+      barrierColor: Colors.black.withOpacity(0.75),
+      transitionDuration: const Duration(milliseconds: 380),
+      pageBuilder: (ctx, anim1, anim2) {
         return ScaleTransition(
-          scale: Tween<double>(begin: 0.8, end: 1.0).animate(
-            CurvedAnimation(parent: anim1, curve: Curves.easeOutBack),
-          ),
+          scale: Tween<double>(begin: 0.85, end: 1.0).animate(CurvedAnimation(parent: anim1, curve: Curves.easeOutBack)),
           child: FadeTransition(
             opacity: anim1,
-            child: AlertDialog(
-              backgroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(32),
-              ),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
+            child: Dialog(
+              backgroundColor: Colors.transparent,
+              insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0xFF4A0710), Color(0xFF1A0207)],
+                  ),
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: const Color(0x1FFFFFFF)),
+                ),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
                   Container(
-                    width: 100,
-                    height: 100,
-                    decoration: BoxDecoration(
-                      color: primaryRed.withOpacity(0.1),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.emoji_events_rounded,
-                      size: 50,
-                      color: primaryRed,
-                    ),
+                    width: 72,
+                    height: 72,
+                    decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 2)),
+                    child: const Icon(Icons.emoji_events_rounded, color: Colors.white, size: 34),
                   ),
-                  const SizedBox(height: 24),
-                  Text(
-                    l10n.thankYouForVote,
-                    style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  const SizedBox(height: 18),
+                  Text(l10n.thankYouForVote, textAlign: TextAlign.center, style: tpTitleText(size: 20)),
+                  const SizedBox(height: 10),
+                  Text("${l10n.youVotedFor} ${votedPlayer['name'] ?? ''}",
+                      textAlign: TextAlign.center, style: tpText(size: 14, color: const Color(0xCCFFFFFF), h: 1.45)),
+                  const SizedBox(height: 22),
+                  TpCta(
+                    label: l10n.done,
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      Navigator.of(context).pop();
+                    },
                   ),
-                  const SizedBox(height: 12),
-                  Text(
-                    "${l10n.youVotedFor} ${votedPlayer['name']}",
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey.shade600,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                        Navigator.of(context).pop();
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: primaryRed,
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                      ),
-                      child: Text(
-                        l10n.done,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+                ]),
               ),
             ),
           ),
@@ -835,20 +653,16 @@ class _PlayerRatingPageState extends State<PlayerRatingPage> with TickerProvider
   void _showSnackBar(String message, {bool isError = false}) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Row(
-          children: [
-            Icon(
-              isError ? Icons.error_outline : Icons.check_circle_outline,
-              color: Colors.white,
-            ),
-            const SizedBox(width: 12),
-            Expanded(child: Text(message)),
-          ],
-        ),
-        backgroundColor: isError ? darkRed : Colors.green.shade700,
+        content: Row(children: [
+          Icon(isError ? Icons.error_outline_rounded : Icons.check_circle_outline_rounded, color: Colors.white),
+          const SizedBox(width: 12),
+          Expanded(child: Text(message, style: tpText(size: 13.5, w: FontWeight.w600))),
+        ]),
+        backgroundColor: isError ? const Color(0xFF8E0F1A) : const Color(0xFF2A0409),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: Color(0x26FFFFFF)),
         ),
         margin: const EdgeInsets.all(16),
         duration: const Duration(seconds: 3),
@@ -856,1706 +670,631 @@ class _PlayerRatingPageState extends State<PlayerRatingPage> with TickerProvider
     );
   }
 
+  /// Messages d'état (connexion, déjà voté, un seul vote…) pour un joueur
+  List<Widget> _statusNotes(String playerId) {
+    final l10n = AppLocalizations.of(context)!;
+    return [
+      if (widget.token == null && !isEventFinished) TpInfo(l10n.loginToVote, icon: Icons.lock_outline_rounded),
+      if (isEventFinished) TpInfo(l10n.eventFinishedVotesClosed, icon: Icons.emoji_events_outlined),
+      if (hasVoteBeenSubmitted && !isEventFinished)
+        TpInfo(l10n.alreadyVotedForEventMessage, icon: Icons.check_circle_outline_rounded),
+      if (!hasVoteBeenSubmitted && votedPlayerId != null && votedPlayerId != playerId && !isEventFinished)
+        TpInfo(l10n.onlyOneVoteAllowed, icon: Icons.warning_amber_rounded),
+    ];
+  }
+
+  // ─── Fiche joueur ───
   void _showPlayerDetailsModal(Map<String, dynamic> player) {
     final l10n = AppLocalizations.of(context)!;
     final playerId = player["id"].toString();
     final isVoted = _isPlayerVoted(playerId);
-    final canVote = !hasVoteBeenSubmitted && votedPlayerId == null && widget.token != null && !isEventFinished;
-    final numberOfVotes = (player["number_of_votes"] as num?)?.toInt() ?? 0;
-    final userVote = player["user_vote"];
+    final canVote = _canVote;
+    final position = (player['position'] ?? '').toString();
 
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) => Container(
-        decoration: const BoxDecoration(
-          color: Color(0xFF1A2E24),
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    showTpSheet<void>(context, builder: (ctx) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+        Center(
+          child: Container(
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(shape: BoxShape.circle, color: isVoted ? _gold : Colors.white),
+            child: _photo(player, size: 104, numSize: 32),
+          ),
         ),
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
+        const SizedBox(height: 14),
+        Text(player['name'] ?? l10n.unknownPlayer, textAlign: TextAlign.center, style: tpTitleText(size: 20)),
+        const SizedBox(height: 10),
+        Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
+          if (position.isNotEmpty) _pill(position),
+          _pill("${l10n.number}${player['number'] ?? '?'}"),
+          if (isVoted) _pill(l10n.voted, color: _gold),
+        ]),
+        const SizedBox(height: 16),
+        Row(children: [
+          Expanded(
+              child: _stat(Icons.flag_outlined, l10n.nationality,
+                  (player['nationality'] ?? '').toString().isEmpty ? l10n.notAvailable : player['nationality'].toString())),
+          const SizedBox(width: 10),
+          Expanded(
+              child: _stat(Icons.cake_outlined, l10n.age,
+                  player['age'] != null ? "${player['age']} ${l10n.yearsOld}" : l10n.notAvailable)),
+          const SizedBox(width: 10),
+          Expanded(child: _stat(Icons.star_rounded, l10n.votes, '${_votes(player)}')),
+        ]),
+        ..._statusNotes(playerId),
+        const SizedBox(height: 20),
+        if (!isEventFinished)
+          TpCta(
+            label: isVoted ? l10n.votedForPlayer : l10n.vote,
+            icon: isVoted ? Icons.check_circle_rounded : Icons.how_to_vote_rounded,
+            enabled: canVote || isVoted,
+            onTap: canVote
+                ? () {
+                    Navigator.pop(ctx);
+                    _voteForPlayer(playerId, _name(player));
+                  }
+                : null,
+          ),
+        TpCta2(label: l10n.close, onTap: () => Navigator.pop(ctx)),
+      ]);
+    });
+  }
+
+  // ─── Aide ───
+  void _showInfo() {
+    final l10n = AppLocalizations.of(context)!;
+    Widget row(IconData icon, String text) => Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.3),
-                borderRadius: BorderRadius.circular(2),
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(color: const Color(0x14FFFFFF), borderRadius: BorderRadius.circular(10)),
+              child: Icon(icon, size: 18, color: Colors.white),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 7),
+                child: Text(text, style: tpText(size: 13.5, color: const Color(0xD9FFFFFF), h: 1.45)),
               ),
             ),
-            const SizedBox(height: 24),
+          ]),
+        );
+    showTpSheet<void>(context, builder: (ctx) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+        Text(l10n.voteManOfTheMatch, style: tpTitleText(size: 18)),
+        const SizedBox(height: 16),
+        row(Icons.touch_app_outlined, l10n.infoTapPlayer),
+        row(Icons.how_to_vote_outlined, l10n.infoVoteFavorite),
+        row(Icons.emoji_events_outlined, l10n.infoTopThree),
+        row(Icons.check_circle_outline_rounded, l10n.infoSingleVote),
+        row(Icons.schedule_rounded, l10n.infoVotingOpen),
+        const SizedBox(height: 8),
+        TpCta(label: l10n.gotIt, onTap: () => Navigator.pop(ctx)),
+      ]);
+    });
+  }
 
-            Container(
-              width: 120,
-              height: 120,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: primaryRed, width: 3),
-                boxShadow: [
-                  BoxShadow(
-                    color: primaryRed.withOpacity(0.5),
-                    blurRadius: 20,
-                    spreadRadius: 5,
-                  ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(13),
-                child: player['image'] != null
-                    ? Image.network(
-                  player['image'],
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: primaryRed,
-                      child: Center(
-                        child: Text(
-                          player['number']?.toString() ?? '?',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 38,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                )
-                    : Container(
-                  color: primaryRed,
-                  child: Center(
-                    child: Text(
-                      player['number']?.toString() ?? '?',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 38,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
+  // ─── En-tête du match ───
+  Widget _matchCard() {
+    final l10n = AppLocalizations.of(context)!;
+    final raw = eventDetails ?? widget.eventData;
+    if (raw == null) return const SizedBox.shrink();
+    final e = Map<String, dynamic>.from(raw);
+    final name = (e['name'] ?? '').toString();
+    final date = e['date'] != null ? tpEventDate(e['date']) : '';
+    final img = tpEventImage(e);
+    return Container(
+      height: 128,
+      margin: const EdgeInsets.only(top: 6),
+      decoration: BoxDecoration(
+        color: tpCard,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: tpLine),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(18),
+        child: Stack(fit: StackFit.expand, children: [
+          if (img != null)
+            Image.network(img,
+                fit: BoxFit.cover,
+                alignment: const Alignment(0, -0.4),
+                errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+                colors: [Color(0xF5120104), Color(0xB8120104), Color(0x40120104)],
+                stops: [0, .55, 1],
               ),
             ),
-            const SizedBox(height: 20),
-
-            Text(
-              player['name'] ?? l10n.unknownPlayer,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-
-            Row(
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                // Statut : vote ouvert (point rouge) ou homme du match (trophée)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
-                    color: primaryRed.withOpacity(0.2),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: primaryRed.withOpacity(0.5)),
+                    color: const Color(0xC7000000),
+                    borderRadius: BorderRadius.circular(6),
                   ),
-                  child: Text(
-                    player['position'] ?? '',
-                    style: TextStyle(
-                      color: primaryRed,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    if (isEventFinished)
+                      const Icon(Icons.emoji_events_rounded, size: 13, color: _gold)
+                    else
+                      Container(
+                        width: 7,
+                        height: 7,
+                        decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFFFF4D5A)),
+                      ),
+                    const SizedBox(width: 7),
+                    Text(
+                      (isEventFinished ? l10n.manOfTheMatch : l10n.fzVoteOpen).toUpperCase(),
+                      style: tpText(size: 10.5, w: FontWeight.w800, color: isEventFinished ? _gold : Colors.white)
+                          .copyWith(letterSpacing: 1.1),
                     ),
-                  ),
+                  ]),
                 ),
-                const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    "${l10n.number}${player['number'] ?? '?'}",
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                _buildDetailItem(
-                  icon: Icons.flag_outlined,
-                  label: l10n.nationality,
-                  value: player['nationality'] ?? l10n.notAvailable,
-                ),
-                _buildDetailItem(
-                  icon: Icons.cake_outlined,
-                  label: l10n.age,
-                  value: '${player['age'] ?? l10n.notAvailable} ${l10n.yearsOld}',
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              decoration: BoxDecoration(
-                color: primaryRed.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(30),
-                border: Border.all(color: primaryRed.withOpacity(0.3)),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.star, color: primaryRed, size: 20),
-                  const SizedBox(width: 8),
-                  Text(
-                    "${l10n.votes}: $numberOfVotes",
-                    style: TextStyle(
-                      color: primaryRed,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                const SizedBox(height: 10),
+                Text(name.toUpperCase(), maxLines: 2, overflow: TextOverflow.ellipsis, style: tpTitleText(size: 18)),
+                if (date.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(date, style: tpText(size: 12, color: tpMuted)),
                 ],
-              ),
+              ],
             ),
-
-
-            const SizedBox(height: 24),
-
-            if (!isEventFinished) ...[
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton.icon(
-                  onPressed: canVote
-                      ? () {
-                    Navigator.pop(context);
-                    _voteForPlayer(playerId, player['name']);
-                  }
-                      : null,
-                  icon: const Icon(Icons.thumb_up),
-                  label: Text(
-                    isVoted ? l10n.votedForPlayer : l10n.vote,
-                  ),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: isVoted
-                        ? Colors.green.shade700
-                        : (canVote ? primaryRed : Colors.grey.shade500),
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-
-            if (widget.token == null && !isEventFinished) ...[
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.orange.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.orange),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.lock, color: Colors.orange, size: 20),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        l10n.loginToVote,
-                        style: const TextStyle(color: Colors.white70, fontSize: 12),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-
-            if (isEventFinished) ...[
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: goldColor.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: goldColor),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.emoji_events, color: Colors.amber, size: 20),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        l10n.eventFinishedVotesClosed,
-                        style: const TextStyle(color: Colors.white70, fontSize: 12),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-
-            if (hasVoteBeenSubmitted && !isEventFinished) ...[
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: primaryRed.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: primaryRed.withOpacity(0.5)),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.info_outline, color: Colors.white70, size: 20),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        l10n.alreadyVotedForEventMessage,
-                        style: const TextStyle(color: Colors.white70, fontSize: 12),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-
-            if (!hasVoteBeenSubmitted && votedPlayerId != null && votedPlayerId != playerId && !isEventFinished) ...[
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.orange.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.orange),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.warning, color: Colors.orange, size: 20),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        l10n.onlyOneVoteAllowed,
-                        style: const TextStyle(color: Colors.white70, fontSize: 12),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-
-            const SizedBox(height: 16),
-
-            SizedBox(
-              width: double.infinity,
-              child: TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: Text(
-                  l10n.close,
-                  style: const TextStyle(
-                    color: Colors.white70,
-                    fontSize: 16,
-                  ),
-                ),
-              ),
-            ),
-            SizedBox(height: MediaQuery.of(context).padding.bottom),
-          ],
-        ),
+          ),
+        ]),
       ),
     );
   }
 
-  void _showSubstitutionsList() {
+  // ─── Podium (top 3) ───
+  Widget _podium() {
+    final t = topVotedPlayers;
+    Widget slot(int i, Color c, double barH) =>
+        Expanded(child: i < t.length ? _podiumPlayer(t[i], i + 1, c, barH) : const SizedBox.shrink());
+    return Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+      slot(1, _silver, 62),
+      const SizedBox(width: 8),
+      slot(0, _gold, 84),
+      const SizedBox(width: 8),
+      slot(2, _bronze, 50),
+    ]);
+  }
+
+  Widget _podiumPlayer(Map<String, dynamic> p, int place, Color c, double barH) {
     final l10n = AppLocalizations.of(context)!;
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) => Container(
-        height: MediaQuery.of(context).size.height * 0.7,
-        decoration: const BoxDecoration(
-          color: Color(0xFF1A2E24),
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    final big = place == 1;
+    return GestureDetector(
+      onTap: () => _showPlayerDetailsModal(p),
+      child: Column(children: [
+        Container(
+          padding: const EdgeInsets.all(2.5),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: c,
+            boxShadow: [BoxShadow(color: c.withOpacity(0.35), blurRadius: 16)],
+          ),
+          child: _photo(p, size: big ? 64 : 52, numSize: big ? 20 : 16),
         ),
-        child: Column(
-          children: [
+        const SizedBox(height: 6),
+        Text(_getShortName(_name(p)),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: tpText(size: 11.5, w: FontWeight.w700)),
+        const SizedBox(height: 6),
+        Container(
+          height: barH,
+          width: double.infinity,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [c.withOpacity(0.32), c.withOpacity(0.06)],
+            ),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+            border: Border(top: BorderSide(color: c, width: 2)),
+          ),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text('$place', style: tpTitleText(size: 19, color: c)),
+            Text('${_votes(p)} ${l10n.votes}', style: tpText(size: 10.5, color: Colors.white70)),
+          ]),
+        ),
+      ]),
+    );
+  }
+
+  // ─── Terrain (titulaires) ───
+  Widget _pitch() {
+    return AspectRatio(
+      aspectRatio: 0.8,
+      child: LayoutBuilder(builder: (ctx, c) {
+        final w = c.maxWidth, h = c.maxHeight;
+        return Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: tpLine),
+            boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 24, offset: Offset(0, 10))],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: Stack(children: [
+              const Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0xFF6A0C17), Color(0xFF3A050C), Color(0xFF1E0207)],
+                    ),
+                  ),
+                ),
+              ),
+              Positioned.fill(child: CustomPaint(painter: FootballPitchPainter())),
+              for (final d in playerPositions.values) _pitchPlayer(Map<String, dynamic>.from(d), w, h),
+            ]),
+          ),
+        );
+      }),
+    );
+  }
+
+  Widget _pitchPlayer(Map<String, dynamic> data, double w, double h) {
+    final p = Map<String, dynamic>.from(data['player']);
+    final pos = data['position'] as Offset;
+    const tw = 78.0, th = 86.0;
+    // Repère d'origine : terrain de 530 px de haut, joueurs placés sur 450 px
+    final cx = (pos.dx * w).clamp(tw / 2, w - tw / 2).toDouble();
+    final cy = ((pos.dy * 450 + 10) / 530 * h).clamp(th / 2, h - th / 2).toDouble();
+    final voted = _isPlayerVoted(p['id'].toString());
+    return Positioned(
+      left: cx - tw / 2,
+      top: cy - th / 2,
+      width: tw,
+      height: th,
+      child: GestureDetector(
+        onTap: () => _showPlayerDetailsModal(p),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Stack(clipBehavior: Clip.none, children: [
             Container(
-              margin: const EdgeInsets.only(top: 12),
-              width: 40,
-              height: 4,
+              padding: const EdgeInsets.all(2),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.3),
-                borderRadius: BorderRadius.circular(2),
+                shape: BoxShape.circle,
+                color: voted ? _gold : Colors.white,
+                boxShadow: const [BoxShadow(color: Color(0x80000000), blurRadius: 10, offset: Offset(0, 4))],
               ),
+              child: _photo(p, size: 48, numSize: 15),
             ),
-            const SizedBox(height: 20),
-
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Text(
-                l10n.substitutes,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
+            Positioned(right: -10, top: -4, child: _voteBadge(_votes(p), voted)),
+          ]),
+          const SizedBox(height: 5),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+            decoration: BoxDecoration(color: const Color(0xD9000000), borderRadius: BorderRadius.circular(6)),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Text('${p['number'] ?? ''}',
+                  style: tpText(size: 10, w: FontWeight.w800, color: voted ? _gold : const Color(0xFFFF8A93))),
+              const SizedBox(width: 4),
+              Flexible(
+                child: Text(_getShortName(_name(p)),
+                    maxLines: 1, overflow: TextOverflow.ellipsis, style: tpText(size: 10, w: FontWeight.w600)),
               ),
-            ),
-            const SizedBox(height: 16),
+            ]),
+          ),
+        ]),
+      ),
+    );
+  }
 
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: primaryRed.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: primaryRed.withOpacity(0.5)),
-                    ),
-                    child: Text(
-                      "${l10n.players}: ${substitutions.length}",
-                      style: TextStyle(
-                        color: primaryRed,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            Expanded(
-              child: ListView.builder(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: substitutions.length,
-                itemBuilder: (context, index) {
-                  final player = substitutions[index];
-                  final playerId = player["id"].toString();
-                  final isVoted = _isPlayerVoted(playerId);
-                  final canVote = !hasVoteBeenSubmitted && votedPlayerId == null && widget.token != null && !isEventFinished;
-                  final numberOfVotes = (player["number_of_votes"] as num?)?.toInt() ?? 0;
-                  final userVote = player["user_vote"];
-
-                  return Card(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    color: Colors.white.withOpacity(0.05),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      side: BorderSide(
-                        color: isVoted ? goldColor : Colors.transparent,
-                        width: 2,
-                      ),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 70,
-                            height: 70,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: primaryRed, width: 2),
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(10),
-                              child: player['image'] != null
-                                  ? Image.network(
-                                player['image'],
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) {
-                                  return Container(
-                                    color: primaryRed,
-                                    child: Center(
-                                      child: Text(
-                                        player['number']?.toString() ?? '?',
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 20,
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              )
-                                  : Container(
-                                color: primaryRed,
-                                child: Center(
-                                  child: Text(
-                                    player['number']?.toString() ?? '?',
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 20,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 16),
-
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  player['name'] ?? '',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  "${player['position']} • ${l10n.number}${player['number']}",
-                                  style: TextStyle(
-                                    color: Colors.white.withOpacity(0.7),
-                                    fontSize: 14,
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                Row(
-                                  children: [
-                                    Icon(
-                                      Icons.star,
-                                      color: primaryRed,
-                                      size: 16,
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      "${l10n.votes}: $numberOfVotes",
-                                      style: TextStyle(
-                                        color: Colors.white.withOpacity(0.7),
-                                        fontSize: 12,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                if (userVote != null && userVote['rating'] != null) ...[
-                                  const SizedBox(height: 4),
-                                  Row(
-                                    children: [
-                                      Icon(
-                                        Icons.thumb_up,
-                                        color: Colors.green,
-                                        size: 14,
-                                      ),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        l10n.youVoted,
-                                        style: TextStyle(
-                                          color: Colors.green,
-                                          fontSize: 11,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ],
-                            ),
-                          ),
-
-                          if (!isEventFinished)
-                            Column(
-                              children: [
-                                ElevatedButton(
-                                  onPressed: canVote
-                                      ? () => _voteForPlayer(playerId, player['name'])
-                                      : (widget.token == null
-                                      ? () => _showSnackBar(l10n.loginToVote, isError: true)
-                                      : (hasVoteBeenSubmitted
-                                      ? () => _showSnackBar(l10n.alreadyVotedForEvent, isError: true)
-                                      : (votedPlayerId != null
-                                      ? () => _showSnackBar(l10n.alreadySelectedPlayer, isError: true)
-                                      : null))),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: isVoted
-                                        ? Colors.green.shade700
-                                        : (canVote ? primaryRed : Colors.grey.shade500),
-                                    foregroundColor: Colors.white,
-                                    minimumSize: const Size(80, 40),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                  ),
-                                  child: Text(isVoted ? l10n.voted : l10n.vote),
-                                ),
-                              ],
-                            ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: SizedBox(
-                width: double.infinity,
-                child: TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  child: Text(
-                    l10n.close,
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 16,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
+  Widget _voteBadge(int n, bool voted) => Container(
+        height: 20,
+        constraints: const BoxConstraints(minWidth: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 5),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: voted ? _gold : tpBrand,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: Colors.white, width: 1.5),
         ),
+        child: Text('$n', style: tpText(size: 10, w: FontWeight.w800, color: voted ? const Color(0xFF3A2A00) : Colors.white)),
+      );
+
+  // ─── Ligne joueur (remplaçants / classement) ───
+  Widget _playerRow(Map<String, dynamic> p, {int? rank}) {
+    final l10n = AppLocalizations.of(context)!;
+    final id = p['id'].toString();
+    final voted = _isPlayerVoted(id);
+    final sub = [
+      (p['position'] ?? '').toString(),
+      "${l10n.number}${p['number'] ?? '?'}",
+    ].where((s) => s.trim().isNotEmpty).join(' · ');
+    return GestureDetector(
+      onTap: () => _showPlayerDetailsModal(p),
+      child: Container(
+        margin: const EdgeInsets.only(top: 10),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: const Color(0x0FFFFFFF),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: voted ? _gold : tpLine, width: voted ? 1.5 : 1),
+        ),
+        child: Row(children: [
+          if (rank != null) ...[
+            SizedBox(
+              width: 24,
+              child: Text('$rank',
+                  textAlign: TextAlign.center,
+                  style: tpTitleText(
+                      size: 15,
+                      color: rank == 1
+                          ? _gold
+                          : rank == 2
+                              ? _silver
+                              : rank == 3
+                                  ? _bronze
+                                  : tpMuted)),
+            ),
+            const SizedBox(width: 6),
+          ],
+          _photo(p, size: 46, numSize: 15),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(_name(p), maxLines: 1, overflow: TextOverflow.ellipsis, style: tpText(size: 14, w: FontWeight.w700)),
+              const SizedBox(height: 3),
+              Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: tpText(size: 12, color: tpMuted)),
+            ]),
+          ),
+          const SizedBox(width: 8),
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.star_rounded, size: 15, color: _gold),
+            const SizedBox(width: 3),
+            Text('${_votes(p)}', style: tpText(size: 13, w: FontWeight.w800)),
+          ]),
+          if (!isEventFinished) ...[
+            const SizedBox(width: 10),
+            _miniVoteBtn(id, _name(p), voted),
+          ],
+        ]),
       ),
     );
   }
 
-  Widget _buildDetailItem({
-    required IconData icon,
-    required String label,
-    required String value,
-  }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        children: [
-          Icon(
-            icon,
-            color: primaryRed,
-            size: 28,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            label,
-            style: TextStyle(
-              color: Colors.white.withOpacity(0.6),
-              fontSize: 12,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            value,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ],
-      ),
+  Widget _miniVoteBtn(String id, String name, bool voted) {
+    final l10n = AppLocalizations.of(context)!;
+    if (voted) {
+      return Container(
+        height: 32,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        decoration: BoxDecoration(
+          color: _gold.withOpacity(0.16),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: _gold),
+        ),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          const Icon(Icons.check_rounded, size: 14, color: _gold),
+          const SizedBox(width: 4),
+          Text(l10n.voted, style: tpText(size: 12, w: FontWeight.w800, color: _gold)),
+        ]),
+      );
+    }
+    // Toujours cliquable : _voteForPlayer explique pourquoi le vote est impossible
+    return Opacity(
+      opacity: _canVote ? 1 : 0.45,
+      child: TpWhiteBtn(label: l10n.vote, height: 32, fontSize: 12, onTap: () => _voteForPlayer(id, name)),
     );
   }
 
+  /// Bandeau d'état en haut de la page (vote en cours)
+  List<Widget> _pageNotes() {
+    final l10n = AppLocalizations.of(context)!;
+    if (hasVoteBeenSubmitted) {
+      return [TpInfo(l10n.alreadyVotedMessage, icon: Icons.check_circle_outline_rounded)];
+    }
+    if (widget.token == null) {
+      return [TpInfo(l10n.loginToVoteMessage, icon: Icons.lock_outline_rounded)];
+    }
+    return [TpInfo(l10n.infoTapPlayer, icon: Icons.touch_app_outlined)];
+  }
+
+  // ─── Homme du match (match terminé) ───
   Widget _buildManOfTheMatchCard() {
     final l10n = AppLocalizations.of(context)!;
+    final p = manOfTheMatch;
 
-    if (manOfTheMatch == null || (manOfTheMatch!["number_of_votes"] as num?)?.toInt() == 0) {
+    if (p == null || _votes(p) == 0) {
       return Container(
-        margin: const EdgeInsets.symmetric(vertical: 20),
-        padding: const EdgeInsets.all(32),
+        margin: const EdgeInsets.only(top: 16),
+        padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              primaryRed.withOpacity(0.2),
-              goldColor.withOpacity(0.1),
-            ],
-          ),
-          borderRadius: BorderRadius.circular(32),
-          border: Border.all(color: goldColor, width: 2),
+          color: const Color(0x0FFFFFFF),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: tpLine),
         ),
-        child: Column(
-          children: [
-            Icon(
-              Icons.emoji_events,
-              size: 80,
-              color: goldColor.withOpacity(0.5),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              l10n.manOfTheMatchUnavailable,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              l10n.manOfTheMatchUnavailableMessage,
-              style: TextStyle(
-                color: Colors.white.withOpacity(0.7),
-                fontSize: 16,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
+        child: Column(children: [
+          Icon(Icons.emoji_events_outlined, size: 48, color: _gold.withOpacity(0.75)),
+          const SizedBox(height: 12),
+          Text(l10n.manOfTheMatchUnavailable, textAlign: TextAlign.center, style: tpTitleText(size: 17)),
+          const SizedBox(height: 8),
+          Text(l10n.manOfTheMatchUnavailableMessage,
+              textAlign: TextAlign.center, style: tpText(size: 13, color: tpMuted, h: 1.45)),
+        ]),
       );
     }
 
-    final player = manOfTheMatch!;
-    final numberOfVotes = (player["number_of_votes"] as num?)?.toInt() ?? 0;
-
+    final position = (p['position'] ?? '').toString();
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 20),
-      child: ClipRRect(
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-          child: Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  primaryRed.withOpacity(0.9),
-                  primaryRed.withOpacity(0.7),
-                  goldColor.withOpacity(0.3),
-                ],
-              ),
-              border: Border.all(
-                color: goldColor.withOpacity(0.5),
-                width: 2,
-              ),
-            ),
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: Opacity(
-                    opacity: 0.1,
-                    child: CustomPaint(
-                      painter: StadiumPatternPainter(),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    children: [
-                      Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          Container(
-                            width: 180,
-                            height: 180,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: goldColor,
-                                width: 4,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: goldColor.withOpacity(0.6),
-                                  blurRadius: 25,
-                                  spreadRadius: 5,
-                                ),
-                              ],
-                            ),
-                            child: ClipOval(
-                              child: player['image'] != null
-                                  ? Image.network(
-                                player['image'],
-                                fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) {
-                                  return Container(
-                                    color: primaryRed,
-                                    child: Center(
-                                      child: Text(
-                                        player['number']?.toString() ?? '?',
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 60,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              )
-                                  : Container(
-                                color: primaryRed,
-                                child: Center(
-                                  child: Text(
-                                    player['number']?.toString() ?? '?',
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 60,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            top: -20,
-                            right: -10,
-                            child: Container(
-                              padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
-                                color: goldColor,
-                                shape: BoxShape.circle,
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: goldColor.withOpacity(0.5),
-                                    blurRadius: 15,
-                                  ),
-                                ],
-                              ),
-                              child: const Icon(
-                                Icons.emoji_events,
-                                color: Colors.white,
-                                size: 30,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                      Text(
-                        player['name']?.toString().toUpperCase() ?? l10n.unknown,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 32,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 12,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: goldColor.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: goldColor),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(Icons.sports_soccer, color: goldColor, size: 16),
-                                const SizedBox(width: 6),
-                                Text(
-                                  player['position'] ?? '',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: goldColor.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: goldColor),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(Icons.numbers, color: goldColor, size: 16),
-                                const SizedBox(width: 6),
-                                Text(
-                                  "${l10n.number}${player['number'] ?? '?'}",
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 24),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              goldColor.withOpacity(0.3),
-                              goldColor.withOpacity(0.1),
-                            ],
-                          ),
-                          borderRadius: BorderRadius.circular(30),
-                          border: Border.all(
-                            color: goldColor,
-                            width: 2,
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.star,
-                              color: goldColor,
-                              size: 32,
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              "${l10n.votes}: $numberOfVotes",
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 24),
-                      Container(
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: goldColor.withOpacity(0.3),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            _buildModernDetailItem(
-                              icon: Icons.flag_rounded,
-                              value: player['nationality'] ?? l10n.notAvailable,
-                              label: l10n.nationality,
-                            ),
-                            Container(
-                              width: 1,
-                              height: 40,
-                              color: goldColor.withOpacity(0.3),
-                            ),
-                            _buildModernDetailItem(
-                              icon: Icons.cake_rounded,
-                              value: '${player['age'] ?? l10n.notAvailable}',
-                              label: l10n.age,
-                            ),
-                          ],
-                        ),
-                      ),
-                      if (player['user_vote'] != null && player['user_vote']['comment'] != null) ...[
-                        const SizedBox(height: 24),
-                        Container(
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: goldColor.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                              color: goldColor.withOpacity(0.3),
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.comment,
-                                color: goldColor,
-                                size: 24,
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      l10n.yourComment,
-                                      style: TextStyle(
-                                        color: goldColor,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                    Text(
-                                      player['user_vote']['comment'],
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 16,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildModernTag({required String label, required IconData icon, required Color color}) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      margin: const EdgeInsets.only(top: 16),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.2),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withOpacity(0.5)),
+        borderRadius: BorderRadius.circular(22),
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF6E0C17), Color(0xFF2A0409)],
+        ),
+        border: Border.all(color: _gold.withOpacity(0.55), width: 1.5),
+        boxShadow: [BoxShadow(color: _gold.withOpacity(0.15), blurRadius: 30, offset: const Offset(0, 10))],
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, color: color, size: 16),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(22),
+        child: Stack(children: [
+          Positioned.fill(child: Opacity(opacity: 0.08, child: CustomPaint(painter: StadiumPatternPainter()))),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 24, 20, 22),
+            child: Column(children: [
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                const Icon(Icons.emoji_events_rounded, color: _gold, size: 18),
+                const SizedBox(width: 6),
+                Text(l10n.manOfTheMatch.toUpperCase(),
+                    style: tpText(size: 11.5, w: FontWeight.w800, color: _gold).copyWith(letterSpacing: 1.4)),
+              ]),
+              const SizedBox(height: 18),
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: const LinearGradient(colors: [_gold, Color(0xFFB8872E)]),
+                  boxShadow: [BoxShadow(color: _gold.withOpacity(0.35), blurRadius: 24)],
+                ),
+                child: _photo(p, size: 132, numSize: 40),
+              ),
+              const SizedBox(height: 16),
+              Text(_name(p).toUpperCase(), textAlign: TextAlign.center, style: tpTitleText(size: 22)),
+              const SizedBox(height: 10),
+              Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
+                if (position.isNotEmpty) _pill(position),
+                _pill("${l10n.number}${p['number'] ?? '?'}"),
+              ]),
+              const SizedBox(height: 18),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                decoration: BoxDecoration(
+                  color: _gold.withOpacity(0.14),
+                  borderRadius: BorderRadius.circular(30),
+                  border: Border.all(color: _gold),
+                ),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  const Icon(Icons.star_rounded, color: _gold, size: 20),
+                  const SizedBox(width: 6),
+                  Text('${_votes(p)} ${l10n.votes}', style: tpText(size: 16, w: FontWeight.w800)),
+                ]),
+              ),
+              const SizedBox(height: 18),
+              Row(children: [
+                Expanded(
+                    child: _stat(Icons.flag_outlined, l10n.nationality,
+                        (p['nationality'] ?? '').toString().isEmpty ? l10n.notAvailable : p['nationality'].toString())),
+                const SizedBox(width: 10),
+                Expanded(child: _stat(Icons.cake_outlined, l10n.age, '${p['age'] ?? l10n.notAvailable}')),
+              ]),
+            ]),
           ),
-        ],
+        ]),
       ),
     );
   }
 
-  Widget _buildModernDetailItem({required IconData icon, required String value, required String label}) {
-    return Column(
-      children: [
-        Icon(icon, color: goldColor, size: 24),
-        const SizedBox(height: 4),
-        Text(
-          value,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        Text(
-          label,
-          style: TextStyle(
-            color: Colors.white.withOpacity(0.6),
-            fontSize: 12,
-          ),
-        ),
-      ],
-    );
+  /// Tous les joueurs, du plus voté au moins voté (match terminé)
+  List<Map<String, dynamic>> get _ranking {
+    final all = [...players, ...substitutions].map((p) => Map<String, dynamic>.from(p)).toList()
+      ..sort((a, b) => _votes(b).compareTo(_votes(a)));
+    return all.where((p) => _votes(p) > 0).toList();
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final topThree = topVotedPlayers;
-    final screenHeight = MediaQuery.of(context).size.height;
-    final appBarHeight = kToolbarHeight + MediaQuery.of(context).padding.top;
+    final top = topVotedPlayers;
+    final ranking = isEventFinished ? _ranking : const <Map<String, dynamic>>[];
 
-    return Scaffold(
-      backgroundColor: isEventFinished ? Colors.black : const Color(0xFF0A1F1A),
-      appBar: AppBar(
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (isEventFinished) ...[
-              Icon(
-                Icons.emoji_events,
-                color: goldColor,
-                size: 20,
-              ),
-              const SizedBox(width: 8),
-            ],
-            Text(
-              isEventFinished ? l10n.manOfTheMatch : l10n.voteManOfTheMatch,
-              style: const TextStyle(
-                fontFamily: "Urbanist",
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
-                letterSpacing: 1.2,
-                color: Colors.black,
-              ),
-            ),
-            if (isEventFinished) ...[
-              const SizedBox(width: 8),
-              Icon(
-                Icons.emoji_events,
-                color: goldColor,
-                size: 20,
-              ),
-            ],
-          ],
-        ),
-        centerTitle: true,
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        foregroundColor: Colors.black,
-        flexibleSpace: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Colors.white,
-                Colors.white.withOpacity(0.95),
-              ],
-            ),
+    return TpScaffold(
+      body: Column(children: [
+        TpHeader(
+          title: isEventFinished ? l10n.manOfTheMatch : l10n.voteManOfTheMatch,
+          trailing: IconButton(
+            onPressed: _showInfo,
+            icon: const Icon(Icons.info_outline_rounded, color: Colors.white, size: 22),
           ),
         ),
-        leading: IconButton(
-          icon: Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: primaryRed.withOpacity(0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(Icons.arrow_back_ios_rounded, size: 18, color: primaryRed),
-          ),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        actions: [
-          IconButton(
-            icon: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: primaryRed.withOpacity(0.1),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(Icons.info_outline_rounded, size: 18, color: primaryRed),
-            ),
-            onPressed: () {
-              showDialog(
-                context: context,
-                builder: (context) => _buildInfoDialog(),
-              );
-            },
-          ),
-        ],
-      ),
-      body: isLoading
-          ? const Center(
-        child: CircularProgressIndicator(
-          color: Color(0xFFE41E26),
-        ),
-      )
-          : Container(
-        height: screenHeight - appBarHeight,
-        child: SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: screenHeight - appBarHeight,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 20),
-
-                  if (isEventFinished)
-                    _buildManOfTheMatchCard()
-                  else ...[
-                    if (topThree.isNotEmpty)
-                      Container(
-                        height: 95,
-                        margin: const EdgeInsets.only(bottom: 8),
-                        child: Row(
-                          children: [
-                            if (topThree.length > 1)
-                              Expanded(
-                                child: _buildPodiumPlayer(
-                                  player: topThree[1],
-                                  place: 2,
-                                  color: silverColor,
-                                ),
-                              ),
-                            if (topThree.isNotEmpty)
-                              Expanded(
-                                child: _buildPodiumPlayer(
-                                  player: topThree[0],
-                                  place: 1,
-                                  color: goldColor,
-                                ),
-                              ),
-                            if (topThree.length > 2)
-                              Expanded(
-                                child: _buildPodiumPlayer(
-                                  player: topThree[2],
-                                  place: 3,
-                                  color: bronzeColor,
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-
-                    const SizedBox(height: 8),
-
-                    Container(
-                      height: 530,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(32),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.5),
-                            blurRadius: 20,
-                            spreadRadius: 5,
-                          ),
-                        ],
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(32),
-                        child: FadeTransition(
-                          opacity: _fabAnimation,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: [
-                                  pitchLightGreen,
-                                  pitchGreen,
-                                ],
-                              ),
-                            ),
-                            child: Stack(
-                              children: [
-                                CustomPaint(
-                                  painter: FootballPitchPainter(),
-                                  size: Size.infinite,
-                                ),
-
-                                ...playerPositions.entries.map((entry) {
-                                  final playerData = entry.value;
-                                  final player = playerData['player'];
-                                  final position = playerData['position'] as Offset;
-                                  final playerId = player["id"].toString();
-                                  final numberOfVotes = (player["number_of_votes"] as num?)?.toInt() ?? 0;
-                                  final hasVoted = _isPlayerVoted(playerId);
-
-                                  return Positioned(
-                                    left: position.dx * (MediaQuery.of(context).size.width - 48) - 30,
-                                    top: position.dy * 450 - 40,
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        _showPlayerDetailsModal(player);
-                                      },
-                                      child: AnimatedContainer(
-                                        duration: const Duration(milliseconds: 300),
-                                        curve: Curves.elasticOut,
-                                        width: 70,
-                                        height: 100,
-                                        child: Stack(
-                                          children: [
-                                            Container(
-                                              width: 70,
-                                              height: 100,
-                                              decoration: BoxDecoration(
-                                                borderRadius: BorderRadius.circular(12),
-                                                border: Border.all(
-                                                  color: hasVoted
-                                                      ? goldColor
-                                                      : Colors.white,
-                                                  width: hasVoted ? 3 : 2,
-                                                ),
-                                                boxShadow: [
-                                                  BoxShadow(
-                                                    color: hasVoted
-                                                        ? goldColor.withOpacity(0.6)
-                                                        : Colors.black.withOpacity(0.3),
-                                                    blurRadius: 10,
-                                                    spreadRadius: 2,
-                                                  ),
-                                                ],
-                                              ),
-                                              child: ClipRRect(
-                                                borderRadius: BorderRadius.circular(10),
-                                                child: player['image'] != null
-                                                    ? Image.network(
-                                                  player['image'],
-                                                  fit: BoxFit.cover,
-                                                  errorBuilder: (context, error, stackTrace) {
-                                                    return Container(
-                                                      color: primaryRed,
-                                                      child: Center(
-                                                        child: Text(
-                                                          player['number']?.toString() ?? '?',
-                                                          style: const TextStyle(
-                                                            color: Colors.white,
-                                                            fontWeight: FontWeight.bold,
-                                                            fontSize: 24,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    );
-                                                  },
-                                                )
-                                                    : Container(
-                                                  color: primaryRed,
-                                                  child: Center(
-                                                    child: Text(
-                                                      player['number']?.toString() ?? '?',
-                                                      style: const TextStyle(
-                                                        color: Colors.white,
-                                                        fontWeight: FontWeight.bold,
-                                                        fontSize: 24,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-
-                                            if (hasVoted)
-                                              Positioned(
-                                                top: -5,
-                                                right: -5,
-                                                child: Container(
-                                                  padding: const EdgeInsets.all(4),
-                                                  decoration: BoxDecoration(
-                                                    color: goldColor,
-                                                    shape: BoxShape.circle,
-                                                    border: Border.all(color: Colors.white, width: 2),
-                                                  ),
-                                                  child: const Icon(
-                                                    Icons.thumb_up,
-                                                    color: Colors.white,
-                                                    size: 12,
-                                                  ),
-                                                ),
-                                              ),
-
-                                            Positioned(
-                                              bottom: 20,
-                                              left: 0,
-                                              right: 0,
-                                              child: Container(
-                                                margin: const EdgeInsets.symmetric(horizontal: 8),
-                                                padding: const EdgeInsets.symmetric(vertical: 2),
-                                                decoration: BoxDecoration(
-                                                  color: hasVoted
-                                                      ? goldColor
-                                                      : Colors.black.withOpacity(0.8),
-                                                  borderRadius: BorderRadius.circular(8),
-                                                  border: Border.all(
-                                                    color: Colors.white.withOpacity(0.3),
-                                                    width: 1,
-                                                  ),
-                                                ),
-                                                child: Center(
-                                                  child: Text(
-                                                    player['number']?.toString() ?? '?',
-                                                    style: TextStyle(
-                                                      color: Colors.white,
-                                                      fontWeight: FontWeight.bold,
-                                                      fontSize: 12,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-
-                                            Positioned(
-                                              top: 72,
-                                              left: 0,
-                                              right: 0,
-                                              child: Container(
-                                                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                                                decoration: BoxDecoration(
-                                                  color: Colors.black.withOpacity(0.7),
-                                                  borderRadius: BorderRadius.circular(4),
-                                                ),
-                                                child: Text(
-                                                  _getShortName(player['name']),
-                                                  textAlign: TextAlign.center,
-                                                  style: const TextStyle(
-                                                    color: Colors.white,
-                                                    fontSize: 9,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                                  maxLines: 1,
-                                                  overflow: TextOverflow.ellipsis,
-                                                ),
-                                              ),
-                                            ),
-
-                                            Positioned(
-                                              bottom: 0,
-                                              left: 0,
-                                              right: 0,
-                                              child: Container(
-                                                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                                                decoration: BoxDecoration(
-                                                  color: primaryRed,
-                                                  borderRadius: BorderRadius.circular(8),
-                                                ),
-                                                child: Text(
-                                                  "$numberOfVotes",
-                                                  textAlign: TextAlign.center,
-                                                  style: const TextStyle(
-                                                    color: Colors.white,
-                                                    fontSize: 8,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                }).toList(),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 26),
-
-                    if (hasVoteBeenSubmitted) ...[
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: primaryRed.withOpacity(0.2),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: primaryRed.withOpacity(0.5)),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.check_circle, color: Colors.green, size: 24),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Text(
-                                l10n.alreadyVotedMessage,
-                                style: const TextStyle(color: Colors.white, fontSize: 14),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                    ],
-
-                    if (widget.token == null) ...[
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: Colors.orange.withOpacity(0.2),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: Colors.orange),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.lock, color: Colors.orange, size: 24),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Text(
-                                l10n.loginToVoteMessage,
-                                style: const TextStyle(color: Colors.white, fontSize: 14),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                    ],
-
-                    Center(
-                      child: ScaleTransition(
-                        scale: _fabAnimation,
-                        child: ElevatedButton.icon(
-                          onPressed: substitutions.isNotEmpty ? _showSubstitutionsList : null,
-                          icon: const Icon(Icons.people_outline, color: Colors.white),
-                          label: Text(
-                            "${l10n.seeSubstitutes} (${substitutions.length})",
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: substitutions.isNotEmpty ? primaryRed : Colors.grey,
-                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(30),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-
-                  const SizedBox(height: 70),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPodiumPlayer({
-    required Map<String, dynamic> player,
-    required int place,
-    required Color color,
-  }) {
-    final l10n = AppLocalizations.of(context)!;
-    final playerId = player["id"].toString();
-    final numberOfVotes = (player["number_of_votes"] as num?)?.toInt() ?? 0;
-
-    return GestureDetector(
-      onTap: () => _showPlayerDetailsModal(player),
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 4),
-        child: Column(
-          children: [
-            Container(
-              width: 60,
-              height: 60,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: color, width: 3),
-                boxShadow: [
-                  BoxShadow(
-                    color: color.withOpacity(0.5),
-                    blurRadius: 10,
-                  ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(9),
-                child: player['image'] != null
-                    ? Image.network(
-                  player['image'],
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: primaryRed,
-                      child: Center(
-                        child: Text(
-                          place.toString(),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 20,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                )
-                    : Container(
-                  color: primaryRed,
-                  child: Center(
-                    child: Text(
-                      place.toString(),
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              _getShortName(player['name']),
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 10,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.only(top: 2),
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-              decoration: BoxDecoration(
-                color: color,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                "$numberOfVotes",
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 8,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildInfoDialog() {
-    final l10n = AppLocalizations.of(context)!;
-    return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-      ),
-      backgroundColor: const Color(0xFF1A2E24),
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 60,
-              height: 60,
-              decoration: BoxDecoration(
-                color: primaryRed.withOpacity(0.2),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.emoji_events_rounded,
-                size: 30,
-                color: primaryRed,
-              ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              l10n.voteManOfTheMatch,
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-              ),
-            ),
-            const SizedBox(height: 16),
-            _buildInfoRow("👆", l10n.infoTapPlayer),
-            const SizedBox(height: 12),
-            _buildInfoRow("👍", l10n.infoVoteFavorite),
-            const SizedBox(height: 12),
-            _buildInfoRow("💬", l10n.infoAddComment),
-            const SizedBox(height: 12),
-            _buildInfoRow("🏆", l10n.infoTopThree),
-            const SizedBox(height: 12),
-            _buildInfoRow("✅", l10n.infoSingleVote),
-            const SizedBox(height: 12),
-            _buildInfoRow("⏰", l10n.infoVotingOpen),
-            const SizedBox(height: 24),
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              style: TextButton.styleFrom(
-                foregroundColor: primaryRed,
-              ),
-              child: Text(
-                l10n.gotIt,
-                style: const TextStyle(fontSize: 16),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildInfoRow(String emoji, String text) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(emoji, style: const TextStyle(fontSize: 20)),
-        const SizedBox(width: 12),
         Expanded(
-          child: Text(
-            text,
-            style: const TextStyle(
-              color: Colors.white70,
-              fontSize: 14,
-              height: 1.4,
-            ),
-          ),
+          child: isLoading
+              ? const Center(child: CircularProgressIndicator(color: Colors.white))
+              : RefreshIndicator(
+                  color: tpBrand,
+                  onRefresh: _loadEventData,
+                  child: ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 48),
+                    children: [
+                      _matchCard(),
+                      if (isEventFinished) ...[
+                        _buildManOfTheMatchCard(),
+                        if (ranking.length > 1) ...[
+                          TpSh2(l10n.votes),
+                          for (var i = 0; i < ranking.length; i++) _playerRow(ranking[i], rank: i + 1),
+                        ],
+                      ] else ...[
+                        ..._pageNotes(),
+                        if (top.any((p) => _votes(p) > 0)) ...[
+                          const TpSh2('Top 3'),
+                          const SizedBox(height: 14),
+                          _podium(),
+                        ],
+                        TpSh2(l10n.fmLineupCaps),
+                        const SizedBox(height: 12),
+                        if (playerPositions.isEmpty)
+                          TpInfo(l10n.failedToLoadPlayers, icon: Icons.sports_soccer)
+                        else
+                          _pitch(),
+                        if (substitutions.isNotEmpty) ...[
+                          TpSh2('${l10n.substitutes} (${substitutions.length})'),
+                          for (final s in substitutions) _playerRow(Map<String, dynamic>.from(s)),
+                        ],
+                      ],
+                    ],
+                  ),
+                ),
         ),
-      ],
+      ]),
     );
   }
 }
 
+/// Lignes du terrain (blanches, discrètes)
 class FootballPitchPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
+    // Bandes de tonte
+    final stripe = Paint()..color = Colors.white.withOpacity(0.025);
+    const n = 8;
+    for (var i = 0; i < n; i += 2) {
+      canvas.drawRect(Rect.fromLTWH(0, size.height * i / n, size.width, size.height / n), stripe);
+    }
+
     final paint = Paint()
-      ..color = Colors.white.withOpacity(0.2)
+      ..color = Colors.white.withOpacity(0.22)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-
-    canvas.drawRect(
-      Rect.fromLTWH(10, 10, size.width - 20, size.height - 20),
-      paint,
-    );
-
-    canvas.drawLine(
-      Offset(10, size.height / 2),
-      Offset(size.width - 10, size.height / 2),
-      paint,
-    );
-
-    canvas.drawCircle(
-      Offset(size.width / 2, size.height / 2),
-      size.height * 0.1,
-      paint,
-    );
-
-    canvas.drawRect(
-      Rect.fromLTWH(size.width * 0.2, size.height - 30, size.width * 0.6, 20),
-      paint,
-    );
-
-    canvas.drawCircle(
-      Offset(size.width / 2, size.height - 40),
-      2,
-      paint..style = PaintingStyle.fill,
-    );
-
-    canvas.drawRect(
-      Rect.fromLTWH(size.width * 0.2, 10, size.width * 0.6, 20),
-      paint,
-    );
-
-    canvas.drawCircle(
-      Offset(size.width / 2, 30),
-      2,
-      paint..style = PaintingStyle.fill,
-    );
+      ..strokeWidth = 1.5;
+    const m = 12.0;
+    final w = size.width, h = size.height;
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(m, m, w - 2 * m, h - 2 * m), const Radius.circular(6)), paint);
+    canvas.drawLine(Offset(m, h / 2), Offset(w - m, h / 2), paint);
+    canvas.drawCircle(Offset(w / 2, h / 2), h * 0.09, paint);
+    // Surfaces de réparation et de but
+    canvas.drawRect(Rect.fromLTWH(w * 0.22, m, w * 0.56, h * 0.14), paint);
+    canvas.drawRect(Rect.fromLTWH(w * 0.36, m, w * 0.28, h * 0.055), paint);
+    canvas.drawRect(Rect.fromLTWH(w * 0.22, h - m - h * 0.14, w * 0.56, h * 0.14), paint);
+    canvas.drawRect(Rect.fromLTWH(w * 0.36, h - m - h * 0.055, w * 0.28, h * 0.055), paint);
+    final dot = Paint()..color = Colors.white.withOpacity(0.3);
+    canvas.drawCircle(Offset(w / 2, h / 2), 2.5, dot);
   }
 
   @override
@@ -2573,15 +1312,8 @@ class StadiumPatternPainter extends CustomPainter {
     for (int i = 0; i < 5; i++) {
       final path = Path();
       final yOffset = (i * size.height / 4) + size.height / 8;
-
       path.moveTo(0, yOffset);
-      path.quadraticBezierTo(
-        size.width / 2,
-        yOffset + 30,
-        size.width,
-        yOffset,
-      );
-
+      path.quadraticBezierTo(size.width / 2, yOffset + 30, size.width, yOffset);
       canvas.drawPath(path, paint);
     }
   }

@@ -1,3 +1,4 @@
+import 'nav_home.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -188,16 +189,7 @@ class _BoutiquePageState extends State<BoutiquePage> {
     }
   }
 
-  void _goHome() {
-    if (Navigator.canPop(context)) {
-      Navigator.pop(context);
-    } else {
-      Navigator.pushReplacementNamed(context, '/acceuil', arguments: {
-        'token': widget.token,
-        'organizationId': widget.organizationId,
-      });
-    }
-  }
+  void _goHome() => goHomeRoot(context, token: widget.token, organizationId: widget.organizationId);
 
   void _onItemTap(_StoreItem item) {
     if (item.nom == 'Kappa') {

@@ -2,6 +2,7 @@ import 'ticketplace/pay_config.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -125,7 +126,8 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
   /// availabilityactualite (réglages de l'organisation) : false → section actualités masquée
   bool _actuAvailable = true;
 
-  bool get _hasAnyActu => _actuAvailable && (_hasFirstActu || _hasSecondActu);
+  /// La bannière actus.png est toujours dans le swiper : seule la dispo de l'organisation compte
+  bool get _hasAnyActu => _actuAvailable;
 
   /// Liste des actus à afficher dans le swiper (url vide si l'API n'en renvoie pas)
   List<Map<String, String>> get _actuItems {
@@ -144,6 +146,8 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
         'url': (_secondActuUrlBtn ?? '').trim(),
       });
     }
+    // Dernière slide : bannière « Actualités » (assets/actus.png) → page des news
+    items.add({'type': 'banner', 'title': '', 'image': 'assets/actus.png', 'url': ''});
     return items;
   }
 
@@ -204,6 +208,8 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     await _step(() async => await _fetchOrganizationData(useCache: true));
     if (!mounted) return;
     setState(() => _initialOrgCheckDone = true);
+    // Le cache sert l'affichage immédiat ; on recharge ensuite les actus fraîches de l'API
+    unawaited(_fetchOrganizationData().catchError((_) => null));
 
     if (_isBlocked) {
       setState(() {
@@ -233,7 +239,8 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     if (!mounted) return;
     final network = <String>{
       for (final e in _homeEvents) tpEventImage(e) ?? '',
-      for (final a in _actuItems) a['image'] ?? '',
+      for (final a in _actuItems)
+        if (a['type'] != 'banner') a['image'] ?? '',
     }..removeWhere((u) => u.isEmpty);
     const assets = [
       'assets/home_hero.jpg',
@@ -244,6 +251,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
       'assets/home_fanzone.jpg',
       'assets/home_wacbrand.jpg',
       'assets/placeholder.jpg',
+      'assets/actus.png',
     ];
     setState(() => _loadTotal += network.length + assets.length);
     await Future.wait([
@@ -368,17 +376,13 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
   /// Choix des 2 events : d'abord les prochains (du plus proche au plus lointain),
   /// puis, s'il en manque, les plus récents déjà passés.
   /// 👉 Pour changer la règle (ex: 2 derniers de la liste API), modifier uniquement cette méthode.
+  /// Events affichés : uniquement ceux en cours ou à venir (non terminés : coup d'envoi + 2 h),
+  /// du plus proche au plus lointain. Les events terminés ne sont plus affichés.
   List<Map<String, dynamic>> _pickHomeEvents(List<Map<String, dynamic>> all) {
-    final now = DateTime.now();
-    final withDate = all.where((e) => DateTime.tryParse(e['date']?.toString() ?? '') != null).toList();
-    DateTime d(Map<String, dynamic> e) => DateTime.parse(e['date'].toString());
-
-    final upcoming = withDate.where((e) => d(e).isAfter(now)).toList()
-      ..sort((a, b) => d(a).compareTo(d(b)));
-    final past = withDate.where((e) => !d(e).isAfter(now)).toList()
-      ..sort((a, b) => d(b).compareTo(d(a)));
-
-    return [...upcoming, ...past].take(2).toList();
+    final withDate = all.where((e) => tkEventDate(e['date']) != null).toList();
+    final current = withDate.where((e) => !tkEventEnded(e['date'])).toList()
+      ..sort((a, b) => tkEventDate(a['date'])!.compareTo(tkEventDate(b['date'])!));
+    return current.take(2).toList();
   }
 
   /// Redirige directement vers l'event ciblé
@@ -1080,7 +1084,83 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     return _buildHome();
   }
 
+  // Double retour pour quitter l'appli depuis l'accueil
+  DateTime? _lastBack;
+
+  void _onBack() {
+    final now = DateTime.now();
+    if (_lastBack != null && now.difference(_lastBack!) < const Duration(seconds: 2)) {
+      SystemNavigator.pop();
+      return;
+    }
+    _lastBack = now;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(l10n.hmPressAgainToExit, style: const TextStyle(fontFamily: tpFont, fontWeight: FontWeight.w600)),
+        duration: const Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 140),
+        backgroundColor: const Color(0xF0280409),
+      ));
+  }
+
+  /// Glisser vers le bas : recharge événements, actualités, réglages et solde
+  Future<void> _refreshHome() async {
+    await Future.wait([
+      _fetchOrganizationData().catchError((_) => null),
+      _fetchHomeEvents(),
+      if (isLoggedIn) _fetchOrganizationSettings().catchError((_) {}),
+      if (isLoggedIn) _loadWalletBalance().catchError((_) {}),
+    ]);
+    if (mounted) setState(() {});
+  }
+
+  /// Aucun événement en vente → actualités en haut de l'accueil
+  bool get _actusOnTop => !_eventsLoading && _homeEvents.isEmpty && _hasAnyActu;
+
+  /// Aucun match en vente : l'actualité occupe le héros (en-tête par-dessus)
+  Widget _buildActuHero(BuildContext context) {
+    final top = MediaQuery.of(context).padding.top;
+    final items = _actuItems;
+    return SizedBox(
+      height: 540 + top,
+      child: Stack(children: [
+        Positioned.fill(
+          child: _ActuSwiper(
+            key: ValueKey('hero-${items.map((e) => '${e['title']}|${e['url']}').join('#')}'),
+            items: items,
+            hero: true,
+            topInset: top,
+            onSeeAll: () => _handleNewsTap(context),
+            onVisit: _openUrl,
+          ),
+        ),
+        Positioned(left: 20, right: 20, top: top + 16, child: _buildHeader(context)),
+      ]),
+    );
+  }
+
+  /// En-tête seul (sans héros match) quand les actualités passent en haut
+  Widget _buildCompactTop(BuildContext context) {
+    final top = MediaQuery.of(context).padding.top;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, top + 16, 20, 0),
+      child: _buildHeader(context),
+    );
+  }
+
   Widget _buildHome() {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _onBack();
+      },
+      child: _buildHomeScaffold(),
+    );
+  }
+
+  Widget _buildHomeScaffold() {
     return Scaffold(
       backgroundColor: _bgBot,
       body: Stack(
@@ -1110,38 +1190,40 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
               ),
             ),
           ),
-          SingleChildScrollView(
+          RefreshIndicator(
+            onRefresh: _refreshHome,
+            color: Colors.white,
+            backgroundColor: const Color(0xFFA8161F),
+            displacement: MediaQuery.of(context).padding.top + 60,
+            child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.only(bottom: 150),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Héros plein écran (prochains matchs de l'API) + en-tête
-                _buildHero(context),
+                // Match en vente → héros match ; sinon → actualités en héros
+                if (_actusOnTop) _buildActuHero(context) else _buildHero(context),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 32, 16, 0),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      // Bannière Actualités → page des news
-                      _buildNewsBanner(),
-                      const SizedBox(height: _kSectionGap),
-                      if (_hasAnyActu) ...[
-                        _buildActuSwiper(),
-                        const SizedBox(height: _kSectionGap),
-                      ],
                       if (!_walletUnavailable) ...[
                         _buildWalletCard(context),
                         const SizedBox(height: _kSectionGap),
                       ],
+                      if (_hasAnyActu && !_actusOnTop) ...[
+                        _buildActuSwiper(),
+                        const SizedBox(height: _kSectionGap),
+                      ],
                       _buildGridCards(context),
-                      const SizedBox(height: _kSectionGap),
-                      _buildBrandBanner(),
                       const SizedBox(height: 24),
                     ],
                   ),
                 ),
               ],
             ),
+          ),
           ),
           Positioned(
             left: 16, right: 16, bottom: 60,
@@ -1292,7 +1374,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
   Widget _buildHero(BuildContext context) {
     final top = MediaQuery.of(context).padding.top;
     return SizedBox(
-      height: 520 + top,
+      height: 452 + top,
       child: Stack(children: [
         Positioned.fill(
           child: _eventsLoading
@@ -1304,27 +1386,6 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
             onOpen: _openEvent,
             onMyTickets: _openMyTickets,
             onAll: _openAllEvents,
-          ),
-        ),
-        // Dégradé noir en haut de page : rend les boutons de l'en-tête lisibles
-        Positioned(
-          left: 0, right: 0, top: 0, height: top + 210,
-          child: IgnorePointer(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withOpacity(0.92),
-                    Colors.black.withOpacity(0.7),
-                    Colors.black.withOpacity(0.3),
-                    Colors.black.withOpacity(0.0),
-                  ],
-                  stops: const [0.0, 0.35, 0.7, 1.0],
-                ),
-              ),
-            ),
           ),
         ),
         Positioned(left: 20, right: 20, top: top + 16, child: _buildHeader(context)),
@@ -1356,7 +1417,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     return GestureDetector(
       onTap: () => _handleWalletTap(context),
       child: Container(
-        height: 85,
+        height: 118,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           color: const Color(0xFF0A0203),
@@ -1384,16 +1445,16 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                         const Color(0xFF0A0203).withOpacity(0.25),
                         const Color(0xFF0A0203).withOpacity(0.0),
                       ],
-                      stops: const [0.0, 0.36, 0.58, 0.72],
+                      stops: const [0.0, 0.38, 0.60, 0.74],
                     ),
                   ),
                 ),
               ),
               Positioned(
                 right: 18,
-                top: 9,
-                bottom: 9,
-                width: 150,
+                top: 13,
+                bottom: 13,
+                width: 158,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1404,7 +1465,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                             fontSize: 13,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 2,
-                            color: Colors.white.withOpacity(0.75))),
+                            color: Colors.white.withOpacity(0.78))),
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
@@ -1414,24 +1475,26 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                         textBaseline: TextBaseline.alphabetic,
                         children: [
                           if (_walletLoading)
-                            const _SkeletonBox(width: 96, height: 26, radius: 6)
+                            const _SkeletonBox(width: 110, height: 32, radius: 6)
                           else
                             Text(
                               _walletBalance.toStringAsFixed(2).replaceAll('.', ','),
-                              style: _dStyle(30),
+                              style: _dStyle(36).copyWith(height: 1),
                             ),
                           const SizedBox(width: 5),
-                          Text('MAD', style: _dStyle(15)),
-                          const SizedBox(width: 2),
-                          const Icon(Icons.chevron_right_rounded, color: Colors.white, size: 16),
+                          Text('MAD', style: _dStyle(17).copyWith(height: 1)),
+                          const SizedBox(width: 4),
+                          const Icon(Icons.chevron_right_rounded, color: Colors.white, size: 18),
                         ],
                       ),
                     ),
                     Text(l10n.homeWalletTagline,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                             fontFamily: tpFont,
-                            fontSize: 9,
-                            fontWeight: FontWeight.w300,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w400,
                             fontStyle: FontStyle.italic,
                             color: Colors.white.withOpacity(0.85))),
                   ],
@@ -1468,13 +1531,15 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
         const SizedBox(height: _kSectionGap),
         _buildHighlightsBanner(),
         const SizedBox(height: _kSectionGap),
+        _buildBrandBanner(),
+        const SizedBox(height: _kSectionGap),
         _buildFanZoneCard(context),
       ],
     );
   }
 
   /// Espace entre les sections de l'accueil
-  static const double _kSectionGap = 32;
+  static const double _kSectionGap = 12;
 
   /// Bannière « Actualités » (assets/actus.png) → page des news
   Widget _buildNewsBanner() {
@@ -2120,28 +2185,32 @@ class _HomeHeroState extends State<_HomeHero> {
     return GestureDetector(
       onTap: ended ? null : () => e == null ? widget.onAll() : widget.onOpen(e),
       child: Stack(fit: StackFit.expand, children: [
-        // Image + fondu vers le bas (mask-image du proto)
-        ShaderMask(
-          blendMode: BlendMode.dstIn,
-          shaderCallback: (r) => const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Colors.black, Colors.black, Color(0x8C000000), Colors.transparent],
-            stops: [0, 0.58, 0.78, 1],
-          ).createShader(r),
-          child: _KenBurns(
-            child: img != null
-                ? _netImage(img, alignment: const Alignment(0, -0.44), fallback: _fallbackImage())
-                : _fallbackImage(),
-          ),
+        // Affiche du match (Ken Burns) + dégradé de la maquette
+        _KenBurns(
+          child: img != null
+              ? _netImage(img, alignment: const Alignment(0, -0.4), fallback: _fallbackImage())
+              : _fallbackImage(),
         ),
         const DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0x9E120104), Color(0x00120104), Color(0x00120104), Color(0x8C3A050C), Color(0x002A040B)],
-              stops: [0, 0.2, 0.4, 0.66, 1],
+              colors: [
+                Color(0xFF000000),   // 0%  — NOIR PUR (était 0xF0)
+                Color(0xFF000000),   // 10% — noir pur
+                Color(0xE6000000),   // 20% — 90% noir (était 0xD1 à 82%)
+                Color(0xB8000000),   // 30% — 72% noir (était 0x9E à 62%)
+                Color(0x800F0103),   // 40% — 50% noir (était 0x6B à 42%)
+                Color(0x5A3C0309),   // 50% — 35% (léger, transition)
+                Color(0x5764050E),   // 60% — inchangé
+                Color(0x666E0610),   // 70% — inchangé
+                Color(0x7069060F),   // 78% — inchangé
+                Color(0x8C55050D),   // 87% — inchangé
+                Color(0xC737040B),   // 94% — inchangé
+                Color(0xFF23030A),   // 100% — couleur de fond
+              ],
+              stops: [0, .10, .20, .30, .40, .50, .60, .70, .78, .87, .94, 1],
             ),
           ),
         ),
@@ -2149,10 +2218,10 @@ class _HomeHeroState extends State<_HomeHero> {
         if (e != null)
           Positioned(
             left: 20,
-            top: widget.topInset + 76,
+            top: widget.topInset + 74,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              color: _ink,
+              color: const Color(0xC7000000),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Container(
                   width: 7,
@@ -2170,7 +2239,7 @@ class _HomeHeroState extends State<_HomeHero> {
         Positioned(
           left: 20,
           right: 20,
-          bottom: 26,
+          bottom: 18,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
             if (comp.isNotEmpty) ...[
               Text(comp,
@@ -2180,55 +2249,56 @@ class _HomeHeroState extends State<_HomeHero> {
                       fontFamily: tpFont, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.8, color: Colors.white)),
               const SizedBox(height: 6),
             ],
-            Text(title.toUpperCase(), maxLines: 2, overflow: TextOverflow.ellipsis, style: _dStyle(50)),
+            Text(title.toUpperCase(),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: _dStyle(52).copyWith(shadows: const [Shadow(color: Color(0x59000000), blurRadius: 16, offset: Offset(0, 2))])),
             if (meta.isNotEmpty) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               Text(meta,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontFamily: tpFont, fontSize: 13, color: Colors.white.withOpacity(0.8))),
+                  style: TextStyle(fontFamily: tpFont, fontSize: 13, color: Colors.white.withOpacity(0.9))),
             ],
-            const SizedBox(height: 16),
+            const SizedBox(height: 14),
             // Terminé : place des boutons conservée (titre et date restent à la même hauteur)
-            if (ended) const SizedBox(height: 50),
+            if (ended) const SizedBox(height: 42),
             if (!ended) Row(children: [
-              GestureDetector(
+              Expanded(child: GestureDetector(
                 onTap: () => e == null ? widget.onAll() : widget.onOpen(e),
                 child: Container(
-                  height: 50,
-                  padding: const EdgeInsets.symmetric(horizontal: 22),
+                  height: 42,
                   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                     Text(e == null ? l10n.homeSeeAll : l10n.hmBook,
                         style: const TextStyle(
-                            fontFamily: tpFont, fontSize: 16, fontWeight: FontWeight.w800, color: _redAccent)),
+                            fontFamily: tpFont, fontSize: 15, fontWeight: FontWeight.w800, color: _redAccent)),
                     const SizedBox(width: 8),
-                    const Icon(Icons.arrow_forward_rounded, color: _redAccent, size: 18),
+                    const Icon(Icons.arrow_forward_rounded, color: _redAccent, size: 16),
                   ]),
                 ),
-              ),
+              )),
               if (e != null) ...[
                 const SizedBox(width: 10),
-                Flexible(
+                Expanded(
                   child: GestureDetector(
                     onTap: () => widget.onMyTickets(e),
                     child: Container(
-                      height: 50,
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      height: 42,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
-                        color: Colors.white.withOpacity(0.10),
+                        color: Colors.white.withOpacity(0.06),
                         border: Border.all(color: Colors.white.withOpacity(0.45)),
                       ),
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        const Icon(Icons.confirmation_num_outlined, color: Colors.white, size: 17),
-                        const SizedBox(width: 7),
+                      child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                        const Icon(Icons.confirmation_num_outlined, color: Colors.white, size: 18),
+                        const SizedBox(width: 8),
                         Flexible(
                           child: Text(l10n.myTickets,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                  fontFamily: tpFont, fontSize: 15, fontWeight: FontWeight.w800, color: Colors.white)),
+                                  fontFamily: tpFont, fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white)),
                         ),
                       ]),
                     ),
@@ -2263,7 +2333,7 @@ class _HomeHeroState extends State<_HomeHero> {
       // « Voir tout » → liste des événements
       Positioned(
         right: 20,
-        top: widget.topInset + 72,
+        top: widget.topInset + 70,
         child: GestureDetector(
           onTap: widget.onAll,
           child: Container(
@@ -2271,12 +2341,12 @@ class _HomeHeroState extends State<_HomeHero> {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(9),
-              color: _ink.withOpacity(0.55),
-              border: Border.all(color: Colors.white.withOpacity(0.45)),
+              color: Colors.black.withOpacity(0.35),
+              border: Border.all(color: Colors.white.withOpacity(0.3)),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Text(l10n.homeSeeAll,
-                  style: const TextStyle(fontFamily: tpFont, fontSize: 12.5, fontWeight: FontWeight.w800, color: Colors.white)),
+                  style: TextStyle(fontFamily: tpFont, fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white.withOpacity(0.9))),
               const SizedBox(width: 4),
               const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 14),
             ]),
@@ -2315,8 +2385,18 @@ class _ActuSwiper extends StatefulWidget {
   final List<Map<String, String>> items;
   final VoidCallback onSeeAll;
   final void Function(String url) onVisit;
+  /// true : actualités en héros de l'accueil (aucun match en vente)
+  final bool hero;
+  final double topInset;
 
-  const _ActuSwiper({Key? key, required this.items, required this.onSeeAll, required this.onVisit}) : super(key: key);
+  const _ActuSwiper({
+    Key? key,
+    required this.items,
+    required this.onSeeAll,
+    required this.onVisit,
+    this.hero = false,
+    this.topInset = 0,
+  }) : super(key: key);
 
   @override
   State<_ActuSwiper> createState() => _ActuSwiperState();
@@ -2326,10 +2406,9 @@ class _ActuSwiperState extends State<_ActuSwiper> with SingleTickerProviderState
   final PageController _pc = PageController();
   late final AnimationController _p = AnimationController(vsync: this, duration: const Duration(seconds: 6))
     ..addStatusListener((s) {
-      if (s == AnimationStatus.completed) _next();
+      if (s == AnimationStatus.completed) _go(1);
     });
   int _i = 0;
-  bool _paused = false; // arrêté après un clic sur une actu (on peut toujours glisser)
 
   @override
   void initState() {
@@ -2337,29 +2416,22 @@ class _ActuSwiperState extends State<_ActuSwiper> with SingleTickerProviderState
     if (widget.items.length > 1) _p.forward();
   }
 
-  void _pause() {
-    if (_paused) return;
-    setState(() => _paused = true);
-    _p.stop();
-  }
-
-  void _next() {
-    if (!mounted || !_pc.hasClients || widget.items.length < 2) return;
-    final n = (_i + 1) % widget.items.length;
-    if (n == 0) {
-      _pc.jumpToPage(0);
+  /// Actu suivante (+1) ou précédente (-1)
+  void _go(int d) {
+    final n = widget.items.length;
+    if (!mounted || !_pc.hasClients || n < 2) return;
+    final t = (_i + d) % n;
+    final k = t < 0 ? t + n : t;
+    if ((d > 0 && k == 0) || (d < 0 && k == n - 1)) {
+      _pc.jumpToPage(k);
     } else {
-      _pc.animateToPage(n, duration: const Duration(milliseconds: 450), curve: Curves.easeInOut);
+      _pc.animateToPage(k, duration: const Duration(milliseconds: 450), curve: Curves.easeInOut);
     }
   }
 
   void _onPage(int i) {
     setState(() => _i = i);
-    if (_paused) {
-      _p.value = 1; // barre pleine pour l'actu affichée
-    } else if (widget.items.length > 1) {
-      _p.forward(from: 0);
-    }
+    if (widget.items.length > 1) _p.forward(from: 0);
   }
 
   @override
@@ -2370,176 +2442,215 @@ class _ActuSwiperState extends State<_ActuSwiper> with SingleTickerProviderState
   }
 
   Widget _image(int k) {
+    // Bannière : actus.png plein cadre, comme les images des autres actus
+    if (_isBanner(k)) return Image.asset('assets/actus.png', fit: BoxFit.cover);
     final img = widget.items[k]['image'] ?? '';
     final fallback = Image.asset('assets/home_actu_${k % 2 + 1}.jpg', fit: BoxFit.cover);
     return img.isEmpty ? fallback : _netImage(img, fallback: fallback);
   }
 
-  /// « Voir l'actualité » : ouvre le site de l'actu (firstactualiteurlbtn / secondactualiteurlbutton)
-  void _openCurrent() {
-    final url = widget.items.isEmpty ? '' : (widget.items[_i]['url'] ?? '');
+  bool _isBanner(int k) => widget.items[k]['type'] == 'banner';
+
+  String _url(int k) => widget.items.isEmpty ? '' : (widget.items[k]['url'] ?? '').trim();
+
+  /// « Découvrir » visible : actu avec buttonurl, ou bannière actus.png
+  bool _hasDiscover(int k) => _isBanner(k) || _url(k).isNotEmpty;
+
+  /// Bannière → page des actualités ; actu → son lien (aucune action sans lien)
+  void _open(int k) {
+    if (_isBanner(k)) {
+      widget.onSeeAll();
+      return;
+    }
+    final url = _url(k);
     if (url.isNotEmpty) widget.onVisit(url);
+  }
+
+  /// Titre de la bannière actus.png, selon la langue de l'app
+  String get _bannerTitle {
+    switch (l10n.localeName) {
+      case 'ar':
+        return 'كل أخبار الوداد';
+      case 'en':
+        return 'All the Wydad news';
+      default:
+        return "Toute l'actualité du Wydad";
+    }
+  }
+
+  Widget _discover(int k) => GestureDetector(
+        onTap: () => _open(k),
+        child: Container(
+          height: widget.hero ? 42 : 36,
+          padding: EdgeInsets.symmetric(horizontal: widget.hero ? 22 : 14),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Text(l10n.hmDiscover,
+                style: TextStyle(
+                    fontFamily: tpFont, fontSize: widget.hero ? 15 : 13, fontWeight: FontWeight.w800, color: _redAccent)),
+            const SizedBox(width: 8),
+            Icon(Icons.arrow_forward_rounded, color: _redAccent, size: widget.hero ? 16 : 14),
+          ]),
+        ),
+      );
+
+  Widget _slide(int k) {
+    final hero = widget.hero;
+    final title = (_isBanner(k) ? _bannerTitle : (widget.items[k]['title'] ?? '')).toUpperCase();
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => _open(k),
+      child: Stack(fit: StackFit.expand, children: [
+        _KenBurns(duration: const Duration(seconds: 9), child: _image(k)),
+        if (hero)
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xF0000000), Color(0x99000000), Color(0x33120104), Color(0x8C3A050C), Color(0xF223030A), Color(0xFF23030A)],
+                stops: [0, .18, .38, .62, .9, 1],
+              ),
+            ),
+          )
+        else ...[
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+                colors: [Color(0xF00B0103), Color(0xCC0B0103), Color(0x330B0103), Color(0x000B0103)],
+                stops: [0, .42, .72, .85],
+              ),
+            ),
+          ),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.bottomCenter,
+                end: Alignment.topCenter,
+                colors: [Color(0x8C0B0103), Color(0x000B0103)],
+                stops: [0, .45],
+              ),
+            ),
+          ),
+        ],
+        // Rubrique + titre + « Découvrir »
+        Positioned(
+          left: hero ? 20 : 16,
+          right: hero ? 20 : null,
+          bottom: hero ? 24 : 16,
+          width: hero ? null : MediaQuery.of(context).size.width * 0.55,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+            if (!hero) ...[
+              Text(l10n.homeNews.toUpperCase(),
+                  style: TextStyle(
+                      fontFamily: tpFont, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1.4, color: Colors.white.withOpacity(0.85))),
+              const SizedBox(height: 6),
+            ],
+            Text(title, maxLines: hero ? 3 : 3, overflow: TextOverflow.ellipsis, style: _dStyle(hero ? 46 : 24).copyWith(height: 0.95)),
+            // « Découvrir » seulement si l'actu a un buttonurl
+            if (_hasDiscover(k)) ...[
+              SizedBox(height: hero ? 18 : 10),
+              _discover(k),
+            ],
+          ]),
+        ),
+      ]),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final items = widget.items;
     final n = items.length;
-    final hasUrl = n > 0 && (items[_i]['url'] ?? '').isNotEmpty;
-    return Container(
-      height: 250,
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: _ink),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: Stack(children: [
-          // Swiper
-          Positioned.fill(
-            child: Listener(
-              onPointerDown: (_) => _p.stop(),
-              onPointerUp: (_) {
-                if (n > 1 && !_paused) _p.forward();
-              },
-              child: PageView.builder(
-                controller: _pc,
-                itemCount: n,
-                onPageChanged: _onPage,
-                itemBuilder: (_, k) => GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: _pause, // clic sur l'actu → le défilement automatique s'arrête
-                  child: Stack(fit: StackFit.expand, children: [
-                  _KenBurns(duration: const Duration(seconds: 9), child: _image(k)),
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.bottomCenter,
-                        end: Alignment.topCenter,
-                        colors: [Color(0xFF120104), Color(0xCC120104), Color(0x33120104), Color(0x73120104)],
-                        stops: [0.0, 0.32, 0.62, 1],
+    final hero = widget.hero;
+    final barsTop = hero ? widget.topInset + 72 : 12.0;
+    final body = Stack(children: [
+      Positioned.fill(
+        child: Listener(
+          onPointerDown: (_) => _p.stop(),
+          onPointerUp: (_) {
+            if (n > 1) _p.forward();
+          },
+          child: PageView.builder(
+            controller: _pc,
+            itemCount: n,
+            onPageChanged: _onPage,
+            itemBuilder: (_, k) => _slide(k),
+          ),
+        ),
+      ),
+      // Barres de progression
+      if (n > 1)
+        Positioned(
+          left: hero ? 20 : 16,
+          right: hero ? 20 : 16,
+          top: barsTop,
+          child: IgnorePointer(
+            child: Row(children: [
+              for (var k = 0; k < n; k++) ...[
+                if (k > 0) const SizedBox(width: 4),
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(2),
+                    child: Container(
+                      height: 3,
+                      color: Colors.white.withOpacity(0.3),
+                      alignment: Alignment.centerLeft,
+                      child: AnimatedBuilder(
+                        animation: _p,
+                        builder: (_, __) => FractionallySizedBox(
+                          widthFactor: k < _i ? 1 : (k == _i ? _p.value : 0),
+                          child: Container(color: Colors.white),
+                        ),
                       ),
                     ),
                   ),
-                  // Titre de l'actu (glisse avec la page)
-                  Positioned(
-                    left: 18,
-                    right: 18,
-                    bottom: 70,
-                    child: Text(items[k]['title'] ?? '',
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            fontFamily: tpFont, fontSize: 15, fontWeight: FontWeight.w700, height: 1.3, color: Colors.white)),
-                  ),
-                ]),
                 ),
-              ),
-            ),
-          ),
-          // Barres de progression
-          if (n > 1)
-            Positioned(
-              left: 14,
-              right: 14,
-              top: 12,
-              child: IgnorePointer(
-                child: Row(
-                  children: [
-                    for (var k = 0; k < n; k++) ...[
-                      if (k > 0) const SizedBox(width: 4),
-                      Expanded(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(2),
-                          child: Container(
-                            height: 3,
-                            color: Colors.white.withOpacity(0.3),
-                            alignment: Alignment.centerLeft,
-                            child: AnimatedBuilder(
-                              animation: _p,
-                              builder: (_, __) => FractionallySizedBox(
-                                widthFactor: k < _i ? 1 : (k == _i ? _p.value : 0),
-                                child: Container(color: Colors.white),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-          // « ACTUS · PAGE OFFICIELLE »
-          Positioned(
-            left: 18,
-            right: 18,
-            bottom: 120,
-            child: IgnorePointer(
-              child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                Text(l10n.homeNews.toUpperCase(), style: _dStyle(26)),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(l10n.hmOfficialPageCaps,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                          fontFamily: tpFont,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.3,
-                          color: Colors.white.withOpacity(0.75))),
-                ),
-              ]),
-            ),
-          ),
-          // Boutons
-          Positioned(
-            left: 18,
-            right: 18,
-            bottom: 16,
-            child: Row(children: [
-              if (hasUrl) ...[
-              Expanded(
-                child: GestureDetector(
-                  onTap: _openCurrent,
-                  child: Container(
-                    height: 42,
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
-                    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Flexible(
-                        child: Text(l10n.hmSeeArticle,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                fontFamily: tpFont, fontSize: 14, fontWeight: FontWeight.w800, color: _redAccent)),
-                      ),
-                      const SizedBox(width: 6),
-                      const Icon(Icons.arrow_forward_rounded, color: _redAccent, size: 16),
-                    ]),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
               ],
-              if (!hasUrl) const Spacer(),
-              GestureDetector(
-                onTap: widget.onSeeAll,
-                child: Container(
-                  height: 42,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color: Colors.white.withOpacity(0.10),
-                    border: Border.all(color: Colors.white.withOpacity(0.45)),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(l10n.homeSeeAll,
-                      style: const TextStyle(
-                          fontFamily: tpFont, fontSize: 14, fontWeight: FontWeight.w800, color: Colors.white)),
-                ),
-              ),
             ]),
           ),
-        ]),
-      ),
+        ),
+      // Héros : libellé « ACTUALITÉS » sous les barres (ouvre la page des actualités)
+      if (hero)
+        Positioned(
+          left: 20,
+          top: barsTop + 14,
+          child: GestureDetector(
+            onTap: widget.onSeeAll,
+            child: Row(children: [
+              const Icon(Icons.article_outlined, color: Colors.white, size: 18),
+              const SizedBox(width: 8),
+              Text(l10n.homeNews.toUpperCase(),
+                  style: const TextStyle(
+                      fontFamily: tpFont, fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1.6, color: Colors.white)),
+            ]),
+          ),
+        ),
+      // Zones de tap : actu précédente / suivante (comme la maquette)
+      if (n > 1) ...[
+        Positioned(
+          left: 0,
+          top: hero ? barsTop + 40 : 24,
+          bottom: hero ? 140 : 70,
+          width: MediaQuery.of(context).size.width * 0.26,
+          child: GestureDetector(behavior: HitTestBehavior.translucent, onTap: () => _go(-1)),
+        ),
+        Positioned(
+          right: 0,
+          top: hero ? barsTop + 40 : 24,
+          bottom: hero ? 140 : 70,
+          width: MediaQuery.of(context).size.width * 0.26,
+          child: GestureDetector(behavior: HitTestBehavior.translucent, onTap: () => _go(1)),
+        ),
+      ],
+    ]);
+    if (hero) return ColoredBox(color: _ink, child: body);
+    return Container(
+      height: 214,
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: _ink),
+      child: ClipRRect(borderRadius: BorderRadius.circular(16), child: body),
     );
   }
 }

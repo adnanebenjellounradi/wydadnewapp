@@ -20,6 +20,7 @@ import 'l10n/l10n_global.dart';
 import 'ticketplace/baas_card_pay.dart';
 import 'ticketplace/pay_config.dart';
 import 'net_log.dart';
+import 'stadium_map.dart';
 
 class AcheterTicketInEventPage extends StatefulWidget {
   final String token;
@@ -48,6 +49,9 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
 
   int? _catId;
   int _qty = 1;
+  // Catégorie numérotée (is_plan = 1) : sièges choisis sur le plan
+  List<SeatInfo> _seats = [];
+  StadiumLayout? _layout; // plan construit une fois (chemins des zones)
 
   String _pay = 'wallet'; // wallet | card (CMI) | baas (carte Chari) | cash
   double? _walletBalance; // null = pas de Wydad Pay activé
@@ -100,6 +104,7 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
       final data = jsonDecode(res.body);
       if (res.statusCode == 200 && data['success'] == true && data['data'] is Map) {
         _event = Map<String, dynamic>.from(data['data']);
+        _layout = null;
       }
     } catch (e) {
       debugPrint('fetchEvent error: $e');
@@ -150,8 +155,48 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
     return m < 1 ? 1 : m;
   }
 
-  double get _unit => tpNum(_cat?['price']);
-  double get _total => _unit * _qty;
+  bool get _numbered => stadiumIsNumbered(_cat);
+  double get _unit => _numbered && _seats.isNotEmpty
+      ? _seats.fold(0.0, (a, x) => a + x.price) / _seats.length
+      : tpNum(_cat?['price']);
+  double get _total => _numbered ? _seats.fold(0.0, (a, x) => a + x.price) : _unit * _qty;
+  bool get _salesClosed =>
+      _event != null &&
+      (_event!['is_closed'] == true || _event!['is_closed'] == 1 || _event!['disable_ticket'] == true || _event!['disable_ticket'] == 1);
+
+  /// Choix d'une catégorie (liste ou plan) ; numérotée → choix des sièges
+  void _selectCat(Map<String, dynamic> t) {
+    final id = tpInt(t['id']);
+    if (_catId != id) {
+      setState(() {
+        _catId = id;
+        _qty = 1;
+        _seats = [];
+      });
+    }
+    if (stadiumIsNumbered(t)) _pickSeats();
+  }
+
+  bool _picking = false; // évite d'ouvrir deux fois le plan des sièges (taps rapides)
+
+  Future<void> _pickSeats() async {
+    final c = _cat;
+    if (c == null || _picking) return;
+    _picking = true;
+    List<SeatInfo>? r;
+    try {
+      r = await openSeatPicker(context,
+          token: widget.token, ticket: c, maxSeats: _maxQty, initial: _seats.map((x) => x.id).toList());
+    } finally {
+      _picking = false;
+    }
+    final res = r;
+    if (res == null || !mounted) return;
+    setState(() {
+      _seats = res;
+      _qty = res.length;
+    });
+  }
   String get _catName => _cat?['name']?.toString() ?? '';
   String get _title => _event?['name']?.toString() ?? '';
   String get _date => _event?['date'] != null ? tpEventDate(_event!['date']) : '';
@@ -199,6 +244,12 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
     }
   }
 
+  /// Montant calculé par le serveur (réponse de POST /orders), sinon total affiché
+  double _orderAmount(Map o) {
+    final a = tpNum(o['amount']);
+    return a > 0 ? a : _total;
+  }
+
   Future<void> _createOrder(String type, {String? pin}) async {
     setState(() => _processing = true);
     try {
@@ -211,7 +262,8 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
       final reqBody = {
         'event_id': widget.eventId,
         'ticket_id': _catId,
-        'quantity': _qty,
+        'quantity': _numbered ? _seats.length : _qty,
+        if (_numbered) 'seats': _seats.map((x) => x.label).toList(),
         'payment_type': type,
         'platform': 'mobile',
         if (pin != null) 'pin': pin,
@@ -240,7 +292,7 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
           context,
           MaterialPageRoute(
             builder: (_) => CMIPaymentWebViewTicket(
-              amount: _total,
+              amount: _orderAmount(order),
               orderData: {
                 'token': widget.token,
                 'order': order,
@@ -248,7 +300,7 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
                 'eventId': widget.eventId,
                 'organizationId': widget.currentOrganizationId,
               },
-              selectedTickets: [MapEntry(_catId!, _qty)],
+              selectedTickets: [MapEntry(_catId!, _numbered ? _seats.length : _qty)],
             ),
           ),
         );
@@ -268,7 +320,7 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
           return;
         }
         final paid = await tpPayWithBaasCard(context,
-            token: widget.token, orderId: id, amount: _total, title: '$_qty × $_catName');
+            token: widget.token, orderId: id, amount: _orderAmount(order), title: '$_qty × $_catName');
         if (!mounted) return;
         if (paid) {
           setState(() => _step = 'done');
@@ -322,6 +374,31 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
     });
   }
 
+  bool _isHome(Route r) => r.settings.name == '/acceuil' || r.settings.name == '/home' || r.isFirst;
+
+  /// Paiement confirmé → « Voir mes billets » : commandes du match.
+  /// Retour 1 → Événements, retour 2 → Accueil.
+  void _doneMyTickets() {
+    final nav = Navigator.of(context);
+    nav.pushNamedAndRemoveUntil('/events', _isHome, arguments: {
+      'token': widget.token,
+      'organizationId': widget.currentOrganizationId,
+    });
+    nav.pushNamed('/ordersOfOneEvent', arguments: {
+      'token': widget.token,
+      'eventId': widget.eventId,
+      'organizationId': widget.currentOrganizationId,
+    });
+  }
+
+  /// Paiement confirmé → « Visiter la Boutique » ; retour depuis la boutique → Accueil.
+  void _doneVisitStore() {
+    Navigator.of(context).pushNamedAndRemoveUntil('/boutique', _isHome, arguments: {
+      'token': widget.token,
+      'organizationId': widget.currentOrganizationId,
+    });
+  }
+
   void _back() {
     if (_processing) return;
     switch (_step) {
@@ -330,6 +407,9 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
           _step = 'cat';
           _error = '';
         });
+        break;
+      case 'done':
+        Navigator.of(context).popUntil(_isHome);
         break;
       default:
         Navigator.pop(context);
@@ -367,13 +447,13 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
       case 'done':
         body = _doneView();
         bottom = TpBottom(children: [
-          TpCta(label: l10n.tpSeeMyTickets, onTap: _myTickets),
-          TpCta2(label: l10n.btBackToMatches, onTap: () => Navigator.pop(context)),
+          TpCta(label: l10n.btSeeMyTickets, onTap: _doneMyTickets),
+          TpCta2(label: l10n.btVisitStore, onTap: _doneVisitStore),
         ]);
         break;
       default:
         body = _catView();
-        if (_cat != null) bottom = _buyBar();
+        if (_cat != null && !_salesClosed && (!_numbered || _seats.isNotEmpty)) bottom = _buyBar();
     }
     return WillPopScope(
       onWillPop: () async {
@@ -451,22 +531,43 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
                   )
                 : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     _evHead(),
-                    TpSh2(l10n.btChooseCategory),
+                    if (_salesClosed) TpAlert(l10n.smSalesClosed),
+                    if (tickets.isNotEmpty) ...[
+                      const SizedBox(height: 14),
+                      // Plan du stade : une zone = une catégorie (comme le site)
+                      StadiumMapView(
+                        layout: _layout ??= StadiumLayout.fromEvent(_event, all),
+                        tickets: all,
+                        colors: _colors,
+                        selectedId: _catId,
+                        salesClosed: _salesClosed,
+                        onSelect: _selectCat,
+                        // Stade Mohammed V : inscription « CASABLANCA » dans les gradins
+                        caption: RegExp(r'casa|mohammed', caseSensitive: false).hasMatch(_venue) ? 'Casablanca' : null,
+                      ),
+                    ],
+                    TpSh2(l10n.smYourCategory),
+                    if (_cat == null && tickets.isNotEmpty)
+                      Text(l10n.smChooseHint, style: tpText(size: 12.5, color: tpMuted)),
                     if (tickets.isEmpty)
                       Padding(
                         padding: const EdgeInsets.only(top: 12),
                         child: Text(l10n.btNoCategory, style: tpText(color: tpMuted)),
                       ),
                     for (final t in tickets) _catRow(t),
+                    const SizedBox(height: 50),
                   ]),
       ),
     ]);
   }
 
+  Map<int, Color> get _colors => stadiumCategoryColors(_tickets, salesClosed: _salesClosed);
+
   Widget _catRow(Map<String, dynamic> t) {
     final id = tpInt(t['id']);
     final on = id == _catId;
-    final out = _out(t);
+    final out = _out(t) || _salesClosed;
+    final numbered = stadiumIsNumbered(t);
     final low = _low(t);
     final availLabel = out ? l10n.btSoldOut : low ? l10n.btFewSeats : l10n.btAvailable;
     final availColor = out ? tpFaint : low ? const Color(0xFFFFC97A) : tpMuted;
@@ -483,21 +584,25 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
         child: Column(children: [
           GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: out
-                ? null
-                : () => setState(() {
-                      if (_catId != id) {
-                        _catId = id;
-                        _qty = 1;
-                      }
-                    }),
+            onTap: out ? null : () => _selectCat(t),
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 58),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 child: Row(children: [
                   TpRadio(on),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 10),
+                  // Couleur de la zone sur le plan
+                  Container(
+                    width: 12,
+                    height: 12,
+                    decoration: BoxDecoration(
+                      color: _colors[id] ?? const Color(0xFF555555),
+                      shape: BoxShape.circle,
+                      border: Border.all(color: const Color(0x59FFFFFF)),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(t['name']?.toString() ?? '', style: tpText(size: 15, w: FontWeight.w800)),
@@ -512,7 +617,44 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
               ),
             ),
           ),
-          if (on)
+          if (on && numbered)
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 14),
+              padding: const EdgeInsets.fromLTRB(0, 12, 0, 14),
+              decoration: const BoxDecoration(border: Border(top: BorderSide(color: Color(0x1FFFFFFF)))),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                if (_seats.isNotEmpty) ...[
+                  Wrap(spacing: 6, runSpacing: 6, children: [
+                    for (final x in _seats)
+                      Container(
+                        height: 32,
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: const Color(0x33FEE15A),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(x.label, style: tpText(size: 13, w: FontWeight.w800, color: kSeatPrimary)),
+                      ),
+                  ]),
+                  const SizedBox(height: 10),
+                ],
+                GestureDetector(
+                  onTap: _pickSeats,
+                  child: Container(
+                    height: 46,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: kSeatPrimary),
+                    ),
+                    child: Text(_seats.isEmpty ? l10n.smChooseSeatsOnMap : l10n.smEditSeats,
+                        style: tpText(size: 14.5, w: FontWeight.w800, color: kSeatPrimary)),
+                  ),
+                ),
+              ]),
+            ),
+          if (on && !numbered)
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 14),
               padding: const EdgeInsets.fromLTRB(0, 12, 0, 14),
@@ -571,7 +713,10 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
           padding: const EdgeInsets.only(bottom: 12),
           child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Expanded(
-              child: Text('$_qty ${_qty > 1 ? 'billets' : 'billet'} · $_catName',
+              child: Text(
+                  _numbered
+                      ? '${_seats.map((x) => x.label).join(', ')} · $_catName'
+                      : '$_qty ${_qty > 1 ? 'billets' : 'billet'} · $_catName',
                   maxLines: 1, overflow: TextOverflow.ellipsis, style: tpText(size: 13, color: tpMuted)),
             ),
             Text(tpMad(_total),
@@ -580,7 +725,7 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
           ]),
         ),
         TpCta(
-          label: l10n.wpContinue,
+          label: l10n.smValidateSelection,
           onTap: () => setState(() {
             _pay = _defaultPay();
             _error = '';
@@ -601,6 +746,7 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
             TpKv(l10n.tpMatch, _title),
             if (_date.isNotEmpty) TpKv(l10n.wpDate, _date),
             TpKv(l10n.tpTickets, '$_qty × $_catName'),
+            if (_numbered && _seats.isNotEmpty) TpKv(l10n.smSeats, _seats.map((x) => x.label).join(', ')),
             TpKv(l10n.btUnitPrice, tpMad(_unit)),
           ], total: TpKv(l10n.btTotalToPay, tpMad(_total))),
           TpSh2(l10n.wpPayWith),

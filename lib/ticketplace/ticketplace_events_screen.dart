@@ -299,7 +299,8 @@ class _MatchCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: tpLine),
       ),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(10),
           child: Container(
@@ -333,17 +334,32 @@ class _MatchCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(venue, maxLines: 1, overflow: TextOverflow.ellipsis, style: tpText(size: 12, color: tpMuted)),
                 ],
-                // « Voir les offres » : juste sous le lieu du match, aligné sur le texte
-                const SizedBox(height: 8),
-                FractionallySizedBox(
-                  widthFactor: 1.0,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TpWhiteBtn(label: l10n.tpSeeOffers, onTap: onOffers, height: 38, fontSize: 13),
-                ),
               ]),
             ),
           ),
         ),
+      ]),
+      // « Voir les offres » : pleine largeur de la carte, jaune, bien visible
+      const SizedBox(height: 12),
+      GestureDetector(
+        onTap: onOffers,
+        child: Container(
+          height: 48,
+          decoration: BoxDecoration(
+            color: const Color(0xFFFEE15A),
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [BoxShadow(color: const Color(0xFFFEE15A).withOpacity(0.35), blurRadius: 14, offset: const Offset(0, 4))],
+          ),
+          alignment: Alignment.center,
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.local_offer_rounded, color: Colors.black, size: 19),
+            const SizedBox(width: 8),
+            Text(l10n.tpSeeOffers, style: tpText(size: 15.5, w: FontWeight.w800, color: Colors.black)),
+            const SizedBox(width: 6),
+            const Icon(Icons.arrow_forward_rounded, color: Colors.black, size: 19),
+          ]),
+        ),
+      ),
       ]),
     );
   }

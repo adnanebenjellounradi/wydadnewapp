@@ -228,7 +228,7 @@ class _BuyListingScreenState extends State<BuyListingScreen> {
           }
           return;
         }
-        await Navigator.push(
+        final paid = await Navigator.push(
           context,
           MaterialPageRoute(
             builder: (_) => CMIPaymentWebViewTicket(
@@ -244,6 +244,14 @@ class _BuyListingScreenState extends State<BuyListingScreen> {
             ),
           ),
         );
+        // CMI payé → même page de succès que Wydad Pay / carte Chari
+        if (paid == true && mounted) {
+          setState(() {
+            _done = true;
+            _orderNumber = (data['order_number'] ?? data['order_id'] ?? '').toString();
+            _paidAt = DateTime.now();
+          });
+        }
       }
     } catch (e) {
       _error(l10n.tpErrorOccurred('${e}'));

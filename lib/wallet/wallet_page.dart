@@ -302,7 +302,9 @@ class WpHistoryPage extends StatefulWidget {
 class _WpHistoryPageState extends State<WpHistoryPage> {
   List<WpOp> _ops = [];
   bool _loading = true;
-  String _f = 'all';
+  String _sort = 'new'; // new · old · amtDesc · amtAsc · in · out
+  String _q = '';
+  final _search = TextEditingController();
   static const int perPage = wpPerPage;
   int _page = 1;
   final _scroll = ScrollController();
@@ -310,6 +312,7 @@ class _WpHistoryPageState extends State<WpHistoryPage> {
   @override
   void dispose() {
     _scroll.dispose();
+    _search.dispose();
     super.dispose();
   }
 
@@ -322,14 +325,47 @@ class _WpHistoryPageState extends State<WpHistoryPage> {
 
   List<Widget> _pager(int pg, int pages, int total) => wpPager(pg, pages, total, _go);
 
-  static List<List<String>> get _filters => [
-    ['all', l10n.wpAll],
-    ['top', l10n.wpTopups],
-    ['send', l10n.wpSends],
-    ['recv', l10n.wpReceivedPl],
-    ['out', l10n.wpWithdrawals],
-    ['tix', l10n.wpTickets],
+  static List<List<String>> get _sorts => [
+    ['new', l10n.wpSortNewest],
+    ['old', l10n.wpSortOldest],
+    ['amtDesc', l10n.wpSortAmountDesc],
+    ['amtAsc', l10n.wpSortAmountAsc],
+    ['in', l10n.wpSortCredits],
+    ['out', l10n.wpSortDebits],
+    ['top', l10n.wpSortTopups],
+    ['gain', l10n.wpSortGains],
+    ['resale', l10n.wpSortResale],
   ];
+
+  String get _sortLabel => _sorts.firstWhere((e) => e[0] == _sort, orElse: () => _sorts.first)[1];
+
+  Future<void> _pickSort() async {
+    final r = await showTpSheet<String>(context, builder: (ctx) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+        TpTitle(l10n.wpSortBy, size: 18),
+        const SizedBox(height: 8),
+        for (final e in _sorts)
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => Navigator.pop(ctx, e[0]),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 13),
+              child: Row(children: [
+                Expanded(child: Text(e[1], style: tpText(size: 15, w: _sort == e[0] ? FontWeight.w800 : FontWeight.w500))),
+                Icon(_sort == e[0] ? Icons.radio_button_checked : Icons.radio_button_off,
+                    color: _sort == e[0] ? Colors.white : const Color(0x59FFFFFF), size: 20),
+              ]),
+            ),
+          ),
+      ]);
+    });
+    if (r != null && mounted) {
+      setState(() {
+        _sort = r;
+        _page = 1;
+      });
+    }
+  }
 
   @override
   void initState() {
@@ -351,8 +387,71 @@ class _WpHistoryPageState extends State<WpHistoryPage> {
     }
   }
 
-  bool _match(WpOp o) =>
-      _f == 'all' || o.k == _f || (_f == 'recv' && o.k == 'resale') || (_f == 'out' && o.k == 'cash');
+  String _plain(String v) {
+    const from = 'àâäáãçéèêëíìîïñóòôöõúùûüÿ', to = 'aaaaaceeeeiiiinooooouuuuy';
+    final b = StringBuffer();
+    for (final ch in v.toLowerCase().split('')) {
+      final i = from.indexOf(ch);
+      b.write(i >= 0 ? to[i] : ch);
+    }
+    return b.toString();
+  }
+
+  /// Recherche : libellé, détail, numéro (compte / bénéficiaire), référence
+  bool _isResale(WpOp o) {
+    final l = _plain('${o.title} ${o.raw['description'] ?? ''}');
+    return l.contains('revente') || l.contains('ticketplace') || o.k == 'resale';
+  }
+
+  /// Options de « Trier par » qui limitent aussi la liste
+  bool _inSort(WpOp o) {
+    switch (_sort) {
+      case 'top': // recharges (carte, agence…)
+        return o.k == 'top';
+      case 'gain': // gains de revente (+)
+        return _isResale(o) && o.a > 0;
+      case 'resale': // achats de billets en revente (−)
+        return _isResale(o) && o.a < 0;
+      default:
+        return true;
+    }
+  }
+
+  bool _match(WpOp o) {
+    if (!_inSort(o)) return false;
+    final q = _plain(_q.trim());
+    if (q.isEmpty) return true;
+    final hay = _plain([
+      o.title,
+      o.sub,
+      o.kindLabel,
+      o.ref,
+      '${o.raw['accountNumber'] ?? ''}',
+      '${o.raw['beneficiaryName'] ?? ''}',
+      '${o.raw['note'] ?? ''}',
+    ].join(' '));
+    final digits = q.replaceAll(RegExp(r'[\s+]'), '');
+    return q.split(RegExp(r'\s+')).every(hay.contains) ||
+        (RegExp(r'^\d{3,}$').hasMatch(digits) && hay.replaceAll(RegExp(r'[\s+]'), '').contains(digits));
+  }
+
+  List<WpOp> _sorted(List<WpOp> l) {
+    int byDate(WpOp a, WpOp b) => (b.date ?? DateTime(2000)).compareTo(a.date ?? DateTime(2000));
+    switch (_sort) {
+      case 'old':
+        return l..sort((a, b) => byDate(b, a));
+      case 'amtDesc':
+        return l..sort((a, b) => b.a.abs().compareTo(a.a.abs()));
+      case 'amtAsc':
+        return l..sort((a, b) => a.a.abs().compareTo(b.a.abs()));
+      case 'in':
+        return l..sort((a, b) => a.a > 0 == b.a > 0 ? byDate(a, b) : (a.a > 0 ? -1 : 1));
+      case 'out':
+        return l..sort((a, b) => a.a < 0 == b.a < 0 ? byDate(a, b) : (a.a < 0 ? -1 : 1));
+      default:
+        return l..sort(byDate);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -360,14 +459,15 @@ class _WpHistoryPageState extends State<WpHistoryPage> {
     // (recharges, reçus, reventes… / transferts, billets, retraits…)
     final inn = _ops.where((o) => o.a > 0).fold<double>(0, (s, o) => s + o.a);
     final out = _ops.where((o) => o.a < 0).fold<double>(0, (s, o) => s + o.a);
-    final L = _ops.where(_match).toList();
+    final L = _sorted(_ops.where(_match).toList());
+    final byDay = !['amtDesc', 'amtAsc', 'in', 'out'].contains(_sort);
     final pages = (L.length / perPage).ceil().clamp(1, 9999);
     final pg = _page.clamp(1, pages);
     final P = L.skip((pg - 1) * perPage).take(perPage).toList();
     final rows = <Widget>[];
     String day = '';
     for (final o in P) {
-      if (o.dayLabel != day) {
+      if (byDay && o.dayLabel != day) {
         day = o.dayLabel;
         rows.add(Padding(padding: const EdgeInsets.only(top: 18), child: TpLab(day.toUpperCase())));
       }
@@ -406,35 +506,75 @@ class _WpHistoryPageState extends State<WpHistoryPage> {
               ]),
             ]),
           ),
-          SizedBox(
-            height: 50,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-              children: [
-                for (final f in _filters)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: GestureDetector(
-                      onTap: () => setState(() {
-                        _f = f[0];
-                        _page = 1;
-                      }),
-                      child: Container(
-                        height: 36,
-                        padding: const EdgeInsets.symmetric(horizontal: 14),
-                        decoration: BoxDecoration(
-                          color: _f == f[0] ? Colors.white : Colors.transparent,
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: _f == f[0] ? Colors.white : const Color(0x38FFFFFF)),
+          // Recherche + Trier par
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+            child: Row(children: [
+              Expanded(
+                child: Container(
+                  height: 44,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    color: const Color(0x14FFFFFF),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0x1FFFFFFF)),
+                  ),
+                  child: Row(children: [
+                    const Icon(Icons.search_rounded, color: Color(0x99FFFFFF), size: 20),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: TextField(
+                        controller: _search,
+                        onChanged: (v) => setState(() {
+                          _q = v;
+                          _page = 1;
+                        }),
+                        cursorColor: Colors.white,
+                        style: tpText(size: 14, w: FontWeight.w600),
+                        textInputAction: TextInputAction.search,
+                        decoration: InputDecoration(
+                          isDense: true,
+                          border: InputBorder.none,
+                          hintText: l10n.wpSearchOps,
+                          hintStyle: tpText(size: 13.5, color: const Color(0x73FFFFFF)),
                         ),
-                        alignment: Alignment.center,
-                        child: Text(f[1], style: tpText(size: 13, w: FontWeight.w700, color: _f == f[0] ? tpBrand : Colors.white)),
                       ),
                     ),
+                    if (_q.isNotEmpty)
+                      GestureDetector(
+                        onTap: () => setState(() {
+                          _search.clear();
+                          _q = '';
+                          _page = 1;
+                        }),
+                        child: const Icon(Icons.close_rounded, color: Color(0x99FFFFFF), size: 18),
+                      ),
+                  ]),
+                ),
+              ),
+              const SizedBox(width: 8),
+              GestureDetector(
+                onTap: _pickSort,
+                child: Container(
+                  height: 44,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    color: const Color(0x14FFFFFF),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0x1FFFFFFF)),
                   ),
-              ],
-            ),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    const Icon(Icons.swap_vert_rounded, color: Colors.white, size: 19),
+                    const SizedBox(width: 4),
+                    Text(l10n.wpSortBy, style: tpText(size: 13, w: FontWeight.w700)),
+                  ]),
+                ),
+              ),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+            child: Text(_sortLabel, style: tpText(size: 12, color: tpMuted)),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -450,7 +590,8 @@ class _WpHistoryPageState extends State<WpHistoryPage> {
                       const SizedBox(height: 10),
                       Text(l10n.wpNoOperation, style: tpText(size: 16, w: FontWeight.w800)),
                       const SizedBox(height: 4),
-                      Text(l10n.wpNoOpOfType, style: tpText(size: 13.5, color: tpMuted)),
+                      Text(_q.trim().isNotEmpty ? l10n.wpNoOpMatch : l10n.wpNoOpOfType,
+                          textAlign: TextAlign.center, style: tpText(size: 13.5, color: tpMuted)),
                     ]),
                   ),
                 ),

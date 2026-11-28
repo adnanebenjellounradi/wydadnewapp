@@ -12396,6 +12396,282 @@ abstract class AppLocalizations {
   /// **'Book'**
   String get hmBook;
 
+  /// No description provided for @smPlacementNumbered.
+  ///
+  /// In en, this message translates to:
+  /// **'NUMBERED SEATING'**
+  String get smPlacementNumbered;
+
+  /// No description provided for @smChooseSeatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose my seats: {name}'**
+  String smChooseSeatsTitle(String name);
+
+  /// No description provided for @smTapBlockToZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a block to zoom in'**
+  String get smTapBlockToZoom;
+
+  /// No description provided for @smTapAvailableSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the available seats'**
+  String get smTapAvailableSeats;
+
+  /// No description provided for @smSeatsChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seats chosen'**
+  String get smSeatsChosen;
+
+  /// No description provided for @smAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get smAvailable;
+
+  /// No description provided for @smYourSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your selection'**
+  String get smYourSelection;
+
+  /// No description provided for @smAlreadyReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Already booked'**
+  String get smAlreadyReserved;
+
+  /// No description provided for @smSelectUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Select up to {n} seats.'**
+  String smSelectUpTo(String n);
+
+  /// No description provided for @smMaxSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum {n} seats per purchase. Remove one to change.'**
+  String smMaxSeats(String n);
+
+  /// No description provided for @smValidateSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm my seats →'**
+  String get smValidateSeats;
+
+  /// No description provided for @smChooseSeatsOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose my seats on the map'**
+  String get smChooseSeatsOnMap;
+
+  /// No description provided for @smEditSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my seats'**
+  String get smEditSeats;
+
+  /// No description provided for @smLoadingMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the map…'**
+  String get smLoadingMap;
+
+  /// No description provided for @smMapError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load the seat map. Please try again.'**
+  String get smMapError;
+
+  /// No description provided for @smSoldOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold out'**
+  String get smSoldOut;
+
+  /// No description provided for @smUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get smUnavailable;
+
+  /// No description provided for @smSalesClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales closed'**
+  String get smSalesClosed;
+
+  /// No description provided for @smYourCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Your category'**
+  String get smYourCategory;
+
+  /// No description provided for @smChooseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from the list or directly on the map.'**
+  String get smChooseHint;
+
+  /// No description provided for @smSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Seats'**
+  String get smSeats;
+
+  /// No description provided for @smTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get smTotal;
+
+  /// No description provided for @smValidateSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm my selection →'**
+  String get smValidateSelection;
+
+  /// No description provided for @smNoSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'No seats available on this map.'**
+  String get smNoSeats;
+
+  /// No description provided for @smRemoveSeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove seat {label}'**
+  String smRemoveSeat(String label);
+
+  /// No description provided for @smStadiumMap.
+  ///
+  /// In en, this message translates to:
+  /// **'STADIUM MAP'**
+  String get smStadiumMap;
+
+  /// No description provided for @smTapZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a zone to choose it'**
+  String get smTapZone;
+
+  /// No description provided for @wpSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get wpSortBy;
+
+  /// No description provided for @wpSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get wpSortNewest;
+
+  /// No description provided for @wpSortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest'**
+  String get wpSortOldest;
+
+  /// No description provided for @wpSortAmountDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount: high to low'**
+  String get wpSortAmountDesc;
+
+  /// No description provided for @wpSortAmountAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount: low to high'**
+  String get wpSortAmountAsc;
+
+  /// No description provided for @wpSortCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits first'**
+  String get wpSortCredits;
+
+  /// No description provided for @wpSortDebits.
+  ///
+  /// In en, this message translates to:
+  /// **'Debits first'**
+  String get wpSortDebits;
+
+  /// No description provided for @wpSearchOps.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name, number…'**
+  String get wpSearchOps;
+
+  /// No description provided for @wpNoOpMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No transaction matches your search.'**
+  String get wpNoOpMatch;
+
+  /// No description provided for @wpSortTopups.
+  ///
+  /// In en, this message translates to:
+  /// **'Top-ups'**
+  String get wpSortTopups;
+
+  /// No description provided for @wpSortGains.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get wpSortGains;
+
+  /// No description provided for @wpSortResale.
+  ///
+  /// In en, this message translates to:
+  /// **'Resale'**
+  String get wpSortResale;
+
+  /// No description provided for @hmPressAgainToExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Press back again to exit'**
+  String get hmPressAgainToExit;
+
+  /// No description provided for @tkScannedAtEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'This ticket was scanned at the entrance'**
+  String get tkScannedAtEntry;
+
+  /// No description provided for @tkPhysicalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter with your physical ticket'**
+  String get tkPhysicalOnly;
+
+  /// No description provided for @tkPhysicalOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The QR code is not accepted for this category: print your ticket or show your physical ticket at the entrance.'**
+  String get tkPhysicalOnlyHint;
+
+  /// No description provided for @cmiPrintReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Print receipt'**
+  String get cmiPrintReceipt;
+
+  /// No description provided for @btVisitStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit the Store'**
+  String get btVisitStore;
+
+  /// No description provided for @btSeeMyTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'See my tickets'**
+  String get btSeeMyTickets;
+
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

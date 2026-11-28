@@ -100,6 +100,12 @@ class WpOp {
     final dir = '${t['direction'] ?? t['sens'] ?? t['flow'] ?? ''}'.toLowerCase();
     final amt = tpNum(t['amount']);
     bool? credit;
+    // API Chari : sens 1 = crédit (+), 2 = débit (−) — fait foi
+    final sens = '${t['sens'] ?? ''}';
+    if (sens == '1') credit = true;
+    if (sens == '2') credit = false;
+    // operationType 1 = alimentation (cash-in)
+    final opType = '${t['operationType'] ?? ''}';
     if (dir.contains('credit') || dir == 'in' || dir.contains('entr')) credit = true;
     if (dir.contains('debit') || dir == 'out' || dir.contains('sort')) credit = false;
     if (credit == null && (type == 'credit' || type.startsWith('credit_'))) credit = true;
@@ -108,7 +114,12 @@ class WpOp {
     String k = 'other';
     // Libellé de l'opération (ex. « Paiement commande: #2242969 », « Transfert vers +212… »)
     final lbl = '${t['description'] ?? t['label'] ?? t['title'] ?? ''}'.toLowerCase();
-    if (lbl.contains('revente') || lbl.contains('ticketplace')) {
+    if (opType == '1') {
+      k = 'top'; // recharge (carte, agence…) : libellé = nom du payeur
+      credit ??= true;
+    } else if ((lbl.contains('revente') || lbl.contains('ticketplace')) && credit == false) {
+      k = 'tix'; // achat d'une revente Ticketplace
+    } else if (lbl.contains('revente') || lbl.contains('ticketplace')) {
       k = 'resale';
       credit ??= true;
     } else if (lbl.contains('rembours')) {
@@ -172,7 +183,14 @@ class WpOp {
             }[k] ??
             l10n.wpOperation;
     var sub = '';
-    for (final key in ['counterparty', 'recipient_name', 'sender_name', 'method', 'channel', 'payment_method']) {
+    final cin = t['cashInDetails'];
+    if (cin is Map) {
+      final pan = '${cin['maskedPan'] ?? ''}'.trim(), scheme = '${cin['cardScheme'] ?? ''}'.trim();
+      if (pan.isNotEmpty && pan != 'null') sub = '${scheme.isNotEmpty && scheme != 'null' ? '$scheme ' : ''}$pan';
+    }
+    if (sub.isEmpty && (lbl.contains('revente') || lbl.contains('ticketplace'))) sub = 'Ticketplace';
+    if (sub.isEmpty && '${t['method'] ?? ''}'.toLowerCase() == 'card') sub = l10n.wpCard;
+    for (final key in sub.isNotEmpty ? const <String>[] : ['beneficiaryName', 'counterparty', 'recipient_name', 'sender_name', 'method', 'channel', 'payment_method']) {
       final v = '${t[key] ?? ''}'.trim();
       if (v.isNotEmpty && v.toUpperCase() != 'N/A' && v != 'null') {
         sub = v;
@@ -194,9 +212,13 @@ class WpOp {
     }
     final st = '${t['status_label'] ?? t['status'] ?? ''}'.toLowerCase();
     String? status;
+    // transactionStatus Chari : 2 = effectuée, 1 = en cours, 3+ = échouée / annulée
+    final ts = '${t['transactionStatus'] ?? ''}';
+    if (ts == '0' || ts == '1') status = l10n.wpPending;
+    if (ts.isNotEmpty && (int.tryParse(ts) ?? 2) >= 3) status = l10n.wpFailed;
     if (st.contains('pend') || st.contains('cours') || st.contains('process') || st == '0') status = l10n.wpPending;
     if (st.contains('fail') || st.contains('échou') || st.contains('reject') || st.contains('cancel')) status = l10n.wpFailed;
-    return WpOp(t, k, a, title, sub, wpParseDate(t['created_at'] ?? t['date'] ?? t['transaction_date'] ?? t['createdAt'] ?? t['updated_at']), status);
+    return WpOp(t, k, a, title, sub, wpParseDate(t['transactionDate'] ?? t['created_at'] ?? t['date'] ?? t['transaction_date'] ?? t['createdAt'] ?? t['updated_at']), status);
   }
 
   IconData get icon => {
@@ -223,7 +245,7 @@ class WpOp {
       }[k] ??
       l10n.wpOperation;
 
-  String get ref => (raw['reference'] ?? raw['ref'] ?? raw['transaction_id'] ?? raw['id'] ?? '').toString();
+  String get ref => (raw['reference'] ?? raw['ref'] ?? raw['transactionId'] ?? raw['transaction_id'] ?? raw['operationId'] ?? raw['id'] ?? '').toString();
 
   String get dayLabel {
     final d = date;
@@ -239,34 +261,23 @@ class WpOp {
   String get hour => date == null ? '' : DateFormat('HH:mm').format(date!);
 }
 
+/// Nombre d'opérations demandées à l'API
+const int wpOpsLimit = 50;
+
 Future<List<WpOp>> wpLoadOps(String token) async {
-  // Charge toutes les pages renvoyées par l'API (pagination serveur éventuelle)
+  // GET /wallet/transactions : les 50 dernières opérations
+  final r = await WpApi.transactions(token, limit: wpOpsLimit);
+  if (!r.ok) return [];
   final all = <Map<String, dynamic>>[];
   final seen = <String>{};
-  for (var page = 1; page <= 30; page++) {
-    final r = await WpApi.transactions(token, page: page);
-    if (!r.ok) {
-      if (page == 1) return [];
-      break;
-    }
-    final items = WpApi.listOf(r.data);
-    var added = 0;
-    for (final t in items) {
-      final id = '${t['id'] ?? t['reference'] ?? ''}';
-      if (id.isNotEmpty && !seen.add(id)) continue;
-      all.add(t);
-      added++;
-    }
-    // Dernière page ? (meta Laravel : last_page / current_page, ou plus rien de nouveau)
-    final d = r.data is Map ? r.data as Map : const {};
-    final meta = (r.raw['meta'] ?? d['meta'] ?? r.raw['pagination'] ?? d['pagination'] ?? d) as Object;
-    final m = meta is Map ? meta : const {};
-    final last = int.tryParse('${m['last_page'] ?? m['total_pages'] ?? ''}');
-    if (added == 0 || last == null || page >= last) break;
+  for (final t in WpApi.listOf(r.data)) {
+    final id = '${t['transactionId'] ?? t['operationId'] ?? t['id'] ?? t['reference'] ?? ''}';
+    if (id.isNotEmpty && !seen.add(id)) continue; // doublons
+    all.add(t);
   }
   final list = all.map(WpOp.from).toList();
   list.sort((a, b) => (b.date ?? DateTime(2000)).compareTo(a.date ?? DateTime(2000)));
-  return list;
+  return list.take(wpOpsLimit).toList();
 }
 
 /// Ligne d'opération (.row + .pr)
@@ -690,3 +701,4 @@ class WpOtpField extends StatelessWidget {
         ),
       );
 }
+

@@ -6501,4 +6501,150 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hmBook => 'Book';
+
+  @override
+  String get smPlacementNumbered => 'NUMBERED SEATING';
+
+  @override
+  String smChooseSeatsTitle(String name) {
+    return 'Choose my seats: ${name}';
+  }
+
+  @override
+  String get smTapBlockToZoom => 'Tap a block to zoom in';
+
+  @override
+  String get smTapAvailableSeats => 'Tap the available seats';
+
+  @override
+  String get smSeatsChosen => 'Seats chosen';
+
+  @override
+  String get smAvailable => 'Available';
+
+  @override
+  String get smYourSelection => 'Your selection';
+
+  @override
+  String get smAlreadyReserved => 'Already booked';
+
+  @override
+  String smSelectUpTo(String n) {
+    return 'Select up to ${n} seats.';
+  }
+
+  @override
+  String smMaxSeats(String n) {
+    return 'Maximum ${n} seats per purchase. Remove one to change.';
+  }
+
+  @override
+  String get smValidateSeats => 'Confirm my seats →';
+
+  @override
+  String get smChooseSeatsOnMap => 'Choose my seats on the map';
+
+  @override
+  String get smEditSeats => 'Change my seats';
+
+  @override
+  String get smLoadingMap => 'Loading the map…';
+
+  @override
+  String get smMapError => 'Unable to load the seat map. Please try again.';
+
+  @override
+  String get smSoldOut => 'Sold out';
+
+  @override
+  String get smUnavailable => 'Unavailable';
+
+  @override
+  String get smSalesClosed => 'Sales closed';
+
+  @override
+  String get smYourCategory => 'Your category';
+
+  @override
+  String get smChooseHint => 'Choose from the list or directly on the map.';
+
+  @override
+  String get smSeats => 'Seats';
+
+  @override
+  String get smTotal => 'Total';
+
+  @override
+  String get smValidateSelection => 'Confirm my selection →';
+
+  @override
+  String get smNoSeats => 'No seats available on this map.';
+
+  @override
+  String smRemoveSeat(String label) {
+    return 'Remove seat ${label}';
+  }
+
+  @override
+  String get smStadiumMap => 'STADIUM MAP';
+
+  @override
+  String get smTapZone => 'Tap a zone to choose it';
+
+  @override
+  String get wpSortBy => 'Sort by';
+
+  @override
+  String get wpSortNewest => 'Newest';
+
+  @override
+  String get wpSortOldest => 'Oldest';
+
+  @override
+  String get wpSortAmountDesc => 'Amount: high to low';
+
+  @override
+  String get wpSortAmountAsc => 'Amount: low to high';
+
+  @override
+  String get wpSortCredits => 'Credits first';
+
+  @override
+  String get wpSortDebits => 'Debits first';
+
+  @override
+  String get wpSearchOps => 'Search by name, number…';
+
+  @override
+  String get wpNoOpMatch => 'No transaction matches your search.';
+
+  @override
+  String get wpSortTopups => 'Top-ups';
+
+  @override
+  String get wpSortGains => 'Earnings';
+
+  @override
+  String get wpSortResale => 'Resale';
+
+  @override
+  String get hmPressAgainToExit => 'Press back again to exit';
+
+  @override
+  String get tkScannedAtEntry => 'This ticket was scanned at the entrance';
+
+  @override
+  String get tkPhysicalOnly => 'Please enter with your physical ticket';
+
+  @override
+  String get tkPhysicalOnlyHint => 'The QR code is not accepted for this category: print your ticket or show your physical ticket at the entrance.';
+
+  @override
+  String get cmiPrintReceipt => 'Print receipt';
+
+  @override
+  String get btVisitStore => 'Visit the Store';
+
+  @override
+  String get btSeeMyTickets => 'See my tickets';
 }

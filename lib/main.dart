@@ -1,3 +1,4 @@
+import 'nav_home.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -6,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
-import 'package:screen_protector/screen_protector.dart';
+import 'screen_guard.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/l10n_global.dart';
@@ -258,9 +259,14 @@ class _MyAppState extends State<MyApp> {
           // ═══════════════════════════════════════════════════════
             case '/wallet':
               return MaterialPageRoute(
-                builder: (_) => WalletPage(
+                settings: settings,
+                builder: (_) => BackToHome(
                   token: args['token'] as String? ?? '',
                   organizationId: args['organizationId']?.toString(),
+                  child: WalletPage(
+                    token: args['token'] as String? ?? '',
+                    organizationId: args['organizationId']?.toString(),
+                  ),
                 ),
               );
             case '/walletAddBeneficiary':
@@ -356,6 +362,7 @@ class _MyAppState extends State<MyApp> {
               final initialIndex = _getInitialIndex(settings.name);
 
               return MaterialPageRoute(
+                settings: settings,
                 builder: (_) => HomePage(
                   token: token,
                   organizationId: organizationId,
@@ -704,7 +711,10 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _pages[_currentIndex],
+      // Événements, Boutique, Profil : le retour ramène toujours à l'accueil
+      body: _currentIndex == 2
+          ? _pages[_currentIndex]
+          : BackToHome(token: widget.token, organizationId: widget.organizationId, child: _pages[_currentIndex]),
       // ⚠️ PLUS de bottomNavigationBar ici.
       // Chaque page (acceuil, events, boutique, profile) affiche
       // sa propre CustomBottomNavigation en Positioned overlay.
@@ -740,10 +750,10 @@ class _SecureAppState extends State<SecureApp> with WidgetsBindingObserver {
   Future<void> _initializeSecurity() async {
     try {
       if (Platform.isAndroid) {
-        await ScreenProtector.preventScreenshotOn();
+        await ScreenGuard.preventScreenshotOn();
       } else if (Platform.isIOS) {
-        await ScreenProtector.preventScreenshotOn();
-        await ScreenProtector.protectDataLeakageWithBlur();
+        await ScreenGuard.preventScreenshotOn();
+        await ScreenGuard.protectDataLeakageWithBlur();
       }
     } catch (e) {
       debugPrint("Erreur d'initialisation de sécurité : $e");
@@ -770,9 +780,9 @@ class _SecureAppState extends State<SecureApp> with WidgetsBindingObserver {
   Future<void> _toggleBlur(bool enable) async {
     try {
       if (enable) {
-        await ScreenProtector.protectDataLeakageWithBlur();
+        await ScreenGuard.protectDataLeakageWithBlur();
       } else {
-        await ScreenProtector.protectDataLeakageWithBlurOff();
+        await ScreenGuard.protectDataLeakageWithBlurOff();
       }
     } catch (e) {
       debugPrint("Erreur lors du changement de flou : $e");

@@ -6501,4 +6501,150 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hmBook => 'احجز';
+
+  @override
+  String get smPlacementNumbered => 'مقاعد مرقمة';
+
+  @override
+  String smChooseSeatsTitle(String name) {
+    return 'اختيار مقاعدي: ${name}';
+  }
+
+  @override
+  String get smTapBlockToZoom => 'المس كتلة للتكبير';
+
+  @override
+  String get smTapAvailableSeats => 'المس المقاعد المتاحة';
+
+  @override
+  String get smSeatsChosen => 'المقاعد المختارة';
+
+  @override
+  String get smAvailable => 'متاح';
+
+  @override
+  String get smYourSelection => 'اختيارك';
+
+  @override
+  String get smAlreadyReserved => 'محجوز';
+
+  @override
+  String smSelectUpTo(String n) {
+    return 'اختر حتى ${n} مقاعد.';
+  }
+
+  @override
+  String smMaxSeats(String n) {
+    return 'الحد الأقصى ${n} مقاعد لكل عملية شراء. أزل مقعدا للتغيير.';
+  }
+
+  @override
+  String get smValidateSeats => 'تأكيد مقاعدي ←';
+
+  @override
+  String get smChooseSeatsOnMap => 'اختيار مقاعدي على المخطط';
+
+  @override
+  String get smEditSeats => 'تعديل مقاعدي';
+
+  @override
+  String get smLoadingMap => 'جار تحميل المخطط…';
+
+  @override
+  String get smMapError => 'تعذر تحميل مخطط المقاعد. حاول مرة أخرى.';
+
+  @override
+  String get smSoldOut => 'نفدت';
+
+  @override
+  String get smUnavailable => 'غير متاح';
+
+  @override
+  String get smSalesClosed => 'البيع مغلق';
+
+  @override
+  String get smYourCategory => 'فئتك';
+
+  @override
+  String get smChooseHint => 'اختر من القائمة أو مباشرة على المخطط.';
+
+  @override
+  String get smSeats => 'المقاعد';
+
+  @override
+  String get smTotal => 'المجموع';
+
+  @override
+  String get smValidateSelection => 'تأكيد اختياري ←';
+
+  @override
+  String get smNoSeats => 'لا توجد مقاعد متاحة في هذا المخطط.';
+
+  @override
+  String smRemoveSeat(String label) {
+    return 'إزالة المقعد ${label}';
+  }
+
+  @override
+  String get smStadiumMap => 'مخطط الملعب';
+
+  @override
+  String get smTapZone => 'المس منطقة لاختيارها';
+
+  @override
+  String get wpSortBy => 'ترتيب حسب';
+
+  @override
+  String get wpSortNewest => 'الأحدث';
+
+  @override
+  String get wpSortOldest => 'الأقدم';
+
+  @override
+  String get wpSortAmountDesc => 'المبلغ: من الأعلى إلى الأدنى';
+
+  @override
+  String get wpSortAmountAsc => 'المبلغ: من الأدنى إلى الأعلى';
+
+  @override
+  String get wpSortCredits => 'المداخيل أولاً';
+
+  @override
+  String get wpSortDebits => 'المصاريف أولاً';
+
+  @override
+  String get wpSearchOps => 'ابحث بالاسم أو الرقم…';
+
+  @override
+  String get wpNoOpMatch => 'لا توجد عملية تطابق بحثك.';
+
+  @override
+  String get wpSortTopups => 'الشحن';
+
+  @override
+  String get wpSortGains => 'الأرباح';
+
+  @override
+  String get wpSortResale => 'إعادة البيع';
+
+  @override
+  String get hmPressAgainToExit => 'اضغط مرة أخرى للخروج';
+
+  @override
+  String get tkScannedAtEntry => 'تم مسح هذه التذكرة عند الدخول';
+
+  @override
+  String get tkPhysicalOnly => 'يرجى الدخول بتذكرتك الورقية';
+
+  @override
+  String get tkPhysicalOnlyHint => 'رمز QR غير مقبول لهذه الفئة: اطبع تذكرتك أو قدّم تذكرتك الورقية عند الدخول.';
+
+  @override
+  String get cmiPrintReceipt => 'طباعة الإيصال';
+
+  @override
+  String get btVisitStore => 'زيارة المتجر';
+
+  @override
+  String get btSeeMyTickets => 'عرض تذاكري';
 }

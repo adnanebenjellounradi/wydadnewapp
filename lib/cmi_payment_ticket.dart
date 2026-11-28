@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:http/http.dart' as http;
 import 'package:webview_flutter/webview_flutter.dart';
 import 'l10n/app_localizations.dart';
@@ -45,6 +46,10 @@ class _CMIPaymentWebViewTicketState extends State<CMIPaymentWebViewTicket> {
       await controller.setJavaScriptMode(JavaScriptMode.unrestricted);
       await controller.setBackgroundColor(const Color(0x00000000));
 
+      // « Imprimer le reçu » de la page CMI : window.print() ne fait rien dans une WebView
+      // → on l'intercepte et on imprime un reçu PDF (aperçu + boîte d'impression du téléphone)
+      await controller.addJavaScriptChannel('WacPrint', onMessageReceived: (_) => _printReceipt());
+
       controller.setNavigationDelegate(
         NavigationDelegate(
           onProgress: (progress) {
@@ -59,6 +64,9 @@ class _CMIPaymentWebViewTicketState extends State<CMIPaymentWebViewTicket> {
           },
           onPageFinished: (url) {
             setState(() => _isLoading = false);
+            controller
+                .runJavaScript("window.print=function(){try{WacPrint.postMessage('print')}catch(e){}};")
+                .catchError((_) {});
             print('Page finished: $url');
             _checkUrlForRedirect(url);
             _checkPageContent();
@@ -312,24 +320,60 @@ class _CMIPaymentWebViewTicketState extends State<CMIPaymentWebViewTicket> {
     }
   }
 
+  bool _printing = false;
+
+  /// Reçu PDF : en-tête WAC, commande, montant, date + texte du reçu CMI affiché
+  Future<void> _printReceipt() async {
+    if (_printing) return;
+    _printing = true;
+    try {
+      var text = '';
+      try {
+        final r = await _controller?.runJavaScriptReturningResult('document.body.innerText');
+        text = (r ?? '').toString();
+        if (text.startsWith('"') && text.endsWith('"')) text = text.substring(1, text.length - 1);
+        text = text.replaceAll(r'\n', '\n').replaceAll(r'\t', ' ').replaceAll(r'\"', '"');
+      } catch (_) {}
+      final order = widget.orderData['order'] is Map ? widget.orderData['order'] as Map : const {};
+      final number = '${order['order_number'] ?? widget.orderData['order_number'] ?? ''}';
+      final now = DateTime.now();
+      String two(int v) => v.toString().padLeft(2, '0');
+      final date = '${two(now.day)}/${two(now.month)}/${now.year} ${two(now.hour)}:${two(now.minute)}';
+      final amount = widget.amount.toStringAsFixed(2).replaceAll('.', ',');
+      final lines = text
+          .split('\n')
+          .map((e) => e.trim())
+          .where((e) => e.isNotEmpty && e.toLowerCase() != 'imprimer le reçu')
+          .toList();
+
+      // Reçu texte partagé via la feuille de partage du téléphone
+      // (impression, enregistrement, e-mail, WhatsApp…)
+      final receipt = StringBuffer()
+        ..writeln('WYDAD AC — Reçu de paiement')
+        ..writeln('')
+        ..writeln(number.isNotEmpty ? 'Commande : $number' : '')
+        ..writeln('Montant : $amount MAD')
+        ..writeln('Moyen de paiement : Carte bancaire (CMI)')
+        ..writeln('Date : $date')
+        ..writeln('')
+        ..writeAll(lines, '\n');
+      await Share.share(receipt.toString().trim(), subject: 'Reçu WAC ${number.replaceAll('#', '')}');
+    } catch (e) {
+      print('Impression du reçu : $e');
+    } finally {
+      _printing = false;
+    }
+  }
+
   void _handlePaymentSuccess() {
     if (_paymentCompleted) return;
     _paymentCompleted = true;
-    print('Payment successful, navigating to success page');
+    print('Payment successful, returning to purchase flow');
 
+    // Retour à l'écran d'achat avec « payé » : il affiche la même page de succès
+    // que pour Wydad Pay / carte Chari / espèces.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(
-            builder: (context) => SuccessPaymentScreen(
-              orderId: widget.orderData['order']['order_id'],
-              orderNumber: widget.orderData['order']['order_number'] ?? 'N/A',
-              amount: widget.amount,
-              token: widget.orderData['token'],
-            ),
-          ),
-        );
-      }
+      if (mounted) Navigator.of(context).pop(true);
     });
   }
 

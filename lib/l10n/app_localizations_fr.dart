@@ -6501,4 +6501,150 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hmBook => 'Réserver';
+
+  @override
+  String get smPlacementNumbered => 'PLACEMENT NUMÉROTÉ';
+
+  @override
+  String smChooseSeatsTitle(String name) {
+    return 'Choisir mes sièges : ${name}';
+  }
+
+  @override
+  String get smTapBlockToZoom => 'Touchez un bloc pour zoomer';
+
+  @override
+  String get smTapAvailableSeats => 'Touchez les sièges disponibles';
+
+  @override
+  String get smSeatsChosen => 'Sièges choisis';
+
+  @override
+  String get smAvailable => 'Disponible';
+
+  @override
+  String get smYourSelection => 'Votre sélection';
+
+  @override
+  String get smAlreadyReserved => 'Déjà réservé';
+
+  @override
+  String smSelectUpTo(String n) {
+    return 'Sélectionnez jusqu’à ${n} sièges.';
+  }
+
+  @override
+  String smMaxSeats(String n) {
+    return 'Maximum ${n} sièges par achat. Retirez-en un pour changer.';
+  }
+
+  @override
+  String get smValidateSeats => 'Valider mes sièges →';
+
+  @override
+  String get smChooseSeatsOnMap => 'Choisir mes sièges sur le plan';
+
+  @override
+  String get smEditSeats => 'Modifier mes sièges';
+
+  @override
+  String get smLoadingMap => 'Chargement du plan…';
+
+  @override
+  String get smMapError => 'Impossible de charger le plan des sièges. Réessayez.';
+
+  @override
+  String get smSoldOut => 'Complet';
+
+  @override
+  String get smUnavailable => 'Indisponible';
+
+  @override
+  String get smSalesClosed => 'Vente fermée';
+
+  @override
+  String get smYourCategory => 'Votre catégorie';
+
+  @override
+  String get smChooseHint => 'Choisissez dans la liste ou directement sur le plan.';
+
+  @override
+  String get smSeats => 'Sièges';
+
+  @override
+  String get smTotal => 'Total';
+
+  @override
+  String get smValidateSelection => 'Valider ma sélection →';
+
+  @override
+  String get smNoSeats => 'Aucun siège disponible sur ce plan.';
+
+  @override
+  String smRemoveSeat(String label) {
+    return 'Retirer le siège ${label}';
+  }
+
+  @override
+  String get smStadiumMap => 'PLAN DU STADE';
+
+  @override
+  String get smTapZone => 'Touchez une zone pour la choisir';
+
+  @override
+  String get wpSortBy => 'Trier par';
+
+  @override
+  String get wpSortNewest => 'Plus récentes';
+
+  @override
+  String get wpSortOldest => 'Plus anciennes';
+
+  @override
+  String get wpSortAmountDesc => 'Montant décroissant';
+
+  @override
+  String get wpSortAmountAsc => 'Montant croissant';
+
+  @override
+  String get wpSortCredits => 'Entrées d\'abord';
+
+  @override
+  String get wpSortDebits => 'Sorties d\'abord';
+
+  @override
+  String get wpSearchOps => 'Rechercher par nom, numéro…';
+
+  @override
+  String get wpNoOpMatch => 'Aucune opération ne correspond à votre recherche.';
+
+  @override
+  String get wpSortTopups => 'Recharges';
+
+  @override
+  String get wpSortGains => 'Gains';
+
+  @override
+  String get wpSortResale => 'Revente';
+
+  @override
+  String get hmPressAgainToExit => 'Appuyez encore une fois pour quitter';
+
+  @override
+  String get tkScannedAtEntry => 'Ce ticket a été scanné à l\'entrée';
+
+  @override
+  String get tkPhysicalOnly => 'Veuillez accéder avec votre ticket physique';
+
+  @override
+  String get tkPhysicalOnlyHint => 'Le QR code n\'est pas accepté pour cette catégorie : imprimez votre billet ou présentez votre ticket physique à l\'entrée.';
+
+  @override
+  String get cmiPrintReceipt => 'Imprimer le reçu';
+
+  @override
+  String get btVisitStore => 'Visiter la Boutique';
+
+  @override
+  String get btSeeMyTickets => 'Voir mes billets';
 }

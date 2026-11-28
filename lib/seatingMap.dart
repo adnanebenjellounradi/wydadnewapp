@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart' as fp;   // ← add this
 import 'dart:convert';
-import 'l10n/l10n_global.dart';
+import 'l10n/l10n_global.dart' show l10n;
 import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
-
-// ==================== MODÈLE DE DONNÉES ====================
-
 class Seat {
   final int id;
   final double x;
@@ -450,11 +448,11 @@ class SeatPainter extends CustomPainter {
   });
 
   @override
+  @override
   void paint(Canvas canvas, Size size) {
     final width = size.width;
     final height = size.height;
 
-    // Couleurs selon le statut
     Color backrestColor;
     if (isSelected) {
       backrestColor = const Color(0xFF4CAF50);
@@ -466,50 +464,42 @@ class SeatPainter extends CustomPainter {
       backrestColor = const Color(0xFF3A5BD9);
     }
 
-    // Dégradé pour le dossier
     final backrestPaint = Paint()
       ..color = backrestColor
       ..style = PaintingStyle.fill;
 
-    // Dossier (backrest)
     final backrestRect = Rect.fromLTWH(2, 0, width - 4, height - 12);
     final backrestPath = Path()
       ..addRRect(RRect.fromRectAndRadius(backrestRect, const Radius.circular(4)));
     canvas.drawPath(backrestPath, backrestPaint);
 
-    // Ombre du dossier
     final shadowPaint = Paint()
       ..color = Colors.black.withOpacity(0.2)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2);
     canvas.drawPath(backrestPath, shadowPaint);
 
-    // Assise (base)
     final baseRect = Rect.fromLTWH(2, height - 12, width - 4, 10);
     final basePaint = Paint()
       ..color = const Color(0xFF1A1A1A)
       ..style = PaintingStyle.fill;
     canvas.drawRRect(RRect.fromRectAndRadius(baseRect, const Radius.circular(2)), basePaint);
 
-    // Appui-tête
     final headrestRect = Rect.fromLTWH(width / 2 - 9, 2, 18, 5);
     final headrestPaint = Paint()
       ..color = const Color(0xFF333333)
       ..style = PaintingStyle.fill;
     canvas.drawRRect(RRect.fromRectAndRadius(headrestRect, const Radius.circular(2)), headrestPaint);
 
-    // Accoudoirs
     final armrestPaint = Paint()..color = const Color(0xFF222222);
 
-    // Accoudoir gauche
     final armrestLeftRect = Rect.fromLTWH(0, height - 18, 3, 11);
     canvas.drawRRect(RRect.fromRectAndRadius(armrestLeftRect, const Radius.circular(1)), armrestPaint);
 
-    // Accoudoir droit
     final armrestRightRect = Rect.fromLTWH(width - 3, height - 18, 3, 11);
     canvas.drawRRect(RRect.fromRectAndRadius(armrestRightRect, const Radius.circular(1)), armrestPaint);
 
-    // Label
-    final textPainter = TextPainter(
+    // ── Label ── no ui. prefix anywhere
+    final textPainter = fp.TextPainter(
       text: TextSpan(
         text: label,
         style: const TextStyle(
@@ -529,8 +519,15 @@ class SeatPainter extends CustomPainter {
         height - 20,
       ),
     );
+    textPainter.layout();
+    textPainter.paint(
+      canvas,
+      Offset(
+        (width - textPainter.width) / 2,
+        height - 20,
+      ),
+    );
   }
-
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 }

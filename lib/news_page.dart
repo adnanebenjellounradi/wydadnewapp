@@ -787,35 +787,49 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
 
     try {
       final uri = Uri.parse('https://quizzbackoff.ma/api/public/organisation/5')
-          .replace(queryParameters: {'mobileApp': 'true', 'unique_id': 'dsqqqqqlkkkkljlkwwwwwww'});
+          .replace(queryParameters: {
+        'mobileApp': 'true',
+        'unique_id': 'dsqqqqqlkkkkljlkwwwwwww'
+      });
       final r = await http.get(uri).timeout(const Duration(seconds: 13));
       if (r.statusCode != 200) return;
       final j = jsonDecode(r.body);
       if (j is! Map || j['success'] != true || j['data'] is! Map) return;
       final d = j['data'] as Map;
+
       // availabilityactualite à false → pas d'actualités de l'organisation
       final av = d['availabilityactualite'];
       if (av == false || '$av' == '0' || '$av'.toLowerCase() == 'false') {
         if (mounted) setState(() => _orgActus = []);
         return;
       }
+
       final list = <Map<String, String>>[];
+
       void add(dynamic title, dynamic image, dynamic url) {
         final t = (title ?? '').toString().trim();
         final i = media(image);
+        final u = (url ?? '').toString().trim(); // On récupère l'URL du bouton
+
+        // 👈 Si pas de buttonurl (URL vide), on n'affiche pas l'actu
+        if (u.isEmpty) return;
+
+        // Si le titre ET l'image sont vides, on n'affiche pas non plus
         if (t.isEmpty && i.isEmpty) return;
-        list.add({'title': t, 'image': i, 'url': (url ?? '').toString().trim()});
+
+        // On ajoute l'actu à la liste
+        list.add({'title': t, 'image': i, 'url': u});
       }
 
       add(d['firstactualitetitle'], d['firstactualiteimage'], d['firstactualiteurlbtn']);
       add(d['secondactualitetitle'], d['secondactualiteimage'],
           d['secondactualiteurlbtn'] ?? d['secondactualiteurlbutton']);
+
       if (mounted) setState(() => _orgActus = list);
     } catch (e) {
       debugPrint('Actus organisation : $e');
     }
   }
-
   @override
   void dispose() {
     _searchController.dispose();

@@ -481,25 +481,28 @@ class _EventsPageState extends State<EventsPage> {
                     height: 36,
                     child: Row(
                       children: [
-                        _LinkButton(
-                          icon: Icons.confirmation_number_outlined,
-                          label: l10n.myTickets,
-                          onTap: () => _openMyTickets(e),
-                        ),
-                        const SizedBox(width: 16),
-                        if (isEventOngoing(e) && e["enable_vote_player"] == 1)
-                          _LinkButton(
-                            icon: Icons.star_rounded,
-                            label: l10n.vote,
-                            color: const Color(0xFFFFC107),
-                            onTap: () => _openVote(e),
-                          )
-                        else
-                          _LinkButton(
-                            icon: Icons.swap_horiz,
-                            label: l10n.btTransfers,
-                            onTap: () => _openTransfers(e),
+                        Flexible(
+                          child: _LinkButton(
+                            icon: Icons.confirmation_number_outlined,
+                            label: l10n.myTickets,
+                            onTap: () => _openMyTickets(e),
                           ),
+                        ),
+                        const SizedBox(width: 10),
+                        Flexible(
+                          child: isEventOngoing(e) && e["enable_vote_player"] == 1
+                              ? _LinkButton(
+                                  icon: Icons.star_rounded,
+                                  label: l10n.vote,
+                                  color: const Color(0xFFFFC107),
+                                  onTap: () => _openVote(e),
+                                )
+                              : _LinkButton(
+                                  icon: Icons.swap_horiz,
+                                  label: l10n.btTransfers,
+                                  onTap: () => _openTransfers(e),
+                                ),
+                        ),
                       ],
                     ),
                   ),
@@ -697,10 +700,14 @@ class _LinkButton extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 15, color: color),
-            const SizedBox(width: 6),
-            Text(label,
-                style: TextStyle(fontFamily: _font, fontSize: 13 * tpFs, fontWeight: FontWeight.w700, color: color)),
+            Icon(icon, size: 13, color: color),
+            const SizedBox(width: 4),
+            Flexible(
+              child: Text(label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontFamily: _font, fontSize: 11 * tpFs, fontWeight: FontWeight.w700, color: color)),
+            ),
           ],
         ),
       ),

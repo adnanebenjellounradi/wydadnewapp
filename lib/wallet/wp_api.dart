@@ -81,9 +81,19 @@ class WpApi {
   // ─── Compte ───
   static Future<WpRes> info(String t) => _get(t, '');
   static Future<WpRes> rib(String t) => _get(t, '/rib');
-  static Future<WpRes> transactions(String t, {int page = 1, int perPage = 100}) =>
-      _run(http.get(Uri.parse('$_wpBase/transactions').replace(queryParameters: {'page': '$page', 'per_page': '$perPage'}), headers: _h(t)),
-          l10n.wpErrLoad);
+  /// GET /wallet/transactions — les [limit] dernières opérations
+  /// (limit / per_page / size envoyés : le serveur lit celui qu'il prend en charge)
+  static Future<WpRes> transactions(String t, {int limit = 50}) => _run(
+      http.get(
+          Uri.parse('$_wpBase/transactions').replace(queryParameters: {
+            'limit': '$limit',
+            'per_page': '$limit',
+            'size': '$limit',
+            'page': '1',
+            'offset': '0',
+          }),
+          headers: _h(t)),
+      l10n.wpErrLoad);
 
   static Future<WpRes> register(String t, {required String phone, required String firstName, required String lastName, required String cin}) =>
       _post(t, '/register', {'phone': phone, 'first_name': firstName, 'last_name': lastName, 'cin': cin},

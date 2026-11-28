@@ -95,14 +95,23 @@ class _Mv5 {
     final ub = u!;
     final hx = math.max(c.dx - ub.left, ub.right - c.dx), hy = math.max(c.dy - ub.top, ub.bottom - c.dy);
     // Tribunes VIP du relevé ↔ zones de l'API par leur nom (plus fiable que l'angle)
+    /// Zone de l'API portant ce nom : son index, -1 si elle existe sans billet, null si absente
     int? byName(List<String> names) {
+      int? found;
       for (var i = 0; i < l.zones.length; i++) {
         final z = l.zones[i];
         final n = _norm(z.name), c = _norm(z.code.replaceAll('-', ' '));
-        if ((names.contains(n) || names.contains(c)) && z.ticketId != null) return i;
+        if (names.contains(n) || names.contains(c)) {
+          if (z.ticketId != null) return i;
+          found = -1;
+        }
       }
-      return null;
+      return found;
     }
+
+    // Zones « à part » (loges, VVIP, VIP, premium) : jamais rattachées par l'angle,
+    // sinon les Loges prendraient la catégorie VVIP placée juste devant
+    const strict = {'LOGES', 'VVIP', 'VIP_SUD', 'VIP_NORD', 'PREMIUM'};
 
     const named = {
       'VVIP': ['vvip'],
@@ -125,7 +134,8 @@ class _Mv5 {
           final names = named[b.sector];
           if (names != null) {
             final id = cache.putIfAbsent(b.sector, () => byName(names));
-            if (id != null) return id;
+            if (id != null) return id < 0 ? null : id; // zone trouvée (sans billet → non vendable)
+            if (strict.contains(b.sector)) return null;
           }
           final th = math.atan2(b.c.dy / 650, b.c.dx / 1050);
           final n = <int, int>{};

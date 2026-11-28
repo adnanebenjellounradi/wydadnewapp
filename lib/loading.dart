@@ -31,8 +31,23 @@ class _LoadingPageState extends State<LoadingPage> {
     super.initState();
     _initAudio();
     _initVideo();
+    _waitThenOpen();
+  }
 
-    Timer(const Duration(seconds: 3), () async {
+  /// Fin de la vidéo de lancement jouée 2 fois (laisse le temps d'écouter la musique)
+  final Completer<void> _twoLoops = Completer<void>();
+
+  /// Attend 2 tours de la vidéo (au moins 3 s ; au plus 20 s ; 3 s si la vidéo ne se charge pas)
+  Future<void> _waitThenOpen() async {
+    await Future.wait([
+      Future.delayed(const Duration(seconds: 3)),
+      _twoLoops.future.timeout(const Duration(seconds: 20), onTimeout: () {}),
+    ]);
+    await _openNext();
+  }
+
+  Future<void> _openNext() async {
+    {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('token') ?? '';
 
@@ -62,7 +77,7 @@ class _LoadingPageState extends State<LoadingPage> {
         'token': token,
         'organizationId': 20,
       });
-    });
+    }
   }
 
   Future<void> _initVideo() async {
@@ -80,8 +95,18 @@ class _LoadingPageState extends State<LoadingPage> {
       await c.setLooping(true);
       await c.play();
       if (mounted) setState(() => _videoReady = true);
+      // 2 tours de vidéo puis accueil / présentation
+      final d = c.value.duration;
+      if (d > Duration.zero) {
+        Future.delayed(d * 2, () {
+          if (!_twoLoops.isCompleted) _twoLoops.complete();
+        });
+      } else if (!_twoLoops.isCompleted) {
+        _twoLoops.complete();
+      }
     } catch (e) {
       debugPrint('Vidéo de lancement indisponible : $e');
+      if (!_twoLoops.isCompleted) _twoLoops.complete();
     }
   }
 

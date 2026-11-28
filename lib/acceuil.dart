@@ -516,7 +516,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     await prefs.setBool('availabilityactualite', _flagOn(orgData['availabilityactualite']));
     await TpPayConfig.save(orgData); // wallet / CMI / Chari / labelpaiment
     // Fan Zone
-    await prefs.setBool('isavailablequizz', orgData['isavailablequizz'] == true);
+    await prefs.setBool('isavailablequizz', orgData['availability'] == true);
     await prefs.setBool('isactifvotehommedumatch', orgData['isactifvotehommedumatch'] == true);
     await prefs.setBool('isactifvotehommedumois', orgData['isactifvotehommedumois'] == true);
     // Boutique Kappa

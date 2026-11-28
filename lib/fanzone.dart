@@ -2,7 +2,7 @@
 // Fan Zone (maquette WAC-Fan-Zone.html · F1)
 //   Une bannière par jeu : Homme du match · Quiz du jour · Joueur du mois
 //   Activation : GET quizzbackoff.ma/api/public/organisation/5
-//     isactifvotehommedumatch · isavailablequizz · isactifvotehommedumois
+//     isactifvotehommedumatch · availability (quiz) · isactifvotehommedumois
 //   Homme du match → /ratePlayers (match en cours ou dernier match avec vote)
 //   Quiz du jour   → /wydadQuiz
 // ═══════════════════════════════════════════════════════════════
@@ -53,7 +53,7 @@ class _FanZonePageState extends State<FanZonePage> {
     final p = await SharedPreferences.getInstance();
     if (!mounted) return;
     setState(() {
-      _quizOn = p.getBool('isavailablequizz') ?? false;
+      _quizOn = p.getBool('quizAvailability') ?? false;
       _motmOn = p.getBool('isactifvotehommedumatch') ?? false;
       _potmOn = p.getBool('isactifvotehommedumois') ?? false;
     });
@@ -74,12 +74,13 @@ class _FanZonePageState extends State<FanZonePage> {
         if (j is Map && j['success'] == true && j['data'] is Map) {
           final d = j['data'] as Map;
           final p = await SharedPreferences.getInstance();
-          await p.setBool('isavailablequizz', d['isavailablequizz'] == true);
+          // Quiz disponible : champ « availability » de l'organisation (comme l'ancien écran)
+          await p.setBool('quizAvailability', d['availability'] == true);
           await p.setBool('isactifvotehommedumatch', d['isactifvotehommedumatch'] == true);
           await p.setBool('isactifvotehommedumois', d['isactifvotehommedumois'] == true);
           if (mounted) {
             setState(() {
-              _quizOn = d['isavailablequizz'] == true;
+              _quizOn = d['availability'] == true;
               _motmOn = d['isactifvotehommedumatch'] == true;
               _potmOn = d['isactifvotehommedumois'] == true;
             });
@@ -129,14 +130,20 @@ class _FanZonePageState extends State<FanZonePage> {
   Future<void> _onGame(_Game g) async {
     if (_busy) return;
     setState(() => _busy = true);
-    await _fetchFlags();
+    final flagsOk = await _fetchFlags();
     if (g == _Game.motm) await _fetchVoteEvent();
     if (!mounted) return;
     setState(() => _busy = false);
 
     switch (g) {
       case _Game.quiz:
-        if (!_quizOn) return _unavailable(l10n.fzQuizTitle);
+        // Connexion requise, puis disponibilité revérifiée sur l'API (availability == true)
+        if ((widget.token ?? '').isEmpty) {
+          Navigator.pushNamed(context, '/login');
+          return;
+        }
+        // API injoignable ou quiz indisponible → « Bientôt disponible »
+        if (!flagsOk || !_quizOn) return _unavailable(l10n.fzQuizTitle);
         final p = await SharedPreferences.getInstance();
         if (!mounted) return;
         Navigator.pushNamed(context, '/wydadQuiz', arguments: {

@@ -286,6 +286,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
 
       if (response != null) {
         final validQuizzes = _apiService.getValidQuizzesForToday(response);
+        // (après le setState ci-dessous : participation puis reprise de la partie en cours)
         setState(() {
           _apiResponse = response;
           _organisationName = response['organisation']['name'] ?? l10n.qzQuiz;
@@ -311,12 +312,15 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
               _questions = _convertApiQuizzesToQuestions([_currentQuiz!]);
             }
             _isLoading = false;
-            _checkIfAlreadyParticipated();
           } else {
             _isLoading = false;
             _errorMessage = l10n.noQuizAvailableToday;
           }
         });
+        if (_currentQuiz != null && !_hasWinners) {
+          await _checkIfAlreadyParticipated();
+          await _resumeIfInProgress();
+        }
       } else {
         setState(() {
           _isLoading = false;
@@ -352,7 +356,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
     return 1;
   }
 
-  List<QuizQuestion> _convertApiQuizzesToQuestions(List<dynamic> quizzes) {
+  List<QuizQuestion> _convertApiQuizzesToQuestions(List<dynamic> quizzes, {bool limit = true}) {
     List<QuizQuestion> questions = [];
     for (var quiz in quizzes) {
       final quizQuestions = quiz['questions'] as List;
@@ -375,8 +379,72 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
       }
     }
     questions.shuffle();
-    if (questions.length > 10) questions = questions.sublist(0, 10);
+    if (limit && questions.length > 10) questions = questions.sublist(0, 10);
     return questions;
+  }
+
+  // ─── Reprise d'une partie commencée (question en cours mémorisée) ───
+  Future<String> _progressKey() async {
+    final p = await SharedPreferences.getInstance();
+    return 'quiz_progress_${_getQuizId()}_${p.getString('user_email') ?? ''}';
+  }
+
+  /// Mémorise l'ordre des questions, la prochaine question et le score
+  Future<void> _saveProgress(int nextIndex) async {
+    if (_questions.isEmpty) return;
+    final p = await SharedPreferences.getInstance();
+    await p.setString(
+        await _progressKey(),
+        jsonEncode({
+          'order': _questions.map((q) => q.id).toList(),
+          'index': nextIndex,
+          'score': _score,
+        }));
+  }
+
+  Future<void> _clearProgress() async {
+    final p = await SharedPreferences.getInstance();
+    await p.remove(await _progressKey());
+  }
+
+  /// Partie commencée et non terminée → on reprend directement à la question en cours
+  Future<void> _resumeIfInProgress() async {
+    if (_currentQuiz == null || _currentScreen != 0) return;
+    final p = await SharedPreferences.getInstance();
+    final key = await _progressKey();
+    final raw = p.getString(key);
+    if (raw == null) return;
+    if (_hasAlreadyParticipated) {
+      await p.remove(key);
+      return;
+    }
+    try {
+      final m = jsonDecode(raw) as Map;
+      final order = (m['order'] as List).map((e) => e.toString()).toList();
+      final index = (m['index'] as num).toInt();
+      final score = (m['score'] as num?)?.toInt() ?? 0;
+      final all = _convertApiQuizzesToQuestions([_currentQuiz!], limit: false);
+      final byId = {for (final q in all) q.id.toString(): q};
+      final restored = [for (final id in order) if (byId[id] != null) byId[id]!];
+      // Quiz modifié entre-temps ou déjà fini → on repart de zéro
+      if (restored.length != order.length || index < 0 || index >= restored.length) {
+        await p.remove(key);
+        return;
+      }
+      if (!mounted) return;
+      setState(() {
+        _questions = restored;
+        _currentQuestionIndex = index;
+        _score = score;
+        _selectedAnswerIndex = -1;
+        _showResult = false;
+        _isCorrect = false;
+        _currentScreen = 1;
+        _startTimer();
+      });
+    } catch (_) {
+      await p.remove(key);
+    }
   }
 
   void _startQuiz() {
@@ -392,6 +460,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
       _currentScreen = 1;
       _startTimer();
     });
+    _saveProgress(0);
   }
 
   void _showAlreadyParticipatedDialog() {
@@ -437,6 +506,8 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
       _isCorrect = correct;
       if (correct) _score++;
     });
+    // Réponse donnée : la reprise se fera à la question suivante
+    _saveProgress(_currentQuestionIndex + 1);
     Timer(const Duration(milliseconds: 2000), () {
       if (mounted) _nextQuestion();
     });
@@ -451,8 +522,10 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
         _isCorrect = false;
         _startTimer();
       });
+      _saveProgress(_currentQuestionIndex);
     } else {
       _questionTimer?.cancel();
+      _clearProgress(); // partie terminée
       _submitParticipation();
     }
   }
@@ -1134,7 +1207,8 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
           child: Row(
             children: [
-              _glassBackButton(() => Navigator.pop(context)),
+              // Pas de retour pendant les questions (la partie est mémorisée)
+              const SizedBox(width: 44),
               const Spacer(),
               Text(
                 l10n.qzQuestionXofY('${_currentQuestionIndex + 1}', '${_questions.length}'),

@@ -9,6 +9,7 @@ import 'bottomnavigation.dart';
 import 'ticketplace/tp_ui.dart';
 import 'l10n/l10n_global.dart';
 import 'wallet/wallet_page.dart' show wpPager;
+import 'sale_closed_dialog.dart';
 
 // ─── Palette (maquette Ticketplace) ───────────────────────────
 const _bg1 = Color(0xFF4A0710);
@@ -143,7 +144,16 @@ class _EventsPageState extends State<EventsPage> {
     }
   }
 
-  void _openReserve(Map<String, dynamic> e) => _requireLogin(() {
+  /// Vente fermée → modal « Vente fermée » ; sinon page d'achat
+  void _openReserve(Map<String, dynamic> e) {
+    if (!_saleOpen(e)) {
+      showSaleClosedDialog(context);
+      return;
+    }
+    _doReserve(e);
+  }
+
+  void _doReserve(Map<String, dynamic> e) => _requireLogin(() {
     Navigator.pushNamed(context, '/acheterTicketInEvent', arguments: {
       "token": widget.token,
       "eventId": e["id"],
@@ -438,6 +448,7 @@ class _EventsPageState extends State<EventsPage> {
                   height: 36,
                   expand: true,
                   enabled: open,
+                  tapWhenDisabled: true,
                   onTap: () => _openReserve(e),
                 ),
               ],
@@ -638,6 +649,8 @@ class _WhiteButton extends StatelessWidget {
   final double height;
   final bool expand;
   final bool enabled;
+  /// Désactivé (gris) mais cliquable (ex. « Fermé » → modal)
+  final bool tapWhenDisabled;
   final VoidCallback onTap;
 
   const _WhiteButton({
@@ -646,12 +659,13 @@ class _WhiteButton extends StatelessWidget {
     this.height = 36,
     this.expand = false,
     this.enabled = true,
+    this.tapWhenDisabled = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: enabled ? onTap : null,
+      onTap: enabled || tapWhenDisabled ? onTap : null,
       child: Container(
         height: height,
         width: expand ? double.infinity : null,

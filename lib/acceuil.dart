@@ -16,9 +16,9 @@ import 'l10n/l10n_global.dart';
 import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs, tpEventImage, tpEventDate;
 import 'ordersofoneevent.dart';
 import 'url_webview.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'ticket_rules.dart';
 import 'api_cache.dart'; // ⚠️ adapte au nom réel du fichier qui contient OrdersOfOneEventPage
+import 'sale_closed_dialog.dart';
 
 const String kMediaBase = 'https://quizzbackoff.ma';
 
@@ -387,6 +387,11 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
 
   /// Redirige directement vers l'event ciblé
   void _openEvent(Map<String, dynamic> event) {
+    // Vente fermée → modal au lieu de la page d'achat
+    if (!eventSaleOpen(event)) {
+      showSaleClosedDialog(context);
+      return;
+    }
     if (!isLoggedIn) {
       _showLoginDialog(message: l10n.loginToAccess);
       return;
@@ -1204,7 +1209,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                 // Match en vente → héros match ; sinon → actualités en héros
                 if (_actusOnTop) _buildActuHero(context) else _buildHero(context),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  padding: const EdgeInsets.fromLTRB(16, _kSectionGap, 16, 0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -1374,7 +1379,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
   Widget _buildHero(BuildContext context) {
     final top = MediaQuery.of(context).padding.top;
     return SizedBox(
-      height: 452 + top,
+      height: 468 + top,
       child: Stack(children: [
         Positioned.fill(
           child: _eventsLoading
@@ -1540,7 +1545,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
   }
 
   /// Espace entre les sections de l'accueil
-  static const double _kSectionGap = 12;
+  static const double _kSectionGap = 30;
 
   /// Bannière « Actualités » (assets/actus.png) → page des news
   Widget _buildNewsBanner() {
@@ -1562,15 +1567,8 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
   /// Bannière « WAC Highlights » → chaîne YouTube officielle du WAC
   static const _wacYoutube = 'https://www.youtube.com/@WACofficiel';
 
-  Future<void> _openHighlights() async {
-    final uri = Uri.parse(_wacYoutube);
-    // Application YouTube (ou navigateur) ; à défaut, WebView intégrée
-    bool ok = false;
-    try {
-      ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } catch (_) {}
-    if (!ok && mounted) AppUrlWebViewPage.open(context, _wacYoutube, title: l10n.hmHighlightsTitle);
-  }
+  /// Toujours dans la WebView de l'app (jamais l'application YouTube)
+  void _openHighlights() => AppUrlWebViewPage.open(context, _wacYoutube, title: l10n.hmHighlightsTitle);
 
   Widget _buildHighlightsBanner() {
     return GestureDetector(
@@ -2204,11 +2202,11 @@ class _HomeHeroState extends State<_HomeHero> {
                 Color(0xB8000000),   // 30% — 72% noir (était 0x9E à 62%)
                 Color(0x800F0103),   // 40% — 50% noir (était 0x6B à 42%)
                 Color(0x5A3C0309),   // 50% — 35% (léger, transition)
-                Color(0x5764050E),   // 60% — inchangé
-                Color(0x666E0610),   // 70% — inchangé
-                Color(0x7069060F),   // 78% — inchangé
-                Color(0x8C55050D),   // 87% — inchangé
-                Color(0xC737040B),   // 94% — inchangé
+                Color(0x8C1A0205),   // 60% — bas encore plus sombre
+                Color(0xC70A0102),   // 70%
+                Color(0xEB050001),   // 78%
+                Color(0xFA070102),   // 87%
+                Color(0xFF120205),   // 94%
                 Color(0xFF23030A),   // 100% — couleur de fond
               ],
               stops: [0, .10, .20, .30, .40, .50, .60, .70, .78, .87, .94, 1],
@@ -2236,11 +2234,11 @@ class _HomeHeroState extends State<_HomeHero> {
               ]),
             ),
           ),
-        // Contenu bas
+        // Contenu bas (espace au-dessus des indicateurs du swiper)
         Positioned(
           left: 20,
           right: 20,
-          bottom: 18,
+          bottom: 34,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
             if (comp.isNotEmpty) ...[
               Text(comp,

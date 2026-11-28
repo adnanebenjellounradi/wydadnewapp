@@ -6566,6 +6566,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get smSalesClosed => 'البيع مغلق';
 
   @override
+  String get saleClosedMessage => 'بيع التذاكر مغلق لهذا الحدث.';
+
+  @override
   String get smYourCategory => 'فئتك';
 
   @override

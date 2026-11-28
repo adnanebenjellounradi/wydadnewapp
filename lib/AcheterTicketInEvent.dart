@@ -532,11 +532,12 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
                 : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     _evHead(),
                     if (_salesClosed) TpAlert(l10n.smSalesClosed),
-                    if (tickets.isNotEmpty) ...[
+                    // Plan du stade (une zone = une catégorie) seulement si ses zones
+                    // correspondent aux catégories de l'événement ; sinon liste seule
+                    if (tickets.isNotEmpty && (_layout ??= StadiumLayout.fromEvent(_event, all)).matches(all)) ...[
                       const SizedBox(height: 14),
-                      // Plan du stade : une zone = une catégorie (comme le site)
                       StadiumMapView(
-                        layout: _layout ??= StadiumLayout.fromEvent(_event, all),
+                        layout: _layout!,
                         tickets: all,
                         colors: _colors,
                         selectedId: _catId,

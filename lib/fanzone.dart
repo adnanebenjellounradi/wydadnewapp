@@ -103,8 +103,9 @@ class _FanZonePageState extends State<FanZonePage> {
       final j = jsonDecode(r.body);
       if (j is! Map || j['success'] != true || j['data'] is! List) return;
       final now = DateTime.now();
-      Map<String, dynamic>? live, last;
-      DateTime? lastDate;
+      // Même règle que le bouton « Voter » de la billetterie (events.dart) :
+      // match en cours (début → +2 h) avec enable_vote_player = 1
+      Map<String, dynamic>? live;
       for (final e in (j['data'] as List).whereType<Map>()) {
         final ev = Map<String, dynamic>.from(e);
         if (ev['enable_vote_player'] != 1 && ev['enable_vote_player'] != true) continue;
@@ -112,14 +113,12 @@ class _FanZonePageState extends State<FanZonePage> {
         if (d == null) continue;
         if (now.isAfter(d) && now.isBefore(d.add(const Duration(hours: 2)))) {
           live = ev;
-        } else if (d.isBefore(now) && now.difference(d).inDays < 3 && (lastDate == null || d.isAfter(lastDate))) {
-          last = ev;
-          lastDate = d;
+          break;
         }
       }
       if (mounted) {
         setState(() {
-          _voteEvent = live ?? last;
+          _voteEvent = live;
           _voteLive = live != null;
         });
       }
@@ -147,7 +146,12 @@ class _FanZonePageState extends State<FanZonePage> {
         });
         break;
       case _Game.motm:
-        if (!_motmOn) return _unavailable(l10n.fzMotmTitle);
+        // Identique au bouton « Voter » de la billetterie : connexion requise,
+        // match en cours avec vote → écran de vote
+        if ((widget.token ?? '').isEmpty) {
+          Navigator.pushNamed(context, '/login');
+          return;
+        }
         final e = _voteEvent;
         if (e == null) return _info(l10n.fzMotmTitle, l10n.fzNoMatchVote);
         Navigator.pushNamed(context, '/ratePlayers', arguments: {
@@ -226,18 +230,12 @@ class _FanZonePageState extends State<FanZonePage> {
                 _FzBanner(
                   image: 'assets/fz_homme_du_match.jpg',
                   badge: _voteLive ? l10n.fzLive : l10n.fzMotmBadge,
-                  live: _voteLive && _motmOn,
+                  live: _voteLive,
                   meta: _voteLive ? l10n.fzVoteOpen : '',
                   title: l10n.fzMotmTitle,
-                  sub: (_motmOn && evName.isNotEmpty) ? evName : l10n.fzMotmSub,
-                  cta: !_motmOn
-                      ? l10n.comingSoon
-                      : _voteLive
-                          ? l10n.fzVoteNow
-                          : ev != null
-                              ? l10n.fzSeeResults
-                              : l10n.fzVote,
-                  on: _motmOn,
+                  sub: evName.isNotEmpty ? evName : l10n.fzMotmSub,
+                  cta: _voteLive ? l10n.fzVoteNow : l10n.fzVote,
+                  on: true,
                   onTap: () => _onGame(_Game.motm),
                 ),
                 _FzBanner(

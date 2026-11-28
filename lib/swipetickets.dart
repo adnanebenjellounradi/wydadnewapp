@@ -61,7 +61,7 @@ class SwipeTicketsPage extends StatefulWidget {
 }
 
 class _SwipeTicketsPageState extends State<SwipeTicketsPage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late PageController _pageController;
   late Timer _timer;
   late AnimationController _controller;
@@ -71,6 +71,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
   List<dynamic> _filteredTickets = [];
   Future<String?>? _cachedDeviceIdFuture;
   String? _cachedDeviceId;
+  bool _deviceIdLoaded = false; // id de l'appareil lu une seule fois (évite le clignotement)
   Map<String, dynamic>? _cachedScanHistory;
   int? _cachedTicketIndex;
   Widget? _cachedWarningWidget;
@@ -87,11 +88,20 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
 
   bool get _mobile => Platform.isAndroid || Platform.isIOS;
 
+  /// Luminosité au maximum tant que la page des QR codes est ouverte
   Future<void> _maxBrightness() async {
     if (!_mobile) return;
     try {
       await ScreenBrightness.instance.setApplicationScreenBrightness(1.0);
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('[SwipeTickets] luminosité : $e');
+    }
+  }
+
+  /// Retour dans l'app (après un passage en arrière-plan) → on remet la luminosité au max
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _maxBrightness();
   }
 
   Future<void> _resetBrightness() async {
@@ -104,7 +114,10 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _maxBrightness();
+    // Une fois la page affichée (après l'animation d'ouverture)
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maxBrightness());
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 5),
@@ -137,7 +150,17 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
       }
     });
 
+    _loadDeviceId();
     _startTimer();
+  }
+
+  Future<void> _loadDeviceId() async {
+    final id = await _getDeviceIdFromPrefs();
+    if (!mounted) return;
+    setState(() {
+      _cachedDeviceId = id;
+      _deviceIdLoaded = true;
+    });
   }
 
   void _startTimer() {
@@ -671,6 +694,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _resetBrightness();
     _timer.cancel();
     _controller.dispose();
@@ -790,14 +814,12 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
       _cachedWarningWidget = null;
       _cachedScanHistory = null;
       _cachedTicketIndex = null;
-      _cachedDeviceIdFuture = null;
     }
     if (_cachedQRCodeTicketIndex != _currentIndex) {
       _cachedQRCodeWidget = null;
       _cachedQRCodeTicketIndex = null;
       _cachedQRCodeTicketNumber = null;
       _cachedQRCodeScanHistory = null;
-      _cachedDeviceIdFuture = null;
     }
 
     if (_filteredTickets.isEmpty) {
@@ -1639,9 +1661,9 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
 
   Set<int> get _ticketsForAction {
     if (_selectedTickets.isNotEmpty) return Set<int>.from(_selectedTickets);
-    if (_currentIndex >= 0 && _currentIndex < widget.tickets.length) {
+    if (_currentIndex >= 0 && _currentIndex < _filteredTickets.length) {
       final id =
-          int.tryParse('${widget.tickets[_currentIndex]["id"]}') ?? 0;
+          int.tryParse('${_filteredTickets[_currentIndex]["id"]}') ?? 0;
       if (id > 0) return {id};
     }
     return {};
@@ -1784,7 +1806,8 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
 
   Widget _buildQRCodeContent(
       String ticketNumber, int ticketStatus, String eventDate) {
-    final ticket = widget.tickets[_currentIndex];
+    // _currentIndex est l'index dans _filteredTickets (liste affichée)
+    final ticket = _filteredTickets[_currentIndex];
     final scanHistory = ticket["scan_history"];
     final hasBeenScanned =
         scanHistory != null && scanHistory["device_id"] != null;
@@ -1792,13 +1815,11 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
 
     Widget result;
     if (hasBeenScanned) {
-      if (_cachedDeviceIdFuture == null) {
-        _cachedDeviceIdFuture = _getDeviceIdFromPrefs();
-      }
-      result = FutureBuilder<String?>(
-        future: _cachedDeviceIdFuture,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
+      // Id de l'appareil lu une seule fois (initState) : rendu stable, sans FutureBuilder
+      // recréé à chaque seconde par le minuteur
+      result = Builder(
+        builder: (context) {
+          if (!_deviceIdLoaded) {
             return const SizedBox(
               height: 176,
               child: Center(
@@ -1806,8 +1827,8 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
               ),
             );
           }
-          if (snapshot.hasData && snapshot.data != null) {
-            final currentDeviceId = snapshot.data!;
+          if (_cachedDeviceId != null) {
+            final currentDeviceId = _cachedDeviceId!;
             final scannedDeviceId = scanHistory["device_id"].toString();
             final isSameDevice = currentDeviceId == scannedDeviceId;
 

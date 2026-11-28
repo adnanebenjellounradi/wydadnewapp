@@ -12511,6 +12511,12 @@ abstract class AppLocalizations {
   /// **'Sales closed'**
   String get smSalesClosed;
 
+  /// No description provided for @saleClosedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket sales are closed for this event.'**
+  String get saleClosedMessage;
+
   /// No description provided for @smYourCategory.
   ///
   /// In en, this message translates to:

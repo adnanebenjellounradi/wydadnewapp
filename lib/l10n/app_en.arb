@@ -3361,6 +3361,7 @@
   "smSoldOut": "Sold out",
   "smUnavailable": "Unavailable",
   "smSalesClosed": "Sales closed",
+  "saleClosedMessage": "Ticket sales are closed for this event.",
   "smYourCategory": "Your category",
   "smChooseHint": "Choose from the list or directly on the map.",
   "smSeats": "Seats",

@@ -17,8 +17,8 @@ import 'net_log.dart';
 
 part 'mv5_plan.dart';
 
-/// Jaune de sélection (zone / siège choisis)
-const kSeatPrimary = Color(0xFFFEE15A);
+/// Rouge de sélection (zone / siège choisis)
+const kSeatPrimary = Color(0xFFE6112A);
 const _kZoneOff = Color(0xFF2A2D31); // zone sans catégorie / non réservable
 const _kNoColor = Color(0xFF555555);
 const _kStdRange = [Color(0xFF3A4654), Color(0xFF64768C)];
@@ -149,7 +149,18 @@ class StadiumLayout {
   final double width, height;
   final Rect? pitch;
   final List<StadiumZone> zones;
-  const StadiumLayout(this.width, this.height, this.pitch, this.zones);
+  /// true : plan venu du stadium_map de l'événement (false : plan par défaut)
+  final bool fromApi;
+  const StadiumLayout(this.width, this.height, this.pitch, this.zones, {this.fromApi = false});
+
+  /// Le plan correspond aux catégories de l'événement : plan de l'API, et chaque
+  /// catégorie est rattachée à au moins un bloc du plan. Sinon le plan n'est pas affiché.
+  bool matches(List<Map<String, dynamic>> tickets) {
+    if (!fromApi || tickets.isEmpty) return false;
+    final onPlan = _Mv5.i.ticketsFor(this).whereType<int>().toSet();
+    if (onPlan.isEmpty) return false;
+    return tickets.every((t) => onPlan.contains(tpInt(t['id'])));
+  }
 
   /// stadium_map de l'événement ; à défaut, plan par défaut (comme le site)
   static StadiumLayout fromEvent(Map? event, List<Map<String, dynamic>> tickets) {
@@ -210,7 +221,7 @@ class StadiumLayout {
       final pw = _n(pm['width']), ph = _n(pm['height']);
       if (pw > 0 && ph > 0) pitch = Rect.fromLTWH(_n(pm['x']), _n(pm['y']), pw, ph);
     }
-    return StadiumLayout(w, h, pitch, zones);
+    return StadiumLayout(w, h, pitch, zones, fromApi: true);
   }
 
   /// Plan par défaut du site (anneau en secteurs) ; zone ↔ catégorie par le nom
@@ -1685,7 +1696,7 @@ class _SeatPickerPageState extends State<SeatPickerPage> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(l10n.smValidateSeats,
-                  style: tpText(size: 16, w: FontWeight.w800, color: _sel.isEmpty ? tpFaint : const Color(0xFF141414))),
+                  style: tpText(size: 16, w: FontWeight.w800, color: _sel.isEmpty ? tpFaint : Colors.white)),
             ),
           ),
         ]),

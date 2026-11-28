@@ -6566,6 +6566,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get smSalesClosed => 'Sales closed';
 
   @override
+  String get saleClosedMessage => 'Ticket sales are closed for this event.';
+
+  @override
   String get smYourCategory => 'Your category';
 
   @override

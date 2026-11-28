@@ -3361,6 +3361,7 @@
   "smSoldOut": "نفدت",
   "smUnavailable": "غير متاح",
   "smSalesClosed": "البيع مغلق",
+  "saleClosedMessage": "بيع التذاكر مغلق لهذا الحدث.",
   "smYourCategory": "فئتك",
   "smChooseHint": "اختر من القائمة أو مباشرة على المخطط.",
   "smSeats": "المقاعد",

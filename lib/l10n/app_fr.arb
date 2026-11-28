@@ -3361,6 +3361,7 @@
   "smSoldOut": "Complet",
   "smUnavailable": "Indisponible",
   "smSalesClosed": "Vente fermée",
+  "saleClosedMessage": "La vente des billets est fermée pour cet événement.",
   "smYourCategory": "Votre catégorie",
   "smChooseHint": "Choisissez dans la liste ou directement sur le plan.",
   "smSeats": "Sièges",

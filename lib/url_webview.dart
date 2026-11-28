@@ -39,6 +39,14 @@ class _AppUrlWebViewPageState extends State<AppUrlWebViewPage> {
       ..setBackgroundColor(_bg)
       ..setNavigationDelegate(
         NavigationDelegate(
+          // Reste dans la WebView : on bloque les liens qui ouvriraient une appli (intent://, vnd.youtube:, …)
+          onNavigationRequest: (req) {
+            final scheme = Uri.tryParse(req.url)?.scheme.toLowerCase() ?? '';
+            if (scheme == 'http' || scheme == 'https' || scheme == 'about' || scheme == 'data') {
+              return NavigationDecision.navigate;
+            }
+            return NavigationDecision.prevent;
+          },
           onPageStarted: (_) {
             if (mounted) setState(() => _isLoading = true);
           },

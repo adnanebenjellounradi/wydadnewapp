@@ -474,6 +474,7 @@
   "viewMyOrders": "عرض طلباتي",
   "continueShoppingMessage": "واصل تجربتك وقم بزيارة المتجر الرسمي للوداد",
   "cmiPayment": "دفع آمن",
+  "alreadyscannedinotherdevice": "على هاتف آخر",
   "connectingToPaymentGateway": "الاتصال ببوابة الدفع...",
   "paymentAcceptedMessage": "تم قبول دفعتك بنجاح.",
   "visitStore": "زيارة المتجر",

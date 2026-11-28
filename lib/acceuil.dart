@@ -1461,10 +1461,11 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                   children: [
                     Text('WYDAD PAY',
                         style: TextStyle(
-                            fontFamily: tpFont,
+                            fontFamily: "Unbounded",
                             fontSize: 13,
+                            fontStyle: FontStyle.italic,
                             fontWeight: FontWeight.w800,
-                            letterSpacing: 2,
+                            letterSpacing: 1,
                             color: Colors.white.withOpacity(0.78))),
                     FittedBox(
                       fit: BoxFit.scaleDown,

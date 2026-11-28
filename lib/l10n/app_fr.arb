@@ -496,10 +496,11 @@
   "scanDate": "Date de scan",
   "scanDoor": "Porte de scan",
   "scanDevice": "Appareil",
-  "otherDevice": "Autre appareil",
+  "otherDevice": "Autre téléphone",
   "unknownDoor": "Porte inconnue",
   "shareMyProfile": "Partager mon profil",
   "myProfile": "Mon profil",
+  "alreadyscannedinotherdevice": "Sur un autre téléphone",
   "scanToGetContact": "Scannez ce code pour obtenir mes coordonnées",
   "shareProfile": "Partager",
   "shareProfileMessage": "Bonjour, pour me transférer des tickets, voici mon profil sur l'application Wydad Ticketing : {email}",
@@ -2964,7 +2965,7 @@
     }
   },
   "swKickoffSoon": "Coup d'envoi imminent",
-  "swHolder": "{holder} · titulaire",
+  "swHolder": "{holder} · Titulaire",
   "@swHolder": {
     "placeholders": {
       "holder": {

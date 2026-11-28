@@ -109,6 +109,12 @@ abstract class AppLocalizations {
   /// **'First Name'**
   String get firstNameLabel;
 
+  /// No description provided for @alreadyscannedinotherdevice.
+  ///
+  /// In en, this message translates to:
+  /// **'In an other Mobile device'**
+  String get alreadyscannedinotherdevice;
+
   /// No description provided for @firstNameRequired.
   ///
   /// In en, this message translates to:
@@ -2938,7 +2944,7 @@ abstract class AppLocalizations {
   /// No description provided for @cmiPayment.
   ///
   /// In en, this message translates to:
-  /// **'CMI Secure Payment'**
+  /// **'Secure Payment'**
   String get cmiPayment;
 
   /// No description provided for @connectingToPaymentGateway.
@@ -6060,6 +6066,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All news'**
   String get allNews;
+
   /// No description provided for @wpPhoneNumber.
   ///
   /// In en, this message translates to:
@@ -8079,7 +8086,7 @@ abstract class AppLocalizations {
   /// No description provided for @wpComplaintBody.
   ///
   /// In en, this message translates to:
-  /// **'Wydad Pay complaint {receipt}'**
+  /// **'Wydad Pay complaint\n{receipt}'**
   String wpComplaintBody(String receipt);
 
   /// No description provided for @wpComplaint.
@@ -9771,7 +9778,7 @@ abstract class AppLocalizations {
   /// No description provided for @trToLine.
   ///
   /// In en, this message translates to:
-  /// **' to '**
+  /// **' to\n'**
   String get trToLine;
 
   /// No description provided for @trInvalidEmail.
@@ -10317,7 +10324,7 @@ abstract class AppLocalizations {
   /// No description provided for @nwNoResultFor.
   ///
   /// In en, this message translates to:
-  /// **'No results for "{searchQuery}"'**
+  /// **'No results for \"{searchQuery}\"'**
   String nwNoResultFor(String searchQuery);
 
   /// No description provided for @nwNoPostsYet.
@@ -10965,7 +10972,7 @@ abstract class AppLocalizations {
   /// No description provided for @swHolder.
   ///
   /// In en, this message translates to:
-  /// **'{holder} · holder'**
+  /// **'{holder} · Holder'**
   String swHolder(String holder);
 
   /// No description provided for @swAvailableIn.
@@ -12207,7 +12214,7 @@ abstract class AppLocalizations {
   /// No description provided for @fzMoreSub.
   ///
   /// In en, this message translates to:
-  /// **'Predictions, challenges, contests… stay tuned so you don't miss anything.'**
+  /// **'Predictions, challenges, contests… stay tuned so you don\'t miss anything.'**
   String get fzMoreSub;
 
   /// No description provided for @fzUnavailable.
@@ -12381,7 +12388,7 @@ abstract class AppLocalizations {
   /// No description provided for @wpTransferShareMsg.
   ///
   /// In en, this message translates to:
-  /// **'Hi 👋 I just sent you {amount} to your Wydad Pay wallet. The amount is already available in your account. 📅 {date} at {time} — {sender} Open Wydad Pay in the Wydad Ticketing app.'**
+  /// **'Hi 👋\nI just sent you {amount} to your Wydad Pay wallet.\nThe amount is already available in your account.\n📅 {date} at {time}\n— {sender}\nOpen Wydad Pay in the Wydad Ticketing app.'**
   String wpTransferShareMsg(String amount, String date, String time, String sender);
 
   /// No description provided for @hmHighlightsTitle.
@@ -12671,7 +12678,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See my tickets'**
   String get btSeeMyTickets;
-
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

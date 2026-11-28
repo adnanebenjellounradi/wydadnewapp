@@ -15,6 +15,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firstNameLabel => 'First Name';
 
   @override
+  String get alreadyscannedinotherdevice => 'In an other Mobile device';
+
+  @override
   String get firstNameRequired => 'First name is required';
 
   @override
@@ -1430,7 +1433,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueShoppingMessage => 'Continue your experience and visit the official WAC store';
 
   @override
-  String get cmiPayment => 'CMI Secure Payment';
+  String get cmiPayment => 'Secure Payment';
 
   @override
   String get connectingToPaymentGateway => 'Connecting to payment gateway...';
@@ -3155,17 +3158,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpMinAmount(String tpMad) {
-    return 'Minimum amount: ${tpMad}.';
+    return 'Minimum amount: $tpMad.';
   }
 
   @override
   String wpLimitPerOpLevel(String tpMad, String level) {
-    return 'Limit per transaction: ${tpMad} (level ${level}).';
+    return 'Limit per transaction: $tpMad (level $level).';
   }
 
   @override
   String wpInsufficientBalance(String tpMad) {
-    return 'Insufficient balance: you have ${tpMad}.';
+    return 'Insufficient balance: you have $tpMad.';
   }
 
   @override
@@ -3230,7 +3233,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpPinWrongLeft(String left) {
-    return 'Wrong PIN. ${left} attempt(s) left.';
+    return 'Wrong PIN. $left attempt(s) left.';
   }
 
   @override
@@ -3268,12 +3271,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpEnterCodeSentTo(String wpMaskPhone) {
-    return 'Enter the 6-digit code sent to ${wpMaskPhone}.';
+    return 'Enter the 6-digit code sent to $wpMaskPhone.';
   }
 
   @override
   String wpEnterCodeSentToPretty(String wpPrettyPhone) {
-    return 'Enter the 6-digit code sent to ${wpPrettyPhone}.';
+    return 'Enter the 6-digit code sent to $wpPrettyPhone.';
   }
 
   @override
@@ -3386,7 +3389,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpStepXof4(String confirm43) {
-    return 'STEP ${confirm43} OF 4';
+    return 'STEP $confirm43 OF 4';
   }
 
   @override
@@ -3397,7 +3400,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpConnectedTo(String wpMaskPhone) {
-    return 'Connected to wallet ${wpMaskPhone}.';
+    return 'Connected to wallet $wpMaskPhone.';
   }
 
   @override
@@ -3411,7 +3414,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpEnterPinOf(String wpMaskPhone) {
-    return 'Enter the PIN of your Wydad Pay ${wpMaskPhone}';
+    return 'Enter the PIN of your Wydad Pay $wpMaskPhone';
   }
 
   @override
@@ -3443,17 +3446,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpLimitAtLevel(String tpMad, String level) {
-    return 'Limit per transaction: ${tpMad} at level ${level}.';
+    return 'Limit per transaction: $tpMad at level $level.';
   }
 
   @override
   String wpAvailableBalanceX(String tpMad) {
-    return 'Available balance: ${tpMad}';
+    return 'Available balance: $tpMad';
   }
 
   @override
   String wpLimitPerOpLevel2(String tpMad, String level) {
-    return 'Limit per transaction: ${tpMad} (level ${level})';
+    return 'Limit per transaction: $tpMad (level $level)';
   }
 
   @override
@@ -3476,7 +3479,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpCardEnding(String substring) {
-    return 'Card •••• ${substring}';
+    return 'Card •••• $substring';
   }
 
   @override
@@ -3484,7 +3487,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpNewBalanceX(String tpMad) {
-    return 'New balance: ${tpMad}';
+    return 'New balance: $tpMad';
   }
 
   @override
@@ -3507,7 +3510,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpExpiresOn(String ccardExpiryDate) {
-    return 'Expires ${ccardExpiryDate}';
+    return 'Expires $ccardExpiryDate';
   }
 
   @override
@@ -3560,7 +3563,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpRibShare(String fullName, String wpPrettyRib) {
-    return 'My Wydad Pay RIB (${fullName}): ${wpPrettyRib}';
+    return 'My Wydad Pay RIB ($fullName): $wpPrettyRib';
   }
 
   @override
@@ -3718,12 +3721,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpDigitsOf24(String n) {
-    return '${n} digit(s) out of 24';
+    return '$n digit(s) out of 24';
   }
 
   @override
   String wpDigitsOf24b(String length) {
-    return '${length} digit(s) out of 24';
+    return '$length digit(s) out of 24';
   }
 
   @override
@@ -3767,7 +3770,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpWithdrawX(String tpMad) {
-    return 'Withdraw ${tpMad}';
+    return 'Withdraw $tpMad';
   }
 
   @override
@@ -3892,12 +3895,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpLevelReviewCaps(String level) {
-    return 'LEVEL ${level} · UNDER REVIEW';
+    return 'LEVEL $level · UNDER REVIEW';
   }
 
   @override
   String wpLevelCaps(String level) {
-    return 'LEVEL ${level}';
+    return 'LEVEL $level';
   }
 
   @override
@@ -3950,7 +3953,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpNowLevel(String target) {
-    return 'Congratulations! You are now at level ${target}.';
+    return 'Congratulations! You are now at level $target.';
   }
 
   @override
@@ -3982,7 +3985,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpGoToLevel(String level1) {
-    return 'Go to level ${level1}';
+    return 'Go to level $level1';
   }
 
   @override
@@ -3999,7 +4002,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpCurrentPinWrong(String remainingAttempts) {
-    return 'Current PIN is wrong. ${remainingAttempts} attempt(s) left.';
+    return 'Current PIN is wrong. $remainingAttempts attempt(s) left.';
   }
 
   @override
@@ -4013,7 +4016,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpStepXof3(String step) {
-    return 'STEP ${step} OF 3';
+    return 'STEP $step OF 3';
   }
 
   @override
@@ -4021,12 +4024,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpCardWillBeRemoved(String cardschemeCarte, String cardmaskedPan) {
-    return '${cardschemeCarte} ${cardmaskedPan} will no longer be offered for your top-ups.';
+    return '$cardschemeCarte $cardmaskedPan will no longer be offered for your top-ups.';
   }
 
   @override
   String wpCardWillBeRemoved2(String cardscheme, String cardmaskedPan) {
-    return '${cardscheme} ${cardmaskedPan} will no longer be offered for your top-ups.';
+    return '$cardscheme $cardmaskedPan will no longer be offered for your top-ups.';
   }
 
   @override
@@ -4046,7 +4049,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpExpiresOn2(String cardcardExpiryDate) {
-    return 'Expires ${cardcardExpiryDate}';
+    return 'Expires $cardcardExpiryDate';
   }
 
   @override
@@ -4075,7 +4078,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpLevelLimit(String level, String tpMad) {
-    return 'Level ${level} · limit ${tpMad} ›';
+    return 'Level $level · limit $tpMad ›';
   }
 
   @override
@@ -4122,7 +4125,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpComplaintBody(String receipt) {
-    return 'Wydad Pay complaint\n${receipt}';
+    return 'Wydad Pay complaint\n$receipt';
   }
 
   @override
@@ -4178,7 +4181,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpSoonAvailable(String s1) {
-    return '${s1}: coming soon to your Wallet.';
+    return '$s1: coming soon to your Wallet.';
   }
 
   @override
@@ -4198,7 +4201,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpSendMeMoney(String wpPrettyPhone) {
-    return 'Send me money on my Wydad Pay: ${wpPrettyPhone}';
+    return 'Send me money on my Wydad Pay: $wpPrettyPhone';
   }
 
   @override
@@ -4212,12 +4215,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpOpsRange(String v, String v2, String total) {
-    return 'Transactions ${v} to ${v2} of ${total}';
+    return 'Transactions $v to $v2 of $total';
   }
 
   @override
   String wpCardWillBeRemoved3(String wpCard, String cardmaskedPan) {
-    return '${wpCard} ${cardmaskedPan} will no longer be offered for your top-ups.';
+    return '$wpCard $cardmaskedPan will no longer be offered for your top-ups.';
   }
 
   @override
@@ -4291,12 +4294,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpMinimumX(String tpMad) {
-    return 'Minimum ${tpMad}.';
+    return 'Minimum $tpMad.';
   }
 
   @override
   String tpMaximumX(String tpMad) {
-    return 'Maximum ${tpMad} (2 × the price paid).';
+    return 'Maximum $tpMad (2 × the price paid).';
   }
 
   @override
@@ -4304,7 +4307,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpBetweenXY(String tpMad, String tpMad2) {
-    return 'between ${tpMad} and ${tpMad2}';
+    return 'between $tpMad and $tpMad2';
   }
 
   @override
@@ -4363,7 +4366,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpNMatches(String length) {
-    return '${length} match(es)';
+    return '$length match(es)';
   }
 
   @override
@@ -4401,7 +4404,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpResaleUntil(String close) {
-    return 'Resale until ${close}';
+    return 'Resale until $close';
   }
 
   @override
@@ -4445,7 +4448,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpShowNOffers(String length) {
-    return 'Show ${length} listing(s)';
+    return 'Show $length listing(s)';
   }
 
   @override
@@ -4471,7 +4474,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpSellerVerified(String tpSupporter) {
-    return '${tpSupporter} · verified';
+    return '$tpSupporter · verified';
   }
 
   @override
@@ -4491,7 +4494,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpResaleOpenUntil(String close) {
-    return 'Resale open until ${close}';
+    return 'Resale open until $close';
   }
 
   @override
@@ -4508,22 +4511,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpNOffers(String count) {
-    return '${count} listings';
+    return '$count listings';
   }
 
   @override
   String tpNOffer(String count) {
-    return '${count} listing';
+    return '$count listing';
   }
 
   @override
   String tpBySeller(String tpASupporter) {
-    return 'by ${tpASupporter}';
+    return 'by $tpASupporter';
   }
 
   @override
   String tpPerTicket(String tpMad) {
-    return '${tpMad} / ticket';
+    return '$tpMad / ticket';
   }
 
   @override
@@ -4531,7 +4534,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpOffersRange(String v, String v2, String total) {
-    return 'Listings ${v} to ${v2} of ${total}';
+    return 'Listings $v to $v2 of $total';
   }
 
   @override
@@ -4551,7 +4554,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpErrorOccurred(String e) {
-    return 'An error occurred: ${e}';
+    return 'An error occurred: $e';
   }
 
   @override
@@ -4589,7 +4592,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpInsufficientMissing(String tpMad) {
-    return 'Insufficient balance: ${tpMad} missing. Top up your Wydad Pay or pay by card.';
+    return 'Insufficient balance: $tpMad missing. Top up your Wydad Pay or pay by card.';
   }
 
   @override
@@ -4597,7 +4600,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpPayX(String tpMad) {
-    return 'Pay ${tpMad}';
+    return 'Pay $tpMad';
   }
 
   @override
@@ -4608,12 +4611,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpTicketsInYourName(String n, String cat) {
-    return 'Your ${n} ${cat} tickets are in your name. Find them in this match’s “My tickets”.';
+    return 'Your $n $cat tickets are in your name. Find them in this match’s “My tickets”.';
   }
 
   @override
   String tpTicketInYourName(String cat) {
-    return 'Your ${cat} ticket is in your name. Find it in this match’s “My tickets”.';
+    return 'Your $cat ticket is in your name. Find it in this match’s “My tickets”.';
   }
 
   @override
@@ -4630,7 +4633,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpNewPriceSaved(String tpMad) {
-    return 'New price saved: ${tpMad}.';
+    return 'New price saved: $tpMad.';
   }
 
   @override
@@ -4641,12 +4644,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpActiveN(String length) {
-    return 'Active (${length})';
+    return 'Active ($length)';
   }
 
   @override
   String tpEndedN(String length) {
-    return 'Ended (${length})';
+    return 'Ended ($length)';
   }
 
   @override
@@ -4666,7 +4669,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpListedOn(String d) {
-    return 'Listed on ${d}';
+    return 'Listed on $d';
   }
 
   @override
@@ -4674,7 +4677,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpSoldOn(String d) {
-    return 'Sold on ${d}';
+    return 'Sold on $d';
   }
 
   @override
@@ -4682,7 +4685,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpRemovedOn(String d) {
-    return 'Removed on ${d}';
+    return 'Removed on $d';
   }
 
   @override
@@ -4690,7 +4693,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpNoBuyerRemovedOn(String d) {
-    return 'No buyer, removed on ${d}';
+    return 'No buyer, removed on $d';
   }
 
   @override
@@ -4698,7 +4701,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpAutoRemoveOn(String replaceAll) {
-    return 'auto-removal on ${replaceAll}';
+    return 'auto-removal on $replaceAll';
   }
 
   @override
@@ -4712,27 +4715,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpTicketNName(String i1, String ticketName) {
-    return 'Ticket ${i1} · ${ticketName}';
+    return 'Ticket $i1 · $ticketName';
   }
 
   @override
   String tpTicketN(String i1) {
-    return 'Ticket ${i1}';
+    return 'Ticket $i1';
   }
 
   @override
   String tpMinPricePl(String tpMad) {
-    return 'The amount cannot be lower than ${tpMad}, the price paid for these tickets.';
+    return 'The amount cannot be lower than $tpMad, the price paid for these tickets.';
   }
 
   @override
   String tpMinPriceSg(String tpMad) {
-    return 'The amount cannot be lower than ${tpMad}, the price paid for this ticket.';
+    return 'The amount cannot be lower than $tpMad, the price paid for this ticket.';
   }
 
   @override
   String tpMaxPrice(String tpMad) {
-    return 'The amount cannot exceed ${tpMad}, i.e. twice the price paid.';
+    return 'The amount cannot exceed $tpMad, i.e. twice the price paid.';
   }
 
   @override
@@ -4740,7 +4743,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpContinueWithN(String n) {
-    return 'Continue with ${n} tickets';
+    return 'Continue with $n tickets';
   }
 
   @override
@@ -4760,7 +4763,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpOrderX(String orderRef) {
-    return 'Order ${orderRef}';
+    return 'Order $orderRef';
   }
 
   @override
@@ -4780,7 +4783,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpOriginalPriceNCaps(String n) {
-    return 'ORIGINAL PRICE · ${n} TICKETS';
+    return 'ORIGINAL PRICE · $n TICKETS';
   }
 
   @override
@@ -4800,7 +4803,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpForTheseN(String n) {
-    return ' for these ${n} tickets.';
+    return ' for these $n tickets.';
   }
 
   @override
@@ -4811,7 +4814,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpServiceFeeX(String feePct) {
-    return 'Service fee (${feePct})';
+    return 'Service fee ($feePct)';
   }
 
   @override
@@ -4825,7 +4828,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpNoBuyerAt(String close) {
-    return 'If there is no buyer by ${close} (2 h before kick-off), the listing is removed and my tickets become valid again.';
+    return 'If there is no buyer by $close (2 h before kick-off), the listing is removed and my tickets become valid again.';
   }
 
   @override
@@ -4839,7 +4842,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpNTicketsOnSale(String n) {
-    return 'Your ${n} tickets are on sale';
+    return 'Your $n tickets are on sale';
   }
 
   @override
@@ -4862,7 +4865,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String btTopupX(String tpMad) {
-    return 'Top up ${tpMad}';
+    return 'Top up $tpMad';
   }
 
   @override
@@ -4894,7 +4897,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String btMaxPerFan(String maxQty) {
-    return '${maxQty} maximum per fan per match';
+    return '$maxQty maximum per fan per match';
   }
 
   @override
@@ -4914,7 +4917,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String btMissingOnWallet(String tpMad) {
-    return '${tpMad} is missing on your Wydad Pay.';
+    return '$tpMad is missing on your Wydad Pay.';
   }
 
   @override
@@ -4937,7 +4940,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String btTicketCatCaps(String toUpperCase) {
-    return 'TICKET · ${toUpperCase}';
+    return 'TICKET · $toUpperCase';
   }
 
   @override
@@ -4948,7 +4951,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String btNTicketsInMyTickets(String qty) {
-    return 'Your ${qty} tickets are in “My tickets”. The QR code will activate before kick-off.';
+    return 'Your $qty tickets are in “My tickets”. The QR code will activate before kick-off.';
   }
 
   @override
@@ -4980,22 +4983,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String btGateX(String porte) {
-    return 'Gate ${porte}';
+    return 'Gate $porte';
   }
 
   @override
   String btBlockX(String bloc) {
-    return 'Block ${bloc}';
+    return 'Block $bloc';
   }
 
   @override
   String btRowX(String rang) {
-    return 'Row ${rang}';
+    return 'Row $rang';
   }
 
   @override
   String btSeatX(String place) {
-    return 'Seat ${place}';
+    return 'Seat $place';
   }
 
   @override
@@ -5024,17 +5027,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String btOrderRef(String ref) {
-    return 'Order ${ref}';
+    return 'Order $ref';
   }
 
   @override
   String btTicketNName(String indexOf, String ticketName) {
-    return 'Ticket ${indexOf} · ${ticketName}';
+    return 'Ticket $indexOf · $ticketName';
   }
 
   @override
   String btTicketN(String indexOf) {
-    return 'Ticket ${indexOf}';
+    return 'Ticket $indexOf';
   }
 
   @override
@@ -5042,7 +5045,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String btOrderRefCaps(String ref) {
-    return 'ORDER ${ref}';
+    return 'ORDER $ref';
   }
 
   @override
@@ -5050,7 +5053,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String btOnSaleNCaps(String n) {
-    return 'ON SALE ON THE TICKETPLACE · ${n} TICKETS';
+    return 'ON SALE ON THE TICKETPLACE · $n TICKETS';
   }
 
   @override
@@ -5067,7 +5070,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String btAutoRemoveAt(String close) {
-    return 'Automatic removal on ${close} if there is no buyer. Your tickets will then become valid again.';
+    return 'Automatic removal on $close if there is no buyer. Your tickets will then become valid again.';
   }
 
   @override
@@ -5114,22 +5117,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String trOrderX(String startsWith) {
-    return 'Order ${startsWith}';
+    return 'Order $startsWith';
   }
 
   @override
   String trBlockX(String secteur) {
-    return 'Block ${secteur}';
+    return 'Block $secteur';
   }
 
   @override
   String trTicketNCat(String counter, String cat) {
-    return 'Ticket ${counter} · ${cat}';
+    return 'Ticket $counter · $cat';
   }
 
   @override
   String trTicketN(String counter) {
-    return 'Ticket ${counter}';
+    return 'Ticket $counter';
   }
 
   @override
@@ -5143,7 +5146,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String trNTickets(String n) {
-    return '${n} tickets';
+    return '$n tickets';
   }
 
   @override
@@ -5157,7 +5160,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String trSeatLine(String dataporte, String datasecteur, String dataplace) {
-    return 'Gate ${dataporte} · Block ${datasecteur} · Seat ${dataplace}';
+    return 'Gate $dataporte · Block $datasecteur · Seat $dataplace';
   }
 
   @override
@@ -5180,7 +5183,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String trRecipientVerifiedX(String recipientName) {
-    return 'Recipient verified: ${recipientName}';
+    return 'Recipient verified: $recipientName';
   }
 
   @override
@@ -5194,7 +5197,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String trTransferN(String n) {
-    return 'Transfer ${n} tickets';
+    return 'Transfer $n tickets';
   }
 
   @override
@@ -5232,7 +5235,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String trTransferredCaps(String length) {
-    return 'TRANSFERRED TICKETS · ${length}';
+    return 'TRANSFERRED TICKETS · $length';
   }
 
   @override
@@ -5240,7 +5243,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String trSeatLine2(String porte, String secteur, String place) {
-    return 'Gate ${porte} • Sector ${secteur} • Seat ${place}';
+    return 'Gate $porte • Sector $secteur • Seat $place';
   }
 
   @override
@@ -5248,12 +5251,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String trServerError(String statusCode) {
-    return 'Server error: ${statusCode}';
+    return 'Server error: $statusCode';
   }
 
   @override
   String homeVersionLine(String currentAppVersion, String versionRequired) {
-    return 'Current version: ${currentAppVersion}  •  Required: ${versionRequired}';
+    return 'Current version: $currentAppVersion  •  Required: $versionRequired';
   }
 
   @override
@@ -5342,37 +5345,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String nwErrorCode(String statusCode) {
-    return 'Error: ${statusCode}';
+    return 'Error: $statusCode';
   }
 
   @override
   String nwErrorX(String e) {
-    return 'Error: ${e}';
+    return 'Error: $e';
   }
 
   @override
   String nwYears(String y) {
-    return '${y} years';
+    return '$y years';
   }
 
   @override
   String nwYear(String y) {
-    return '${y} year';
+    return '$y year';
   }
 
   @override
   String nwMonths(String v) {
-    return '${v} months';
+    return '$v months';
   }
 
   @override
   String nwDays(String inDays) {
-    return '${inDays} days';
+    return '$inDays days';
   }
 
   @override
   String nwDay(String inDays) {
-    return '${inDays} day';
+    return '$inDays day';
   }
 
   @override
@@ -5395,7 +5398,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String nwNoResultFor(String searchQuery) {
-    return 'No results for "${searchQuery}"';
+    return 'No results for \"$searchQuery\"';
   }
 
   @override
@@ -5421,7 +5424,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String qzCorrectAnswerX(String qcorrectAnswer) {
-    return 'Correct answer: ${qcorrectAnswer}';
+    return 'Correct answer: $qcorrectAnswer';
   }
 
   @override
@@ -5429,7 +5432,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String qzQuestionXofY(String currentQuestionIndex1, String length) {
-    return 'Question ${currentQuestionIndex1} / ${length}';
+    return 'Question $currentQuestionIndex1 / $length';
   }
 
   @override
@@ -5437,12 +5440,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String qzNQuestionsClub(String length) {
-    return '${length} questions about the club';
+    return '$length questions about the club';
   }
 
   @override
   String qzNQuestions(String length) {
-    return '${length} questions';
+    return '$length questions';
   }
 
   @override
@@ -5471,7 +5474,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String qzPlusPoints(String score30) {
-    return '+${score30} points';
+    return '+$score30 points';
   }
 
   @override
@@ -5485,7 +5488,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String qzScoreSaved(String yourScoreOf, String score, String length) {
-    return 'Score saved · ${yourScoreOf} ${score}/${length}';
+    return 'Score saved · $yourScoreOf $score/$length';
   }
 
   @override
@@ -5544,12 +5547,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bqLeavingApp(String nom) {
-    return 'You are leaving the WAC app to open the ${nom} website.';
+    return 'You are leaving the WAC app to open the $nom website.';
   }
 
   @override
   String bqSiteUnavailable(String nom) {
-    return 'The ${nom} website is not available yet.';
+    return 'The $nom website is not available yet.';
   }
 
   @override
@@ -5599,7 +5602,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String smSeatAdded(String label) {
-    return 'Seat ${label} added to cart';
+    return 'Seat $label added to cart';
   }
 
   @override
@@ -5691,7 +5694,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fmAgeYears(String player) {
-    return '${player} years';
+    return '$player years';
   }
 
   @override
@@ -5720,7 +5723,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fmAgeYears2(String playerage) {
-    return '${playerage} years';
+    return '$playerage years';
   }
 
   @override
@@ -5731,17 +5734,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String swKickoffDH(String inDays, String remainder) {
-    return 'Kick-off in ${inDays} d ${remainder} h';
+    return 'Kick-off in $inDays d $remainder h';
   }
 
   @override
   String swKickoffHM(String inHours, String remainder) {
-    return 'Kick-off in ${inHours} h ${remainder}';
+    return 'Kick-off in $inHours h $remainder';
   }
 
   @override
   String swKickoffM(String inMinutes) {
-    return 'Kick-off in ${inMinutes} min';
+    return 'Kick-off in $inMinutes min';
   }
 
   @override
@@ -5749,12 +5752,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String swHolder(String holder) {
-    return '${holder} · holder';
+    return '$holder · Holder';
   }
 
   @override
   String swAvailableIn(String remaining) {
-    return 'Available in ${remaining}';
+    return 'Available in $remaining';
   }
 
   @override
@@ -5762,7 +5765,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String swTicketXofY(String currentIndex1, String total) {
-    return 'Ticket ${currentIndex1} / ${total}';
+    return 'Ticket $currentIndex1 / $total';
   }
 
   @override
@@ -5770,7 +5773,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String swResellN(String length) {
-    return 'Resell ${length}';
+    return 'Resell $length';
   }
 
   @override
@@ -5841,7 +5844,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pfLangX(String value) {
-    return 'Language: ${value}.';
+    return 'Language: $value.';
   }
 
   @override
@@ -5909,12 +5912,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pfAppVersion(String version) {
-    return 'WAC app · version ${version}';
+    return 'WAC app · version $version';
   }
 
   @override
   String pfIdX(String id) {
-    return 'ID · WAC-${id}';
+    return 'ID · WAC-$id';
   }
 
   @override
@@ -5922,7 +5925,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pfShareIdText(String mail) {
-    return 'My WAC ID to receive a ticket: ${mail}';
+    return 'My WAC ID to receive a ticket: $mail';
   }
 
   @override
@@ -6017,7 +6020,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pfDeviceThis(String device) {
-    return '${device} · this device';
+    return '$device · this device';
   }
 
   @override
@@ -6025,7 +6028,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pfConnectedSince(String since) {
-    return 'Signed in since ${since}';
+    return 'Signed in since $since';
   }
 
   @override
@@ -6384,7 +6387,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fzPotmBadge(String month) {
-    return 'VOTE · ${month}';
+    return 'VOTE · $month';
   }
 
   @override
@@ -6401,7 +6404,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fzUnavailable(String game) {
-    return '${game} is not available at the moment. Come back soon!';
+    return '$game is not available at the moment. Come back soon!';
   }
 
   @override
@@ -6409,7 +6412,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tpMatchesRange(String v, String v2, String total) {
-    return 'Matches ${v} to ${v2} of ${total}';
+    return 'Matches $v to $v2 of $total';
   }
 
   @override
@@ -6444,7 +6447,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String obSelectedCount(String n) {
-    return '${n} ticket(s) selected';
+    return '$n ticket(s) selected';
   }
 
   @override
@@ -6458,7 +6461,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String obCannotResellX(String ticket, String reason) {
-    return '${ticket} cannot be resold: ${reason}';
+    return '$ticket cannot be resold: $reason';
   }
 
   @override
@@ -6493,7 +6496,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpTransferShareMsg(String amount, String date, String time, String sender) {
-    return 'Hi 👋\nI just sent you ${amount} to your Wydad Pay wallet.\nThe amount is already available in your account.\n📅 ${date} at ${time}\n— ${sender}\nOpen Wydad Pay in the Wydad Ticketing app.';
+    return 'Hi 👋\nI just sent you $amount to your Wydad Pay wallet.\nThe amount is already available in your account.\n📅 $date at $time\n— $sender\nOpen Wydad Pay in the Wydad Ticketing app.';
   }
 
   @override
@@ -6507,7 +6510,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String smChooseSeatsTitle(String name) {
-    return 'Choose my seats: ${name}';
+    return 'Choose my seats: $name';
   }
 
   @override
@@ -6530,12 +6533,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String smSelectUpTo(String n) {
-    return 'Select up to ${n} seats.';
+    return 'Select up to $n seats.';
   }
 
   @override
   String smMaxSeats(String n) {
-    return 'Maximum ${n} seats per purchase. Remove one to change.';
+    return 'Maximum $n seats per purchase. Remove one to change.';
   }
 
   @override
@@ -6582,7 +6585,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String smRemoveSeat(String label) {
-    return 'Remove seat ${label}';
+    return 'Remove seat $label';
   }
 
   @override

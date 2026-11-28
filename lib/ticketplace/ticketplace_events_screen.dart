@@ -346,17 +346,17 @@ class _MatchCard extends StatelessWidget {
         child: Container(
           height: 48,
           decoration: BoxDecoration(
-            color: const Color(0xFFFEE15A),
+            color: const Color(0xFF961020),
             borderRadius: BorderRadius.circular(12),
-            boxShadow: [BoxShadow(color: const Color(0xFFFEE15A).withOpacity(0.35), blurRadius: 14, offset: const Offset(0, 4))],
+            boxShadow: [BoxShadow(color: const Color(0xFF961020).withOpacity(0.35), blurRadius: 14, offset: const Offset(0, 4))],
           ),
           alignment: Alignment.center,
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.local_offer_rounded, color: Colors.black, size: 19),
+            const Icon(Icons.local_offer_rounded, color: Colors.white, size: 19),
             const SizedBox(width: 8),
-            Text(l10n.tpSeeOffers, style: tpText(size: 15.5, w: FontWeight.w800, color: Colors.black)),
+            Text(l10n.tpSeeOffers, style: tpText(size: 15.5, w: FontWeight.w800, color: Colors.white)),
             const SizedBox(width: 6),
-            const Icon(Icons.arrow_forward_rounded, color: Colors.black, size: 19),
+            const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 19),
           ]),
         ),
       ),

@@ -37,14 +37,22 @@ bool tkCanStillTransfer(dynamic eventDate) {
 ///   • sinon : à partir de 5 h avant le coup d'envoi
 bool tkShouldShowQr(dynamic eventDate, dynamic dateQrCode) {
   try {
-    final now = DateTime.now().toUtc().add(const Duration(hours: 1));
-    final ev = DateTime.parse(eventDate.toString()).toUtc();
+    // On utilise l'heure locale pour éviter les décalages UTC
+    final now = DateTime.now();
+    final ev = DateTime.parse(eventDate.toString());
+
+    // Le QR code s'affiche jusqu'à 1 heure après le début du match
+    final endShow = ev.add(const Duration(hours: 1));
+
     final q = dateQrCode?.toString().trim() ?? '';
     if (q.isNotEmpty) {
-      final qr = DateTime.parse(q).toUtc();
-      return !now.isBefore(qr) && now.isBefore(ev.add(const Duration(hours: 1)));
+      final qr = DateTime.parse(q);
+      // S'affiche à partir de la date qr et jusqu'à 1h après le début
+      return !now.isBefore(qr) && now.isBefore(endShow);
     }
-    return now.isAfter(ev.subtract(const Duration(hours: 5)));
+
+    // Fallback : s'affiche 5h avant et jusqu'à 1h après le début
+    return now.isAfter(ev.subtract(const Duration(hours: 5))) && now.isBefore(endShow);
   } catch (_) {
     return false;
   }

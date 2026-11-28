@@ -938,7 +938,7 @@ class _WydadNewsPageState extends State<WydadNewsPage> {
                     height: 42,
                     decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
                     child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Text(l10n.hmSeeArticle,
+                      Text(l10n.hmDiscover,
                           style: TextStyle(
                               fontFamily: tpFont, fontSize: 14, fontWeight: FontWeight.w800, color: primary)),
                       const SizedBox(width: 6),

@@ -1014,11 +1014,11 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
-            fontSize: 18,
+            fontSize: 22,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.2,
             color: Colors.white,
-            fontFamily: 'Inter',
+            fontFamily: 'Unbounded',
           ),
         ),
         const SizedBox(height: 2),
@@ -1148,7 +1148,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
                           fontWeight: FontWeight.w900,
                           letterSpacing: 0.3,
                           color: Colors.white,
-                          fontFamily: 'Inter',
+                          fontFamily: 'Unbounded',
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -1985,7 +1985,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
           ),
           const SizedBox(height: 6),
           Text(
-            "$scanDate · ${l10n.otherDevice}",
+            "${l10n.alreadyscannedinotherdevice}",
             style: TextStyle(
               fontFamily: 'Inter',
               fontSize: 11,

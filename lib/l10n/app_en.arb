@@ -2,6 +2,7 @@
   "@@locale": "en",
   "editProfileTitle": "Edit Profile",
   "firstNameLabel": "First Name",
+  "alreadyscannedinotherdevice" : "In an other Mobile device",
   "firstNameRequired": "First name is required",
   "firstNameLettersOnly": "First name must contain only letters",
   "firstNameMinLength": "First name must be at least 2 characters",
@@ -2964,7 +2965,7 @@
     }
   },
   "swKickoffSoon": "Kick-off imminent",
-  "swHolder": "{holder} · holder",
+  "swHolder": "{holder} · Holder",
   "@swHolder": {
     "placeholders": {
       "holder": {

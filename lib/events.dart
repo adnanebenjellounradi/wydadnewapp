@@ -35,7 +35,7 @@ class EventsPage extends StatefulWidget {
 class _EventsPageState extends State<EventsPage> {
   List<Map<String, dynamic>> events = [];
   int offset = 0;
-  int limit = 100;
+  int limit = 7;
 
   // Pagination : 5 matchs par page et par section
   static const int _perPage = 5;

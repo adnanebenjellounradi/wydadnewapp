@@ -1,6 +1,8 @@
 // Écran de chargement (prototype wac-prototype (4).html, écran d1) :
-// image de fond plein écran + vidéo de lancement en boucle (muette) qui apparaît en fondu.
+// image de fond plein écran + vidéo de lancement en boucle (muette) qui apparaît en fondu,
+// et un chant tiré au hasard parmi 3 pendant le chargement (arrêté en fondu avant l'accueil).
 import 'dart:async';
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player/video_player.dart';
@@ -15,10 +17,19 @@ class LoadingPage extends StatefulWidget {
 class _LoadingPageState extends State<LoadingPage> {
   VideoPlayerController? _video;
   bool _videoReady = false;
+  VideoPlayerController? _audio;
+
+  /// Chants joués au lancement (un au hasard à chaque ouverture)
+  static const _songs = [
+    'assets/hyato.mp3',
+    'assets/hkaya.mp3',
+    'assets/jamaisndiropause.mp3',
+  ];
 
   @override
   void initState() {
     super.initState();
+    _initAudio();
     _initVideo();
 
     Timer(const Duration(seconds: 3), () async {
@@ -39,9 +50,14 @@ class _LoadingPageState extends State<LoadingPage> {
       // Vidéo arrêtée et libérée AVANT d'ouvrir l'accueil : la libération du lecteur
       // (ExoPlayer) se fait sur le thread principal Android et, si la vidéo tourne
       // encore, elle peut le bloquer plusieurs secondes → « wydad isn't responding »
-      await _stopVideo();
+      await Future.wait([_stopAudio(), _stopVideo()]);
       if (!mounted) return;
 
+      // Non connecté → présentation de l'app (D2) ; connecté → accueil
+      if (token.isEmpty) {
+        Navigator.pushReplacementNamed(context, '/presentation');
+        return;
+      }
       Navigator.pushReplacementNamed(context, '/acceuil', arguments: {
         'token': token,
         'organizationId': 20,
@@ -51,7 +67,9 @@ class _LoadingPageState extends State<LoadingPage> {
 
   Future<void> _initVideo() async {
     try {
-      final c = VideoPlayerController.asset('assets/wac_launch.mp4');
+      // Vidéo toujours muette (setVolume(0)) ; mixWithOthers : ne prend pas le focus audio
+      final c = VideoPlayerController.asset('assets/wac_launch.mp4',
+          videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true));
       _video = c;
       await c.initialize();
       if (!mounted || _video != c) {
@@ -65,6 +83,41 @@ class _LoadingPageState extends State<LoadingPage> {
     } catch (e) {
       debugPrint('Vidéo de lancement indisponible : $e');
     }
+  }
+
+  /// Musique de chargement (lecteur audio de video_player, déjà dans l'app)
+  Future<void> _initAudio() async {
+    try {
+      final song = _songs[Random().nextInt(_songs.length)];
+      // mixWithOthers : la vidéo (muette) ne coupe pas la musique
+      final c = VideoPlayerController.asset(song, videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true));
+      _audio = c;
+      await c.initialize();
+      if (!mounted || _audio != c) {
+        await c.dispose();
+        return;
+      }
+      await c.setVolume(1);
+      await c.play();
+      debugPrint('Musique de chargement : $song en lecture (durée ${c.value.duration.inSeconds}s)');
+    } catch (e) {
+      debugPrint('Musique de chargement indisponible : $e');
+    }
+  }
+
+  /// Baisse le son en ~0,5 s puis libère le lecteur
+  Future<void> _stopAudio() async {
+    final c = _audio;
+    if (c == null) return;
+    _audio = null;
+    try {
+      for (var v = 0.8; v > 0; v -= 0.2) {
+        await c.setVolume(v);
+        await Future.delayed(const Duration(milliseconds: 100));
+      }
+      await c.pause();
+      await c.dispose();
+    } catch (_) {}
   }
 
   Future<void> _stopVideo() async {
@@ -83,6 +136,9 @@ class _LoadingPageState extends State<LoadingPage> {
     final c = _video;
     _video = null;
     c?.pause().whenComplete(c.dispose);
+    final a = _audio;
+    _audio = null;
+    a?.pause().whenComplete(a.dispose);
     super.dispose();
   }
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'l10n/l10n_global.dart';
+import 'ticketplace/tp_ui.dart' show tpFont;
 
 // ---------------------------------------------------------------------------
 // Données des slides — reprises exactement de window.__C["d2"].renderVals()
@@ -23,7 +24,7 @@ class _SlideData {
 }
 
 // Images et cadrages : prototype wac-prototype (4).html, écran d2
-final List<_SlideData> _slidesData = [
+List<_SlideData> get _slidesData => [
   _SlideData(
     image: 'assets/onboarding_1.jpg',
     objectPosition: Alignment(0, -0.2),     // 50% 40%
@@ -85,11 +86,16 @@ class _PresentationPageState extends State<PresentationPage> {
     if (dx.abs() > 40) _go(dx < 0 ? _index + 1 : _index - 1);
   }
 
+  /// « Passer » / « Continuer sans compte » → accueil en visiteur
   void _goHome() {
-    // Dans le proto : href="PhoneA.dc.html" → accueil.
-    // Route nommée déclarée dans main.dart.
-    Navigator.of(context).pushReplacementNamed('/home');
+    Navigator.of(context).pushReplacementNamed('/acceuil', arguments: {'token': '', 'organizationId': 20});
   }
+
+  /// « Créer un compte » → inscription (retour possible vers la présentation)
+  void _goSignUp() => Navigator.of(context).pushNamed('/inscription');
+
+  /// « J'ai déjà un compte » → connexion (retour possible vers la présentation)
+  void _goLogin() => Navigator.of(context).pushNamed('/login');
 
   @override
   Widget build(BuildContext context) {
@@ -97,7 +103,10 @@ class _PresentationPageState extends State<PresentationPage> {
 
     return Scaffold(
       backgroundColor: const Color(0xFF0B0103),
-      body: Stack(
+      // Police du prototype : Inter
+      body: DefaultTextStyle.merge(
+        style: const TextStyle(fontFamily: tpFont),
+        child: Stack(
         children: [
           // ---- Slides superposées (cross-fade 0.7s, comme .slide{transition:opacity .7s}) ----
           for (var i = 0; i < _slidesData.length; i++)
@@ -145,6 +154,7 @@ class _PresentationPageState extends State<PresentationPage> {
                       child: Text(
                         l10n.prSkip,
                         style: TextStyle(
+                          fontFamily: tpFont,
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: Color(0xE6FFFFFF),
@@ -165,7 +175,7 @@ class _PresentationPageState extends State<PresentationPage> {
             child: SafeArea(
               top: false,
               child: Padding(
-                padding: const EdgeInsets.only(bottom: 60),
+                padding: const EdgeInsets.only(bottom: 20),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -235,14 +245,14 @@ class _PresentationPageState extends State<PresentationPage> {
                     ] else ...[
                       _PrimaryButton(
                         label: l10n.wpCreateAccount,
-                        onPressed: _goHome,
+                        onPressed: _goSignUp,
                       ),
                       const SizedBox(height: 10),
                       SizedBox(
                         width: double.infinity,
                         height: 44,
                         child: OutlinedButton(
-                          onPressed: _goHome,
+                          onPressed: _goLogin,
                           style: OutlinedButton.styleFrom(
                             side: BorderSide(
                               color: Colors.white.withOpacity(0.28),
@@ -254,6 +264,7 @@ class _PresentationPageState extends State<PresentationPage> {
                           child: Text(
                             l10n.prHaveAccount,
                             style: TextStyle(
+                              fontFamily: tpFont,
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
                               color: Colors.white,
@@ -272,6 +283,7 @@ class _PresentationPageState extends State<PresentationPage> {
                         child: Text(
                           l10n.prContinueNoAccount,
                           style: TextStyle(
+                            fontFamily: tpFont,
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
                             color: Colors.white.withOpacity(0.7),
@@ -285,6 +297,7 @@ class _PresentationPageState extends State<PresentationPage> {
             ),
           ),
         ],
+      ),
       ),
     );
   }
@@ -432,7 +445,7 @@ class _PrimaryButton extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          style: const TextStyle(fontFamily: tpFont, fontSize: 16, fontWeight: FontWeight.w700),
         ),
       ),
     );

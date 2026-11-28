@@ -801,7 +801,7 @@ class PfSessionEndedPage extends StatelessWidget {
           TpAlert(l10n.pfNotYou),
         ]),
         bottom: TpBottom(children: [
-          TpCta(label: l10n.pfSignInAgain, onTap: () => pfSignOut(context)),
+          TpCta(label: l10n.pfSignInAgain, onTap: () => pfSignOut(context, toLogin: true)),
         ]),
       );
 }

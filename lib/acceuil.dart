@@ -955,13 +955,20 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                     Expanded(
                       child: GestureDetector(
                         onTap: () async {
-                          await http.post(
-                            Uri.parse("https://ticketing.ma/api/customer/logout"),
-                            headers: {"Authorization": "Bearer ${widget.token}", "Content-Type": "application/json"},
-                          );
+                          try {
+                            await http.post(
+                              Uri.parse("https://ticketing.ma/api/customer/logout"),
+                              headers: {"Authorization": "Bearer ${widget.token}", "Content-Type": "application/json"},
+                            ).timeout(kApiTimeout);
+                          } catch (_) {}
                           final prefs = await SharedPreferences.getInstance();
+                          final locale = prefs.getString('locale');
                           await prefs.clear();
-                          if (mounted) Navigator.pushReplacementNamed(context, '/login');
+                          if (locale != null) await prefs.setString('locale', locale);
+                          // Déconnexion → on relance l'app depuis l'écran de chargement (loading.dart)
+                          if (mounted) {
+                            Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil('/', (r) => false);
+                          }
                         },
                         child: _gradientButton(label: l10n.logout),
                       ),
@@ -1390,6 +1397,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
             topInset: top,
             onOpen: _openEvent,
             onMyTickets: _openMyTickets,
+            showMyTickets: isLoggedIn, // « Mes tickets » seulement si connecté
             onAll: _openAllEvents,
           ),
         ),
@@ -2114,6 +2122,7 @@ class _HomeHero extends StatefulWidget {
   final double topInset;
   final void Function(Map<String, dynamic> event) onOpen;
   final void Function(Map<String, dynamic> event) onMyTickets;
+  final bool showMyTickets;
   final VoidCallback onAll;
 
   const _HomeHero({
@@ -2122,6 +2131,7 @@ class _HomeHero extends StatefulWidget {
     required this.topInset,
     required this.onOpen,
     required this.onMyTickets,
+    this.showMyTickets = true,
     required this.onAll,
   }) : super(key: key);
 
@@ -2277,7 +2287,7 @@ class _HomeHeroState extends State<_HomeHero> {
                   ]),
                 ),
               )),
-              if (e != null) ...[
+              if (e != null && widget.showMyTickets) ...[
                 const SizedBox(width: 10),
                 Expanded(
                   child: GestureDetector(

@@ -1,6 +1,7 @@
 import 'nav_home.dart';
 import 'dart:io';
 
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -114,9 +115,21 @@ class _MyAppState extends State<MyApp> {
     await prefs.setString('locale', currentLocale);
   }
 
+  /// Transition entre pages : glissement latéral (style iOS) sur toutes les plateformes.
+  /// La transition Android par défaut (« fade forwards ») peint un fond blanc
+  /// (colorScheme.surface) pendant l'animation → flash blanc entre deux pages sombres.
+  static const _pageTransitions = PageTransitionsTheme(builders: {
+    TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+    TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+    TargetPlatform.windows: CupertinoPageTransitionsBuilder(),
+    TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+    TargetPlatform.linux: CupertinoPageTransitionsBuilder(),
+  });
+
   @override
   Widget build(BuildContext context) {
     final ThemeData lightTheme = ThemeData(
+      pageTransitionsTheme: _pageTransitions,
       fontFamily: tpFont,
       brightness: Brightness.light,
       scaffoldBackgroundColor: Colors.white,
@@ -152,6 +165,7 @@ class _MyAppState extends State<MyApp> {
     );
 
     final ThemeData darkTheme = ThemeData(
+      pageTransitionsTheme: _pageTransitions,
       fontFamily: tpFont,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: Colors.black,

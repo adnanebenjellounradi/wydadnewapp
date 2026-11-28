@@ -344,9 +344,11 @@ class _LoginPageState extends State<LoginPage> {
             await prefs.setString('organizationId', "20");
             await prefs.setString('login_at', DateTime.now().toIso8601String());
 
-            Navigator.pushReplacementNamed(
+            // Connecté : on vide la pile (présentation, accueil visiteur…) et on ouvre l'accueil
+            Navigator.pushNamedAndRemoveUntil(
               context,
               '/acceuil',
+              (r) => false,
               arguments: {'token': token, 'organizationId': "20"},
             );
             return;

@@ -195,6 +195,9 @@ flutter:
     - assets/kappabanner.jpg
     - assets/wacbrandlogo.png
     - assets/kappabrandlogo.png
+    - assets/jamaisndiropause.mp3
+    - assets/hyato.mp3
+    - assets/hkaya.mp3
 
 
   # The following line ensures that the Material Icons font is

@@ -93,15 +93,20 @@ Future<bool> pfSupportActivated() async {
   return true; // en cas d'erreur réseau, on laisse le chatbot gérer
 }
 
-/// Vide la session et revient à l'écran de connexion
-Future<void> pfSignOut(BuildContext context) async {
+/// Vide la session puis relance l'app depuis l'écran de chargement (loading.dart, route '/').
+/// [toLogin] : va directement à l'écran de connexion (ex. « Se reconnecter » après session expirée).
+Future<void> pfSignOut(BuildContext context, {bool toLogin = false}) async {
   final prefs = await SharedPreferences.getInstance();
   final locale = prefs.getString('locale');
   await prefs.clear();
   if (locale != null) await prefs.setString('locale', locale);
   if (!context.mounted) return;
-  Navigator.of(context, rootNavigator: true)
-      .pushAndRemoveUntil(MaterialPageRoute(builder: (_) => LoginPage()), (r) => false);
+  final nav = Navigator.of(context, rootNavigator: true);
+  if (toLogin) {
+    nav.pushAndRemoveUntil(MaterialPageRoute(builder: (_) => LoginPage()), (r) => false);
+  } else {
+    nav.pushNamedAndRemoveUntil('/', (r) => false);
+  }
 }
 
 String pfInitials(String fn, String ln) =>

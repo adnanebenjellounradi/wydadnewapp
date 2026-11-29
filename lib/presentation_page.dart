@@ -72,8 +72,8 @@ class _PresentationPageState extends State<PresentationPage> {
     final clamped = i.clamp(0, _slidesData.length - 1);
     if (clamped == _index) return;
     setState(() => _index = clamped);
-    // Dernière slide : fin de la musique de lancement (démarrée dans loading.dart)
-    if (_isLast) LaunchAudio.stop();
+    // La musique continue sur toutes les slides, y compris la dernière :
+    // elle s'arrête seulement quand on clique sur un bouton (connexion, inscription, passer…)
   }
 
   @override
@@ -98,14 +98,21 @@ class _PresentationPageState extends State<PresentationPage> {
 
   /// « Passer » / « Continuer sans compte » → accueil en visiteur
   void _goHome() {
+    LaunchAudio.stop();
     Navigator.of(context).pushReplacementNamed('/acceuil', arguments: {'token': '', 'organizationId': 20});
   }
 
   /// « Créer un compte » → inscription (retour possible vers la présentation)
-  void _goSignUp() => Navigator.of(context).pushNamed('/inscription');
+  void _goSignUp() {
+    LaunchAudio.stop();
+    Navigator.of(context).pushNamed('/inscription');
+  }
 
   /// « J'ai déjà un compte » → connexion (retour possible vers la présentation)
-  void _goLogin() => Navigator.of(context).pushNamed('/login');
+  void _goLogin() {
+    LaunchAudio.stop();
+    Navigator.of(context).pushNamed('/login');
+  }
 
   @override
   Widget build(BuildContext context) {

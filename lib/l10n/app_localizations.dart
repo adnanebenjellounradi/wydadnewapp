@@ -6442,7 +6442,7 @@ abstract class AppLocalizations {
   /// No description provided for @wpShareReceipt.
   ///
   /// In en, this message translates to:
-  /// **'Share receipt'**
+  /// **'Share with receiver'**
   String get wpShareReceipt;
 
   /// No description provided for @wpDownloadReceipt.

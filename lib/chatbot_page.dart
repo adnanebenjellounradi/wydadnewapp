@@ -578,7 +578,12 @@ class _ChatbotPageState extends State<ChatbotPage> {
                         child: Wrap(
                           spacing: 8,
                           runSpacing: 8,
-                          children: buttons.map((button) {
+                          // « Parler à un conseiller » retiré (bouton renvoyé par l'API)
+                          children: buttons.where((b) {
+                            final t = (b['label']?.toString() ?? '').toLowerCase();
+                            return !(t.contains('conseiller') || t.contains('advisor') || t.contains('agent') ||
+                                t.contains('مستشار'));
+                          }).map((button) {
                             final label = button['label']?.toString() ?? '';
                             return GestureDetector(
                               // ✅ On désactive l'action si on a déjà escaladé

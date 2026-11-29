@@ -1313,7 +1313,7 @@
   "wpPinWillBeAsked": "You will be asked for your PIN.",
   "wpBackToWallet": "Back to Wallet",
   "wpReceiptTitle": "Wydad Pay receipt",
-  "wpShareReceipt": "Share receipt",
+  "wpShareReceipt": "Share with receiver",
   "wpDownloadReceipt": "Download receipt",
   "wpCodesMismatch": "The two codes do not match. Try again.",
   "wpPinReset": "PIN reset.",

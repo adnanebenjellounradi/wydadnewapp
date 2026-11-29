@@ -583,14 +583,7 @@ class _PfNotificationsPageState extends State<PfNotificationsPage> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               TpSh2(l10n.pfChannels),
               _row('push', Icons.notifications_none_rounded, l10n.pfPush, l10n.pfOnThisPhone),
-              _row('wa', Icons.chat_outlined, l10n.pfWhatsapp, l10n.pfWaSub),
-              TpSh2(l10n.pfNotifyMeOf),
-              _row('bill', Icons.confirmation_number_outlined, l10n.pfSaleOpenings, l10n.pfAsSoonOnSale),
-              _row('match', Icons.schedule_rounded, l10n.pfMatchDay, l10n.pfMatchDaySub),
-              _row('tp', Icons.swap_horiz_rounded, 'Ticketplace', l10n.pfTpSub),
-              _row('pay', Icons.account_balance_wallet_outlined, 'Wydad Pay', l10n.pfPaySub),
-              _row('news', Icons.newspaper_outlined, l10n.pfNews, l10n.pfNewsSub),
-              _row('fz', Icons.star_outline_rounded, 'Fan Zone', l10n.pfFzSub),
+              // Seul réglage gardé : notifications push sur ce téléphone
             ]),
           ),
         ]),

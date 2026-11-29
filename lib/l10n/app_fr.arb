@@ -1313,7 +1313,7 @@
   "wpPinWillBeAsked": "Votre code PIN vous sera demandé.",
   "wpBackToWallet": "Retour au Wallet",
   "wpReceiptTitle": "Reçu Wydad Pay",
-  "wpShareReceipt": "Partager le reçu",
+  "wpShareReceipt": "Informer le destinataire",
   "wpDownloadReceipt": "Télécharger le reçu",
   "wpCodesMismatch": "Les deux codes ne correspondent pas. Recommencez.",
   "wpPinReset": "Code PIN réinitialisé.",

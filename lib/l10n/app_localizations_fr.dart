@@ -3252,7 +3252,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wpReceiptTitle => 'Reçu Wydad Pay';
 
   @override
-  String get wpShareReceipt => 'Partager le reçu';
+  String get wpShareReceipt => 'Informer le destinataire';
 
   @override
   String get wpDownloadReceipt => 'Télécharger le reçu';

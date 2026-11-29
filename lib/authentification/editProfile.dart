@@ -231,7 +231,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       PfRow(
                         icon: Icons.notifications_none_rounded,
                         title: l10n.pfNotifications,
-                        sub: l10n.pfPushWhatsapp,
+                        sub: 'Push',
                         onTap: () => _open(const PfNotificationsPage()),
                       ),
                       PfRow(icon: Icons.language_rounded, title: l10n.pfLanguage, sub: _langs[_locale] ?? 'Français', onTap: _langSheet),

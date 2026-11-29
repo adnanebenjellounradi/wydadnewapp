@@ -1313,7 +1313,7 @@
   "wpPinWillBeAsked": "سيُطلب منك رمزك السري.",
   "wpBackToWallet": "العودة إلى المحفظة",
   "wpReceiptTitle": "إيصال Wydad Pay",
-  "wpShareReceipt": "مشاركة الإيصال",
+  "wpShareReceipt": "إبلاغ المستلم",
   "wpDownloadReceipt": "تحميل الإيصال",
   "wpCodesMismatch": "الرمزان غير متطابقين. أعد المحاولة.",
   "wpPinReset": "تمت إعادة تعيين الرمز السري.",

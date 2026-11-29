@@ -1332,7 +1332,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
           Text(
             label,
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 11,
               fontWeight: FontWeight.w600,
               letterSpacing: 1,
               color: Colors.white.withOpacity(0.72),
@@ -1345,7 +1345,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              fontSize: 16,
+              fontSize: 10,
               fontWeight: FontWeight.w700,
               color: Colors.white,
               fontFamily: 'Inter',

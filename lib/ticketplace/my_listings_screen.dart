@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'ticketplace_service.dart';
 import 'tp_ui.dart';
 import '../l10n/l10n_global.dart';
+import '../wallet/wallet_page.dart' show wpPager;
 
 // Statuts API (my-listings) : 0 Disponible | 1 Vendu | 2 Annulé | 3 Réservé | 4 Expiré
 class ListingStatus {
@@ -26,6 +27,8 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
   List<Map<String, dynamic>> _listings = [];
   bool _loading = true;
   String _tab = 'cur';
+  int _page = 1;
+  static const int _perPage = 5;
   String _toast = '';
 
   @override
@@ -53,9 +56,43 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
   List<Map<String, dynamic>> get _doneL => _listings.where((l) => !tpListingActive(l)).toList();
 
   String _d(dynamic raw) {
-    final d = tpParseDate(raw);
+    final d = _parse(raw);
     return d == null ? '' : DateFormat('dd/MM/yyyy').format(d.toLocal());
   }
+
+  /// Date API tolérante : ISO, « yyyy-MM-dd HH:mm:ss », « dd/MM/yyyy », timestamp (s ou ms)
+  DateTime? _parse(dynamic raw) {
+    if (raw == null) return null;
+    if (raw is num) {
+      final v = raw.toInt();
+      return DateTime.fromMillisecondsSinceEpoch(v < 100000000000 ? v * 1000 : v);
+    }
+    final s = raw.toString().trim();
+    if (s.isEmpty || s == 'null') return null;
+    final iso = tpParseDate(s);
+    if (iso != null) return iso;
+    final m = RegExp(r'^(\d{1,2})[/-](\d{1,2})[/-](\d{4})').firstMatch(s);
+    if (m != null) return DateTime(int.parse(m[3]!), int.parse(m[2]!), int.parse(m[1]!));
+    final n = int.tryParse(s);
+    return n == null ? null : _parse(n);
+  }
+
+  /// Première date trouvée parmi les clés (racine de l'annonce, puis commande/achat imbriqués)
+  String _firstDate(Map<String, dynamic> l, List<String> keys) {
+    final scopes = <dynamic>[l, l['order'], l['purchase'], l['buyer_order'], l['transaction'], l['resale']];
+    for (final k in keys) {
+      for (final sc in scopes) {
+        if (sc is Map) {
+          final v = _d(sc[k]);
+          if (v.isNotEmpty) return v;
+        }
+      }
+    }
+    return '';
+  }
+
+  /// « Vendue le 28/11/2026 », ou juste le statut seul si l'API ne donne aucune date
+  String _withDate(String Function(String) fmt, String d) => d.isEmpty ? '' : fmt(d);
 
   Future<void> _edit(Map<String, dynamic> l) async {
     final v = await tpEditListingPrice(context,
@@ -87,14 +124,19 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
   Widget build(BuildContext context) {
     final cur = _cur, done = _doneL;
     final L = _tab == 'cur' ? cur : done;
+    // Pagination : 5 annonces par page
+    final pages = (L.length / _perPage).ceil().clamp(1, 9999);
+    final pg = _page.clamp(1, pages);
+    final P = L.skip((pg - 1) * _perPage).take(_perPage).toList();
 
     return TpScaffold(
       body: RefreshIndicator(
         color: tpBrand,
         onRefresh: _load,
         child: ListView(
+          controller: _scroll,
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.only(bottom: 40),
+          padding: const EdgeInsets.only(bottom: 100), // bas : 40 + 60 px
           children: [
             const TpHeader(title: 'Ticketplace'),
             Padding(
@@ -125,7 +167,11 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
                 else if (L.isEmpty)
                   _empty()
                 else
-                  for (final l in L) _card(l),
+                ...[
+                  for (final l in P) _card(l),
+                  if (pages > 1)
+                    ...wpPager(pg, pages, L.length, _goPage, perPage: _perPage, range: l10n.tpOffersRange),
+                ],
               ]),
             ),
           ],
@@ -134,11 +180,27 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
     );
   }
 
+  final _scroll = ScrollController();
+
+  void _goPage(int p) {
+    setState(() => _page = p);
+    if (_scroll.hasClients) {
+      _scroll.animateTo(0, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+    }
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
   Widget _tabBtn(String id, String label) {
     final on = _tab == id;
     return GestureDetector(
       onTap: () => setState(() {
         _tab = id;
+        _page = 1;
         _toast = '';
       }),
       child: Container(
@@ -187,27 +249,30 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
       case ListingStatus.reserved:
         st = l10n.tpReserved;
         stc = Colors.white;
-        date = l10n.tpListedOn('${_d(l['created_at'])}');
+        date = _withDate(l10n.tpListedOn, _firstDate(l, const ['created_at', 'listed_at']));
         break;
       case ListingStatus.sold:
         st = l10n.tpSoldPaid;
         stc = Colors.white;
-        date = l10n.tpSoldOn('${_d(l['sold_at'] ?? l['updated_at'])}');
+        date = _withDate(l10n.tpSoldOn,
+            _firstDate(l, const ['sold_at', 'purchased_at', 'paid_at', 'bought_at', 'completed_at', 'updated_at', 'created_at']));
         break;
       case ListingStatus.cancelled:
         st = l10n.tpRemoved;
         stc = const Color(0x80FFFFFF);
-        date = l10n.tpRemovedOn('${_d(l['cancelled_at'] ?? l['updated_at'])}');
+        date = _withDate(l10n.tpRemovedOn,
+            _firstDate(l, const ['cancelled_at', 'canceled_at', 'removed_at', 'updated_at', 'created_at']));
         break;
       case ListingStatus.expired:
         st = l10n.tpExpired;
         stc = const Color(0x80FFFFFF);
-        date = l10n.tpNoBuyerRemovedOn('${_d(l['expired_at'] ?? l['updated_at'])}');
+        date = _withDate(l10n.tpNoBuyerRemovedOn,
+            _firstDate(l, const ['expired_at', 'updated_at', 'created_at']));
         break;
       default:
         st = l10n.tpOnSale;
         stc = tpGold;
-        date = l10n.tpListedOn('${_d(l['created_at'])}');
+        date = _withDate(l10n.tpListedOn, _firstDate(l, const ['created_at', 'listed_at']));
     }
     final close = tpCloseShort(l['event']?['date']);
     final live = s == ListingStatus.available;
@@ -232,7 +297,7 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
         ]),
         const SizedBox(height: 4),
         Text(
-            [tpListingRef(l), date, if (live && close.isNotEmpty) l10n.tpAutoRemoveOn('${close.replaceAll(' · ', ' ')}')]
+            [tpListingRef(l), if (date.isNotEmpty) date, if (live && close.isNotEmpty) l10n.tpAutoRemoveOn('${close.replaceAll(' · ', ' ')}')]
                 .join(' · '),
             style: tpText(size: 11.5, color: tpMuted)),
         if (live)

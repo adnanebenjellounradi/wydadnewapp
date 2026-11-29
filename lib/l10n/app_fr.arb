@@ -403,7 +403,7 @@
   "loginToSaveScore": "Connectez-vous pour enregistrer votre score",
   "yourScoreOf": "Votre score est de",
   "hasBeenSaved": "a été enregistré",
-  "scoreNotSaved": "Votre score n'a pas été enregistré",
+  "scoreNotSaved": "Votre score n'a pas été enregistré parce que vous avez déja joué",
   "easy": "Facile",
   "medium": "Moyen",
   "hard": "Difficile",

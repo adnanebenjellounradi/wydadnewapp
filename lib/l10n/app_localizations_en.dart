@@ -1223,7 +1223,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hasBeenSaved => 'has been saved';
 
   @override
-  String get scoreNotSaved => 'Your score could not be saved';
+  String get scoreNotSaved => 'Your score could not be saved because you already played the quiz today.';
 
   @override
   String get easy => 'Easy';

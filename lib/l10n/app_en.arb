@@ -404,7 +404,7 @@
   "loginToSaveScore": "Log in to save your score",
   "yourScoreOf": "Your score is",
   "hasBeenSaved": "has been saved",
-  "scoreNotSaved": "Your score could not be saved",
+  "scoreNotSaved": "Your score could not be saved because you already played the quiz today.",
   "easy": "Easy",
   "medium": "Medium",
   "hard": "Hard",

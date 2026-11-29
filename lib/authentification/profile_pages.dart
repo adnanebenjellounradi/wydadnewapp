@@ -998,7 +998,7 @@ class _PfTermsPageState extends State<PfTermsPage> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 50),
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 110), // bas : 50 + 60 px
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               TpTitle(l10n.pfTermsTitle, size: 20),
               const SizedBox(height: 6),

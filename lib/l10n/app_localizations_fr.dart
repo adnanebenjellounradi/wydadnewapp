@@ -1223,7 +1223,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hasBeenSaved => 'a été enregistré';
 
   @override
-  String get scoreNotSaved => 'Votre score n\'a pas été enregistré';
+  String get scoreNotSaved => 'Votre score n\'a pas été enregistré parce que vous avez déja joué';
 
   @override
   String get easy => 'Facile';

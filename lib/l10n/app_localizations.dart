@@ -2524,7 +2524,7 @@ abstract class AppLocalizations {
   /// No description provided for @scoreNotSaved.
   ///
   /// In en, this message translates to:
-  /// **'Your score could not be saved'**
+  /// **'Your score could not be saved because you already played the quiz today.'**
   String get scoreNotSaved;
 
   /// No description provided for @easy.

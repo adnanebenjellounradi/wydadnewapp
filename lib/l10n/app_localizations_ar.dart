@@ -1223,7 +1223,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hasBeenSaved => 'تم حفظها';
 
   @override
-  String get scoreNotSaved => 'لم يتم حفظ نتيجتك';
+  String get scoreNotSaved => 'لم يتم حفظ نتيجتك لأنك لعبت مسبقا';
 
   @override
   String get easy => 'سهل';

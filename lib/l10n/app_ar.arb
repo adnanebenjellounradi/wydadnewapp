@@ -403,7 +403,7 @@
   "loginToSaveScore": "سجل الدخول لحفظ نتيجتك",
   "yourScoreOf": "نتيجتك هي",
   "hasBeenSaved": "تم حفظها",
-  "scoreNotSaved": "لم يتم حفظ نتيجتك",
+  "scoreNotSaved": "لم يتم حفظ نتيجتك لأنك لعبت مسبقا",
   "easy": "سهل",
   "medium": "متوسط",
   "hard": "صعب",

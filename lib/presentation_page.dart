@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'l10n/l10n_global.dart';
+import 'launch_audio.dart';
 import 'ticketplace/tp_ui.dart' show tpFont;
 
 // ---------------------------------------------------------------------------
@@ -71,6 +72,15 @@ class _PresentationPageState extends State<PresentationPage> {
     final clamped = i.clamp(0, _slidesData.length - 1);
     if (clamped == _index) return;
     setState(() => _index = clamped);
+    // Dernière slide : fin de la musique de lancement (démarrée dans loading.dart)
+    if (_isLast) LaunchAudio.stop();
+  }
+
+  @override
+  void dispose() {
+    // On quitte la présentation (Passer, connexion…) : musique arrêtée
+    LaunchAudio.stop();
+    super.dispose();
   }
 
   void _next() => _go(_index + 1);

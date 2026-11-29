@@ -14,6 +14,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../wallet/wp_ui.dart';
 import 'pf_common.dart';
 import '../l10n/l10n_global.dart';
+import '../max_brightness.dart';
 
 // ═══════════════════════════════════════════════════════════════
 // P2 — Partager mon profil (QR code)
@@ -23,8 +24,11 @@ class PfQrPage extends StatelessWidget {
   final Map<String, dynamic> profile;
   const PfQrPage({Key? key, required this.token, required this.profile}) : super(key: key);
 
+  /// QR code affiché : luminosité au maximum
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => MaxBrightness(child: _page(context));
+
+  Widget _page(BuildContext context) {
     final fn = (profile['name'] ?? '').toString(), ln = (profile['last_name'] ?? '').toString();
     final mail = (profile['email'] ?? '').toString();
     final id = (profile['id'] ?? '').toString();

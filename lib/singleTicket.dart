@@ -9,6 +9,7 @@ import 'dart:math';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'l10n/app_localizations.dart';
 import 'ticket_rules.dart';
+import 'max_brightness.dart';
 import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
 class SingleTicketPage extends StatefulWidget {
@@ -880,8 +881,11 @@ class _SingleTicketPageState extends State<SingleTicketPage>
     );
   }
 
+  /// QR code affiché : luminosité au maximum
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => MaxBrightness(child: _page(context));
+
+  Widget _page(BuildContext context) {
     const Color mainColor = Color(0xFFE41E26);
     final theme = Theme.of(context);
 

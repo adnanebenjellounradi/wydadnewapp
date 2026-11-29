@@ -1232,7 +1232,7 @@ class _PlayerRatingPageState extends State<PlayerRatingPage> with TickerProvider
                   onRefresh: _loadEventData,
                   child: ListView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 48),
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 98), // bas : 48 + 50 px
                     children: [
                       _matchCard(),
                       if (isEventFinished) ...[

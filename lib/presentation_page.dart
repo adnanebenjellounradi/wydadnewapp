@@ -161,6 +161,15 @@ class _PresentationPageState extends State<PresentationPage> {
                     else
                       const SizedBox(width: 40),
                     const Spacer(),
+                    // Bouton muet : coupe / remet la musique de lancement
+                    ValueListenableBuilder<bool>(
+                      valueListenable: LaunchAudio.muted,
+                      builder: (_, muted, __) => _CircleButton(
+                        icon: muted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
+                        onTap: LaunchAudio.toggleMute,
+                      ),
+                    ),
+                    const SizedBox(width: 16),
                     TextButton(
                       onPressed: _goHome,
                       style: TextButton.styleFrom(

@@ -152,6 +152,33 @@ class _LoadingPageState extends State<LoadingPage> {
                 ),
               ),
             ),
+          // Bouton muet (même réglage que la présentation, gardé en cache)
+          Positioned(
+            top: 0,
+            right: 0,
+            child: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.only(right: 20, top: 20),
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: LaunchAudio.muted,
+                  builder: (_, muted, __) => Material(
+                    color: Colors.white.withOpacity(0.16),
+                    shape: const CircleBorder(),
+                    child: InkWell(
+                      customBorder: const CircleBorder(),
+                      onTap: LaunchAudio.toggleMute,
+                      child: SizedBox(
+                        width: 40,
+                        height: 40,
+                        child: Icon(muted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
+                            size: 20, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );

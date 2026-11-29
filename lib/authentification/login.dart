@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
+import '../prefs_keep.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import '/l10n/app_localizations.dart';
@@ -274,7 +275,7 @@ class _LoginPageState extends State<LoginPage> {
         } catch (e) {
           print('Logout error (non-critical): $e');
         }
-        await prefs.clear();
+        await clearPrefsKeepingDeviceSettings(prefs);
       }
 
       final String deviceId = await _getDeviceId();

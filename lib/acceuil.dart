@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
+import 'prefs_keep.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'l10n/app_localizations.dart';
@@ -962,9 +963,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                             ).timeout(kApiTimeout);
                           } catch (_) {}
                           final prefs = await SharedPreferences.getInstance();
-                          final locale = prefs.getString('locale');
-                          await prefs.clear();
-                          if (locale != null) await prefs.setString('locale', locale);
+                          await clearPrefsKeepingDeviceSettings(prefs);
                           // Déconnexion → on relance l'app depuis l'écran de chargement (loading.dart)
                           if (mounted) {
                             Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil('/', (r) => false);

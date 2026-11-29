@@ -11,6 +11,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import '../prefs_keep.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../wallet/wp_ui.dart';
 import 'login.dart';
@@ -97,9 +98,7 @@ Future<bool> pfSupportActivated() async {
 /// [toLogin] : va directement à l'écran de connexion (ex. « Se reconnecter » après session expirée).
 Future<void> pfSignOut(BuildContext context, {bool toLogin = false}) async {
   final prefs = await SharedPreferences.getInstance();
-  final locale = prefs.getString('locale');
-  await prefs.clear();
-  if (locale != null) await prefs.setString('locale', locale);
+  await clearPrefsKeepingDeviceSettings(prefs);
   if (!context.mounted) return;
   final nav = Navigator.of(context, rootNavigator: true);
   if (toLogin) {

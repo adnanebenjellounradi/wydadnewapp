@@ -1113,6 +1113,22 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
           ticketNumber ?? "", ticketStatus ?? 0, widget.event["date"]);
     }
 
+    // Taille de la carte constante : quel que soit l'état (déjà scanné, transféré,
+    // QR pas encore dispo…), le bloc occupe au moins la place d'un QR code normal.
+    qrBlock = Stack(
+      alignment: Alignment.center,
+      children: [
+        IgnorePointer(
+          child: Opacity(
+            opacity: 0,
+            child: _buildNormalQRCode(
+                ticketNumber?.toString() ?? "0", 0, widget.event["date"] ?? ""),
+          ),
+        ),
+        qrBlock,
+      ],
+    );
+
     final showAcceptReject = widget.isReceiver && transferStatus == 0;
     final hasSeatingData = _hasTicketData(ticketData);
 

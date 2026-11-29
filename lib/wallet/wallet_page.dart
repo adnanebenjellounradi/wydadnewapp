@@ -4,6 +4,7 @@
 // ═══════════════════════════════════════════════════════════════
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:share_plus/share_plus.dart';
 import '/bottomnavigation.dart';
 import 'wp_api.dart';
@@ -49,7 +50,22 @@ class _WalletPageState extends State<WalletPage> {
   @override
   void initState() {
     super.initState();
+    _loadHidePref();
     _load();
+  }
+
+  static const _kHidePref = 'wallet_hide_balance';
+
+  /// Solde masqué : choix gardé en cache (SharedPreferences)
+  Future<void> _loadHidePref() async {
+    final p = await SharedPreferences.getInstance();
+    final h = p.getBool(_kHidePref) ?? false;
+    if (mounted && h != _hide) setState(() => _hide = h);
+  }
+
+  void _toggleHide() {
+    setState(() => _hide = !_hide);
+    SharedPreferences.getInstance().then((p) => p.setBool(_kHidePref, _hide));
   }
 
   Future<void> _load() async {
@@ -227,7 +243,7 @@ class _WalletPageState extends State<WalletPage> {
               Text('MAD', style: tpText(size: 15, w: FontWeight.w700, color: const Color(0xBFFFFFFF))),
               const Spacer(),
               GestureDetector(
-                onTap: () => setState(() => _hide = !_hide),
+                onTap: _toggleHide,
                 child: Container(
                   width: 36,
                   height: 36,

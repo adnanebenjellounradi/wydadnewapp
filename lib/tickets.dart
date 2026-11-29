@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:flutter/services.dart';
+import 'prefs_keep.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'transfertHistory.dart';
@@ -808,7 +809,7 @@ class _TicketsPageState extends State<TicketsPage> {
       },
     );
     final prefs = await SharedPreferences.getInstance();
-    await prefs.clear();
+    await clearPrefsKeepingDeviceSettings(prefs);
     Navigator.pushReplacementNamed(context, '/login');
   }
 

@@ -1597,6 +1597,11 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
       _snack(l10n.btCannotResellBought, error: true);
       return;
     }
+    // Billet reçu par transfert : bloqué dès le départ (avant wallet et étapes de mise en vente)
+    if (type == 'transfer' || (widget.isReceiver && order["receiver"] != null)) {
+      _snack(l10n.swTransferNoResell, error: true);
+      return;
+    }
     if (tkEventEnded(widget.event["date"])) {
       _snack(l10n.tkEventEndedMsg, error: true);
       return;

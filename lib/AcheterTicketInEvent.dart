@@ -12,6 +12,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
+import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 import 'cmi_payment_ticket.dart';
 import 'wallet/wallet_service.dart';
 import 'wallet/wallet_create_page.dart';
@@ -78,20 +80,32 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
 
   // ─── Moyens de paiement activés (organisation) ───
   TpPayConfig _cfg = TpPayConfig.cached;
-  String get _cmiLabel => _cfg.label.isNotEmpty ? _cfg.label : l10n.wpBankCard;
-  bool _allowed(String id) => switch (id) {
-        'wallet' => _cfg.wallet,
-        'card' => _cfg.cmi,
-        'baas' => _cfg.chari,
-        'cash' => _cfg.chari, // espèces en agence (Chari)
-        _ => false,
+  // Libellés : payment_methods_labels de l'API (sinon libellé par défaut)
+  String get _cmiLabel => _cfg.label('cmi', l10n.wpBankCard);
+  String get _walletLabel => _cfg.label('baas_wallet', 'Wydad Pay');
+  String get _baasLabel => _cfg.label('baas_card', l10n.tpBaasCard);
+  String get _agencyLabel => _cfg.label('baas_agency', l10n.wpCashAtAgency);
+  String get _cashplusLabel => _cfg.label('cashplus', 'CashPlus');
+  String _payLabel(String id) => switch (id) {
+        'wallet' => _walletLabel,
+        'card' => _cmiLabel,
+        'baas' => _baasLabel,
+        'cash' => _agencyLabel,
+        'cashplus' => _cashplusLabel,
+        _ => '',
       };
+
+  /// Moyens proposés, dans l'ordre de payment_methods_order (comme le site)
+  List<String> get _payIds => _cfg.ordered(const ['wallet', 'card', 'baas', 'cash', 'cashplus']);
+  bool _allowed(String id) => _payIds.contains(id);
+  bool get _isCash => _pay == 'cash' || _pay == 'cashplus';
   String _defaultPay() {
-    if (_cfg.wallet && _walletBalance != null) return 'wallet';
-    for (final id in ['card', 'baas', 'cash', 'wallet']) {
-      if (_allowed(id)) return id;
+    final ids = _payIds;
+    if (ids.contains('wallet') && _walletBalance != null) return 'wallet';
+    for (final id in ids) {
+      if (id != 'wallet') return id;
     }
-    return 'none';
+    return ids.isNotEmpty ? ids.first : 'none';
   }
 
   Future<void> _fetchEvent() async {
@@ -239,6 +253,8 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
       if (go == true) await _createOrder('CMI');
     } else if (_pay == 'baas') {
       await _createOrder('BAAS_CARD');
+    } else if (_pay == 'cashplus') {
+      await _createOrder('CASHPLUS');
     } else {
       await _createOrder('BAAS_AGENCY');
     }
@@ -307,7 +323,7 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
         if (paid == true && mounted) setState(() => _step = 'done');
         return;
       }
-      if (type == 'BAAS_AGENCY') {
+      if (type == 'BAAS_AGENCY' || type == 'CASHPLUS') {
         setState(() => _step = 'cash');
         return;
       }
@@ -426,7 +442,7 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
         body = _payView();
         bottom = TpBottom(children: [
           TpCta(
-            label: _pay == 'cash'
+            label: _isCash
                 ? l10n.wpGetMyReference
                 : (_pay == 'wallet' && _walletBalance != null && _low2)
                     ? l10n.btTopupX('${tpMad(_total - (_walletBalance ?? 0))}')
@@ -762,22 +778,9 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
             TpKv(l10n.btUnitPrice, tpMad(_unit)),
           ], total: TpKv(l10n.btTotalToPay, tpMad(_total))),
           TpSh2(l10n.wpPayWith),
-          if (!_cfg.wallet && !_cfg.cmi && !_cfg.chari) TpAlert(l10n.tpNoPaymentMethod),
-          if (_cfg.wallet)
-          _payOption(
-            'wallet',
-            'Wydad Pay',
-            _walletLoading
-                ? l10n.tpLoadingBalance
-                : noWallet
-                    ? l10n.tpWalletNotActive
-                    : l10n.wpAvailableBalanceX('${tpMad(_walletBalance!)}'),
-            Icons.account_balance_wallet_outlined,
-            subColor: (!noWallet && (_walletBalance ?? 0) < _total) ? tpErr : tpMuted,
-          ),
-          if (_cfg.cmi) _payOption('card', _cmiLabel, l10n.tpCardsSecure, Icons.credit_card_rounded),
-          if (_cfg.chari) _payOption('baas', l10n.tpBaasCard, l10n.tpBaasCardSub, Icons.credit_score_rounded),
-          if (_cfg.chari) _payOption('cash', l10n.wpCashAtAgency, 'Chaabi Cash, Damane Cash', Icons.payments_outlined),
+          if (_payIds.isEmpty) TpAlert(l10n.tpNoPaymentMethod),
+          // Moyens de paiement : enable_* + payment_methods_order + payment_methods_labels (API)
+          for (final id in _payIds) _payOptionFor(id, noWallet),
           if (_pay == 'wallet' && noWallet && !_walletLoading)
             Container(
               margin: const EdgeInsets.only(top: 12),
@@ -820,13 +823,34 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
                 TpWhiteBtn(label: l10n.wpTopUp, height: 32, fontSize: 12.5, onTap: _payNow),
               ]),
             ),
-          if (_pay == 'cash')
-            TpInfo(
-                l10n.btCashReservedNote),
+          if (_pay == 'cash') TpInfo(l10n.btCashReservedNote),
+          if (_pay == 'cashplus') TpInfo(l10n.btCashplusNote),
           if (_error.isNotEmpty) TpAlert(_error),
         ]),
       ),
     ]);
+  }
+
+  /// Option de paiement (libellé et ordre venant de l'API)
+  Widget _payOptionFor(String id, bool noWallet) {
+    return switch (id) {
+    'wallet' => _payOption(
+        'wallet',
+        _walletLabel,
+        _walletLoading
+            ? l10n.tpLoadingBalance
+            : noWallet
+                ? l10n.tpWalletNotActive
+                : l10n.wpAvailableBalanceX('${tpMad(_walletBalance!)}'),
+        Icons.account_balance_wallet_outlined,
+        subColor: (!noWallet && (_walletBalance ?? 0) < _total) ? tpErr : tpMuted,
+      ),
+    'card' => _payOption('card', _cmiLabel, l10n.tpCardsSecure, Icons.credit_card_rounded),
+    'baas' => _payOption('baas', _baasLabel, l10n.tpBaasCardSub, Icons.credit_score_rounded),
+    'cash' => _payOption('cash', _agencyLabel, 'Chaabi Cash, Damane Cash, Tashilat', Icons.payments_outlined),
+    _ => _payOption('cashplus', _cashplusLabel,
+        l10n.tpCashplusSub(_cfg.cashplusFee.toStringAsFixed(_cfg.cashplusFee % 1 == 0 ? 0 : 1)), Icons.storefront_outlined),
+    };
   }
 
   Widget _payOption(String id, String title, String sub, IconData icon, {Color subColor = tpMuted}) {
@@ -863,10 +887,35 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
       Padding(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
         child: Column(children: [
-          TpLab(l10n.btYourPaymentRefCaps),
+          TpLab(_pay == 'cash' ? l10n.wpChariRefCaps : l10n.btYourPaymentRefCaps),
           const SizedBox(height: 10),
           SelectableText(ref.isNotEmpty ? ref : '—',
               textAlign: TextAlign.center, style: tpTitleText(size: 30).copyWith(letterSpacing: 2)),
+          // Copier / Partager la référence (texte : référence + CashPlus)
+          if (ref.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              _refBtn(Icons.copy_rounded, l10n.wpCopy, () async {
+                final amount = tpMad(tpNum(o['amount'] ?? _total));
+                // Agence (Chari) : « RÉFÉRENCE CHARI : XXX (50,00 MAD) » ; CashPlus : la référence seule
+                await Clipboard.setData(ClipboardData(
+                    text: _pay == 'cashplus' ? ref : '${l10n.wpChariRefCaps} : $ref ($amount)'));
+                if (!mounted) return;
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(SnackBar(
+                      content: Text(_pay == 'cashplus' ? l10n.btRefCopied : l10n.wpChariRefCopied),
+                      duration: const Duration(seconds: 2)));
+              }),
+              const SizedBox(width: 10),
+              _refBtn(Icons.ios_share_rounded, l10n.wpShare, () {
+                final amount = tpMad(tpNum(o['amount'] ?? _total));
+                Share.share(_pay == 'cashplus'
+                    ? l10n.btCashplusShare(ref, amount)
+                    : '${l10n.wpChariRefCaps} : $ref ($amount)');
+              }),
+            ]),
+          ],
           const SizedBox(height: 10),
           Text.rich(
             TextSpan(children: [
@@ -895,17 +944,36 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
             TpKv(l10n.tpTickets, '$_qty × $_catName'),
             if ((o['order_number'] ?? '').toString().isNotEmpty) TpKv(l10n.tpOrder, o['order_number'].toString()),
           ], total: TpKv(l10n.btToPayAtAgency, tpMad(tpNum(o['amount'] ?? _total)))),
-          if (instructions.isNotEmpty) TpInfo(instructions),
+          if (instructions.isNotEmpty) TpInfo(instructions)
+          else if (_pay == 'cashplus') TpInfo(l10n.btCashplusNote),
         ]),
       ),
     ]);
   }
 
+  Widget _refBtn(IconData icon, String label, VoidCallback onTap) => GestureDetector(
+        onTap: onTap,
+        child: Container(
+          height: 38,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(19),
+            border: Border.all(color: const Color(0x4DFFFFFF)),
+            color: const Color(0x14FFFFFF),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icon, size: 16, color: Colors.white),
+            const SizedBox(width: 7),
+            Text(label, style: tpText(size: 13, w: FontWeight.w700)),
+          ]),
+        ),
+      );
+
   // ─── B4 : confirmation ───
   Widget _doneView() {
     final o = _order ?? {};
     final img = _event != null ? tpEventImage(_event!) : null;
-    final paid = {'wallet': 'Wydad Pay', 'card': _cmiLabel, 'baas': l10n.tpBaasCard, 'cash': l10n.wpCashAtAgency}[_pay] ?? '';
+    final paid = _payLabel(_pay);
     return ListView(padding: const EdgeInsets.only(bottom: 20), children: [
       const SizedBox(height: 34),
       // Billet (.tkc)

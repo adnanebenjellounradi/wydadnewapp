@@ -658,7 +658,7 @@ class WpOpPage extends StatelessWidget {
               WpNote(
                   WpI.ticket,
                   o.k == 'resale'
-                      ? l10n.wpResaleNote
+                      ? l10n.wpResaleNoteX(tpSellFeeLabel)
                       : l10n.wpTicketsNote),
           ]),
         ),

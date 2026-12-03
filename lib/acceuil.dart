@@ -72,6 +72,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
   String userLastName = '';
   String userImage = '';
   String userId = '';
+  String userEmail = '';
   Map<String, dynamic>? organizationSettings;
   Map<String, dynamic>? organizationData;
   bool isLoading = false;
@@ -288,6 +289,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
       userLastName = prefs.getString('user_last_name') ?? '';
       userImage = prefs.getString('user_image') ?? '';
       userId = prefs.getString('user_id') ?? '';
+      userEmail = (prefs.getString('user_email') ?? '').trim();
     });
   }
 
@@ -321,6 +323,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
       final cached = await ApiCache.get('org_settings_20', kHomeCacheTtl);
       if (cached is Map) {
         if (mounted) setState(() => organizationSettings = Map<String, dynamic>.from(cached));
+        TpPayConfig.save(cached); // moyens de paiement (payment_methods_*, enable_*)
         return;
       }
     }
@@ -333,6 +336,8 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
         final data = jsonDecode(response.body);
         if (data["success"] == true) {
           await ApiCache.put('org_settings_20', data["data"]);
+          // Moyens de paiement : enable_* + payment_methods_order + payment_methods_labels
+          if (data["data"] is Map) await TpPayConfig.save(data["data"] as Map);
           if (mounted) setState(() => organizationSettings = data["data"]);
         }
       }
@@ -515,7 +520,6 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
   Future<void> _saveOrgSettingsToPrefs(Map<String, dynamic> orgData) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('availabilityactualite', _flagOn(orgData['availabilityactualite']));
-    await TpPayConfig.save(orgData); // wallet / CMI / Chari / labelpaiment
     // Fan Zone
     await prefs.setBool('isavailablequizz', orgData['availability'] == true);
     await prefs.setBool('isactifvotehommedumatch', orgData['isactifvotehommedumatch'] == true);
@@ -1315,7 +1319,8 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
             child: child,
           ),
         );
-    return Row(
+    final fullName = '$userName $userLastName'.trim();
+    final row = Row(
       children: [
         // Blason
         Container(
@@ -1329,7 +1334,20 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
         ),
         const SizedBox(width: 8),
         Expanded(
-          child: Text('WYDAD AC', maxLines: 1, overflow: TextOverflow.ellipsis, style: _dStyle(26)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+            Text('WYDAD AC', maxLines: 1, overflow: TextOverflow.ellipsis, style: _dStyle(26)),
+            // Sous « WYDAD AC », en très petit : Bonjour Nom, puis l'e-mail
+            if (isLoggedIn && fullName.isNotEmpty)
+              Text(l10n.homeHelloX(fullName),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontFamily: 'Inter', fontSize: 10, fontWeight: FontWeight.w600, color: Colors.white, height: 1.2)),
+            if (isLoggedIn && userEmail.isNotEmpty)
+              Text(userEmail,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontFamily: 'Inter', fontSize: 9, color: Colors.white.withOpacity(0.65), height: 1.2)),
+          ]),
         ),
         // Langue
         GestureDetector(
@@ -1377,6 +1395,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
         ],
       ],
     );
+    return row;
   }
 
   // ───────────────────────────────────────────────────────────

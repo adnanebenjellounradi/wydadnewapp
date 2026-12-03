@@ -306,6 +306,8 @@ class WpAmountBlock extends StatelessWidget {
   final List<String> chips; // "50", "100"… ou "Tout"
   final ValueChanged<String> onChip;
   final ValueChanged<String> onChanged;
+  /// Puce désactivée (ex. montant au-delà du plafond)
+  final bool Function(String chip)? chipDisabled;
   const WpAmountBlock({
     Key? key,
     required this.label,
@@ -315,6 +317,7 @@ class WpAmountBlock extends StatelessWidget {
     required this.onChanged,
     this.error,
     this.chips = const ['50', '100', '200', '500'],
+    this.chipDisabled,
   }) : super(key: key);
 
   @override
@@ -362,8 +365,10 @@ class WpAmountBlock extends StatelessWidget {
           if (i > 0) const SizedBox(width: 8),
           Expanded(
             child: GestureDetector(
-              onTap: () => onChip(chips[i]),
-              child: Container(
+              onTap: (chipDisabled?.call(chips[i]) ?? false) ? null : () => onChip(chips[i]),
+              child: Opacity(
+                opacity: (chipDisabled?.call(chips[i]) ?? false) ? 0.3 : 1,
+                child: Container(
                 height: 44,
                 decoration: BoxDecoration(
                   color: controller.text == chips[i] ? Colors.white : Colors.transparent,
@@ -376,6 +381,7 @@ class WpAmountBlock extends StatelessWidget {
                         ? tpText(size: 14 * wpFs, w: FontWeight.w700)
                         : tpTitleText(size: 14 * wpFs))
                         .copyWith(color: controller.text == chips[i] ? tpBrand : Colors.white)),
+                ),
               ),
             ),
           ),

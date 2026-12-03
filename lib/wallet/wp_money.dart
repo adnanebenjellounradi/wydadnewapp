@@ -10,6 +10,7 @@ import 'wp_api.dart';
 import 'wp_ui.dart';
 import 'wp_core.dart';
 import '../l10n/l10n_global.dart';
+import '../ticketplace/pay_config.dart';
 
 /// Écran « choix » (A1, T1, R1)
 class WpChoicePage extends StatelessWidget {
@@ -51,20 +52,35 @@ class WpTopupPage extends StatelessWidget {
               leading: const WpTile(WpI.card),
               title: l10n.wpBankCard,
               sub: l10n.wpInstantCards,
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => WpTopupCardPage(c: c)))),
+              onTap: () => _wpTopupGuard(context, () => Navigator.push(context, MaterialPageRoute(builder: (_) => WpTopupCardPage(c: c))))),
           WpRow(
               leading: const WpTile(WpI.bank),
               title: l10n.wpBankTransfer,
               sub: l10n.wpFromYourBank,
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => WpTopupRibPage(c: c)))),
+              onTap: () => _wpTopupGuard(context, () => Navigator.push(context, MaterialPageRoute(builder: (_) => WpTopupRibPage(c: c))))),
           WpRow(
               leading: const WpTile(WpI.cash),
               title: l10n.wpCashAtAgency,
               sub: 'Chaabi Cash, Damane Cash, Tashilat',
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => WpTopupCashPage(c: c)))),
+              onTap: () => _wpTopupGuard(context, () => Navigator.push(context, MaterialPageRoute(builder: (_) => WpTopupCashPage(c: c))))),
         ],
-        note: l10n.wpLimitAtLevel('${tpMad(c.limit)}', '${c.level}'),
+        note: TpPayConfig.cached.walletTopupOpen
+            ? l10n.wpLimitAtLevel('${tpMad(c.limit)}', '${c.level}')
+            : l10n.wpTopupClosed,
       );
+}
+
+/// Alimentation fermée par l'organisation (is_wallet_alimentation_enabled / total_amount_left_authorised = 0)
+Future<void> _wpTopupGuard(BuildContext context, VoidCallback go) async {
+  await TpPayConfig.load();
+  if (!context.mounted) return;
+  if (!TpPayConfig.cached.walletTopupOpen) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l10n.wpTopupClosed), behavior: SnackBarBehavior.floating));
+    return;
+  }
+  go();
 }
 
 /// Bloc « montant » réutilisable avec état
@@ -78,9 +94,33 @@ mixin WpAmountState<T extends StatefulWidget> on State<T> {
   bool get amtOk => wpAmountOk(ctx, amt.text, out: outgoing, min: minAmount);
   double get amtValue => wpAmount(amt.text);
 
+  @override
+  void initState() {
+    super.initState();
+    // Alimentation : réglages de l'organisation à jour (montant encore autorisé)
+    if (!outgoing) {
+      TpPayConfig.load().then((_) {
+        if (mounted) setState(() {});
+      });
+    }
+  }
+
+  /// Montant max d'alimentation : plafond du niveau et reste autorisé par l'organisation
+  double get topupMax {
+    final left = TpPayConfig.cached.walletTopupLeft;
+    final room = ctx.topupRoom;
+    return left == null ? room : (left < room ? left : room);
+  }
+
   String get amtHelper => outgoing
       ? l10n.wpAvailableBalanceX('${tpMad(ctx.balance)}')
-      : l10n.wpLimitPerOpLevel2('${tpMad(ctx.limit)}', '${ctx.level}');
+      : !TpPayConfig.cached.walletTopupOpen
+          ? l10n.wpTopupClosed
+          : (TpPayConfig.cached.walletTopupLeft != null && TpPayConfig.cached.walletTopupLeft! < ctx.topupRoom)
+              ? l10n.wpTopupOrgLeft(tpMad(TpPayConfig.cached.walletTopupLeft!))
+              : ctx.topupRoom <= 0
+          ? l10n.wpTopupCapReached('${ctx.level}', tpMad(ctx.balanceCap))
+          : l10n.wpTopupRoomHelper(tpMad(ctx.topupRoom), '${ctx.level}', tpMad(ctx.balanceCap));
 
   Widget amountBlock(String label, {List<String> chips = const ['50', '100', '200', '500']}) => WpAmountBlock(
         label: label,
@@ -88,6 +128,8 @@ mixin WpAmountState<T extends StatefulWidget> on State<T> {
         error: amtError,
         helper: amtHelper,
         chips: chips,
+        // Alimentation : montants qui feraient dépasser le plafond grisés
+        chipDisabled: outgoing ? null : (v) => wpAmount(v) > topupMax,
         onChanged: (_) => setState(() {}),
         onChip: (v) => setState(() {
           amt.text = v == 'Tout' ? ctx.balance.toStringAsFixed(2).replaceAll('.', ',').replaceAll(',00', '') : v;
@@ -116,7 +158,8 @@ class _WpTopupCardPageState extends State<WpTopupCardPage> with WpAmountState {
   @override
   void initState() {
     super.initState();
-    amt.text = '200';
+    // 200 par défaut, sauf si ça dépasse ce qu'il reste avant le plafond
+    amt.text = topupMax >= 200 ? '200' : '';
   }
 
   @override
@@ -452,7 +495,7 @@ class _WpTopupCashPageState extends State<WpTopupCashPage> with WpAmountState {
   @override
   void initState() {
     super.initState();
-    amt.text = '200';
+    amt.text = topupMax >= 200 ? '200' : '';
   }
 
   Future<void> _go() async {
@@ -472,7 +515,9 @@ class _WpTopupCashPageState extends State<WpTopupCashPage> with WpAmountState {
       MaterialPageRoute(
         builder: (_) => WpCodePage(
           header: l10n.wpCashAtAgency,
-          label: l10n.wpPaymentRefCaps,
+          // Référence Chari (comme le site HC2I) : libellé, copie et partage
+          label: l10n.wpChariRefCaps,
+          copiedToast: l10n.wpChariRefCopied,
           code: WpApi.refOf(r.data),
           text: l10n.wpShowRefPay,
           amount: amtValue,
@@ -539,6 +584,10 @@ class WpCodePage extends StatelessWidget {
   final List<TpKv> lines;
   final TpKv total;
   final bool share;
+  /// Toast après « Copier » (défaut : « Référence copiée »)
+  final String? copiedToast;
+  /// Libellé du texte copié / partagé (défaut : [label])
+  final String? shareLabel;
   const WpCodePage({
     Key? key,
     required this.header,
@@ -551,7 +600,12 @@ class WpCodePage extends StatelessWidget {
     required this.total,
     required this.note,
     this.share = false,
+    this.copiedToast,
+    this.shareLabel,
   }) : super(key: key);
+
+  /// Texte copié / partagé : « RÉFÉRENCE CHARI : 9352781585 (50,00 MAD) »
+  String get _shareText => '${shareLabel ?? label} : $code (${tpMad(amount)})';
 
   @override
   Widget build(BuildContext context) => WillPopScope(
@@ -582,9 +636,9 @@ class WpCodePage extends StatelessWidget {
                 if (share && code.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    WpObtn(icon: WpI.copy, label: l10n.wpCopy, onTap: () => wpCopy(context, code, l10n.wpRefCopied)),
+                    WpObtn(icon: WpI.copy, label: l10n.wpCopy, onTap: () => wpCopy(context, _shareText, copiedToast ?? l10n.wpRefCopied)),
                     const SizedBox(width: 8),
-                    WpObtn(icon: WpI.share, label: l10n.wpShare, onTap: () => Share.share('$label : $code (${tpMad(amount)})')),
+                    WpObtn(icon: WpI.share, label: l10n.wpShare, onTap: () => Share.share(_shareText)),
                   ]),
                 ],
                 const SizedBox(height: 18),
@@ -1148,6 +1202,10 @@ class _WpWithdrawCashPageState extends State<WpWithdrawCashPage> with WpAmountSt
           done: (r) => WpCodePage(
             header: l10n.wpCashWithdrawal,
             label: l10n.wpWithdrawCodeCaps,
+            // Copier / Partager : « Code de retrait Chari : XXXX (200,00 MAD) »
+            share: true,
+            shareLabel: l10n.wpChariWithdrawCode,
+            copiedToast: l10n.wpWithdrawCodeCopied,
             code: WpApi.refOf(r.data),
             text: l10n.wpShowCodeCin,
             amount: a,

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'ticketplace_service.dart';
 import 'tp_ui.dart';
+import 'pay_config.dart';
 import '../l10n/l10n_global.dart';
 import '../ticket_rules.dart';
 
@@ -61,6 +62,10 @@ class _PublishResaleScreenState extends State<PublishResaleScreen> {
   @override
   void initState() {
     super.initState();
+    // Frais vendeur (resale_seller_fee_percentage) à jour
+    TpPayConfig.load().then((_) {
+      if (mounted) setState(() {});
+    });
     final n = widget.orderChildIds.length;
     final unit = n > 0 ? widget.originalPrice / n : 0.0;
     _tickets = widget.tickets ??
@@ -129,7 +134,7 @@ class _PublishResaleScreenState extends State<PublishResaleScreen> {
 
   String get _feePct {
     final p = _pricing?['seller_fee_percentage'];
-    return p != null ? '${tpNum(p).toStringAsFixed(0)} %' : '5 %';
+    return p != null ? tpPct(tpNum(p).toDouble()) : tpSellFeeLabel;
   }
 
   void _onPrice(String _) {

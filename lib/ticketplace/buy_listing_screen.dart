@@ -73,16 +73,15 @@ class _BuyListingScreenState extends State<BuyListingScreen> {
 
   // ─── Moyens de paiement activés (organisation) ───
   TpPayConfig _cfg = TpPayConfig.cached;
-  String get _cmiLabel => _cfg.label.isNotEmpty ? _cfg.label : l10n.wpBankCard;
-  bool _allowed(String id) => switch (id) {
-        'wallet' => _cfg.wallet && _walletBalance != null,
-        'card' => _cfg.cmi,
-        'baas' => _cfg.chari,
-        _ => false,
-      };
-  bool get _anyPay => _cfg.wallet || _cfg.cmi || _cfg.chari;
+  // Libellés et ordre : payment_methods_labels / payment_methods_order de l'API
+  String get _cmiLabel => _cfg.label('cmi', l10n.wpBankCard);
+  String get _walletLabel => _cfg.label('baas_wallet', 'Wydad Pay');
+  String get _baasLabel => _cfg.label('baas_card', l10n.tpBaasCard);
+  List<String> get _payIds => _cfg.ordered(const ['wallet', 'card', 'baas']);
+  bool _allowed(String id) => _payIds.contains(id) && (id != 'wallet' || _walletBalance != null);
+  bool get _anyPay => _payIds.isNotEmpty;
   String _defaultPay() {
-    for (final id in ['wallet', 'card', 'baas']) {
+    for (final id in _payIds) {
       if (_allowed(id)) return id;
     }
     return 'none';
@@ -332,7 +331,7 @@ class _BuyListingScreenState extends State<BuyListingScreen> {
               if (gate.isNotEmpty) TpKv(l10n.tpAccess, gate),
               TpKv(l10n.tpTicketCount, '$_n'),
               TpKv(l10n.tpOfferPrice, tpMad(_offer)),
-              TpKv(l10n.tpServiceFee7, tpMad(_fee)),
+              TpKv(l10n.tpServiceFeeX(tpBuyFeeLabel), tpMad(_fee)),
             ], total: TpKv(l10n.tpTotalAmount, tpMad(_total))),
             Padding(
               padding: const EdgeInsets.only(top: 8),
@@ -342,21 +341,7 @@ class _BuyListingScreenState extends State<BuyListingScreen> {
 
             TpSh2(l10n.tpPaymentMethod),
             if (!_anyPay) TpAlert(l10n.tpNoPaymentMethod),
-            if (_cfg.wallet)
-            _payOption(
-              'wallet',
-              'Wydad Pay',
-              _walletLoading
-                  ? l10n.tpLoadingBalance
-                  : _walletBalance == null
-                      ? l10n.tpWalletNotActive
-                      : l10n.wpAvailableBalanceX('${tpMad(_walletBalance!)}'),
-              Icons.account_balance_wallet_outlined,
-              subColor: (!_walletLoading && (_walletBalance ?? 0) < _total) ? tpErr : tpMuted,
-              enabled: _walletBalance != null,
-            ),
-            if (_cfg.cmi) _payOption('card', _cmiLabel, l10n.tpCardsSecure, Icons.credit_card_rounded),
-            if (_cfg.chari) _payOption('baas', l10n.tpBaasCard, l10n.tpBaasCardSub, Icons.credit_score_rounded),
+            for (final id in _payIds) _payOptionFor(id),
             if (_low && _walletBalance != null)
               TpAlert(
                   l10n.tpInsufficientMissing('${tpMad(_total - _walletBalance!)}')),
@@ -391,6 +376,25 @@ class _BuyListingScreenState extends State<BuyListingScreen> {
             )
           : null,
     );
+  }
+
+  Widget _payOptionFor(String id) {
+    if (id == 'wallet') {
+      return _payOption(
+        'wallet',
+        _walletLabel,
+        _walletLoading
+            ? l10n.tpLoadingBalance
+            : _walletBalance == null
+                ? l10n.tpWalletNotActive
+                : l10n.wpAvailableBalanceX('${tpMad(_walletBalance!)}'),
+        Icons.account_balance_wallet_outlined,
+        subColor: (!_walletLoading && (_walletBalance ?? 0) < _total) ? tpErr : tpMuted,
+        enabled: _walletBalance != null,
+      );
+    }
+    if (id == 'card') return _payOption('card', _cmiLabel, l10n.tpCardsSecure, Icons.credit_card_rounded);
+    return _payOption('baas', _baasLabel, l10n.tpBaasCardSub, Icons.credit_score_rounded);
   }
 
   Widget _payOption(String id, String title, String sub, IconData icon,
@@ -439,7 +443,7 @@ class _BuyListingScreenState extends State<BuyListingScreen> {
             child: TpRecap(rows: [
               if (_matchName.isNotEmpty) TpKv(l10n.tpMatch, _matchName),
               if (_orderNumber.isNotEmpty) TpKv(l10n.tpOrder, '#$_orderNumber'),
-              TpKv(l10n.tpPaidWith, _pay == 'wallet' ? 'Wydad Pay' : _pay == 'baas' ? l10n.tpBaasCard : _cmiLabel),
+              TpKv(l10n.tpPaidWith, _pay == 'wallet' ? _walletLabel : _pay == 'baas' ? _baasLabel : _cmiLabel),
               TpKv(l10n.wpDate, DateFormat('dd/MM/yyyy · HH:mm').format(_paidAt ?? DateTime.now())),
             ]),
           ),

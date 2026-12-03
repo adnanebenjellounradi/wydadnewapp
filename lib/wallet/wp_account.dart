@@ -2,7 +2,11 @@
 // Wydad Pay — Gestion de compte (G1), Mise à niveau (G2), Vérification
 // d'identité (G3), Code PIN (G4), Cartes (G5), Changer de wallet / Clôture (G6)
 // ═══════════════════════════════════════════════════════════════
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'wp_api.dart';
 import 'wp_ui.dart';
@@ -232,7 +236,11 @@ class _WpManagePageState extends State<WpManagePage> {
   }
 }
 
-// ─── G2 — Mise à niveau ───
+// ─── G2 — Mise à niveau du plafond (mêmes étapes que dev.ticketing.ma › Wallet › Mettre à niveau) ───
+// 1. Choix du niveau visé (2, 3 ou 4 ; le 4 exige le niveau 3)        → « Commencer »
+// 2. POST /wallet/kyc/auth {level}       → token + state + lien ShareID (mobile_url / onboarding_url)
+// 3. Parcours ShareID (CIN + selfie) dans l'app, GET /wallet/kyc/status?token=… toutes les 3 s
+// 4. is_completed (ou retour ?kyc_verify=1&state=…) → POST /wallet/kyc/upgrade {level, state}
 class WpUpgradePage extends StatefulWidget {
   final WpCtx c;
   const WpUpgradePage({Key? key, required this.c}) : super(key: key);
@@ -242,18 +250,51 @@ class WpUpgradePage extends StatefulWidget {
 
 class _WpUpgradePageState extends State<WpUpgradePage> {
   bool _busy = false;
+  bool _guide = false;
+  bool _pending = false;
   String _msg = '';
   bool _err = false;
+  int _sel = 0;
   WpCtx get c => widget.c;
 
-  static List<List<Object>> get _levels => [
-    [l10n.wpLevel1, 1000.0, l10n.wpLevel1Req],
-    [l10n.wpLevel2, 4000.0, l10n.wpLevel2Req],
-    [l10n.wpLevel3, 20000.0, l10n.wpLevel3Req],
-  ];
+  static const Map<int, double> _limits = {1: 1000, 2: 4000, 3: 20000, 4: 100000};
+
+  String _dh(int lvl) => tpMad(_limits[lvl] ?? 0).replaceAll(',00', '');
+
+  int get _cur => c.level;
+  bool get _inReview => _pending || c.levelInReview;
+
+  @override
+  void initState() {
+    super.initState();
+    _sel = (_cur + 1).clamp(2, 4);
+  }
+
+  void _select(int lvl) {
+    if (lvl <= _cur || _busy) return;
+    if (lvl == 4 && _cur < 3) {
+      setState(() {
+        _msg = l10n.kyL4NeedsL3;
+        _err = true;
+      });
+      return;
+    }
+    setState(() {
+      _sel = lvl;
+      _msg = '';
+    });
+  }
 
   Future<void> _start() async {
-    final target = c.level + 1;
+    if (_sel <= _cur) return;
+    if (_sel == 4 && _cur < 3) {
+      setState(() {
+        _msg = l10n.kyL4NeedsL3;
+        _err = true;
+      });
+      return;
+    }
+    final target = _sel;
     setState(() {
       _busy = true;
       _msg = '';
@@ -263,14 +304,16 @@ class _WpUpgradePageState extends State<WpUpgradePage> {
     setState(() => _busy = false);
     if (!r.ok) {
       setState(() {
-        _msg = r.message;
+        // Serveur / réseau en panne (5xx, délai, pas de connexion) : réessayer plus tard
+        _msg = (r.code == 0 || r.code >= 500 || r.message.isEmpty) ? l10n.kyTryLater : r.message;
         _err = true;
       });
       return;
     }
     final m = r.map;
-    final url = (m['launch_url'] ?? m['url'] ?? m['sdk_url'] ?? m['redirect_url'] ?? '').toString();
-    final tok = (m['token'] ?? m['sdk_token'] ?? m['access_token'] ?? '').toString();
+    final url = (m['mobile_url'] ?? m['onboarding_url'] ?? m['launch_url'] ?? m['url'] ?? '').toString();
+    final tok = (m['token'] ?? m['sdk_token'] ?? '').toString();
+    final state = (m['state'] ?? '').toString();
     if (url.isEmpty) {
       setState(() {
         _msg = l10n.wpKycLinkMissing;
@@ -278,119 +321,357 @@ class _WpUpgradePageState extends State<WpUpgradePage> {
       });
       return;
     }
-    await Navigator.push(context, MaterialPageRoute(builder: (_) => WpKycPage(url: url)));
-    if (!mounted) return;
-    setState(() => _busy = true);
-    var status = '';
-    if (tok.isNotEmpty) {
-      final s = await WpApi.kycStatus(c.token, tok);
-      status = (s.map['status'] ?? s.map['state'] ?? '').toString().toLowerCase();
-    }
-    final up = await WpApi.kycUpgrade(c.token, level: target);
+    final res = await Navigator.push<Map<String, String>>(
+      context,
+      MaterialPageRoute(builder: (_) => WpKycPage(c: c, url: url, token: tok)),
+    );
+    if (!mounted || res == null) return; // retour sans terminer
+    await _confirm(target, (res['state'] ?? '').isNotEmpty ? res['state'] : state);
+  }
+
+  /// POST /kyc/upgrade — équivalent de confirmKycUpgrade() du site
+  Future<void> _confirm(int target, String? state) async {
+    setState(() {
+      _busy = true;
+      _msg = '';
+    });
+    final up = await WpApi.kycUpgrade(c.token, level: target, state: state);
     await c.refresh();
     if (!mounted) return;
     setState(() {
       _busy = false;
-      if (up.ok || status.contains('approv') || status.contains('valid') || status.contains('review') || status.contains('pending')) {
+      if (up.ok) {
         _err = false;
-        _msg = c.level >= target
-            ? l10n.wpNowLevel('${target}')
-            : l10n.wpKycSent;
+        _msg = c.level >= target ? l10n.wpNowLevel('$target') : (up.message.isNotEmpty ? up.message : l10n.kySubmitted);
       } else {
         _err = true;
         _msg = up.message;
+        if (up.raw['pending'] == true) _pending = true;
       }
+      _sel = (c.level + 1).clamp(2, 4);
     });
   }
 
+  Widget _badge(int lvl) {
+    Widget pill(String t, {IconData? icon, Color color = Colors.white, Color bg = const Color(0x14FFFFFF)}) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            if (icon != null) ...[Icon(icon, size: 11, color: color), const SizedBox(width: 4)],
+            Text(t, style: tpText(size: 10.5, w: FontWeight.w700, color: color)),
+          ]),
+        );
+    if (lvl <= _cur) {
+      return lvl == _cur
+          ? pill(l10n.kyCurrentBadge, icon: Icons.check_rounded, color: const Color(0xFF7EE2A8), bg: const Color(0x2234C77B))
+          : pill(l10n.kyValidated, icon: Icons.check_rounded, color: const Color(0xFF7EE2A8));
+    }
+    if (lvl == 4 && _cur < 3) return pill(l10n.kyNeedL3, icon: Icons.lock_outline_rounded, color: tpMuted);
+    return pill(lvl == 2 ? l10n.kyTime2 : lvl == 3 ? l10n.kyTime3 : l10n.kyTime4, icon: Icons.schedule_rounded);
+  }
+
+  Widget _levelCard(int lvl) {
+    final reached = lvl <= _cur;
+    final locked = lvl == 4 && _cur < 3;
+    final on = !reached && !locked && lvl == _sel && !_inReview;
+    final req = lvl == 2 ? l10n.kyReq2 : lvl == 3 ? l10n.kyReq3 : l10n.kyReq4;
+    return GestureDetector(
+      onTap: _inReview ? null : () => _select(lvl),
+      child: Opacity(
+        opacity: reached || locked ? 0.55 : 1,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          margin: const EdgeInsets.only(top: 10),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: on ? const Color(0x1FFFFFFF) : const Color(0x0AFFFFFF),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: on ? Colors.white : const Color(0x29FFFFFF), width: on ? 1.6 : 1),
+          ),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Container(
+              width: 34,
+              height: 34,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: on ? Colors.white : const Color(0x1AFFFFFF),
+              ),
+              child: Text('$lvl', style: tpTitleText(size: 15).copyWith(color: on ? tpBrand : Colors.white)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Expanded(child: Text(l10n.kyLevelTitle('$lvl', _dh(lvl)), style: tpText(size: 14.5, w: FontWeight.w800))),
+                  const SizedBox(width: 6),
+                  _badge(lvl),
+                ]),
+                const SizedBox(height: 3),
+                Text(l10n.kyUpTo(_dh(lvl)), style: tpText(size: 12, color: tpMuted)),
+                const SizedBox(height: 8),
+                Row(children: [
+                  const Icon(Icons.verified_user_outlined, size: 14, color: tpGold),
+                  const SizedBox(width: 6),
+                  Expanded(child: Text(req, style: tpText(size: 12, w: FontWeight.w600, color: tpGold))),
+                ]),
+              ]),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _notice(IconData icon, String title, String text, Color color) => Container(
+        margin: const EdgeInsets.only(top: 14),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.10),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: color.withOpacity(0.45)),
+        ),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(icon, size: 20, color: color),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title, style: tpText(size: 14, w: FontWeight.w800, color: color)),
+              const SizedBox(height: 3),
+              Text(text, style: tpText(size: 12.5, color: Colors.white, h: 1.45)),
+            ]),
+          ),
+        ]),
+      );
+
   @override
   Widget build(BuildContext context) {
-    final inReview = c.levelInReview;
-    final max = c.level >= 3;
+    final max = _cur >= 4;
+    final canStart = !max && !_inReview && _sel > _cur;
     return TpScaffold(
-      body: ListView(children: [
+      body: ListView(padding: const EdgeInsets.only(bottom: 20), children: [
         TpHeader(title: l10n.wpUpgrade),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            TpTitle(l10n.wpRaiseLimit, size: 20),
-            TpSub(l10n.wpLimitByLevel),
-            const SizedBox(height: 6),
-            for (var i = 0; i < _levels.length; i++)
-              Padding(
-                padding: const EdgeInsets.only(top: 10),
-                child: WpPm(
-                  icon: WpI.shield,
-                  title: _levels[i][0] as String,
-                  sub: _levels[i][2] as String,
-                  on: c.level == i + 1,
-                  trailing: Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: [
-                    Text(tpMad(_levels[i][1] as double).replaceAll(',00', ''),
-                        style: tpText(size: 14, w: FontWeight.w800).copyWith(decoration: TextDecoration.underline, decorationColor: Colors.white)),
-                    Text(
-                      c.level == i + 1
-                          ? l10n.wpCurrent
-                          : (inReview && i == c.level)
-                              ? l10n.wpPending
-                              : l10n.wpPerOperation,
-                      style: tpText(size: 11, color: tpMuted),
-                    ),
-                  ]),
-                ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            // En-tête : niveau et plafond actuels
+            Row(children: [
+              Container(
+                width: 48,
+                height: 48,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.white),
+                child: Text('$_cur', style: tpTitleText(size: 20).copyWith(color: tpBrand)),
               ),
+              const SizedBox(width: 12),
+              Expanded(child: Text(l10n.kyCurrentLimit(_dh(_cur.clamp(1, 4))), style: tpTitleText(size: 16))),
+            ]),
+            if (_inReview)
+              _notice(Icons.hourglass_top_rounded, l10n.kyInReviewTitle, l10n.kyInReviewText, tpGold)
+            else if (max)
+              _notice(Icons.emoji_events_outlined, l10n.kyMaxTitle, l10n.kyMaxText, const Color(0xFF7EE2A8))
+            else ...[
+              const SizedBox(height: 14),
+              Text(l10n.kyChooseLevel, style: tpText(size: 13, color: tpMuted, h: 1.45)),
+              for (final lvl in const [2, 3, 4]) _levelCard(lvl),
+            ],
             if (_msg.isNotEmpty) _err ? TpAlert(_msg) : TpToast(_msg),
+            // Guide des niveaux (repliable)
+            GestureDetector(
+              onTap: () => setState(() => _guide = !_guide),
+              child: Container(
+                margin: const EdgeInsets.only(top: 16),
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: const Color(0x0AFFFFFF),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: const Color(0x1AFFFFFF)),
+                ),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [
+                    const Icon(Icons.help_outline_rounded, size: 18, color: Colors.white),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(l10n.kyHowTo, style: tpText(size: 13.5, w: FontWeight.w700))),
+                    Icon(_guide ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: Colors.white),
+                  ]),
+                  if (_guide) ...[
+                    const SizedBox(height: 10),
+                    Text(l10n.kyGuideTitle, style: tpText(size: 12.5, w: FontWeight.w700)),
+                    for (final g in [l10n.kyGuide2, l10n.kyGuide3, l10n.kyGuide4])
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text('• $g', style: tpText(size: 12, color: tpMuted, h: 1.45)),
+                      ),
+                  ],
+                ]),
+              ),
+            ),
             TpInfo(l10n.wpDocsEncrypted, icon: WpI.lock),
           ]),
         ),
       ]),
-      bottom: TpBottom(children: [
-        TpCta(
-          label: max
-              ? l10n.wpMaxLevel
-              : inReview
-                  ? l10n.wpVerificationPending
-                  : l10n.wpGoToLevel('${c.level + 1}'),
-          enabled: !max && !inReview,
-          loading: _busy,
-          onTap: _start,
-        ),
-      ]),
+      bottom: (max || _inReview)
+          ? null
+          : TpBottom(children: [
+              TpCta(
+                label: _busy ? l10n.kyConnecting : l10n.kyStart,
+                enabled: canStart,
+                loading: _busy,
+                onTap: _start,
+              ),
+            ]),
     );
   }
 }
 
-// ─── G3 — Vérification d'identité (parcours biométrique du partenaire) ───
+// ─── G3 — Vérification d'identité ShareID (CIN + selfie) ───
+// Suivi : GET /kyc/status toutes les 3 s ; terminé → pop({'state': …}) puis /kyc/upgrade
 class WpKycPage extends StatefulWidget {
+  final WpCtx c;
   final String url;
-  const WpKycPage({Key? key, required this.url}) : super(key: key);
+  final String token;
+  const WpKycPage({Key? key, required this.c, required this.url, this.token = ''}) : super(key: key);
   @override
   State<WpKycPage> createState() => _WpKycPageState();
 }
 
 class _WpKycPageState extends State<WpKycPage> {
+  static const MethodChannel _cam = MethodChannel('wac/camera');
   late final WebViewController _ctl;
   bool _loading = true;
+  bool _onMobile = false;
+  bool _done = false;
+  /// Page / service ShareID indisponible : message « réessayer plus tard », pas de bouton final
+  bool _unavailable = false;
+  Timer? _poll;
+
+  void _setUnavailable() {
+    if (!mounted || _done || _unavailable) return;
+    _poll?.cancel();
+    setState(() {
+      _unavailable = true;
+      _loading = false;
+    });
+  }
 
   @override
   void initState() {
     super.initState();
-    _ctl = WebViewController()
+    _ctl = WebViewController(onPermissionRequest: (req) => req.grant())
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..addJavaScriptChannel('KycBridge', onMessageReceived: (m) => _onSdk(m.message))
       ..setBackgroundColor(tpBg3)
       ..setNavigationDelegate(NavigationDelegate(
         onPageFinished: (_) {
           if (mounted) setState(() => _loading = false);
         },
+        onWebResourceError: (e) {
+          if (e.isForMainFrame ?? true) _setUnavailable();
+        },
+        onHttpError: (e) {
+          final code = e.response?.statusCode ?? 0;
+          final u = e.request?.uri.toString() ?? '';
+          // Erreur sur la page principale (ShareID) : service indisponible
+          if (code >= 400 && (u == widget.url || (u.contains('shareid') && u.contains('/onboarding')))) _setUnavailable();
+        },
         onNavigationRequest: (req) {
-          final u = req.url.toLowerCase();
-          if (u.contains('ticketing.ma') && (u.contains('kyc') || u.contains('return') || u.contains('callback'))) {
-            Navigator.pop(context, true);
+          final uri = Uri.tryParse(req.url);
+          // Retour ShareID vers le site : ?kyc_verify=1&state=…
+          if (uri != null && uri.queryParameters['kyc_verify'] == '1') {
+            _finish(uri.queryParameters['state']);
             return NavigationDecision.prevent;
           }
           return NavigationDecision.navigate;
         },
-      ))
-      ..loadRequest(Uri.parse(widget.url));
+      ));
+    _askCameraThenLoad();
+    if (widget.token.isNotEmpty) {
+      _poll = Timer.periodic(const Duration(seconds: 3), (_) => _check());
+    }
+  }
+
+  /// Caméra autorisée pour l'app (Android) avant d'ouvrir ShareID (CIN + selfie)
+  Future<void> _askCameraThenLoad() async {
+    try {
+      await _cam.invokeMethod('request');
+    } catch (_) {}
+    if (!mounted) return;
+    if (widget.token.isEmpty) {
+      _ctl.loadRequest(Uri.parse(widget.url));
+      return;
+    }
+    // Comme le site sur mobile : le lien v2.shareid.net/onboarding ne s'ouvre pas seul (404),
+    // on affiche le SDK ShareID (embarqué dans app.js de ticketing.ma) avec le jeton.
+    _ctl.loadHtmlString(_sdkHtml(widget.token), baseUrl: 'https://ticketing.ma/');
+  }
+
+  static String _sdkHtml(String token) => '''<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>html,body{margin:0;padding:0;background:#fff;min-height:100%}#sid{min-height:100vh}</style>
+</head><body>
+<div id="sid"></div>
+<script src="https://ticketing.ma/js/app.js"></script>
+<script>
+  (function () {
+    function send(m) { try { KycBridge.postMessage(m); } catch (e) {} }
+    if (typeof window.renderShareIdMobile !== 'function') { send('nosdk'); return; }
+    window.renderShareIdMobile('#sid', ${jsonEncode(token)}, {
+      onSuccess: function () { send('success'); },
+      onFail: function (err) { send('fail:' + ((err && (err.code || err.message)) || '')); }
+    });
+    send('ready');
+  })();
+</script>
+</body></html>''';
+
+  String _sdkError = '';
+
+  /// Messages du SDK ShareID (onSuccess / onFail)
+  void _onSdk(String msg) {
+    if (!mounted) return;
+    if (msg == 'ready') {
+      setState(() => _loading = false);
+    } else if (msg == 'success') {
+      _finish(null);
+    } else if (msg == 'nosdk') {
+      // SDK indisponible : on tente le lien direct
+      _ctl.loadRequest(Uri.parse(widget.url));
+    } else if (msg.startsWith('fail:')) {
+      final code = msg.substring(5).toLowerCase();
+      // Panne côté ShareID (réseau, serveur, session) : réessayer plus tard
+      if (code.isEmpty || code.contains('network') || code.contains('server') || code.contains('unavailable') ||
+          code.contains('expired') || code.contains('timeout')) {
+        _setUnavailable();
+      } else {
+        setState(() => _sdkError = msg.substring(5));
+      }
+    }
+  }
+
+  Future<void> _check() async {
+    if (_done) return;
+    final s = await WpApi.kycStatus(widget.c.token, widget.token);
+    if (!mounted || _done || !s.ok) return;
+    final m = s.map, raw = s.raw;
+    bool flag(String k) => m[k] == true || raw[k] == true;
+    final st = (m['status'] ?? '').toString().toLowerCase();
+    if (flag('is_on_mobile') != _onMobile) setState(() => _onMobile = flag('is_on_mobile'));
+    if (flag('is_completed') || st == 'completed' || st == 'finished' || st == 'success') _finish(null);
+  }
+
+  Future<void> _finish(String? state) async {
+    if (_done) return;
+    _poll?.cancel();
+    setState(() => _done = true);
+    await Future.delayed(const Duration(milliseconds: 1200));
+    if (mounted) Navigator.pop(context, {'state': state ?? ''});
+  }
+
+  @override
+  void dispose() {
+    _poll?.cancel();
+    super.dispose();
   }
 
   @override
@@ -398,17 +679,59 @@ class _WpKycPageState extends State<WpKycPage> {
         backgroundColor: tpBg3,
         body: SafeArea(
           child: Column(children: [
-            TpHeader(title: l10n.wpIdVerification, onBack: () => Navigator.pop(context, false)),
+            TpHeader(title: l10n.wpIdVerification, onBack: () => Navigator.pop(context)),
+            if (_sdkError.isNotEmpty && !_done && !_unavailable)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                child: TpAlert(_sdkError),
+              ),
+            if (_onMobile && !_done)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                color: const Color(0x14FFFFFF),
+                child: Text(l10n.kyInProgress, textAlign: TextAlign.center, style: tpText(size: 12, w: FontWeight.w600)),
+              ),
             Expanded(
               child: Stack(children: [
                 WebViewWidget(controller: _ctl),
                 if (_loading) const Center(child: CircularProgressIndicator(color: Colors.white)),
+                if (_unavailable)
+                  Container(
+                    color: tpBg3,
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.all(30),
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      const Icon(Icons.cloud_off_rounded, size: 64, color: Colors.white),
+                      const SizedBox(height: 14),
+                      Text(l10n.kyTryLater, textAlign: TextAlign.center, style: tpText(size: 15, w: FontWeight.w700, h: 1.45)),
+                    ]),
+                  ),
+                if (_done)
+                  Container(
+                    color: tpBg3,
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.all(30),
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      const Icon(Icons.check_circle_rounded, size: 72, color: Color(0xFF34C77B)),
+                      const SizedBox(height: 14),
+                      Text(l10n.kySuccessTitle, textAlign: TextAlign.center, style: tpTitleText(size: 20)),
+                      const SizedBox(height: 10),
+                      Row(mainAxisSize: MainAxisSize.min, children: [
+                        const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF34C77B))),
+                        const SizedBox(width: 8),
+                        Flexible(child: Text(l10n.kyApplying, style: tpText(size: 12.5, color: tpMuted))),
+                      ]),
+                    ]),
+                  ),
               ]),
             ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(20, 10, 20, 50 + MediaQuery.of(context).viewPadding.bottom),
-              child: TpCta2(label: l10n.wpKycDone, onTap: () => Navigator.pop(context, true)),
-            ),
+            if (!_done && !_unavailable)
+              Padding(
+                padding: EdgeInsets.fromLTRB(20, 10, 20, 50 + MediaQuery.of(context).viewPadding.bottom),
+                // Comme « Confirmer la mise à niveau » du site, si le suivi automatique n'a pas abouti
+                child: TpCta2(label: l10n.wpKycDone, onTap: () => _finish(null)),
+              ),
           ]),
         ),
       );

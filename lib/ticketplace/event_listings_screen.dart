@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'ticketplace_service.dart';
 import 'tp_ui.dart';
+import 'pay_config.dart';
 import 'buy_listing_screen.dart';
 import '../l10n/l10n_global.dart';
 
@@ -50,6 +51,10 @@ class _EventListingsScreenState extends State<EventListingsScreen> {
   void initState() {
     super.initState();
     _load();
+    // Frais acheteur (resale_buyer_fee_percentage) à jour
+    TpPayConfig.load().then((_) {
+      if (mounted) setState(() {});
+    });
   }
 
   Future<void> _load() async {
@@ -240,7 +245,7 @@ class _EventListingsScreenState extends State<EventListingsScreen> {
           TpKv(l10n.tpTicketCount, '${offerN(l)}'),
           TpKv(l10n.tpSeller, l10n.tpSellerVerified('${l['seller_name'] ?? l10n.tpSupporter}')),
           TpKv(l10n.tpOfferPrice, tpMad(offerTotal(l))),
-          TpKv(l10n.tpServiceFee7, tpMad(buyerFee(l))),
+          TpKv(l10n.tpServiceFeeX(tpBuyFeeLabel), tpMad(buyerFee(l))),
         ], total: TpKv(l10n.tpTotalAmount, tpMad(buyerTotal(l)))),
         TpInfo(l10n.tpWholeOfferNote,
             icon: Icons.shield_outlined),

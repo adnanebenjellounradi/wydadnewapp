@@ -3130,6 +3130,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wpErrRecipient => 'Recipient not found.';
 
   @override
+  String get wpErrNumberNotFound => 'This number does not exist.';
+
+  @override
   String get wpErrSend => 'The transfer failed.';
 
   @override
@@ -6653,4 +6656,181 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get btSeeMyTickets => 'See my tickets';
+
+  @override
+  String kyCurrentLimit(String limit) {
+    return 'Your current limit: $limit';
+  }
+
+  @override
+  String get kyChooseLevel => 'To raise your account limit, choose the level you want';
+
+  @override
+  String kyLevelTitle(String level, String limit) {
+    return 'Level $level: $limit';
+  }
+
+  @override
+  String kyUpTo(String limit) {
+    return 'You\'ll be able to hold up to $limit in your account';
+  }
+
+  @override
+  String get kyReq2 => 'ID card + biometric selfie (ShareID)';
+
+  @override
+  String get kyReq3 => 'ID card + proof of address';
+
+  @override
+  String get kyReq4 => 'Full file + proof of income';
+
+  @override
+  String get kyTime2 => '~2 min';
+
+  @override
+  String get kyTime3 => '~24h';
+
+  @override
+  String get kyTime4 => 'On file review';
+
+  @override
+  String get kyCurrentBadge => 'Current level';
+
+  @override
+  String get kyValidated => 'Validated';
+
+  @override
+  String get kyNeedL3 => 'Level 3 required';
+
+  @override
+  String get kyHowTo => 'How do I upgrade my account?';
+
+  @override
+  String get kyGuideTitle => 'Levels and documents guide:';
+
+  @override
+  String get kyGuide2 => 'Level 2 (4,000 DH): automated biometric check via ShareID (front/back ID scan and live selfie in under 2 minutes).';
+
+  @override
+  String get kyGuide3 => 'Level 3 (20,000 DH): biometric check plus a proof of address less than 3 months old (water, electricity or phone bill, or certificate).';
+
+  @override
+  String get kyGuide4 => 'Level 4 (100,000 DH): Bank Al-Maghrib legal maximum. Requires a Level 3 account and proof of income (payslip, tax notice or balance sheet).';
+
+  @override
+  String get kyStart => 'Start';
+
+  @override
+  String get kyConnecting => 'Connecting to ShareID…';
+
+  @override
+  String get kyInReviewTitle => 'Under review';
+
+  @override
+  String get kyInReviewText => 'An upgrade request is already being reviewed by our team. You\'ll be notified once it\'s approved.';
+
+  @override
+  String get kyMaxTitle => 'Maximum level reached';
+
+  @override
+  String get kyMaxText => 'Congratulations! Your account already has the maximum limit (Level 4: 100,000 DH).';
+
+  @override
+  String get kyL4NeedsL3 => 'Level 4 requires your account to be validated at Level 3 first.';
+
+  @override
+  String get kySuccessTitle => 'Verification successful!';
+
+  @override
+  String get kyApplying => 'Applying your account upgrade…';
+
+  @override
+  String get kyInProgress => 'Verification in progress… Keep this page open.';
+
+  @override
+  String get kySubmitted => 'Upgrade request submitted successfully.';
+
+  @override
+  String get kyErrPrepare => 'Error while preparing the verification';
+
+  @override
+  String get kyRetry => 'Try again';
+
+  @override
+  String wpTopupOverCap(String room, String level, String cap) {
+    return 'Amount too high: with your current balance, you can top up at most $room (level $level limit: $cap).';
+  }
+
+  @override
+  String wpTopupRoomHelper(String room, String level, String cap) {
+    return 'You can top up to $room · level $level limit: $cap';
+  }
+
+  @override
+  String wpTopupCapReached(String level, String cap) {
+    return 'Level $level limit reached ($cap). Upgrade your account to top up more.';
+  }
+
+  @override
+  String get kyTryLater => 'Service unavailable. Please try again later.';
+
+  @override
+  String tpCashplusSub(String fee) {
+    return 'Cash at a CashPlus agency · $fee% fee';
+  }
+
+  @override
+  String get btCashplusNote => 'The CashPlus code and instructions are sent to your account email. Pay the amount at an agency within 16 hours; tickets are issued once payment is received.';
+
+  @override
+  String btCashplusShare(String ref, String amount) {
+    return 'CashPlus payment reference: $ref\nAmount to pay: $amount';
+  }
+
+  @override
+  String btAgencyShare(String ref, String amount) {
+    return 'Agency payment reference: $ref\nAmount to pay: $amount';
+  }
+
+  @override
+  String get btRefCopied => 'Reference copied';
+
+  @override
+  String get wpChariRefCaps => 'CHARI REFERENCE';
+
+  @override
+  String get wpChariRefCopied => 'Chari reference copied';
+
+  @override
+  String get wpChariWithdrawCode => 'Chari withdrawal code';
+
+  @override
+  String get wpWithdrawCodeCopied => 'Withdrawal code copied';
+
+  @override
+  String get obReasonReceivedTransfer => 'it was received by transfer: transferred tickets cannot be resold.';
+
+  @override
+  String get swTransferNoResell => 'Tickets received by transfer cannot be resold.';
+
+  @override
+  String wpResaleNoteX(String pct) {
+    return 'Sale price minus resale fees ($pct). Details are in “My listings” on the Ticketplace.';
+  }
+
+  @override
+  String homeHelloX(String name) {
+    return 'Hello $name';
+  }
+
+  @override
+  String get homeHello => 'Hello,';
+
+  @override
+  String get wpTopupClosed => 'Top-ups are not available for the moment.';
+
+  @override
+  String wpTopupOrgLeft(String left) {
+    return 'Only $left left available to top up your wallet.';
+  }
 }

@@ -849,6 +849,8 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
     if (close != null && !DateTime.now().isBefore(close)) return l10n.obReasonClosed;
     if (_fromTicketplace(order)) return l10n.obReasonTicketplace;
     if (order["order_type"] == "Transfer" && !isUserReceiver(order)) return l10n.obReasonSentTransfer;
+    // Billet reçu par transfert : revente interdite, bloquée dès le bouton « Revendre »
+    if (order["order_type"] == "Transfer") return l10n.obReasonReceivedTransfer;
     final ts = c?["transfer_status"] == null ? 20 : _asInt(c?["transfer_status"]);
     if (ts == 0) return l10n.obReasonTransferPending;
     if (ts == 2) return l10n.obReasonTransferRejected;

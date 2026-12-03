@@ -3130,6 +3130,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wpErrRecipient => 'المستلم غير موجود.';
 
   @override
+  String get wpErrNumberNotFound => 'هذا الرقم غير موجود.';
+
+  @override
   String get wpErrSend => 'فشل الإرسال.';
 
   @override
@@ -6653,4 +6656,181 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get btSeeMyTickets => 'عرض تذاكري';
+
+  @override
+  String kyCurrentLimit(String limit) {
+    return 'سقفك الحالي: $limit';
+  }
+
+  @override
+  String get kyChooseLevel => 'لرفع سقف حسابك، اختر المستوى الذي تريده';
+
+  @override
+  String kyLevelTitle(String level, String limit) {
+    return 'المستوى $level: $limit';
+  }
+
+  @override
+  String kyUpTo(String limit) {
+    return 'ستتمكن من الاحتفاظ بما يصل إلى $limit في حسابك';
+  }
+
+  @override
+  String get kyReq2 => 'البطاقة الوطنية + صورة ذاتية بيومترية (ShareID)';
+
+  @override
+  String get kyReq3 => 'البطاقة الوطنية + إثبات السكن';
+
+  @override
+  String get kyReq4 => 'ملف كامل + إثبات الدخل';
+
+  @override
+  String get kyTime2 => '~2 د';
+
+  @override
+  String get kyTime3 => '~24 س';
+
+  @override
+  String get kyTime4 => 'حسب الملف';
+
+  @override
+  String get kyCurrentBadge => 'المستوى الحالي';
+
+  @override
+  String get kyValidated => 'تم التحقق';
+
+  @override
+  String get kyNeedL3 => 'يتطلب المستوى 3';
+
+  @override
+  String get kyHowTo => 'كيف أرفع مستوى حسابي؟';
+
+  @override
+  String get kyGuideTitle => 'دليل المستويات والوثائق:';
+
+  @override
+  String get kyGuide2 => 'المستوى 2 (4000 درهم): تحقق بيومتري آلي عبر ShareID (مسح البطاقة الوطنية من الجهتين وصورة ذاتية مباشرة في أقل من دقيقتين).';
+
+  @override
+  String get kyGuide3 => 'المستوى 3 (20000 درهم): تحقق بيومتري مع إثبات سكن لا يتجاوز 3 أشهر (فاتورة ماء أو كهرباء أو هاتف أو شهادة).';
+
+  @override
+  String get kyGuide4 => 'المستوى 4 (100000 درهم): الحد الأقصى القانوني لبنك المغرب. يتطلب حساباً من المستوى 3 وإثبات الدخل (ورقة الأجر أو إشعار ضريبي أو حصيلة).';
+
+  @override
+  String get kyStart => 'ابدأ';
+
+  @override
+  String get kyConnecting => 'جارٍ الاتصال بـ ShareID…';
+
+  @override
+  String get kyInReviewTitle => 'قيد المراجعة';
+
+  @override
+  String get kyInReviewText => 'طلب رفع المستوى قيد المراجعة من طرف فريقنا. سيتم إشعارك فور الموافقة عليه.';
+
+  @override
+  String get kyMaxTitle => 'تم بلوغ المستوى الأقصى';
+
+  @override
+  String get kyMaxText => 'تهانينا! حسابك يستفيد بالفعل من السقف الأقصى (المستوى 4: 100000 درهم).';
+
+  @override
+  String get kyL4NeedsL3 => 'يتطلب المستوى 4 أن يكون حسابك مصادقاً عليه في المستوى 3 أولاً.';
+
+  @override
+  String get kySuccessTitle => 'تم التحقق بنجاح!';
+
+  @override
+  String get kyApplying => 'جارٍ تطبيق رفع مستوى حسابك…';
+
+  @override
+  String get kyInProgress => 'التحقق جارٍ… أبقِ هذه الصفحة مفتوحة.';
+
+  @override
+  String get kySubmitted => 'تم إرسال طلب رفع المستوى بنجاح.';
+
+  @override
+  String get kyErrPrepare => 'خطأ أثناء تحضير التحقق';
+
+  @override
+  String get kyRetry => 'أعد المحاولة';
+
+  @override
+  String wpTopupOverCap(String room, String level, String cap) {
+    return 'المبلغ مرتفع جداً: برصيدك الحالي يمكنك الشحن بحد أقصى $room (سقف المستوى $level: $cap).';
+  }
+
+  @override
+  String wpTopupRoomHelper(String room, String level, String cap) {
+    return 'يمكنك الشحن حتى $room · سقف المستوى $level: $cap';
+  }
+
+  @override
+  String wpTopupCapReached(String level, String cap) {
+    return 'تم بلوغ سقف المستوى $level ($cap). ارفع مستوى حسابك لشحن المزيد.';
+  }
+
+  @override
+  String get kyTryLater => 'الخدمة غير متاحة. يرجى المحاولة لاحقاً.';
+
+  @override
+  String tpCashplusSub(String fee) {
+    return 'نقداً في وكالة CashPlus · رسوم $fee٪';
+  }
+
+  @override
+  String get btCashplusNote => 'يُرسَل رمز CashPlus والتعليمات إلى البريد الإلكتروني لحسابك. ادفع المبلغ في الوكالة خلال 16 ساعة؛ تُصدر التذاكر بعد الأداء.';
+
+  @override
+  String btCashplusShare(String ref, String amount) {
+    return 'مرجع الأداء CashPlus: $ref\nالمبلغ المطلوب: $amount';
+  }
+
+  @override
+  String btAgencyShare(String ref, String amount) {
+    return 'مرجع الأداء في الوكالة: $ref\nالمبلغ المطلوب: $amount';
+  }
+
+  @override
+  String get btRefCopied => 'تم نسخ المرجع';
+
+  @override
+  String get wpChariRefCaps => 'مرجع CHARI';
+
+  @override
+  String get wpChariRefCopied => 'تم نسخ مرجع Chari';
+
+  @override
+  String get wpChariWithdrawCode => 'رمز السحب Chari';
+
+  @override
+  String get wpWithdrawCodeCopied => 'تم نسخ رمز السحب';
+
+  @override
+  String get obReasonReceivedTransfer => 'تم استلامها عبر تحويل: لا يمكن إعادة بيع التذاكر المحوّلة.';
+
+  @override
+  String get swTransferNoResell => 'لا يمكن إعادة بيع التذاكر المستلمة عبر تحويل.';
+
+  @override
+  String wpResaleNoteX(String pct) {
+    return 'سعر البيع ناقص رسوم إعادة البيع ($pct). التفاصيل في «إعلاناتي» على Ticketplace.';
+  }
+
+  @override
+  String homeHelloX(String name) {
+    return 'مرحباً $name';
+  }
+
+  @override
+  String get homeHello => 'مرحباً،';
+
+  @override
+  String get wpTopupClosed => 'لا يمكن شحن الحساب في الوقت الحالي.';
+
+  @override
+  String wpTopupOrgLeft(String left) {
+    return 'لم يتبقَّ سوى $left متاحة لشحن محفظتك.';
+  }
 }

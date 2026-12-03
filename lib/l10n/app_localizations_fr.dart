@@ -3130,6 +3130,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wpErrRecipient => 'Destinataire introuvable.';
 
   @override
+  String get wpErrNumberNotFound => 'Ce numéro n\'existe pas.';
+
+  @override
   String get wpErrSend => 'L’envoi a échoué.';
 
   @override
@@ -6653,4 +6656,181 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get btSeeMyTickets => 'Voir mes billets';
+
+  @override
+  String kyCurrentLimit(String limit) {
+    return 'Ton plafond actuel : $limit';
+  }
+
+  @override
+  String get kyChooseLevel => 'Pour augmenter le plafond de ton compte, choisis le niveau que tu souhaites';
+
+  @override
+  String kyLevelTitle(String level, String limit) {
+    return 'Niveau $level : $limit';
+  }
+
+  @override
+  String kyUpTo(String limit) {
+    return 'Tu pourras avoir jusqu\'à $limit dans ton compte';
+  }
+
+  @override
+  String get kyReq2 => 'CIN + Selfie biométrique (ShareID)';
+
+  @override
+  String get kyReq3 => 'CIN + Justificatif de domicile';
+
+  @override
+  String get kyReq4 => 'Dossier complet + Revenus';
+
+  @override
+  String get kyTime2 => '~2 min';
+
+  @override
+  String get kyTime3 => '~24h';
+
+  @override
+  String get kyTime4 => 'Sur dossier';
+
+  @override
+  String get kyCurrentBadge => 'Niveau actuel';
+
+  @override
+  String get kyValidated => 'Validé';
+
+  @override
+  String get kyNeedL3 => 'Niveau 3 requis';
+
+  @override
+  String get kyHowTo => 'Comment upgrader mon compte ?';
+
+  @override
+  String get kyGuideTitle => 'Guide des niveaux et justificatifs :';
+
+  @override
+  String get kyGuide2 => 'Niveau 2 (4 000 DH) : vérification biométrique automatisée via ShareID (scan de la CIN recto/verso et selfie en direct en moins de 2 minutes).';
+
+  @override
+  String get kyGuide3 => 'Niveau 3 (20 000 DH) : vérification biométrique accompagnée d\'un justificatif de domicile de moins de 3 mois (facture eau, électricité, téléphone ou certificat).';
+
+  @override
+  String get kyGuide4 => 'Niveau 4 (100 000 DH) : plafond maximal légal Bank Al-Maghrib. Requiert un compte Niveau 3 préalable et des justificatifs de revenus (bulletin de paie, avis d\'imposition ou bilan).';
+
+  @override
+  String get kyStart => 'Commencer';
+
+  @override
+  String get kyConnecting => 'Connexion ShareID…';
+
+  @override
+  String get kyInReviewTitle => 'Examen en cours';
+
+  @override
+  String get kyInReviewText => 'Une demande de mise à niveau est déjà en cours d\'examen par nos équipes. Vous serez notifié dès sa validation.';
+
+  @override
+  String get kyMaxTitle => 'Niveau maximal atteint';
+
+  @override
+  String get kyMaxText => 'Félicitations ! Votre compte bénéficie déjà du plafond maximal (Niveau 4 : 100 000 DH).';
+
+  @override
+  String get kyL4NeedsL3 => 'Le Niveau 4 nécessite que votre compte soit d\'abord validé au Niveau 3.';
+
+  @override
+  String get kySuccessTitle => 'Vérification réussie !';
+
+  @override
+  String get kyApplying => 'Application de la mise à niveau de votre compte…';
+
+  @override
+  String get kyInProgress => 'Vérification en cours… Gardez cette page ouverte.';
+
+  @override
+  String get kySubmitted => 'Demande de mise à niveau soumise avec succès.';
+
+  @override
+  String get kyErrPrepare => 'Erreur lors de la préparation de la vérification';
+
+  @override
+  String get kyRetry => 'Réessayer';
+
+  @override
+  String wpTopupOverCap(String room, String level, String cap) {
+    return 'Montant trop élevé : avec votre solde actuel, vous pouvez alimenter au maximum $room (plafond niveau $level : $cap).';
+  }
+
+  @override
+  String wpTopupRoomHelper(String room, String level, String cap) {
+    return 'Vous pouvez alimenter jusqu\'à $room · plafond niveau $level : $cap';
+  }
+
+  @override
+  String wpTopupCapReached(String level, String cap) {
+    return 'Plafond du niveau $level atteint ($cap). Mettez à niveau votre compte pour alimenter davantage.';
+  }
+
+  @override
+  String get kyTryLater => 'Service indisponible. Veuillez réessayer plus tard.';
+
+  @override
+  String tpCashplusSub(String fee) {
+    return 'Espèces en agence CashPlus · frais $fee %';
+  }
+
+  @override
+  String get btCashplusNote => 'Le code CashPlus et les instructions sont envoyés à l\'adresse e-mail de votre compte. Réglez le montant en agence sous 16 heures ; les billets seront émis après encaissement.';
+
+  @override
+  String btCashplusShare(String ref, String amount) {
+    return 'Référence de paiement CashPlus : $ref\nMontant à régler : $amount';
+  }
+
+  @override
+  String btAgencyShare(String ref, String amount) {
+    return 'Référence de paiement en agence : $ref\nMontant à régler : $amount';
+  }
+
+  @override
+  String get btRefCopied => 'Référence copiée';
+
+  @override
+  String get wpChariRefCaps => 'RÉFÉRENCE CHARI';
+
+  @override
+  String get wpChariRefCopied => 'Référence Chari copiée';
+
+  @override
+  String get wpChariWithdrawCode => 'Code de retrait Chari';
+
+  @override
+  String get wpWithdrawCodeCopied => 'Code de retrait copié';
+
+  @override
+  String get obReasonReceivedTransfer => 'il a été reçu par transfert : les billets issus d\'un transfert ne peuvent pas être revendus.';
+
+  @override
+  String get swTransferNoResell => 'Les billets issus d\'un transfert ne peuvent pas être revendus.';
+
+  @override
+  String wpResaleNoteX(String pct) {
+    return 'Prix de vente moins les frais de revente ($pct). Le détail est dans « Mes annonces » de la Ticketplace.';
+  }
+
+  @override
+  String homeHelloX(String name) {
+    return 'Bonjour $name';
+  }
+
+  @override
+  String get homeHello => 'Bonjour,';
+
+  @override
+  String get wpTopupClosed => 'On ne peut plus alimenter son compte pour le moment.';
+
+  @override
+  String wpTopupOrgLeft(String left) {
+    return 'Plus que $left disponibles pour alimenter votre wallet.';
+  }
 }

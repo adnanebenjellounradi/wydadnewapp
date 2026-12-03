@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 import 'wp_api.dart';
 import 'wp_ui.dart';
 import '../l10n/l10n_global.dart';
+import '../ticketplace/pay_config.dart';
 
 /// Contexte partagé par tous les écrans du Wallet
 class WpCtx {
@@ -37,6 +38,15 @@ class WpCtx {
     return v > 0 ? v : 1000;
   }
 
+  /// Plafond du solde selon le niveau (1 : 1 000 · 2 : 4 000 · 3 : 20 000 · 4 : 100 000 MAD)
+  double get balanceCap => wpLevelCap(level);
+
+  /// Montant maximal qu'on peut encore ajouter au wallet sans dépasser le plafond
+  double get topupRoom {
+    final r = balanceCap - balance;
+    return r > 0 ? (r * 100).floorToDouble() / 100 : 0;
+  }
+
   double get nextLimit {
     final l = info?['limits'];
     final v = l is Map ? tpNum(l['next_limit']) : 0.0;
@@ -64,10 +74,25 @@ DateTime? wpParseDate(dynamic raw) {
 }
 
 /// Erreur de montant (plafond, solde)
+double wpLevelCap(int level) => const {1: 1000.0, 2: 4000.0, 3: 20000.0, 4: 100000.0}[level] ?? 1000.0;
+
 String? wpAmountError(WpCtx c, String text, {bool out = false, double min = 0}) {
   if (text.trim().isEmpty) return null;
   final a = wpAmount(text);
   if (a <= 0) return l10n.wpEnterAmount;
+  if (!out) {
+    // Alimentation autorisée par l'organisation (is_wallet_alimentation_enabled / total_amount_left_authorised)
+    final org = TpPayConfig.cached;
+    if (!org.walletTopupOpen) return l10n.wpTopupClosed;
+    final left = org.walletTopupLeft;
+    if (left != null && a > left) return l10n.wpTopupOrgLeft(tpMad(left));
+  }
+  // Alimentation : solde + montant ne doit pas dépasser le plafond du niveau
+  if (!out && a > c.topupRoom) {
+    return c.topupRoom <= 0
+        ? l10n.wpTopupCapReached('${c.level}', tpMad(c.balanceCap))
+        : l10n.wpTopupOverCap(tpMad(c.topupRoom), '${c.level}', tpMad(c.balanceCap));
+  }
   if (min > 0 && a < min) return l10n.wpMinAmount('${tpMad(min)}');
   if (a > c.limit) return l10n.wpLimitPerOpLevel('${tpMad(c.limit)}', '${c.level}');
   if (out && a > c.balance) return l10n.wpInsufficientBalance('${tpMad(c.balance)}');

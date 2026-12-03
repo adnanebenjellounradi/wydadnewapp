@@ -10,6 +10,7 @@ import 'ticketplace_service.dart';
 import '/wallet/wallet_service.dart';
 import '/wallet/wallet_create_page.dart';
 import '../l10n/l10n_global.dart';
+import 'pay_config.dart';
 
 // ─── Palette ──────────────────────────────────────────────────
 const tpBg1 = Color(0xFF4A0710);
@@ -25,8 +26,15 @@ const tpFaint = Color(0x73FFFFFF); // .45
 const tpFont = 'Inter'; // texte (maquette : --ui)
 const tpTitleFont = 'Unbounded'; // titres (maquette : --title)
 
-const double tpSellFee = 0.05;
-const double tpBuyFee = 0.07;
+/// Frais Ticketplace venant de l'API organization-setting
+/// (resale_seller_fee_percentage / resale_buyer_fee_percentage ; 5 % et 7 % par défaut)
+double get tpSellFee => TpPayConfig.cached.sellerFeePct / 100;
+double get tpBuyFee => TpPayConfig.cached.buyerFeePct / 100;
+
+/// « 7 % », « 2,5 % »
+String tpPct(double p) => '${p % 1 == 0 ? p.toStringAsFixed(0) : p.toStringAsFixed(1).replaceAll('.', ',')} %';
+String get tpSellFeeLabel => tpPct(TpPayConfig.cached.sellerFeePct);
+String get tpBuyFeeLabel => tpPct(TpPayConfig.cached.buyerFeePct);
 const double tpCoef = 2;
 
 // ─── Helpers numériques / dates ───────────────────────────────
@@ -1222,7 +1230,7 @@ Future<double?> tpEditListingPrice(BuildContext context,
           TpAlert(e)
         else
           TpRecap(boxed: false, rows: [
-            TpKv(l10n.tpServiceFee5, '− ${tpMad(t! * tpSellFee)}'),
+            TpKv(l10n.tpServiceFeeX(tpSellFeeLabel), '− ${tpMad(t! * tpSellFee)}'),
           ], total: TpKv(l10n.tpYouWillReceive, tpMad(t * (1 - tpSellFee)))),
         const SizedBox(height: 16),
         TpCta(

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player/video_player.dart';
 import 'launch_audio.dart';
+import 'l10n/l10n_global.dart';
 import 'authentification/pf_common.dart' show PfApi;
 import 'authentification/profile_pages.dart' show PfSessionEndedPage;
 
@@ -32,14 +33,27 @@ class _LoadingPageState extends State<LoadingPage> {
 
   /// Attend 2 tours de la vidéo (au moins 3 s ; au plus 20 s ; 3 s si la vidéo ne se charge pas)
   Future<void> _waitThenOpen() async {
-    await Future.wait([
-      Future.delayed(const Duration(seconds: 3)),
-      _twoLoops.future.timeout(const Duration(seconds: 20), onTimeout: () {}),
+    await Future.any([
+      Future.wait([
+        Future.delayed(const Duration(seconds: 3)),
+        _twoLoops.future.timeout(const Duration(seconds: 20), onTimeout: () {}),
+      ]),
+      _skipped.future, // « Passer » ou balayage
     ]);
     await _openNext();
   }
 
+  /// Passer la vidéo (bouton « Passer » ou balayage de l'écran)
+  final Completer<void> _skipped = Completer<void>();
+  void _skip() {
+    if (!_skipped.isCompleted) _skipped.complete();
+  }
+
+  bool _opening = false;
+
   Future<void> _openNext() async {
+    if (_opening) return;
+    _opening = true;
     {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('token') ?? '';
@@ -130,7 +144,16 @@ class _LoadingPageState extends State<LoadingPage> {
     final v = _video;
     return Scaffold(
       backgroundColor: const Color(0xFF120104),
-      body: Stack(
+      // Balayer l'écran (dans n'importe quel sens) fait passer la vidéo
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onHorizontalDragEnd: (d) {
+          if ((d.primaryVelocity ?? 0).abs() > 200) _skip();
+        },
+        onVerticalDragEnd: (d) {
+          if ((d.primaryVelocity ?? 0).abs() > 200) _skip();
+        },
+        child: Stack(
         fit: StackFit.expand,
         children: [
           // Image de fond (poster de la vidéo)
@@ -152,6 +175,34 @@ class _LoadingPageState extends State<LoadingPage> {
                 ),
               ),
             ),
+          // « Passer » : fait passer la vidéo
+          Positioned(
+            top: 0,
+            left: 0,
+            child: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.only(left: 20, top: 20),
+                child: Material(
+                  color: Colors.white.withOpacity(0.16),
+                  borderRadius: BorderRadius.circular(20),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(20),
+                    onTap: _skip,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        Text(l10n.prSkip,
+                            style: const TextStyle(
+                                fontFamily: 'Inter', fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white)),
+                        const SizedBox(width: 4),
+                        const Icon(Icons.chevron_right_rounded, size: 18, color: Colors.white),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
           // Bouton muet (même réglage que la présentation, gardé en cache)
           Positioned(
             top: 0,
@@ -180,6 +231,7 @@ class _LoadingPageState extends State<LoadingPage> {
             ),
           ),
         ],
+      ),
       ),
     );
   }

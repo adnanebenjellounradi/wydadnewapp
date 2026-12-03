@@ -6211,6 +6211,12 @@ abstract class AppLocalizations {
   /// **'Recipient not found.'**
   String get wpErrRecipient;
 
+  /// No description provided for @wpErrNumberNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce numéro n'existe pas.'**
+  String get wpErrNumberNotFound;
+
   /// No description provided for @wpErrSend.
   ///
   /// In en, this message translates to:
@@ -12684,6 +12690,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See my tickets'**
   String get btSeeMyTickets;
+
+  /// In fr, this message translates to:
+  /// **'Ton plafond actuel : {limit}'**
+  String kyCurrentLimit(String limit);
+
+  /// In fr, this message translates to:
+  /// **'Pour augmenter le plafond de ton compte, choisis le niveau que tu souhaites'**
+  String get kyChooseLevel;
+
+  /// In fr, this message translates to:
+  /// **'Niveau {level} : {limit}'**
+  String kyLevelTitle(String level, String limit);
+
+  /// In fr, this message translates to:
+  /// **'Tu pourras avoir jusqu'à {limit} dans ton compte'**
+  String kyUpTo(String limit);
+
+  /// In fr, this message translates to:
+  /// **'CIN + Selfie biométrique (ShareID)'**
+  String get kyReq2;
+
+  /// In fr, this message translates to:
+  /// **'CIN + Justificatif de domicile'**
+  String get kyReq3;
+
+  /// In fr, this message translates to:
+  /// **'Dossier complet + Revenus'**
+  String get kyReq4;
+
+  /// In fr, this message translates to:
+  /// **'~2 min'**
+  String get kyTime2;
+
+  /// In fr, this message translates to:
+  /// **'~24h'**
+  String get kyTime3;
+
+  /// In fr, this message translates to:
+  /// **'Sur dossier'**
+  String get kyTime4;
+
+  /// In fr, this message translates to:
+  /// **'Niveau actuel'**
+  String get kyCurrentBadge;
+
+  /// In fr, this message translates to:
+  /// **'Validé'**
+  String get kyValidated;
+
+  /// In fr, this message translates to:
+  /// **'Niveau 3 requis'**
+  String get kyNeedL3;
+
+  /// In fr, this message translates to:
+  /// **'Comment upgrader mon compte ?'**
+  String get kyHowTo;
+
+  /// In fr, this message translates to:
+  /// **'Guide des niveaux et justificatifs :'**
+  String get kyGuideTitle;
+
+  /// In fr, this message translates to:
+  /// **'Niveau 2 (4 000 DH) : vérification biométrique automatisée via ShareID (scan de la CIN recto/verso et selfie en direct en moins de 2 minutes).'**
+  String get kyGuide2;
+
+  /// In fr, this message translates to:
+  /// **'Niveau 3 (20 000 DH) : vérification biométrique accompagnée d'un justificatif de domicile de moins de 3 mois (facture eau, électricité, téléphone ou certificat).'**
+  String get kyGuide3;
+
+  /// In fr, this message translates to:
+  /// **'Niveau 4 (100 000 DH) : plafond maximal légal Bank Al-Maghrib. Requiert un compte Niveau 3 préalable et des justificatifs de revenus (bulletin de paie, avis d'imposition ou bilan).'**
+  String get kyGuide4;
+
+  /// In fr, this message translates to:
+  /// **'Commencer'**
+  String get kyStart;
+
+  /// In fr, this message translates to:
+  /// **'Connexion ShareID…'**
+  String get kyConnecting;
+
+  /// In fr, this message translates to:
+  /// **'Examen en cours'**
+  String get kyInReviewTitle;
+
+  /// In fr, this message translates to:
+  /// **'Une demande de mise à niveau est déjà en cours d'examen par nos équipes. Vous serez notifié dès sa validation.'**
+  String get kyInReviewText;
+
+  /// In fr, this message translates to:
+  /// **'Niveau maximal atteint'**
+  String get kyMaxTitle;
+
+  /// In fr, this message translates to:
+  /// **'Félicitations ! Votre compte bénéficie déjà du plafond maximal (Niveau 4 : 100 000 DH).'**
+  String get kyMaxText;
+
+  /// In fr, this message translates to:
+  /// **'Le Niveau 4 nécessite que votre compte soit d'abord validé au Niveau 3.'**
+  String get kyL4NeedsL3;
+
+  /// In fr, this message translates to:
+  /// **'Vérification réussie !'**
+  String get kySuccessTitle;
+
+  /// In fr, this message translates to:
+  /// **'Application de la mise à niveau de votre compte…'**
+  String get kyApplying;
+
+  /// In fr, this message translates to:
+  /// **'Vérification en cours… Gardez cette page ouverte.'**
+  String get kyInProgress;
+
+  /// In fr, this message translates to:
+  /// **'Demande de mise à niveau soumise avec succès.'**
+  String get kySubmitted;
+
+  /// In fr, this message translates to:
+  /// **'Erreur lors de la préparation de la vérification'**
+  String get kyErrPrepare;
+
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get kyRetry;
+
+  /// In fr, this message translates to:
+  /// **'Montant trop élevé : avec votre solde actuel, vous pouvez alimenter au maximum {room} (plafond niveau {level} : {cap}).'**
+  String wpTopupOverCap(String room, String level, String cap);
+
+  /// In fr, this message translates to:
+  /// **'Vous pouvez alimenter jusqu'à {room} · plafond niveau {level} : {cap}'**
+  String wpTopupRoomHelper(String room, String level, String cap);
+
+  /// In fr, this message translates to:
+  /// **'Plafond du niveau {level} atteint ({cap}). Mettez à niveau votre compte pour alimenter davantage.'**
+  String wpTopupCapReached(String level, String cap);
+
+  /// In fr, this message translates to:
+  /// **'Service indisponible. Veuillez réessayer plus tard.'**
+  String get kyTryLater;
+
+  /// In fr, this message translates to:
+  /// **'Espèces en agence CashPlus · frais {fee} %'**
+  String tpCashplusSub(String fee);
+
+  /// In fr, this message translates to:
+  /// **'Le code CashPlus et les instructions sont envoyés à l'adresse e-mail de votre compte. Réglez le montant en agence sous 16 heures ; les billets seront émis après encaissement.'**
+  String get btCashplusNote;
+
+  /// In fr, this message translates to:
+  /// **'Référence de paiement CashPlus : {ref} · Montant à régler : {amount}'**
+  String btCashplusShare(String ref, String amount);
+
+  /// In fr, this message translates to:
+  /// **'Référence de paiement en agence : {ref} · Montant à régler : {amount}'**
+  String btAgencyShare(String ref, String amount);
+
+  /// In fr, this message translates to:
+  /// **'Référence copiée'**
+  String get btRefCopied;
+
+  /// In fr, this message translates to:
+  /// **'RÉFÉRENCE CHARI'**
+  String get wpChariRefCaps;
+
+  /// In fr, this message translates to:
+  /// **'Référence Chari copiée'**
+  String get wpChariRefCopied;
+
+  /// In fr, this message translates to:
+  /// **'Code de retrait Chari'**
+  String get wpChariWithdrawCode;
+
+  /// In fr, this message translates to:
+  /// **'Code de retrait copié'**
+  String get wpWithdrawCodeCopied;
+
+  /// In fr, this message translates to:
+  /// **'il a été reçu par transfert : les billets issus d'un transfert ne peuvent pas être revendus.'**
+  String get obReasonReceivedTransfer;
+
+  /// In fr, this message translates to:
+  /// **'Les billets issus d'un transfert ne peuvent pas être revendus.'**
+  String get swTransferNoResell;
+
+  /// In fr, this message translates to:
+  /// **'Prix de vente moins les frais de revente ({pct}). Le détail est dans « Mes annonces » de la Ticketplace.'**
+  String wpResaleNoteX(String pct);
+
+  /// In fr, this message translates to:
+  /// **'Bonjour {name}'**
+  String homeHelloX(String name);
+
+  /// In fr, this message translates to:
+  /// **'Bonjour,'**
+  String get homeHello;
+
+  /// In fr, this message translates to:
+  /// **'On ne peut plus alimenter son compte pour le moment.'**
+  String get wpTopupClosed;
+
+  /// In fr, this message translates to:
+  /// **'Plus que {left} disponibles pour alimenter votre wallet.'**
+  String wpTopupOrgLeft(String left);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

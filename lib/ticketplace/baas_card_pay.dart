@@ -18,6 +18,7 @@ import '../wallet/wp_api.dart';
 import '../wallet/wp_ui.dart';
 import '../l10n/l10n_global.dart';
 import '../net_log.dart';
+import 'pay_config.dart';
 
 const String _baasReturn = 'https://store.ticketing.test/user/profile';
 
@@ -180,7 +181,8 @@ class _TpBaasCardPageState extends State<TpBaasCardPage> {
     final n = _cardId == null;
     return TpScaffold(
       body: ListView(children: [
-        TpHeader(title: l10n.tpBaasCard),
+        // Libellé de l'API (payment_methods_labels.baas_card), sinon « Carte bancaire Chari »
+        TpHeader(title: TpPayConfig.cached.label('baas_card', l10n.tpBaasCard)),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -149,15 +149,20 @@ class WpApi {
       _post(t, '/recharge/agency', {'amount': amount}, l10n.wpErrReference);
 
   // ─── Transférer ───
+  /// Transfert vers un numéro : une erreur 500 du serveur = numéro inconnu
+  static WpRes _numberNotFoundOn500(WpRes r) =>
+      !r.ok && r.code >= 500 ? WpRes(false, l10n.wpErrNumberNotFound, r.data, r.code, r.raw) : r;
+
   static Future<WpRes> transferPreview(String t, {required String phone, required double amount}) =>
-      _post(t, '/transfer/preview', {'recipient_phone': phone, 'amount': amount}, l10n.wpErrRecipient);
+      _post(t, '/transfer/preview', {'recipient_phone': phone, 'amount': amount}, l10n.wpErrRecipient)
+          .then(_numberNotFoundOn500);
   static Future<WpRes> transfer(String t, {required String phone, required double amount, required String pin, String? note}) =>
       _post(t, '/transfer', {
         'recipient_phone': phone,
         'amount': amount,
         'pin': pin,
         if (note != null && note.trim().isNotEmpty) 'note': note.trim(),
-      }, l10n.wpErrSend);
+      }, l10n.wpErrSend).then(_numberNotFoundOn500);
 
   // ─── Retirer / virement RIB ───
   static Future<WpRes> cashoutPreview(String t, {required double amount, required String rib, required String name}) =>
@@ -182,8 +187,9 @@ class WpApi {
   static Future<WpRes> kycStatus(String t, String kycToken) =>
       _run(http.get(Uri.parse('$_wpBase/kyc/status').replace(queryParameters: {'token': kycToken}), headers: _h(t)),
           l10n.wpErrStatus);
-  static Future<WpRes> kycUpgrade(String t, {int level = 2}) =>
-      _post(t, '/kyc/upgrade', {'level': level}, l10n.wpErrUpgrade);
+  /// [state] : jeton « state » renvoyé par /kyc/auth (ou par le retour ShareID), comme sur le site
+  static Future<WpRes> kycUpgrade(String t, {int level = 2, String? state}) =>
+      _post(t, '/kyc/upgrade', {'level': level, if (state != null && state.isNotEmpty) 'state': state}, l10n.wpErrUpgrade);
 
   // ─── Helpers de lecture ───
   static List<Map<String, dynamic>> listOf(dynamic data, [List<String> keys = const ['items', 'data', 'transactions', 'cards', 'beneficiaries']]) {

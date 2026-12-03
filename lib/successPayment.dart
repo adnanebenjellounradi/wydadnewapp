@@ -1,3 +1,4 @@
+import 'ticketplace/pay_config.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'l10n/app_localizations.dart';
@@ -116,7 +117,7 @@ class _SuccessPaymentPageState extends State<SuccessPaymentPage> {
                       ),
                       SizedBox(height: 8),
                       Text(
-                        '${l10n.paymentType}: ${widget.order["payment_type"]}',
+                        '${l10n.paymentType}: ${TpPayConfig.cached.labelForType(widget.order["payment_type"]?.toString())}',
                         style: TextStyle(
                           fontFamily: "Urbanist",
                           fontSize: 16,

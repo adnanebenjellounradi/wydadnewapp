@@ -1,3 +1,4 @@
+import 'wallet/wallet_lock.dart';
 import 'nav_home.dart';
 import 'dart:io';
 
@@ -277,9 +278,12 @@ class _MyAppState extends State<MyApp> {
                 builder: (_) => BackToHome(
                   token: args['token'] as String? ?? '',
                   organizationId: args['organizationId']?.toString(),
-                  child: WalletPage(
-                    token: args['token'] as String? ?? '',
-                    organizationId: args['organizationId']?.toString(),
+                  // Verrou empreinte / Face ID / code avant d'afficher le wallet
+                  child: WalletLockGate(
+                    child: WalletPage(
+                      token: args['token'] as String? ?? '',
+                      organizationId: args['organizationId']?.toString(),
+                    ),
                   ),
                 ),
               );

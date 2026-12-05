@@ -1,3 +1,4 @@
+import 'secure/secure_store.dart';
 import 'ticketplace/pay_config.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,7 +32,7 @@ class _SuccessPaymentPageState extends State<SuccessPaymentPage> {
     // Save token to keep user logged in
     if (widget.token.isNotEmpty) {
       SharedPreferences.getInstance().then((prefs) {
-        prefs.setString('token', widget.token);
+        TokenStore.save(widget.token);
         if (widget.currentOrganizationId != null) {
           prefs.setString('organizationId', widget.currentOrganizationId!);
         }

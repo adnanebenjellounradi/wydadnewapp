@@ -6833,4 +6833,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String wpTopupOrgLeft(String left) {
     return 'Only $left left available to top up your wallet.';
   }
+
+  @override
+  String get wlLockedTitle => 'Wydad Pay locked';
+
+  @override
+  String get wlLockedText => 'Confirm it\'s you with your fingerprint, Face ID or phone passcode to open your wallet.';
+
+  @override
+  String get wlUnlock => 'Unlock';
+
+  @override
+  String get wlPromptTitle => 'Open Wydad Pay';
+
+  @override
+  String get wlPromptSub => 'Confirm your identity';
+
+  @override
+  String get wlSettingTitle => 'Wallet lock';
+
+  @override
+  String get wlSettingText => 'Fingerprint, Face ID or phone passcode required each time you open the wallet.';
+
+  @override
+  String get wlUnavailable => 'Add a fingerprint, Face ID or screen lock on your phone to use this option.';
+
+  @override
+  String get wlEnabled => 'Wallet lock turned on';
+
+  @override
+  String get wlDisabled => 'Wallet lock turned off';
+
+  @override
+  String get wlSection => 'Wallet security';
 }

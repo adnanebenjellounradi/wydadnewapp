@@ -3442,5 +3442,16 @@
   "homeHelloX": "Hello {name}",
   "homeHello": "Hello,",
   "wpTopupClosed": "Top-ups are not available for the moment.",
-  "wpTopupOrgLeft": "Only {left} left available to top up your wallet."
+  "wpTopupOrgLeft": "Only {left} left available to top up your wallet.",
+  "wlLockedTitle": "Wydad Pay locked",
+  "wlLockedText": "Confirm it's you with your fingerprint, Face ID or phone passcode to open your wallet.",
+  "wlUnlock": "Unlock",
+  "wlPromptTitle": "Open Wydad Pay",
+  "wlPromptSub": "Confirm your identity",
+  "wlSettingTitle": "Wallet lock",
+  "wlSettingText": "Fingerprint, Face ID or phone passcode required each time you open the wallet.",
+  "wlUnavailable": "Add a fingerprint, Face ID or screen lock on your phone to use this option.",
+  "wlEnabled": "Wallet lock turned on",
+  "wlDisabled": "Wallet lock turned off",
+  "wlSection": "Wallet security"
 }

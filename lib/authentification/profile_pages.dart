@@ -2,6 +2,8 @@
 // Profil WAC — P2 QR · P3 Mes informations · P4 Sécurité · P5 Notifications
 //              P6 Déjà connecté · P7 Déconnecté · P10 Aide et contact
 // ═══════════════════════════════════════════════════════════════
+import '../secure/secure_store.dart';
+import '../wallet/wallet_lock.dart';
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
@@ -338,10 +340,39 @@ class _PfSecurityPageState extends State<PfSecurityPage> {
   String _device = '';
   String _since = '';
 
+  // ─── Sécurité du wallet : verrou empreinte / Face ID / code (désactivé par défaut) ───
+  bool _lockOn = false;
+  bool _lockAvail = true;
+  String _lockMsg = '';
+
   @override
   void initState() {
     super.initState();
     _loadDevice();
+    Future.wait([WalletLock.enabled(), DeviceAuth.available()]).then((v) {
+      if (mounted) {
+        setState(() {
+          _lockOn = v[0];
+          _lockAvail = v[1];
+        });
+      }
+    });
+  }
+
+  Future<void> _toggleLock() async {
+    if (!_lockAvail) {
+      setState(() => _lockMsg = l10n.wlUnavailable);
+      return;
+    }
+    // Activer comme désactiver : confirmation de l'identité d'abord
+    if (!await WalletLock.prompt()) return;
+    final v = !_lockOn;
+    await WalletLock.setEnabled(v);
+    if (!mounted) return;
+    setState(() {
+      _lockOn = v;
+      _lockMsg = v ? l10n.wlEnabled : l10n.wlDisabled;
+    });
   }
 
   @override
@@ -508,6 +539,15 @@ class _PfSecurityPageState extends State<PfSecurityPage> {
                 ],
               ]),
             ),
+            TpSh2(l10n.wlSection),
+            PfRow(
+              icon: Icons.fingerprint_rounded,
+              title: l10n.wlSettingTitle,
+              sub: _lockAvail ? l10n.wlSettingText : l10n.wlUnavailable,
+              trailing: Opacity(opacity: _lockAvail ? 1 : 0.4, child: WpSwitch(_lockOn && _lockAvail)),
+              onTap: _toggleLock,
+            ),
+            if (_lockMsg.isNotEmpty) TpToast(_lockMsg),
             TpSh2(l10n.pfPassword),
             PfRow(
               icon: Icons.key_rounded,
@@ -639,7 +679,7 @@ class _PfHelpPageState extends State<PfHelpPage> {
         return;
       }
       String? token = widget.token;
-      if (token == null || token.isEmpty) token = (await SharedPreferences.getInstance()).getString('token');
+      if (token == null || token.isEmpty) token = await TokenStore.read();
       if (!mounted) return;
       Navigator.pushNamed(context, '/chatbot', arguments: {'token': token ?? '', 'organizationId': widget.organizationId});
       return;

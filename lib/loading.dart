@@ -1,9 +1,9 @@
 // Écran de chargement (prototype wac-prototype (4).html, écran d1) :
 // image de fond plein écran + vidéo de lancement en boucle (muette) qui apparaît en fondu,
 // et un chant tiré au hasard parmi 3 pendant le chargement (arrêté en fondu avant l'accueil).
+import 'secure/secure_store.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player/video_player.dart';
 import 'launch_audio.dart';
 import 'l10n/l10n_global.dart';
@@ -55,8 +55,7 @@ class _LoadingPageState extends State<LoadingPage> {
     if (_opening) return;
     _opening = true;
     {
-      final prefs = await SharedPreferences.getInstance();
-      final token = prefs.getString('token') ?? '';
+      final token = await TokenStore.read() ?? '';
 
       // P7 — compte ouvert sur un autre téléphone (ou session expirée)
       if (token.isNotEmpty) {

@@ -3442,5 +3442,16 @@
   "homeHelloX": "مرحباً {name}",
   "homeHello": "مرحباً،",
   "wpTopupClosed": "لا يمكن شحن الحساب في الوقت الحالي.",
-  "wpTopupOrgLeft": "لم يتبقَّ سوى {left} متاحة لشحن محفظتك."
+  "wpTopupOrgLeft": "لم يتبقَّ سوى {left} متاحة لشحن محفظتك.",
+  "wlLockedTitle": "Wydad Pay مقفل",
+  "wlLockedText": "أكّد هويتك ببصمتك أو Face ID أو رمز هاتفك للدخول إلى محفظتك.",
+  "wlUnlock": "فتح القفل",
+  "wlPromptTitle": "الدخول إلى Wydad Pay",
+  "wlPromptSub": "أكّد هويتك",
+  "wlSettingTitle": "قفل المحفظة",
+  "wlSettingText": "البصمة أو Face ID أو رمز الهاتف عند كل فتح للمحفظة.",
+  "wlUnavailable": "أضف بصمة أو Face ID أو رمز قفل على هاتفك لاستخدام هذا الخيار.",
+  "wlEnabled": "تم تفعيل قفل المحفظة",
+  "wlDisabled": "تم إيقاف قفل المحفظة",
+  "wlSection": "أمان المحفظة"
 }

@@ -41,6 +41,11 @@ flutter {
     source = "../.."
 }
 
+dependencies {
+    // Verrou du wallet : empreinte / visage / code du téléphone
+    implementation("androidx.biometric:biometric:1.1.0")
+}
+
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)

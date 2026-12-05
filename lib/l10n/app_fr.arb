@@ -3454,5 +3454,16 @@
   "homeHello": "Bonjour,",
   "wpTopupClosed": "On ne peut plus alimenter son compte pour le moment.",
   "wpTopupOrgLeft": "Plus que {left} disponibles pour alimenter votre wallet.",
-  "@wpTopupOrgLeft": {"placeholders": {"left": {"type": "String"}}}
+  "@wpTopupOrgLeft": {"placeholders": {"left": {"type": "String"}}},
+  "wlLockedTitle": "Wydad Pay verrouillé",
+  "wlLockedText": "Confirmez votre identité avec votre empreinte, Face ID ou le code de votre téléphone pour accéder à votre wallet.",
+  "wlUnlock": "Déverrouiller",
+  "wlPromptTitle": "Accéder à Wydad Pay",
+  "wlPromptSub": "Confirmez votre identité",
+  "wlSettingTitle": "Verrouillage du wallet",
+  "wlSettingText": "Empreinte, Face ID ou code du téléphone demandé à chaque ouverture du wallet.",
+  "wlUnavailable": "Ajoutez une empreinte, Face ID ou un code de verrouillage sur votre téléphone pour utiliser cette option.",
+  "wlEnabled": "Verrouillage du wallet activé",
+  "wlDisabled": "Verrouillage du wallet désactivé",
+  "wlSection": "Sécurité du wallet"
 }

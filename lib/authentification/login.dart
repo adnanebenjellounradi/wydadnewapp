@@ -1,3 +1,4 @@
+import '../secure/secure_store.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -261,7 +262,7 @@ class _LoginPageState extends State<LoginPage> {
 
     try {
       final prefs = await SharedPreferences.getInstance();
-      final String? existingToken = prefs.getString('token');
+      final String? existingToken = await TokenStore.read();
 
       if (existingToken != null && existingToken.isNotEmpty) {
         try {
@@ -339,7 +340,7 @@ class _LoginPageState extends State<LoginPage> {
                 data['image']?.toString() ?? 'defaultuser.png');
             await prefs.setString(
                 'phone', data['phone']?.toString() ?? '');
-            await prefs.setString('token', token);
+            await TokenStore.save(token); // jeton chiffré (Keystore / Keychain)
             await prefs.setString('deviceIdPrefrences', deviceId);
             await prefs.setString('appversion', '27');
             await prefs.setString('organizationId', "20");

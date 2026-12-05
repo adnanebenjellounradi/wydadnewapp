@@ -6833,4 +6833,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String wpTopupOrgLeft(String left) {
     return 'Plus que $left disponibles pour alimenter votre wallet.';
   }
+
+  @override
+  String get wlLockedTitle => 'Wydad Pay verrouillé';
+
+  @override
+  String get wlLockedText => 'Confirmez votre identité avec votre empreinte, Face ID ou le code de votre téléphone pour accéder à votre wallet.';
+
+  @override
+  String get wlUnlock => 'Déverrouiller';
+
+  @override
+  String get wlPromptTitle => 'Accéder à Wydad Pay';
+
+  @override
+  String get wlPromptSub => 'Confirmez votre identité';
+
+  @override
+  String get wlSettingTitle => 'Verrouillage du wallet';
+
+  @override
+  String get wlSettingText => 'Empreinte, Face ID ou code du téléphone demandé à chaque ouverture du wallet.';
+
+  @override
+  String get wlUnavailable => 'Ajoutez une empreinte, Face ID ou un code de verrouillage sur votre téléphone pour utiliser cette option.';
+
+  @override
+  String get wlEnabled => 'Verrouillage du wallet activé';
+
+  @override
+  String get wlDisabled => 'Verrouillage du wallet désactivé';
+
+  @override
+  String get wlSection => 'Sécurité du wallet';
 }

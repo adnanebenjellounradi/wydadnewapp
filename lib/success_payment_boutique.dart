@@ -1,3 +1,4 @@
+import 'secure/secure_store.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'l10n/app_localizations.dart';
@@ -20,7 +21,7 @@ class SuccessPaymentBoutiquePage extends StatelessWidget {
     // Save token to keep user logged in
     if (token.isNotEmpty) {
       SharedPreferences.getInstance().then((prefs) {
-        prefs.setString('token', token);
+        TokenStore.save(token);
         if (organizationId != null) {
           prefs.setString('organizationId', organizationId);
         }

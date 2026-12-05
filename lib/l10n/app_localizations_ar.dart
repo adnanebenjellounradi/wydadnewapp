@@ -6833,4 +6833,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String wpTopupOrgLeft(String left) {
     return 'لم يتبقَّ سوى $left متاحة لشحن محفظتك.';
   }
+
+  @override
+  String get wlLockedTitle => 'Wydad Pay مقفل';
+
+  @override
+  String get wlLockedText => 'أكّد هويتك ببصمتك أو Face ID أو رمز هاتفك للدخول إلى محفظتك.';
+
+  @override
+  String get wlUnlock => 'فتح القفل';
+
+  @override
+  String get wlPromptTitle => 'الدخول إلى Wydad Pay';
+
+  @override
+  String get wlPromptSub => 'أكّد هويتك';
+
+  @override
+  String get wlSettingTitle => 'قفل المحفظة';
+
+  @override
+  String get wlSettingText => 'البصمة أو Face ID أو رمز الهاتف عند كل فتح للمحفظة.';
+
+  @override
+  String get wlUnavailable => 'أضف بصمة أو Face ID أو رمز قفل على هاتفك لاستخدام هذا الخيار.';
+
+  @override
+  String get wlEnabled => 'تم تفعيل قفل المحفظة';
+
+  @override
+  String get wlDisabled => 'تم إيقاف قفل المحفظة';
+
+  @override
+  String get wlSection => 'أمان المحفظة';
 }

@@ -12894,6 +12894,50 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Plus que {left} disponibles pour alimenter votre wallet.'**
   String wpTopupOrgLeft(String left);
+
+  /// In fr, this message translates to:
+  /// **'Wydad Pay verrouillé'**
+  String get wlLockedTitle;
+
+  /// In fr, this message translates to:
+  /// **'Confirmez votre identité avec votre empreinte, Face ID ou le code de votre téléphone pour accéder à votre wallet.'**
+  String get wlLockedText;
+
+  /// In fr, this message translates to:
+  /// **'Déverrouiller'**
+  String get wlUnlock;
+
+  /// In fr, this message translates to:
+  /// **'Accéder à Wydad Pay'**
+  String get wlPromptTitle;
+
+  /// In fr, this message translates to:
+  /// **'Confirmez votre identité'**
+  String get wlPromptSub;
+
+  /// In fr, this message translates to:
+  /// **'Verrouillage du wallet'**
+  String get wlSettingTitle;
+
+  /// In fr, this message translates to:
+  /// **'Empreinte, Face ID ou code du téléphone demandé à chaque ouverture du wallet.'**
+  String get wlSettingText;
+
+  /// In fr, this message translates to:
+  /// **'Ajoutez une empreinte, Face ID ou un code de verrouillage sur votre téléphone pour utiliser cette option.'**
+  String get wlUnavailable;
+
+  /// In fr, this message translates to:
+  /// **'Verrouillage du wallet activé'**
+  String get wlEnabled;
+
+  /// In fr, this message translates to:
+  /// **'Verrouillage du wallet désactivé'**
+  String get wlDisabled;
+
+  /// In fr, this message translates to:
+  /// **'Sécurité du wallet'**
+  String get wlSection;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

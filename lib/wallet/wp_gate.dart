@@ -6,17 +6,29 @@ import 'package:flutter/material.dart';
 import 'wp_ui.dart';
 import 'wp_core.dart';
 import 'wallet_page.dart';
+import 'wallet_lock.dart';
 
-class WpGate extends StatefulWidget {
+class WpGate extends StatelessWidget {
   final String token;
   final String? organizationId;
   final Widget Function(WpCtx c) builder;
   const WpGate({Key? key, required this.token, this.organizationId, required this.builder}) : super(key: key);
+  // Verrou empreinte / Face ID / code avant de charger et d'afficher le wallet
   @override
-  State<WpGate> createState() => _WpGateState();
+  Widget build(BuildContext context) =>
+      WalletLockGate(child: _WpGateBody(token: token, organizationId: organizationId, builder: builder));
 }
 
-class _WpGateState extends State<WpGate> {
+class _WpGateBody extends StatefulWidget {
+  final String token;
+  final String? organizationId;
+  final Widget Function(WpCtx c) builder;
+  const _WpGateBody({required this.token, this.organizationId, required this.builder});
+  @override
+  State<_WpGateBody> createState() => _WpGateState();
+}
+
+class _WpGateState extends State<_WpGateBody> {
   late final WpCtx _c = WpCtx(widget.token, organizationId: widget.organizationId);
   bool _ready = false;
 

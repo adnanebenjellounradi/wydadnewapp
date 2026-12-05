@@ -3453,5 +3453,17 @@
   "wlUnavailable": "أضف بصمة أو Face ID أو رمز قفل على هاتفك لاستخدام هذا الخيار.",
   "wlEnabled": "تم تفعيل قفل المحفظة",
   "wlDisabled": "تم إيقاف قفل المحفظة",
-  "wlSection": "أمان المحفظة"
+  "wlSection": "أمان المحفظة",
+  "trAuthTitle": "تحويل التذاكر",
+  "ntTitle": "الإشعارات",
+  "ntEmpty": "لا توجد إشعارات حالياً",
+  "ntEmptySub": "ستظهر هنا إعلانات المباريات والتذاكر وWydad Pay.",
+  "ntMarkAllRead": "تحديد الكل كمقروء",
+  "ntClear": "مسح الكل",
+  "ntClearQ": "مسح كل الإشعارات؟",
+  "ntCancel": "إلغاء",
+  "hmMenu": "القائمة",
+  "hmAssistance": "المساعدة",
+  "hmChangeLanguage": "تغيير اللغة",
+  "ntOpen": "فتح"
 }

@@ -197,7 +197,11 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
   }
 
   int _avail(Map t) => t['available_quantity'] == null ? 999 : tpInt(t['available_quantity']);
-  bool _out(Map t) => t['is_available'] != true || _avail(t) <= 0;
+  /// Catégorie indisponible : is_available, available_quantity, booking_status (comme le site)
+  bool _out(Map t) {
+    final bs = (t['booking_status'] ?? '').toString().trim().toLowerCase();
+    return t['is_available'] != true || _avail(t) <= 0 || (bs.isNotEmpty && bs != 'open');
+  }
   bool _low(Map t) => !_out(t) && _avail(t) <= 10;
 
   int get _maxQty {

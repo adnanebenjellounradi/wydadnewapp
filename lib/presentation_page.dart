@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'pmg_footer.dart';
 import 'l10n/l10n_global.dart';
 import 'launch_audio.dart';
 import 'ticketplace/tp_ui.dart' show tpFont;
@@ -201,7 +202,7 @@ class _PresentationPageState extends State<PresentationPage> {
             child: SafeArea(
               top: false,
               child: Padding(
-                padding: const EdgeInsets.only(bottom: 20),
+                padding: const EdgeInsets.only(bottom: 40), // « By PMG » à 40 px du bas
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -267,7 +268,7 @@ class _PresentationPageState extends State<PresentationPage> {
                     // CTA conditionnels (notLast vs isLast)
                     if (!_isLast) ...[
                       _PrimaryButton(label: l10n.prNext, onPressed: _next),
-                      const SizedBox(height: 63), // <span class="sp1">
+                      const SizedBox(height: 4), // espace réduit avant « WYDAD TICKETING »
                     ] else ...[
                       _PrimaryButton(
                         label: l10n.wpCreateAccount,
@@ -317,6 +318,9 @@ class _PresentationPageState extends State<PresentationPage> {
                         ),
                       ),
                     ],
+                    // Pied de page : « WYDAD TICKETING / By PMG »
+                    const SizedBox(height: 14),
+                    const PmgFooter(),
                   ],
                 ),
               ),

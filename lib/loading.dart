@@ -4,6 +4,7 @@
 import 'secure/secure_store.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'pmg_footer.dart';
 import 'package:video_player/video_player.dart';
 import 'launch_audio.dart';
 import 'l10n/l10n_global.dart';
@@ -174,6 +175,16 @@ class _LoadingPageState extends State<LoadingPage> {
                 ),
               ),
             ),
+          // Pied de page : « Wydad Ticketing by » + logo PMG
+          const Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: SafeArea(
+              top: false,
+              child: Padding(padding: EdgeInsets.only(bottom: 40), child: Center(child: PmgFooter())),
+            ),
+          ),
           // « Passer » : fait passer la vidéo
           Positioned(
             top: 0,

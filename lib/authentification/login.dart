@@ -1,3 +1,6 @@
+import '../push/notif_store.dart';
+import '../pmg_footer.dart';
+import '../push/push_service.dart';
 import '../secure/secure_store.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -292,6 +295,10 @@ class _LoginPageState extends State<LoginPage> {
           "organization_id": "20",
           "device_token": deviceId,
           "device_id": deviceId,
+          // Jeton Firebase Cloud Messaging (notifications push) — champs de l'API : fcm_token / fcm_platform
+          "fcmtoken": await PushService.currentToken(),
+          "fcm_token": await PushService.currentToken(),
+          "fcm_platform": PushService.platform,
           "appversion": "27",
         }),
       );
@@ -341,6 +348,8 @@ class _LoginPageState extends State<LoginPage> {
             await prefs.setString(
                 'phone', data['phone']?.toString() ?? '');
             await TokenStore.save(token); // jeton chiffré (Keystore / Keychain)
+            PushService.registerToken(); // jeton FCM rattaché au compte
+            NotifStore.load();
             await prefs.setString('deviceIdPrefrences', deviceId);
             await prefs.setString('appversion', '27');
             await prefs.setString('organizationId', "20");
@@ -659,6 +668,10 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                     ),
+                    // Pied de page : « Wydad Ticketing by » + logo PMG
+                    const SizedBox(height: 32),
+                    const Center(child: PmgFooter()),
+                    const SizedBox(height: 12), // + 28 px de marge de la page = 40 px sous « By PMG »
                   ],
                 ),
               ),

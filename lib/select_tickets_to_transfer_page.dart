@@ -1,3 +1,4 @@
+import 'secure/secure_store.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -26,6 +27,13 @@ class _TicketItem {
   String get sub => seat.isNotEmpty ? '$orderLabel · $seat' : orderLabel;
 }
 
+/// Empreinte / Face ID / code du téléphone avant un transfert.
+/// Téléphone sans verrouillage : on continue (rien à vérifier).
+Future<bool> confirmTransferIdentity() async {
+  if (!await DeviceAuth.available()) return true;
+  return DeviceAuth.authenticate(title: l10n.trAuthTitle, subtitle: l10n.wlPromptSub);
+}
+
 /// Lance le transfert des billets [preselectedIds] (feuille destinataire → confirmation → envoi),
 /// sans afficher de page. Renvoie true si le transfert a été effectué.
 Future<bool> openTicketTransfer(
@@ -39,6 +47,9 @@ Future<bool> openTicketTransfer(
   String? userEmail,
   required Set<int> preselectedIds,
 }) async {
+  // Vérification empreinte / Face ID / code du téléphone avant de transférer
+  if (!await confirmTransferIdentity()) return false;
+  if (!context.mounted) return false;
   final r = await Navigator.of(context).push<bool>(PageRouteBuilder(
     opaque: false,
     barrierColor: Colors.transparent,

@@ -6866,4 +6866,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wlSection => 'Sécurité du wallet';
+
+  @override
+  String get trAuthTitle => 'Transférer des billets';
+
+  @override
+  String get ntTitle => 'Notifications';
+
+  @override
+  String get ntEmpty => 'Aucune notification pour le moment';
+
+  @override
+  String get ntEmptySub => 'Les annonces de matchs, billets et Wydad Pay apparaîtront ici.';
+
+  @override
+  String get ntMarkAllRead => 'Tout marquer comme lu';
+
+  @override
+  String get ntClear => 'Tout effacer';
+
+  @override
+  String get ntClearQ => 'Effacer toutes les notifications ?';
+
+  @override
+  String get ntCancel => 'Annuler';
+
+  @override
+  String get hmMenu => 'Menu';
+
+  @override
+  String get hmAssistance => 'Assistance';
+
+  @override
+  String get hmChangeLanguage => 'Changer de langue';
+
+  @override
+  String get ntOpen => 'Ouvrir';
 }

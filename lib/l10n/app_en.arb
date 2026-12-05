@@ -3453,5 +3453,17 @@
   "wlUnavailable": "Add a fingerprint, Face ID or screen lock on your phone to use this option.",
   "wlEnabled": "Wallet lock turned on",
   "wlDisabled": "Wallet lock turned off",
-  "wlSection": "Wallet security"
+  "wlSection": "Wallet security",
+  "trAuthTitle": "Transfer tickets",
+  "ntTitle": "Notifications",
+  "ntEmpty": "No notifications yet",
+  "ntEmptySub": "Match, ticket and Wydad Pay updates will appear here.",
+  "ntMarkAllRead": "Mark all as read",
+  "ntClear": "Clear all",
+  "ntClearQ": "Clear all notifications?",
+  "ntCancel": "Cancel",
+  "hmMenu": "Menu",
+  "hmAssistance": "Support",
+  "hmChangeLanguage": "Change language",
+  "ntOpen": "Open"
 }

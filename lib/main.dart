@@ -1,4 +1,5 @@
 import 'wallet/wallet_lock.dart';
+import 'push/push_service.dart';
 import 'nav_home.dart';
 import 'dart:io';
 
@@ -73,6 +74,8 @@ void main() async {
     WebViewPlatform.instance = WebKitWebViewPlatform();
   }
   await initializeDateFormatting('fr_FR', null);
+  // Notifications push (FCM) : jeton, écouteurs, liste des notifs ; ignoré si Firebase n'est pas configuré
+  await PushService.init();
   runApp(MyApp());
 }
 
@@ -203,6 +206,7 @@ class _MyAppState extends State<MyApp> {
 
     return SecureApp(
       child: MaterialApp(
+        navigatorKey: appNavigatorKey, // ouverture des notifications depuis un clic sur une notif push
         title: 'WydadTicketing',
         locale: Locale(currentLocale),
         localizationsDelegates: AppLocalizations.localizationsDelegates,

@@ -102,6 +102,20 @@ class _ChatbotPageState extends State<ChatbotPage> {
   // ═══════════════════════════════════════════════════════
   // APPEL API /api/chat/step
   // ═══════════════════════════════════════════════════════
+  /// Question à laquelle on vient de répondre : ses boutons sont grisés (et la réponse choisie mise en avant)
+  void _markAnswered(String? chosen) {
+    for (var i = _messages.length - 1; i >= 0; i--) {
+      final m = _messages[i];
+      if (m['role'] == 'bot' && m['buttons'] is List && (m['buttons'] as List).isNotEmpty) {
+        if (m['answered'] != true) {
+          m['answered'] = true;
+          if (chosen != null) m['chosen'] = chosen;
+        }
+        break;
+      }
+    }
+  }
+
   Future<void> _loadStep({required String nodeId, String? answer}) async {
     // ✅ Si on a déjà escaladé, on ne permet plus de cliquer sur les boutons
     if (_hasEscalated) return;
@@ -110,6 +124,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
       _isLoading = true;
       _isTyping = true;
       if (answer != null) {
+        _markAnswered(answer);
         _messages.add({'role': 'user', 'content': answer});
       }
     });
@@ -259,7 +274,10 @@ class _ChatbotPageState extends State<ChatbotPage> {
     if (text.isEmpty) return;
     _liveController.clear();
 
-    setState(() => _messages.add({'role': 'user', 'content': text}));
+    setState(() {
+      _markAnswered(null);
+      _messages.add({'role': 'user', 'content': text});
+    });
     _scrollToBottom();
 
     try {
@@ -523,7 +541,10 @@ class _ChatbotPageState extends State<ChatbotPage> {
         final buttons = msg['buttons'] as List<Map<String, dynamic>>?;
 
         // ✅ On vérifie si on doit désactiver les boutons
-        final bool canClickButtons = !_hasEscalated && !_isEnd;
+        // Grisés aussi dès qu'on a répondu à cette question (ou qu'un message a suivi)
+        final bool canClickButtons =
+            !_hasEscalated && !_isEnd && !_isLoading && msg['answered'] != true && index == _messages.length - 1;
+        final String? chosen = msg['chosen']?.toString();
 
         return Padding(
           padding: const EdgeInsets.only(bottom: 16),
@@ -585,6 +606,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
                                 t.contains('مستشار'));
                           }).map((button) {
                             final label = button['label']?.toString() ?? '';
+                            final picked = chosen != null && chosen == label; // réponse choisie
                             return GestureDetector(
                               // ✅ On désactive l'action si on a déjà escaladé
                               onTap: canClickButtons
@@ -594,13 +616,17 @@ class _ChatbotPageState extends State<ChatbotPage> {
                                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(12),
-                                  color: canClickButtons
-                                      ? Colors.white.withOpacity(0.08)
-                                      : Colors.white.withOpacity(0.03), // ✅ Grisé
+                                  color: picked
+                                      ? Colors.white.withOpacity(0.16)
+                                      : canClickButtons
+                                          ? Colors.white.withOpacity(0.08)
+                                          : Colors.white.withOpacity(0.03), // ✅ Grisé
                                   border: Border.all(
-                                    color: canClickButtons
-                                        ? Colors.white.withOpacity(0.2)
-                                        : Colors.white.withOpacity(0.05), // ✅ Grisé
+                                    color: picked
+                                        ? Colors.white.withOpacity(0.45)
+                                        : canClickButtons
+                                            ? Colors.white.withOpacity(0.2)
+                                            : Colors.white.withOpacity(0.05), // ✅ Grisé
                                   ),
                                 ),
                                 child: Text(
@@ -609,7 +635,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
                                     fontFamily: tpFont,
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
-                                    color: canClickButtons
+                                    color: (canClickButtons || picked)
                                         ? Colors.white
                                         : Colors.white.withOpacity(0.3), // ✅ Grisé
                                   ),

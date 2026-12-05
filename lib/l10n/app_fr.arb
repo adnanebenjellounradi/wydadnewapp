@@ -3465,5 +3465,17 @@
   "wlUnavailable": "Ajoutez une empreinte, Face ID ou un code de verrouillage sur votre téléphone pour utiliser cette option.",
   "wlEnabled": "Verrouillage du wallet activé",
   "wlDisabled": "Verrouillage du wallet désactivé",
-  "wlSection": "Sécurité du wallet"
+  "wlSection": "Sécurité du wallet",
+  "trAuthTitle": "Transférer des billets",
+  "ntTitle": "Notifications",
+  "ntEmpty": "Aucune notification pour le moment",
+  "ntEmptySub": "Les annonces de matchs, billets et Wydad Pay apparaîtront ici.",
+  "ntMarkAllRead": "Tout marquer comme lu",
+  "ntClear": "Tout effacer",
+  "ntClearQ": "Effacer toutes les notifications ?",
+  "ntCancel": "Annuler",
+  "hmMenu": "Menu",
+  "hmAssistance": "Assistance",
+  "hmChangeLanguage": "Changer de langue",
+  "ntOpen": "Ouvrir"
 }

@@ -1,5 +1,8 @@
 import 'ticketplace/pay_config.dart';
 import 'dart:async';
+import 'dart:math' as math;
+import 'push/notif_store.dart';
+import 'push/notifications_page.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -1350,53 +1353,128 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                   style: TextStyle(fontFamily: 'Inter', fontSize: 9, color: Colors.white.withOpacity(0.65), height: 1.2)),
           ]),
         ),
-        // Langue
-        GestureDetector(
-          onTap: () => _showLanguageMenu(context),
-          child: Container(
-            height: 36,
-            padding: const EdgeInsets.symmetric(horizontal: 9),
-            // Même fond que « Voir tout »
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(9),
-              border: Border.all(color: Colors.white.withOpacity(0.45)),
-              color: _ink.withOpacity(0.55),
-            ),
-            child: Row(children: [
-              Text(widget.currentLocale.toUpperCase(),
-                  style: const TextStyle(
-                      fontFamily: tpFont, fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 0.5, color: Colors.white)),
-              const SizedBox(width: 4),
-              const Icon(Icons.keyboard_arrow_down, size: 14, color: Colors.white),
+        // Notifications (cloche + compteur), à gauche du menu
+        if (isLoggedIn) ...[
+          // Notifications (cloche + compteur de non lues)
+          ValueListenableBuilder<int>(
+            valueListenable: NotifStore.unread,
+            builder: (_, n, __) => Stack(clipBehavior: Clip.none, children: [
+              sq(
+                onTap: () async {
+                  await Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationsPage()));
+                  NotifStore.load();
+                },
+                child: Icon(n > 0 ? Icons.notifications_active_outlined : Icons.notifications_none_rounded,
+                    color: Colors.white, size: 20),
+              ),
+              if (n > 0)
+                Positioned(
+                  top: -5,
+                  right: -5,
+                  child: Container(
+                    constraints: const BoxConstraints(minWidth: 18),
+                    height: 18,
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE6112A),
+                      borderRadius: BorderRadius.circular(9),
+                      border: Border.all(color: Colors.white, width: 1.5),
+                    ),
+                    child: Text(n > 99 ? '99+' : '$n',
+                        style: const TextStyle(
+                            fontFamily: tpFont, fontSize: 10, fontWeight: FontWeight.w800, color: Colors.white, height: 1)),
+                  ),
+                ),
             ]),
           ),
-        ),
-        if (isLoggedIn) ...[
           const SizedBox(width: 8),
-          // Assistant
-          sq(
-            strong: true,
-            onTap: () {
-              if (_isSupportActivated) {
-                Navigator.pushNamed(context, '/chatbot', arguments: {
-                  'token': widget.token, 'organizationId': widget.organizationId,
-                });
-              } else {
-                _showSupportUnavailableModal(context);
-              }
-            },
-            child: const Icon(Icons.chat_bubble_outline_rounded, color: Colors.white, size: 19),
-          ),
-          const SizedBox(width: 8),
-          // Déconnexion
-          sq(
-            onTap: () => _showLogoutConfirmation(context),
-            child: const Icon(Icons.power_settings_new_rounded, color: Colors.white, size: 19),
-          ),
         ],
+        // Menu : Mon profil · Assistance · Changer de langue · Déconnexion
+        sq(
+          onTap: () => _showHomeMenu(context),
+          child: const Icon(Icons.menu_rounded, color: Colors.white, size: 21),
+        ),
       ],
     );
     return row;
+  }
+
+  /// Menu de l'en-tête (remplace les boutons langue / assistant / déconnexion)
+  void _showHomeMenu(BuildContext context) {
+    Widget item(IconData icon, String label, VoidCallback onTap, {String? trailing, bool red = false}) => InkWell(
+          onTap: () {
+            Navigator.pop(context);
+            onTap();
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 15),
+            child: Row(children: [
+              Icon(icon, size: 21, color: red ? const Color(0xFFFF8A80) : Colors.white),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(label,
+                    style: TextStyle(
+                        fontFamily: tpFont,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: red ? const Color(0xFFFF8A80) : Colors.white)),
+              ),
+              if (trailing != null)
+                Text(trailing,
+                    style: TextStyle(fontFamily: tpFont, fontSize: 12.5, fontWeight: FontWeight.w800, color: Colors.white.withOpacity(0.6))),
+              if (!red) Icon(Icons.chevron_right_rounded, color: Colors.white.withOpacity(0.4), size: 20),
+            ]),
+          ),
+        );
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: const Color(0xFF1A0207),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+      builder: (ctx) => SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 10, bottom: 12),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Container(
+              width: 40,
+              height: 4,
+              margin: const EdgeInsets.only(bottom: 10),
+              decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(2)),
+            ),
+            if (isLoggedIn)
+              item(Icons.person_outline_rounded, l10n.myProfile, () {
+                Navigator.pushNamed(context, '/editProfile', arguments: {
+                  'token': widget.token,
+                  'toggleTheme': widget.toggleTheme,
+                  'setLanguage': widget.setLanguage,
+                  'isDarkMode': widget.isDarkMode,
+                  'currentLocale': widget.currentLocale,
+                });
+              }),
+            if (isLoggedIn)
+              item(Icons.support_agent_rounded, l10n.hmAssistance, () {
+                if (_isSupportActivated) {
+                  Navigator.pushNamed(context, '/chatbot', arguments: {
+                    'token': widget.token,
+                    'organizationId': widget.organizationId,
+                  });
+                } else {
+                  _showSupportUnavailableModal(context);
+                }
+              }),
+            item(Icons.translate_rounded, l10n.hmChangeLanguage, () => _showLanguageMenu(context),
+                trailing: widget.currentLocale.toUpperCase()),
+            if (!isLoggedIn)
+              item(Icons.login_rounded, l10n.loginLink, () => Navigator.pushNamed(context, '/login')),
+            if (isLoggedIn) ...[
+              Divider(color: Colors.white.withOpacity(0.08), height: 12, indent: 22, endIndent: 22),
+              item(Icons.power_settings_new_rounded, l10n.logout, () => _showLogoutConfirmation(context), red: true),
+            ],
+          ]),
+        ),
+      ),
+    );
   }
 
   // ───────────────────────────────────────────────────────────
@@ -2292,19 +2370,10 @@ class _HomeHeroState extends State<_HomeHero> {
             // Terminé : place des boutons conservée (titre et date restent à la même hauteur)
             if (ended) const SizedBox(height: 42),
             if (!ended) Row(children: [
-              Expanded(child: GestureDetector(
+              // « Réserver » animé : reflet qui traverse le bouton + flèche qui avance, effet d'appui
+              Expanded(child: _BookButton(
+                label: e == null ? l10n.homeSeeAll : l10n.hmBook,
                 onTap: () => e == null ? widget.onAll() : widget.onOpen(e),
-                child: Container(
-                  height: 42,
-                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
-                  child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Text(e == null ? l10n.homeSeeAll : l10n.hmBook,
-                        style: const TextStyle(
-                            fontFamily: tpFont, fontSize: 15, fontWeight: FontWeight.w800, color: _redAccent)),
-                    const SizedBox(width: 8),
-                    const Icon(Icons.arrow_forward_rounded, color: _redAccent, size: 16),
-                  ]),
-                ),
               )),
               if (e != null && widget.showMyTickets) ...[
                 const SizedBox(width: 10),
@@ -2844,6 +2913,101 @@ class _WacBrandWebViewPageState extends State<_WacBrandWebViewPage> {
             if (_isLoading)
               const Center(child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(_redAccent))),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+
+/// Bouton « Réserver » de l'accueil : reflet lumineux toutes les ~3 s, flèche qui avance,
+/// léger rétrécissement à l'appui
+class _BookButton extends StatefulWidget {
+  final String label;
+  final VoidCallback onTap;
+  const _BookButton({required this.label, required this.onTap});
+  @override
+  State<_BookButton> createState() => _BookButtonState();
+}
+
+class _BookButtonState extends State<_BookButton> with SingleTickerProviderStateMixin {
+  late final AnimationController _c =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 2800))..repeat();
+  bool _down = false;
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _down = true),
+      onTapCancel: () => setState(() => _down = false),
+      onTapUp: (_) => setState(() => _down = false),
+      onTap: widget.onTap,
+      child: AnimatedScale(
+        scale: _down ? 0.95 : 1,
+        duration: const Duration(milliseconds: 120),
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (_, __) {
+            final t = _c.value;
+            // Reflet : traverse le bouton pendant les 40 premiers % du cycle
+            final sweep = (t / 0.4).clamp(0.0, 1.0);
+            // Flèche : petit aller-retour pendant le reflet
+            final nudge = t < 0.4 ? math.sin(sweep * math.pi) * 5 : 0.0;
+            return Container(
+              height: 42,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.white.withOpacity(0.25 * math.sin(sweep * math.pi)),
+                    blurRadius: 14,
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Stack(children: [
+                  if (t < 0.4)
+                    Positioned.fill(
+                      child: FractionalTranslation(
+                        translation: Offset(-1.2 + sweep * 2.4, 0),
+                        child: Transform(
+                          transform: Matrix4.skewX(-0.35),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(colors: [
+                                _redAccent.withOpacity(0),
+                                _redAccent.withOpacity(0.16),
+                                _redAccent.withOpacity(0),
+                              ]),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  Center(
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Text(widget.label,
+                          style: const TextStyle(
+                              fontFamily: tpFont, fontSize: 15, fontWeight: FontWeight.w800, color: _redAccent)),
+                      const SizedBox(width: 8),
+                      Transform.translate(
+                        offset: Offset(nudge, 0),
+                        child: const Icon(Icons.arrow_forward_rounded, color: _redAccent, size: 16),
+                      ),
+                    ]),
+                  ),
+                ]),
+              ),
+            );
+          },
         ),
       ),
     );

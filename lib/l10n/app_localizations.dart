@@ -12938,6 +12938,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Sécurité du wallet'**
   String get wlSection;
+
+  /// In fr, this message translates to:
+  /// **'Transférer des billets'**
+  String get trAuthTitle;
+
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get ntTitle;
+
+  /// In fr, this message translates to:
+  /// **'Aucune notification pour le moment'**
+  String get ntEmpty;
+
+  /// In fr, this message translates to:
+  /// **'Les annonces de matchs, billets et Wydad Pay apparaîtront ici.'**
+  String get ntEmptySub;
+
+  /// In fr, this message translates to:
+  /// **'Tout marquer comme lu'**
+  String get ntMarkAllRead;
+
+  /// In fr, this message translates to:
+  /// **'Tout effacer'**
+  String get ntClear;
+
+  /// In fr, this message translates to:
+  /// **'Effacer toutes les notifications ?'**
+  String get ntClearQ;
+
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get ntCancel;
+
+  /// In fr, this message translates to:
+  /// **'Menu'**
+  String get hmMenu;
+
+  /// In fr, this message translates to:
+  /// **'Assistance'**
+  String get hmAssistance;
+
+  /// In fr, this message translates to:
+  /// **'Changer de langue'**
+  String get hmChangeLanguage;
+
+  /// In fr, this message translates to:
+  /// **'Ouvrir'**
+  String get ntOpen;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

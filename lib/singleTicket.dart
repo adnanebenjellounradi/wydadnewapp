@@ -1,3 +1,4 @@
+import 'select_tickets_to_transfer_page.dart' show confirmTransferIdentity;
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -410,6 +411,9 @@ class _SingleTicketPageState extends State<SingleTicketPage>
   }
 
   Future<void> showTransferTicketModal(int ticketId) async {
+    // Vérification empreinte / Face ID / code du téléphone avant de transférer
+    if (!await confirmTransferIdentity()) return;
+    if (!mounted) return;
     String email = "";
 
     final emailEntered = await showDialog<bool>(

@@ -6866,4 +6866,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wlSection => 'أمان المحفظة';
+
+  @override
+  String get trAuthTitle => 'تحويل التذاكر';
+
+  @override
+  String get ntTitle => 'الإشعارات';
+
+  @override
+  String get ntEmpty => 'لا توجد إشعارات حالياً';
+
+  @override
+  String get ntEmptySub => 'ستظهر هنا إعلانات المباريات والتذاكر وWydad Pay.';
+
+  @override
+  String get ntMarkAllRead => 'تحديد الكل كمقروء';
+
+  @override
+  String get ntClear => 'مسح الكل';
+
+  @override
+  String get ntClearQ => 'مسح كل الإشعارات؟';
+
+  @override
+  String get ntCancel => 'إلغاء';
+
+  @override
+  String get hmMenu => 'القائمة';
+
+  @override
+  String get hmAssistance => 'المساعدة';
+
+  @override
+  String get hmChangeLanguage => 'تغيير اللغة';
+
+  @override
+  String get ntOpen => 'فتح';
 }

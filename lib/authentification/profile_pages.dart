@@ -340,8 +340,8 @@ class _PfSecurityPageState extends State<PfSecurityPage> {
   String _device = '';
   String _since = '';
 
-  // ─── Sécurité du wallet : verrou empreinte / Face ID / code (désactivé par défaut) ───
-  bool _lockOn = false;
+  // ─── Sécurité du wallet : verrou empreinte / Face ID / code (activé par défaut) ───
+  bool _lockOn = true;
   bool _lockAvail = true;
   String _lockMsg = '';
 

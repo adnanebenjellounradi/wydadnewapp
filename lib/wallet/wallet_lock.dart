@@ -1,5 +1,5 @@
 // Verrou de Wydad Pay : empreinte / Face ID / code du téléphone avant d'afficher le wallet.
-// Désactivé par défaut (préférence « wallet_lock_enabled », réglable dans Profil › Sécurité › Sécurité du wallet).
+// Activé par défaut (préférence « wallet_lock_enabled », réglable dans Profil › Sécurité › Sécurité du wallet).
 // Une fois déverrouillé, l'accès reste ouvert 2 min ; il se referme quand l'app passe en arrière-plan.
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -19,7 +19,7 @@ class WalletLock {
 
   static Future<bool> enabled() async {
     final p = await SharedPreferences.getInstance();
-    return p.getBool(prefKey) ?? false; // désactivé par défaut
+    return p.getBool(prefKey) ?? true; // activé par défaut
   }
 
   static Future<void> setEnabled(bool v) async {

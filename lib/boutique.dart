@@ -26,7 +26,9 @@ const _redAccent = Color(0xFFA8161F);
 String _mediaUrl(String? path) {
   if (path == null || path.trim().isEmpty) return '';
   final s = path.trim();
-  if (s.startsWith('http://') || s.startsWith('https://')) return s;
+  // Toujours en https
+  if (s.startsWith('http://')) return 'https://${s.substring(7)}';
+  if (s.startsWith('https://')) return s;
   return '$_kMediaBase$s';
 }
 
@@ -71,7 +73,8 @@ class _StoreItem {
 
   String get fullUrl {
     if (url.isEmpty) return '';
-    return (url.startsWith('http://') || url.startsWith('https://')) ? url : 'https://$url';
+    if (url.startsWith('http://')) return 'https://${url.substring(7)}';
+    return url.startsWith('https://') ? url : 'https://$url';
   }
 
   String get host => fullUrl

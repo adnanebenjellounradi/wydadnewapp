@@ -15,7 +15,8 @@ class AppUrlWebViewPage extends StatefulWidget {
   static void open(BuildContext context, String rawUrl, {required String title}) {
     var url = rawUrl.trim();
     if (url.isEmpty) return;
-    if (!url.startsWith('http://') && !url.startsWith('https://')) url = 'https://$url';
+    if (url.startsWith('http://')) url = 'https://${url.substring(7)}';
+    if (!url.startsWith('https://')) url = 'https://$url';
     Navigator.push(context, MaterialPageRoute(builder: (_) => AppUrlWebViewPage(url: url, title: title)));
   }
 

@@ -119,6 +119,7 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
       if (res.statusCode == 200 && data['success'] == true && data['data'] is Map) {
         _event = Map<String, dynamic>.from(data['data']);
         _layout = null;
+        _loadSeatCounts();
       }
     } catch (e) {
       debugPrint('fetchEvent error: $e');
@@ -140,11 +141,52 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
     }
   }
 
+  // ─── Sièges libres des catégories numérotées ───
+  /// id catégorie → nombre de sièges réservables (plan des sièges en temps réel)
+  final Map<int, int> _seatFree = {};
+
+  /// Compte les sièges libres de chaque catégorie numérotée dès l'ouverture :
+  /// une catégorie sans siège disponible est grisée tout de suite (et non à la fin de l'achat)
+  Future<void> _loadSeatCounts() async {
+    final raw = _event?['ticket'];
+    if (raw is! List) return;
+    final numbered = raw.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).where(stadiumIsNumbered).toList();
+    await Future.wait(numbered.map((t) async {
+      final id = tpInt(t['id']);
+      if (id <= 0) return;
+      try {
+        final m = await fetchSeatMap(widget.token, id, tpNum(t['price']), category: t['name']?.toString());
+        _seatFree[id] = m.seats.where((x) => x.available).length;
+      } catch (_) {
+        // Plan indisponible : on garde la disponibilité renvoyée par l'événement
+      }
+    }));
+    if (!mounted) return;
+    setState(() {
+      // Catégorie choisie devenue complète : on la désélectionne
+      final c = _cat;
+      if (c != null && _out(c)) {
+        _catId = null;
+        _seats = [];
+      }
+    });
+  }
+
   // ─── Données ───
   List<Map<String, dynamic>> get _tickets {
     final t = _event?['ticket'];
     if (t is! List) return [];
-    return t.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
+    return t.whereType<Map>().map((e) {
+      final m = Map<String, dynamic>.from(e);
+      // Catégorie numérotée : disponibilité réelle = sièges libres du plan
+      final free = _seatFree[tpInt(m['id'])];
+      if (free != null) {
+        final a = m['available_quantity'] == null ? free : tpInt(m['available_quantity']);
+        m['available_quantity'] = a < free ? a : free;
+        if (free <= 0) m['is_available'] = false;
+      }
+      return m;
+    }).toList();
   }
 
   Map<String, dynamic>? get _cat {
@@ -297,6 +339,8 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
       final ok = (res.statusCode == 200 || res.statusCode == 201) && data is Map && data['success'] == true;
       if (!ok) {
         setState(() => _error = _apiMessage(data) ?? l10n.btOrderFailed);
+        // Sièges peut-être pris entre-temps : on remet à jour les catégories
+        _loadSeatCounts();
         return;
       }
       final order = (data['data'] is Map) ? Map<String, dynamic>.from(data['data']) : <String, dynamic>{};

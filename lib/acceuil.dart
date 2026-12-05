@@ -32,7 +32,9 @@ const Duration kHomeCacheTtl = Duration(minutes: 45);
 String mediaUrl(String? path) {
   if (path == null || path.trim().isEmpty) return '';
   final s = path.trim();
-  if (s.startsWith('http://') || s.startsWith('https://')) return s;
+  // Toujours en https (une URL http:// de l'API est passée en https://)
+  if (s.startsWith('http://')) return 'https://${s.substring(7)}';
+  if (s.startsWith('https://')) return s;
   return '$kMediaBase$s';
 }
 
@@ -1335,8 +1337,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
         const SizedBox(width: 8),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-            Text('WYDAD AC', maxLines: 1, overflow: TextOverflow.ellipsis, style: _dStyle(26)),
-            // Sous « WYDAD AC », en très petit : Bonjour Nom, puis l'e-mail
+            // À côté du logo : Bonjour Nom, puis l'e-mail (titre « WYDAD AC » retiré)
             if (isLoggedIn && fullName.isNotEmpty)
               Text(l10n.homeHelloX(fullName),
                   maxLines: 1,

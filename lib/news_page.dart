@@ -164,7 +164,9 @@ class LinkText extends StatelessWidget {
 
       String url = text.substring(match.start, match.end);
       String fullUrl = url;
-      if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      if (url.startsWith('http://')) {
+        fullUrl = 'https://${url.substring(7)}';
+      } else if (!url.startsWith('https://')) {
         fullUrl = 'https://$url';
       }
 

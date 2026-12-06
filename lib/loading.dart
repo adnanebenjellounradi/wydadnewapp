@@ -182,7 +182,7 @@ class _LoadingPageState extends State<LoadingPage> {
             bottom: 0,
             child: SafeArea(
               top: false,
-              child: Padding(padding: EdgeInsets.only(bottom: 40), child: Center(child: PmgFooter())),
+              child: Padding(padding: EdgeInsets.only(bottom: 40), child: Center(child: PmgFooter(large: true))),
             ),
           ),
           // « Passer » : fait passer la vidéo

@@ -1,9 +1,11 @@
+import '../tp_dialog.dart';
 // ═══════════════════════════════════════════════════════════════
 // Profil WAC — P2 QR · P3 Mes informations · P4 Sécurité · P5 Notifications
 //              P6 Déjà connecté · P7 Déconnecté · P10 Aide et contact
 // ═══════════════════════════════════════════════════════════════
 import '../secure/secure_store.dart';
 import '../wallet/wallet_lock.dart';
+import '../push/push_service.dart';
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
@@ -187,18 +189,33 @@ class _PfInfosPageState extends State<PfInfosPage> {
       if (pw) 'password': _npw.text,
       if (pw) 'current_password': _cpw.text,
     };
+    // Chargement pendant l'enregistrement
+    showTpLoader(context);
     final r = await PfApi.update(widget.token, body);
     if (!mounted) return;
+    Navigator.of(context, rootNavigator: true).pop(); // ferme le chargement
     setState(() => _busy = false);
     if (!r.ok) {
       setState(() => _error = r.message);
+      await showTpDialog(context, title: l10n.pfErrSave, message: r.message);
       return;
     }
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('user_name', _fn.text.trim());
     await prefs.setString('user_last_name', _ln.text.trim());
     if (!mounted) return;
-    Navigator.pop(context, pw ? l10n.pfSavedWithPw : l10n.pfSaved);
+    final msg = pw ? l10n.pfSavedWithPw : l10n.pfSaved;
+    // Réponse OK dans un modal ; le bouton ramène au profil, qui se recharge
+    await showTpDialog(
+      context,
+      kind: TpDialogKind.success,
+      title: msg,
+      message: r.message.isNotEmpty && r.message != msg ? r.message : null,
+      dismissible: false,
+      primaryLabel: l10n.ok,
+    );
+    if (!mounted) return;
+    Navigator.pop(context, msg);
   }
 
   Widget _pwField(String id, String label, TextEditingController c, String hint, String? err) => PfField(
@@ -605,7 +622,32 @@ class _PfNotificationsPageState extends State<PfNotificationsPage> {
     });
   }
 
+  bool _pushBusy = false;
+
   Future<void> _toggle(String k) async {
+    if (k == 'push') {
+      // Notifications push : branché sur Firebase + serveur (jeton déclaré / retiré)
+      if (_pushBusy) return;
+      final want = !(_v['push'] ?? true);
+      setState(() {
+        _pushBusy = true;
+        _v['push'] = want;
+      });
+      final applied = await PushService.setEnabled(want);
+      if (!mounted) return;
+      setState(() {
+        _pushBusy = false;
+        _v['push'] = applied;
+      });
+      if (want && !applied) {
+        // Autorisation refusée dans le téléphone
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text(l10n.ntPermissionDenied),
+        ));
+      }
+      return;
+    }
     setState(() => _v[k] = !(_v[k] ?? false));
     final p = await SharedPreferences.getInstance();
     await p.setBool('notif_$k', _v[k]!);
@@ -732,11 +774,12 @@ class _PfHelpPageState extends State<PfHelpPage> {
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 40),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
-              card('wa', Icons.chat_outlined, l10n.pfWhatsapp, l10n.pfReplyDaytime),
+              // Ordre : Assistant · E-mail · WhatsApp
+              card('bot', Icons.support_agent_rounded, l10n.cbAssistant, l10n.pfImmediate),
               const SizedBox(width: 8),
               card('mail', Icons.mail_outline_rounded, 'E-mail', l10n.pfWithin48h),
               const SizedBox(width: 8),
-              card('bot', Icons.auto_awesome_outlined, l10n.cbAssistant, l10n.pfImmediate),
+              card('wa', Icons.chat_outlined, l10n.pfWhatsapp, l10n.pfReplyDaytime),
             ]),
             if (_toast.isNotEmpty) TpToast(_toast),
             TpSh2(l10n.pfFaq),

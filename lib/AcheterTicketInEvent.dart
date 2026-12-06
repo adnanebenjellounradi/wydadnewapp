@@ -606,7 +606,7 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
                         colors: _colors,
                         selectedId: _catId,
                         salesClosed: _salesClosed,
-                        onSelect: _selectCat,
+                        onSelect: _selectFromMap, // + défilement vers la catégorie choisie
                         // Stade Mohammed V : inscription « CASABLANCA » dans les gradins
                         caption: RegExp(r'casa|mohammed', caseSensitive: false).hasMatch(_venue) ? 'Casablanca' : null,
                       ),
@@ -639,7 +639,30 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
     return base;
   }
 
+  /// Repères des lignes de catégories (défilement depuis le plan)
+  final Map<int, GlobalKey> _catKeys = {};
+
+  /// Zone touchée sur le plan : sélection puis défilement jusqu'à sa ligne (quantité / sièges)
+  void _selectFromMap(Map<String, dynamic> t) {
+    _selectCat(t);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _catKeys[tpInt(t['id'])]?.currentContext;
+      if (ctx == null) return;
+      Scrollable.ensureVisible(
+        ctx,
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeOutCubic,
+        alignment: 0.15, // ligne en haut de l'écran, avec la quantité visible dessous
+      );
+    });
+  }
+
   Widget _catRow(Map<String, dynamic> t) {
+    final id = tpInt(t['id']);
+    return KeyedSubtree(key: _catKeys.putIfAbsent(id, () => GlobalKey()), child: _catRowBody(t));
+  }
+
+  Widget _catRowBody(Map<String, dynamic> t) {
     final id = tpInt(t['id']);
     final on = id == _catId;
     final out = _out(t) || _salesClosed;

@@ -271,14 +271,13 @@ class _SingleTicketPageState extends State<SingleTicketPage>
       builder: (loaderContext) => Center(
         child: Container(
           padding: const EdgeInsets.all(24),
+          // Chargement : même fond sombre que les modals de l'appli
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: const Color(0xFF1A0306),
             borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 12)
-            ],
+            border: Border.all(color: Colors.white.withOpacity(0.08)),
           ),
-          child: const CircularProgressIndicator(color: Color(0xFFE41E26)),
+          child: const CircularProgressIndicator(color: Colors.white),
         ),
       ),
     );
@@ -344,14 +343,13 @@ class _SingleTicketPageState extends State<SingleTicketPage>
       builder: (loaderContext) => Center(
         child: Container(
           padding: const EdgeInsets.all(24),
+          // Chargement : même fond sombre que les modals de l'appli
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: const Color(0xFF1A0306),
             borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 12)
-            ],
+            border: Border.all(color: Colors.white.withOpacity(0.08)),
           ),
-          child: const CircularProgressIndicator(color: Color(0xFFE41E26)),
+          child: const CircularProgressIndicator(color: Colors.white),
         ),
       ),
     );
@@ -765,14 +763,13 @@ class _SingleTicketPageState extends State<SingleTicketPage>
       builder: (loaderContext) => Center(
         child: Container(
           padding: const EdgeInsets.all(24),
+          // Chargement : même fond sombre que les modals de l'appli
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: const Color(0xFF1A0306),
             borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 12)
-            ],
+            border: Border.all(color: Colors.white.withOpacity(0.08)),
           ),
-          child: const CircularProgressIndicator(color: Color(0xFFE41E26)),
+          child: const CircularProgressIndicator(color: Colors.white),
         ),
       ),
     );

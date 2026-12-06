@@ -12986,6 +12986,46 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ouvrir'**
   String get ntOpen;
+
+  /// In fr, this message translates to:
+  /// **'Notifications refusées par le téléphone. Autorisez-les dans les paramètres de l'appli.'**
+  String get ntPermissionDenied;
+
+  /// In fr, this message translates to:
+  /// **'Chants des Winners 2005'**
+  String get wnTitle;
+
+  /// In fr, this message translates to:
+  /// **'Écoutez les chants du virage sur votre plateforme préférée.'**
+  String get wnSub;
+
+  /// In fr, this message translates to:
+  /// **'Écouter sur {app}'**
+  String wnListenOn(String app);
+
+  /// In fr, this message translates to:
+  /// **'Les chants des Winners'**
+  String get wnBanner;
+
+  /// In fr, this message translates to:
+  /// **'Les chants'**
+  String get wnPlaylist;
+
+  /// In fr, this message translates to:
+  /// **'En lecture'**
+  String get wnNowPlaying;
+
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les chants pour le moment.'**
+  String get wnLoadError;
+
+  /// In fr, this message translates to:
+  /// **'Ouvrir dans YouTube'**
+  String get wnOpenYoutube;
+
+  /// In fr, this message translates to:
+  /// **'Aussi sur'**
+  String get wnAlsoOn;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -3102,7 +3102,7 @@
     }
   },
   "pfQrText": "Have someone close to you scan this code to transfer you a ticket. You will then need to accept the transfer.",
-  "pfShareIdText": "My WAC ID to receive a ticket: {mail}",
+  "pfShareIdText": "Hello, to send me tickets through the Wydad Ticketing app, please use the following email address: {mail}",
   "@pfShareIdText": {
     "placeholders": {
       "mail": {
@@ -3465,5 +3465,15 @@
   "hmMenu": "Menu",
   "hmAssistance": "Support",
   "hmChangeLanguage": "Change language",
-  "ntOpen": "Open"
+  "ntOpen": "Open",
+  "ntPermissionDenied": "Notifications are blocked on this phone. Allow them in the app settings.",
+  "wnTitle": "Winners 2005 chants",
+  "wnSub": "Listen to the stands' chants on your favourite platform.",
+  "wnListenOn": "Listen on {app}",
+  "wnBanner": "The Winners' chants",
+  "wnPlaylist": "Chants",
+  "wnNowPlaying": "Now playing",
+  "wnLoadError": "Couldn't load the chants right now.",
+  "wnOpenYoutube": "Open in YouTube",
+  "wnAlsoOn": "Also on"
 }

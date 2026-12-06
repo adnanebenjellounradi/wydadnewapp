@@ -2,6 +2,7 @@ import 'ticketplace/pay_config.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'push/notif_store.dart';
+import 'winners_page.dart';
 import 'push/notifications_page.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -1645,7 +1646,54 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
         _buildBrandBanner(),
         const SizedBox(height: _kSectionGap),
         _buildFanZoneCard(context),
+        const SizedBox(height: _kSectionGap),
+        _buildWinnersBanner(),
       ],
+    );
+  }
+
+  /// Bannière Winners 2005 (après la Fan Zone) → chants sur Spotify, YouTube, Apple Music, Deezer
+  Widget _buildWinnersBanner() {
+    return GestureDetector(
+      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const WinnersPage())),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: AspectRatio(
+          aspectRatio: 686 / 386,
+          child: Stack(fit: StackFit.expand, children: [
+            Image.asset('assets/banniereWinners.jpg', fit: BoxFit.cover, semanticLabel: l10n.wnBanner),
+            // Bandeau bas : titre + bouton lecture
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(14, 24, 14, 12),
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0x00000000), Color(0xCC000000)],
+                  ),
+                ),
+                child: Row(children: [
+                  Expanded(
+                    child: Text(l10n.wnBanner,
+                        style: const TextStyle(
+                            fontFamily: tpTitleFont, fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white)),
+                  ),
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: const BoxDecoration(color: Color(0xFF1DB954), shape: BoxShape.circle),
+                    child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 24),
+                  ),
+                ]),
+              ),
+            ),
+          ]),
+        ),
+      ),
     );
   }
 
@@ -1673,7 +1721,22 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
   static const _wacYoutube = 'https://www.youtube.com/@WACofficiel';
 
   /// Toujours dans la WebView de l'app (jamais l'application YouTube)
-  void _openHighlights() => AppUrlWebViewPage.open(context, _wacYoutube, title: l10n.hmHighlightsTitle);
+  /// Chaîne YouTube du WAC (ID de @WACofficiel) — flux RSS : vidéos de la plus récente à la plus ancienne
+  static const _wacYoutubeChannelId = 'UCf65dQ8syRzRPpALKZQUcOQ';
+
+  /// Ouvre directement la dernière vidéo publiée ; à défaut, la chaîne
+  Future<void> _openHighlights() async {
+    String url = _wacYoutube;
+    try {
+      final r = await http
+          .get(Uri.parse('https://www.youtube.com/feeds/videos.xml?channel_id=$_wacYoutubeChannelId'))
+          .timeout(const Duration(seconds: 6));
+      final id = RegExp(r'<yt:videoId>([\w-]{11})</yt:videoId>').firstMatch(r.body)?.group(1);
+      if (r.statusCode == 200 && id != null) url = 'https://m.youtube.com/watch?v=$id';
+    } catch (_) {}
+    if (!mounted) return;
+    AppUrlWebViewPage.open(context, url, title: l10n.hmHighlightsTitle);
+  }
 
   Widget _buildHighlightsBanner() {
     return GestureDetector(

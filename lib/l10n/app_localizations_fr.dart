@@ -5928,7 +5928,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String pfShareIdText(String mail) {
-    return 'Mon identifiant WAC pour recevoir un billet : $mail';
+    return 'Bonjour, pour m\'envoyer des tickets via l\'application Wydad Ticketing, merci d\'utiliser l\'adresse e-mail suivante : $mail';
   }
 
   @override
@@ -6902,4 +6902,36 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ntOpen => 'Ouvrir';
+
+  @override
+  String get ntPermissionDenied => 'Notifications refusées par le téléphone. Autorisez-les dans les paramètres de l\'appli.';
+
+  @override
+  String get wnTitle => 'Chants des Winners 2005';
+
+  @override
+  String get wnSub => 'Écoutez les chants du virage sur votre plateforme préférée.';
+
+  @override
+  String wnListenOn(String app) {
+    return 'Écouter sur $app';
+  }
+
+  @override
+  String get wnBanner => 'Les chants des Winners';
+
+  @override
+  String get wnPlaylist => 'Les chants';
+
+  @override
+  String get wnNowPlaying => 'En lecture';
+
+  @override
+  String get wnLoadError => 'Impossible de charger les chants pour le moment.';
+
+  @override
+  String get wnOpenYoutube => 'Ouvrir dans YouTube';
+
+  @override
+  String get wnAlsoOn => 'Aussi sur';
 }

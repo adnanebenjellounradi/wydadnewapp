@@ -1,3 +1,4 @@
+import '../tp_dialog.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -78,142 +79,28 @@ class _InscriptionPageState extends State<InscriptionPage> {
   }
 
   void showErrorModal(String message) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: Column(
-            children: [
-              const Icon(Icons.error_outline,
-                  color: Color(0xFFE41E26), size: 60),
-              const SizedBox(height: 16),
-              Text(
-                l10n.registrationError,
-                style: const TextStyle(
-                  fontSize: 20 * tpTitleFs,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFFE41E26),
-                  fontFamily: tpTitleFont,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-          content: Text(
-            message,
-            style: TextStyle(
-              fontSize: 16 * tpFs,
-              fontFamily: tpFont,
-              color: Colors.grey[700],
-            ),
-            textAlign: TextAlign.center,
-          ),
-          actions: [
-            Center(
-              child: SizedBox(
-                width: 150,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFE41E26),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(
-                    l10n.close,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16 * tpFs,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: tpFont,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
-    );
+    // Modal commun de l'appli (tp_dialog.dart)
+    showTpDialog(context, title: l10n.registrationError, message: message);
   }
+
 
   void showSuccessModalDialog() {
     setState(() => showSuccessModal = true);
-
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: Column(
-            children: [
-              const Icon(Icons.check_circle, color: Colors.green, size: 60),
-              const SizedBox(height: 16),
-              Text(
-                l10n.registrationSuccess,
-                style: const TextStyle(
-                  fontSize: 20 * tpTitleFs,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFFE41E26),
-                  fontFamily: tpTitleFont,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-          content: Text(
-            l10n.verifyEmailMessage,
-            style: TextStyle(
-              fontSize: 16 * tpFs,
-              fontFamily: tpFont,
-              color: Colors.grey[700],
-            ),
-            textAlign: TextAlign.center,
-          ),
-          actions: [
-            Center(
-              child: SizedBox(
-                width: 150,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFE41E26),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (_) => LoginPage()),
-                    );
-                  },
-                  child: Text(
-                    l10n.close,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16 * tpFs,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: tpFont,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
+    showTpDialog(
+      context,
+      kind: TpDialogKind.success,
+      title: l10n.registrationSuccess,
+      message: l10n.verifyEmailMessage,
+      dismissible: false,
+      onPrimary: () {
+        Navigator.of(context).pop();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => LoginPage()));
       },
     ).then((_) {
-      setState(() => showSuccessModal = false);
+      if (mounted) setState(() => showSuccessModal = false);
     });
   }
+
 
   // ---------- API ----------
 

@@ -5928,7 +5928,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String pfShareIdText(String mail) {
-    return 'معرّفي في الوداد لاستلام تذكرة: $mail';
+    return 'مرحباً، لإرسال تذاكر إليّ عبر تطبيق Wydad Ticketing، يرجى استخدام البريد الإلكتروني التالي: $mail';
   }
 
   @override
@@ -6902,4 +6902,36 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ntOpen => 'فتح';
+
+  @override
+  String get ntPermissionDenied => 'الإشعارات مرفوضة على هذا الهاتف. فعّلها من إعدادات التطبيق.';
+
+  @override
+  String get wnTitle => 'أهازيج الوينرز 2005';
+
+  @override
+  String get wnSub => 'استمع إلى أهازيج المدرجات على منصتك المفضلة.';
+
+  @override
+  String wnListenOn(String app) {
+    return 'استمع على $app';
+  }
+
+  @override
+  String get wnBanner => 'أهازيج الوينرز';
+
+  @override
+  String get wnPlaylist => 'الأهازيج';
+
+  @override
+  String get wnNowPlaying => 'قيد التشغيل';
+
+  @override
+  String get wnLoadError => 'تعذّر تحميل الأهازيج حالياً.';
+
+  @override
+  String get wnOpenYoutube => 'فتح في YouTube';
+
+  @override
+  String get wnAlsoOn => 'متوفر أيضاً على';
 }

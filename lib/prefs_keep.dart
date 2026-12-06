@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'secure/secure_store.dart';
 import 'push/push_service.dart';
 
-const kDevicePrefKeys = ['locale', 'launch_audio_muted', 'wallet_hide_balance', 'wallet_lock_enabled', 'fcm_token', 'deviceIdPrefrences'];
+const kDevicePrefKeys = ['locale', 'launch_audio_muted', 'wallet_hide_balance', 'wallet_lock_enabled', 'fcm_token', 'deviceIdPrefrences', 'notif_push'];
 
 Future<void> clearPrefsKeepingDeviceSettings(SharedPreferences prefs) async {
   // Ce téléphone ne doit plus recevoir les notifications du compte qui se déconnecte

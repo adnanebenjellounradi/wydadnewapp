@@ -1,3 +1,4 @@
+import 'tp_dialog.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -403,34 +404,21 @@ class _ChatbotPageState extends State<ChatbotPage> {
 
   void _showConversationEndedModal() {
     if (!mounted) return;
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF2E0409),
-        title: Text(
-          l10n.cbEnded,
-          style: TextStyle(color: Colors.white, fontFamily: tpFont, fontWeight: FontWeight.bold),
-        ),
-        content: Text(
-          l10n.cbEndedText,
-          style: TextStyle(color: Colors.white70, fontFamily: tpFont),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-              Navigator.of(context).pop();
-            },
-            child: Text(
-              l10n.qzBackHome,
-              style: TextStyle(color: Color(0xFFF5CD52), fontFamily: tpFont),
-            ),
-          ),
-        ],
-      ),
+    showTpDialog(
+      context,
+      kind: TpDialogKind.info,
+      icon: Icons.support_agent_rounded,
+      title: l10n.cbEnded,
+      message: l10n.cbEndedText,
+      dismissible: false,
+      primaryLabel: l10n.qzBackHome,
+      onPrimary: () {
+        Navigator.of(context).pop();
+        Navigator.of(context).pop();
+      },
     );
   }
+
 
   // ═══════════════════════════════════════════════════════
   // BUILD
@@ -487,8 +475,9 @@ class _ChatbotPageState extends State<ChatbotPage> {
           CircleAvatar(
             radius: 18,
             backgroundColor: _liveMode ? const Color(0xFFF5CD52) : const Color(0xFFE41E26),
+            // Même icône que « Assistance » dans le menu de l'accueil
             child: Icon(
-              _liveMode ? Icons.headset_mic : Icons.smart_toy,
+              Icons.support_agent_rounded,
               color: Colors.white,
               size: 20,
             ),
@@ -559,7 +548,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
                     radius: 16,
                     backgroundColor: isAgent ? const Color(0xFFF5CD52) : const Color(0xFFE41E26),
                     child: Icon(
-                      isAgent ? Icons.headset_mic : Icons.smart_toy,
+                      Icons.support_agent_rounded, // même icône qu'« Assistance » (accueil)
                       color: Colors.white,
                       size: 16,
                     ),
@@ -578,9 +567,10 @@ class _ChatbotPageState extends State<ChatbotPage> {
                           bottomLeft: Radius.circular(isUser ? 16 : 4),
                           bottomRight: Radius.circular(isUser ? 4 : 16),
                         ),
-                        gradient: isUser ? const LinearGradient(colors: [Color(0xFFD11A2A), Color(0xFFA8161F)]) : null,
-                        color: isUser ? null : Colors.white.withOpacity(0.08),
-                        border: isUser ? null : Border.all(color: Colors.white.withOpacity(0.14)),
+                        // Questions du chatbot : fond rouge, texte blanc ; réponses du client : bulle claire
+                        gradient: isUser ? null : const LinearGradient(colors: [Color(0xFFD11A2A), Color(0xFFA8161F)]),
+                        color: isUser ? Colors.white.withOpacity(0.10) : null,
+                        border: isUser ? Border.all(color: Colors.white.withOpacity(0.18)) : null,
                       ),
                       child: Text(
                         msg['content'] ?? '',
@@ -666,7 +656,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
             child: CircleAvatar(
               radius: 16,
               backgroundColor: Color(0xFFF5CD52),
-              child: Icon(Icons.headset_mic, color: Colors.white, size: 16),
+              child: Icon(Icons.support_agent_rounded, color: Colors.white, size: 16),
             ),
           ),
           Container(

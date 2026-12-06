@@ -1,3 +1,4 @@
+import 'tp_dialog.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -465,21 +466,16 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
 
   void _showAlreadyParticipatedDialog() {
     final l10n = AppLocalizations.of(context)!;
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.alreadyParticipated),
-        content: Text(l10n.alreadyParticipatedMessage),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(l10n.ok),
-          ),
-        ],
-      ),
+    showTpDialog(
+      context,
+      kind: TpDialogKind.info,
+      title: l10n.alreadyParticipated,
+      message: l10n.alreadyParticipatedMessage,
+      primaryLabel: l10n.ok,
+      dismissible: false,
     );
   }
+
 
   void _startTimer() {
     _timeLeft = 20;
@@ -585,20 +581,15 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
 
   void _showInfoMissingDialog() {
     final l10n = AppLocalizations.of(context)!;
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.missingInformation),
-        content: Text(l10n.loginToSaveScore),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(l10n.ok),
-          ),
-        ],
-      ),
+    showTpDialog(
+      context,
+      kind: TpDialogKind.warning,
+      title: l10n.missingInformation,
+      message: l10n.loginToSaveScore,
+      primaryLabel: l10n.ok,
     );
   }
+
 
   void _showParticipationSuccess() {
     final l10n = AppLocalizations.of(context)!;

@@ -5928,7 +5928,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pfShareIdText(String mail) {
-    return 'My WAC ID to receive a ticket: $mail';
+    return 'Hello, to send me tickets through the Wydad Ticketing app, please use the following email address: $mail';
   }
 
   @override
@@ -6902,4 +6902,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ntOpen => 'Open';
+
+  @override
+  String get ntPermissionDenied => 'Notifications are blocked on this phone. Allow them in the app settings.';
+
+  @override
+  String get wnTitle => 'Winners 2005 chants';
+
+  @override
+  String get wnSub => 'Listen to the stands\' chants on your favourite platform.';
+
+  @override
+  String wnListenOn(String app) {
+    return 'Listen on $app';
+  }
+
+  @override
+  String get wnBanner => 'The Winners\' chants';
+
+  @override
+  String get wnPlaylist => 'Chants';
+
+  @override
+  String get wnNowPlaying => 'Now playing';
+
+  @override
+  String get wnLoadError => 'Couldn\'t load the chants right now.';
+
+  @override
+  String get wnOpenYoutube => 'Open in YouTube';
+
+  @override
+  String get wnAlsoOn => 'Also on';
 }

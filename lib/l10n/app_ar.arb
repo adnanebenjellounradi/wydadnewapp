@@ -3102,7 +3102,7 @@
     }
   },
   "pfQrText": "اطلب من أحد المقربين مسح هذا الرمز ليحوّل لك تذكرة. سيتعين عليك بعد ذلك قبول التحويل.",
-  "pfShareIdText": "معرّفي في الوداد لاستلام تذكرة: {mail}",
+  "pfShareIdText": "مرحباً، لإرسال تذاكر إليّ عبر تطبيق Wydad Ticketing، يرجى استخدام البريد الإلكتروني التالي: {mail}",
   "@pfShareIdText": {
     "placeholders": {
       "mail": {
@@ -3465,5 +3465,15 @@
   "hmMenu": "القائمة",
   "hmAssistance": "المساعدة",
   "hmChangeLanguage": "تغيير اللغة",
-  "ntOpen": "فتح"
+  "ntOpen": "فتح",
+  "ntPermissionDenied": "الإشعارات مرفوضة على هذا الهاتف. فعّلها من إعدادات التطبيق.",
+  "wnTitle": "أهازيج الوينرز 2005",
+  "wnSub": "استمع إلى أهازيج المدرجات على منصتك المفضلة.",
+  "wnListenOn": "استمع على {app}",
+  "wnBanner": "أهازيج الوينرز",
+  "wnPlaylist": "الأهازيج",
+  "wnNowPlaying": "قيد التشغيل",
+  "wnLoadError": "تعذّر تحميل الأهازيج حالياً.",
+  "wnOpenYoutube": "فتح في YouTube",
+  "wnAlsoOn": "متوفر أيضاً على"
 }

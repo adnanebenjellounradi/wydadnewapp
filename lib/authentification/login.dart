@@ -1,3 +1,4 @@
+import '../tp_dialog.dart';
 import '../push/notif_store.dart';
 import '../pmg_footer.dart';
 import '../push/push_service.dart';
@@ -88,165 +89,22 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _showErrorModal(String message) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: Column(
-            children: [
-              const Icon(Icons.error_outline,
-                  color: Color(0xFFE41E26), size: 50),
-              const SizedBox(height: 12),
-              Text(
-                l10n.loginError,
-                style: const TextStyle(
-                  fontSize: 17 * tpFs,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFFE41E26),
-                  fontFamily: tpFont,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-          content: Text(
-            message,
-            style: TextStyle(
-              fontSize: 13 * tpFs,
-              fontFamily: tpFont,
-              color: Colors.grey[700],
-            ),
-            textAlign: TextAlign.center,
-          ),
-          actions: [
-            Center(
-              child: SizedBox(
-                width: 140,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFE41E26),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                  ),
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(
-                    l10n.close,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 13 * tpFs,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: tpFont,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
+    // Modal commun de l'appli (tp_dialog.dart)
+    showTpDialog(context, title: l10n.loginError, message: message);
+  }
+
+
+  void _showAlreadyConnectedModal() {
+    showTpDialog(
+      context,
+      kind: TpDialogKind.warning,
+      icon: Icons.devices_other_rounded,
+      title: l10n.alreadyConnected,
+      message: l10n.alreadyConnectedMessage,
+      extra: TpDialogNote(l10n.disconnectInstructions),
     );
   }
 
-  void _showAlreadyConnectedModal() {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: Column(
-            children: [
-              const Icon(Icons.devices_other, color: Colors.orange, size: 50),
-              const SizedBox(height: 12),
-              Text(
-                l10n.alreadyConnected,
-                style: const TextStyle(
-                  fontSize: 17 * tpFs,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.orange,
-                  fontFamily: tpFont,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                l10n.alreadyConnectedMessage,
-                style: TextStyle(
-                  fontSize: 12 * tpFs,
-                  fontFamily: tpFont,
-                  color: Colors.grey[700],
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 14),
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: Colors.blue.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.blue.withOpacity(0.3)),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.info_outline,
-                        color: Colors.blue, size: 18),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        l10n.disconnectInstructions,
-                        style: TextStyle(
-                          fontSize: 12 * tpFs,
-                          fontFamily: tpFont,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.blue[800],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          actions: [
-            Center(
-              child: SizedBox(
-                width: 140,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFE41E26),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                  ),
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(
-                    l10n.close,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 13 * tpFs,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: tpFont,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
 
   Future<void> _login(BuildContext context) async {
     final String email = emailController.text.trim();
@@ -296,8 +154,9 @@ class _LoginPageState extends State<LoginPage> {
           "device_token": deviceId,
           "device_id": deviceId,
           // Jeton Firebase Cloud Messaging (notifications push) — champs de l'API : fcm_token / fcm_platform
-          "fcmtoken": await PushService.currentToken(),
-          "fcm_token": await PushService.currentToken(),
+          // Notifications push coupées dans le profil → aucun jeton envoyé
+          "fcmtoken": await PushService.enabled() ? await PushService.currentToken() : '',
+          "fcm_token": await PushService.enabled() ? await PushService.currentToken() : '',
           "fcm_platform": PushService.platform,
           "appversion": "27",
         }),

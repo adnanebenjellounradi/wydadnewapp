@@ -3102,7 +3102,7 @@
     }
   },
   "pfQrText": "Faites scanner ce code par un proche pour qu’il vous transfère un billet. Vous devrez ensuite accepter le transfert.",
-  "pfShareIdText": "Mon identifiant WAC pour recevoir un billet : {mail}",
+  "pfShareIdText": "Bonjour, pour m'envoyer des tickets via l'application Wydad Ticketing, merci d'utiliser l'adresse e-mail suivante : {mail}",
   "@pfShareIdText": {
     "placeholders": {
       "mail": {
@@ -3477,5 +3477,16 @@
   "hmMenu": "Menu",
   "hmAssistance": "Assistance",
   "hmChangeLanguage": "Changer de langue",
-  "ntOpen": "Ouvrir"
+  "ntOpen": "Ouvrir",
+  "ntPermissionDenied": "Notifications refusées par le téléphone. Autorisez-les dans les paramètres de l'appli.",
+  "wnTitle": "Chants des Winners 2005",
+  "wnSub": "Écoutez les chants du virage sur votre plateforme préférée.",
+  "wnListenOn": "Écouter sur {app}",
+  "wnBanner": "Les chants des Winners",
+  "@wnListenOn": {"placeholders": {"app": {"type": "String"}}},
+  "wnPlaylist": "Les chants",
+  "wnNowPlaying": "En lecture",
+  "wnLoadError": "Impossible de charger les chants pour le moment.",
+  "wnOpenYoutube": "Ouvrir dans YouTube",
+  "wnAlsoOn": "Aussi sur"
 }

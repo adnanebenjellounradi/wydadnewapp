@@ -62,12 +62,14 @@ class PushService {
     final fm = FirebaseMessaging.instance;
     FirebaseMessaging.onBackgroundMessage(firebaseBackgroundHandler);
 
-    // Autorisation (iOS, Android 13+)
-    try {
-      await fm.requestPermission(alert: true, badge: true, sound: true);
-      // iOS : bannière aussi quand l'appli est ouverte
-      await fm.setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
-    } catch (_) {}
+    // Autorisation (iOS, Android 13+) — seulement si le client n'a pas coupé les notifs
+    if (await enabled()) {
+      try {
+        await fm.requestPermission(alert: true, badge: true, sound: true);
+        // iOS : bannière aussi quand l'appli est ouverte
+        await fm.setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
+      } catch (_) {}
+    }
 
     // Jeton FCM (gardé pour la prochaine connexion)
     try {
@@ -89,7 +91,7 @@ class PushService {
     FirebaseMessaging.onMessage.listen((m) async {
       final n = _toItem(m);
       await NotifStore.add(n);
-      _showBanner(n);
+      if (await enabled()) _showBanner(n);
       NotifStore.load();
     });
 
@@ -109,10 +111,52 @@ class PushService {
 
   static String get platform => Platform.isIOS ? 'ios' : 'android';
 
+  static const enabledPref = 'notif_push';
+
+  /// Réglage Profil › Notifications › « Notifications push sur ce téléphone » (activé par défaut)
+  static Future<bool> enabled() async {
+    final p = await SharedPreferences.getInstance();
+    return p.getBool(enabledPref) ?? true;
+  }
+
+  /// Active / coupe les notifications push de ce téléphone.
+  ///   • coupé : jeton retiré du serveur (POST /fcm-token/remove) et supprimé chez Firebase → plus rien n'arrive
+  ///   • activé : autorisation redemandée, nouveau jeton déclaré au serveur
+  /// Renvoie l'état réellement appliqué (false si l'utilisateur refuse l'autorisation du téléphone).
+  static Future<bool> setEnabled(bool on) async {
+    final p = await SharedPreferences.getInstance();
+    if (!on) {
+      await unregisterToken();
+      if (_ready) {
+        try {
+          await FirebaseMessaging.instance.deleteToken();
+        } catch (_) {}
+      }
+      token = null;
+      await p.remove(_prefKey);
+      await p.setBool(enabledPref, false);
+      return false;
+    }
+    await p.setBool(enabledPref, true);
+    if (!_ready) return true; // Firebase indisponible ici (Windows…) : réglage seul
+    try {
+      final s = await FirebaseMessaging.instance.requestPermission(alert: true, badge: true, sound: true);
+      if (s.authorizationStatus == AuthorizationStatus.denied) {
+        await p.setBool(enabledPref, false);
+        return false;
+      }
+      token = await FirebaseMessaging.instance.getToken();
+      await _saveToken(token);
+    } catch (_) {}
+    await registerToken();
+    return true;
+  }
+
   static const _api = 'https://ticketing.ma/api/customer/fcm-token';
 
   /// POST /api/customer/fcm-token {fcm_token, platform, device_id} — client connecté
   static Future<void> registerToken() async {
+    if (!await enabled()) return; // notifications push coupées dans le profil
     final auth = await TokenStore.read();
     final t = await currentToken();
     if (auth == null || auth.isEmpty || t.isEmpty) return;
@@ -171,11 +215,19 @@ class PushService {
     final ctx = appNavigatorKey.currentContext;
     if (ctx == null) return;
     final messenger = ScaffoldMessenger.maybeOf(ctx);
-    messenger?.showSnackBar(SnackBar(
+    if (messenger == null) return;
+    messenger.showSnackBar(SnackBar(
       behavior: SnackBarBehavior.floating,
       backgroundColor: const Color(0xFF3A050C),
       duration: const Duration(seconds: 5),
-      content: Row(children: [
+      // Toute la bannière est cliquable (pas seulement la flèche)
+      content: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          messenger.hideCurrentSnackBar();
+          _openList();
+        },
+        child: Row(children: [
         const Icon(Icons.notifications_active_rounded, color: Colors.white, size: 20),
         const SizedBox(width: 10),
         Expanded(
@@ -187,8 +239,9 @@ class PushService {
                   style: const TextStyle(fontFamily: 'Inter', fontSize: 12.5, color: Colors.white70)),
           ]),
         ),
+        const Icon(Icons.chevron_right_rounded, color: Colors.white70, size: 22),
       ]),
-      action: SnackBarAction(label: '›', textColor: Colors.white, onPressed: _openList),
+      ),
     ));
   }
 }

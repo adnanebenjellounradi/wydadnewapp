@@ -15,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'l10n/l10n_global.dart';
 import 'ticketplace/tp_ui.dart';
+import 'winners_page.dart';
 
 const _kOrgUrl = 'https://quizzbackoff.ma/api/public/organisation/5';
 const _kOrgUid = 'dsqqqqqlkkkkljlkwwwwwww';
@@ -263,6 +264,20 @@ class _FanZonePageState extends State<FanZonePage> {
                   cta: _potmOn ? l10n.fzVote : l10n.comingSoon,
                   on: _potmOn,
                   onTap: () => _onGame(_Game.potm),
+                ),
+                // Chants des Winners 2005 (même bannière que sur l'accueil)
+                GestureDetector(
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const WinnersPage())),
+                  child: Container(
+                    margin: const EdgeInsets.only(top: 14),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: AspectRatio(
+                        aspectRatio: 686 / 386,
+                        child: Image.asset('assets/banniereWinners.jpg', fit: BoxFit.cover, semanticLabel: l10n.wnBanner),
+                      ),
+                    ),
+                  ),
                 ),
                 // D'autres jeux arrivent
                 Container(

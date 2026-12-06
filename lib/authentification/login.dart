@@ -1,6 +1,5 @@
 import '../tp_dialog.dart';
 import '../push/notif_store.dart';
-import '../pmg_footer.dart';
 import '../push/push_service.dart';
 import '../secure/secure_store.dart';
 import 'dart:convert';
@@ -527,10 +526,7 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                     ),
-                    // Pied de page : « Wydad Ticketing by » + logo PMG
-                    const SizedBox(height: 32),
-                    const Center(child: PmgFooter()),
-                    const SizedBox(height: 12), // + 28 px de marge de la page = 40 px sous « By PMG »
+                    const SizedBox(height: 12),
                   ],
                 ),
               ),

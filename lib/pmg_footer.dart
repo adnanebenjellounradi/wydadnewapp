@@ -15,7 +15,7 @@ class PmgFooter extends StatelessWidget {
   Widget build(BuildContext context) => Opacity(
         opacity: opacity,
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text('WYDAD TICKETING',
+          Text('Wydad Ticketing',
               style: _style.copyWith(fontSize: large ? 16 : 12, fontWeight: large ? FontWeight.w900 : FontWeight.w800)),
           const SizedBox(height: 4),
           Row(mainAxisSize: MainAxisSize.min, children: [

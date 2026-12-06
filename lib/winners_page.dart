@@ -24,7 +24,7 @@ class WinnersPage extends StatefulWidget {
         channelUrl = 'https://www.youtube.com/@winners2005',
         title = 'Winners 2005',
         banner = 'assets/banniereWinners.jpg',
-        bannerRatio = 686 / 386,
+        bannerRatio = 2172 / 724,
         playLatest = false,
         super(key: key);
 

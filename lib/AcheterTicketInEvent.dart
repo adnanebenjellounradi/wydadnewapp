@@ -730,7 +730,7 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: const Color(0x33FEE15A),
+                          color: Colors.black, // sièges choisis : fond noir
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(x.label, style: tpText(size: 13, w: FontWeight.w800, color: kSeatPrimary)),

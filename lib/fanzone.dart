@@ -210,7 +210,7 @@ class _FanZonePageState extends State<FanZonePage> {
         onRefresh: _refresh,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.only(bottom: 30),
+          padding: const EdgeInsets.only(bottom: 90), // 30 + 60 px
           children: [
             // En-tête : ‹ · blason · Fan Zone
             Padding(
@@ -273,7 +273,7 @@ class _FanZonePageState extends State<FanZonePage> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(16),
                       child: AspectRatio(
-                        aspectRatio: 686 / 386,
+                        aspectRatio: 2172 / 724,
                         child: Image.asset('assets/banniereWinners.jpg', fit: BoxFit.cover, semanticLabel: l10n.wnBanner),
                       ),
                     ),

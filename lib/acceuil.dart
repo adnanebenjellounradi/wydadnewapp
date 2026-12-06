@@ -1229,8 +1229,22 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
               children: [
                 // Match en vente → héros match ; sinon → actualités en héros
                 if (_actusOnTop) _buildActuHero(context) else _buildHero(context),
+                // Sous le bloc match (noir jusqu'à 20 px sous les boutons) : fondu noir → couleur de la page
+                if (!_actusOnTop && !_eventsLoading)
+                  const SizedBox(
+                    height: _kSectionGap,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0xFF000000), Color(0x00000000)],
+                        ),
+                      ),
+                    ),
+                  ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, _kSectionGap, 16, 0),
+                  padding: EdgeInsets.fromLTRB(16, !_actusOnTop && !_eventsLoading ? 0 : _kSectionGap, 16, 0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -1488,12 +1502,10 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
   // ───────────────────────────────────────────────────────────
   Widget _buildHero(BuildContext context) {
     final top = MediaQuery.of(context).padding.top;
-    return SizedBox(
-      height: 468 + top,
-      child: Stack(children: [
-        Positioned.fill(
-          child: _eventsLoading
-              ? _HeroSkeleton(topInset: top)
+    // Hauteur dictée par le héros (affiche pleine largeur) ; fixe pendant le chargement
+    return Stack(children: [
+        _eventsLoading
+              ? SizedBox(height: 540 + top, child: _HeroSkeleton(topInset: top))
               : _HomeHero(
             key: ValueKey(_homeEvents.map((e) => e['id']).join('-')),
             events: _homeEvents,
@@ -1503,10 +1515,8 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
             showMyTickets: isLoggedIn, // « Mes tickets » seulement si connecté
             onAll: _openAllEvents,
           ),
-        ),
         Positioned(left: 20, right: 20, top: top + 16, child: _buildHeader(context)),
-      ]),
-    );
+      ]);
   }
 
   // ───────────────────────────────────────────────────────────
@@ -1668,7 +1678,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
         child: AspectRatio(
-          aspectRatio: 686 / 386,
+          aspectRatio: 2172 / 724,
           // Image seule, sans texte ni bouton
           child: Image.asset('assets/banniereWinners.jpg', fit: BoxFit.cover, semanticLabel: l10n.wnBanner),
         ),
@@ -2268,10 +2278,34 @@ class _HomeHeroState extends State<_HomeHero> {
   Timer? _timer;
   int _page = 0;
 
+  /// Proportions (largeur / hauteur) des affiches, lues sur les images elles-mêmes
+  final Map<String, double> _ratios = {};
+  final List<(ImageStream, ImageStreamListener)> _streams = [];
+
+  /// Hauteurs fixes autour de l'affiche
+  static const double _topZone = 64 + 40; // boutons du haut + badge / « Voir tout »
+  static const double _bottomZone = 106; // date · lieu + boutons + 20 px
+
   @override
   void initState() {
     super.initState();
     _startAutoPlay();
+    for (final e in widget.events) {
+      final url = tpEventImage(e);
+      if (url == null || _ratios.containsKey(url)) continue;
+      final st = NetworkImage(url).resolve(ImageConfiguration.empty);
+      final l = ImageStreamListener((info, _) {
+        if (mounted) setState(() => _ratios[url] = info.image.width / info.image.height);
+      }, onError: (_, __) {});
+      st.addListener(l);
+      _streams.add((st, l));
+    }
+  }
+
+  /// Affiche la plus haute du carrousel → toutes tiennent en pleine largeur sans être rognées
+  double get _minRatio {
+    final known = _ratios.values.where((r) => r > 0);
+    return known.isEmpty ? 1.2 : known.reduce((a, b) => a < b ? a : b);
   }
 
   void _startAutoPlay() {
@@ -2286,6 +2320,9 @@ class _HomeHeroState extends State<_HomeHero> {
 
   @override
   void dispose() {
+    for (final (st, l) in _streams) {
+      st.removeListener(l);
+    }
     _timer?.cancel();
     _controller.dispose();
     super.dispose();
@@ -2301,8 +2338,6 @@ class _HomeHeroState extends State<_HomeHero> {
     return '';
   }
 
-  Widget _fallbackImage() => Image.asset('assets/home_hero.jpg', fit: BoxFit.cover, alignment: const Alignment(0, -0.44));
-
   Widget _slide(Map<String, dynamic>? e) {
     final img = e == null ? null : tpEventImage(e);
     final date = e == null ? null : DateTime.tryParse(e['date']?.toString() ?? '');
@@ -2315,131 +2350,111 @@ class _HomeHeroState extends State<_HomeHero> {
     final venue = e == null ? '' : ((e['address'] ?? '').toString().trim().isNotEmpty ? e['address'].toString() : l10n.stadiumName);
     final meta = e == null ? '' : [if (date != null) tpEventDate(e['date']), venue].where((s) => s.isNotEmpty).join(' · ');
 
+    // Mise en page : [en-tête + badge / Voir tout] · affiche entière (titre seul dessus) · date, lieu, boutons
     return GestureDetector(
       onTap: ended ? null : () => e == null ? widget.onAll() : widget.onOpen(e),
-      child: Stack(fit: StackFit.expand, children: [
-        // Affiche du match (Ken Burns) + dégradé de la maquette
-        _KenBurns(
-          child: img != null
-              ? _netImage(img, alignment: const Alignment(0, -0.4), fallback: _fallbackImage())
-              : _fallbackImage(),
-        ),
-        const DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Color(0xFF000000),   // 0%  — NOIR PUR (était 0xF0)
-                Color(0xFF000000),   // 10% — noir pur
-                Color(0xE6000000),   // 20% — 90% noir (était 0xD1 à 82%)
-                Color(0xB8000000),   // 30% — 72% noir (était 0x9E à 62%)
-                Color(0x800F0103),   // 40% — 50% noir (était 0x6B à 42%)
-                Color(0x5A3C0309),   // 50% — 35% (léger, transition)
-                Color(0x8C1A0205),   // 60% — bas encore plus sombre
-                Color(0xC70A0102),   // 70%
-                Color(0xEB050001),   // 78%
-                Color(0xFA070102),   // 87%
-                Color(0xFF120205),   // 94%
-                Color(0xFF23030A),   // 100% — couleur de fond
-              ],
-              stops: [0, .10, .20, .30, .40, .50, .60, .70, .78, .87, .94, 1],
-            ),
-          ),
-        ),
-        // Badge vente
-        if (e != null)
-          Positioned(
-            left: 20,
-            top: widget.topInset + 74,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              color: const Color(0xC7000000),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Container(
-                  width: 7,
-                  height: 7,
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: saleOpen ? Colors.white : Colors.grey),
-                ),
-                const SizedBox(width: 7),
-                Text(ended ? l10n.hmEventEndedCaps : saleOpen ? l10n.homeSaleOpenCaps : l10n.homeSaleClosedCaps,
-                    style: const TextStyle(
-                        fontFamily: tpFont, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.1, color: Colors.white)),
-              ]),
-            ),
-          ),
-        // Contenu bas (espace au-dessus des indicateurs du swiper)
-        Positioned(
-          left: 20,
-          right: 20,
-          bottom: 34,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-            if (comp.isNotEmpty) ...[
-              Text(comp,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      fontFamily: tpFont, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.8, color: Colors.white)),
-              const SizedBox(height: 6),
-            ],
-            Text(title.toUpperCase(),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: _dStyle(52).copyWith(shadows: const [Shadow(color: Color(0x59000000), blurRadius: 16, offset: Offset(0, 2))])),
-            if (meta.isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Text(meta,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontFamily: tpFont, fontSize: 13, color: Colors.white.withOpacity(0.9))),
-            ],
-            const SizedBox(height: 14),
-            // Terminé : place des boutons conservée (titre et date restent à la même hauteur)
-            if (ended) const SizedBox(height: 42),
-            if (!ended) Row(children: [
-              // « Réserver » animé : reflet qui traverse le bouton + flèche qui avance, effet d'appui
-              Expanded(child: _BookButton(
-                label: e == null ? l10n.homeSeeAll : l10n.hmBook,
-                onTap: () => e == null ? widget.onAll() : widget.onOpen(e),
-              )),
-              if (e != null && widget.showMyTickets) ...[
-                const SizedBox(width: 10),
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () => widget.onMyTickets(e),
-                    child: Container(
-                      height: 42,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        color: Colors.white.withOpacity(0.06),
-                        border: Border.all(color: Colors.white.withOpacity(0.45)),
-                      ),
-                      child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                        const Icon(Icons.confirmation_num_outlined, color: Colors.white, size: 18),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: Text(l10n.myTickets,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+      child: DecoratedBox(
+        // Noir plein derrière l'en-tête, l'affiche et les boutons, jusqu'à 20 px sous « Réserver / Mes tickets »
+        // (le fondu vers la page se fait juste en dessous du bloc, voir _buildHero)
+        decoration: const BoxDecoration(color: Color(0xFF000000)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          // Zone des boutons du haut (blason, cloche, menu) + badge de vente / « Voir tout »
+          SizedBox(height: widget.topInset + 64),
+          SizedBox(
+            height: 40,
+            child: Align(
+              alignment: AlignmentDirectional.topStart,
+              child: e == null
+                  ? const SizedBox.shrink()
+                  : Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 20),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                        color: Colors.white.withOpacity(0.10),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          Container(
+                            width: 7,
+                            height: 7,
+                            decoration: BoxDecoration(shape: BoxShape.circle, color: saleOpen ? Colors.white : Colors.grey),
+                          ),
+                          const SizedBox(width: 7),
+                          Text(ended ? l10n.hmEventEndedCaps : saleOpen ? l10n.homeSaleOpenCaps : l10n.homeSaleClosedCaps,
                               style: const TextStyle(
-                                  fontFamily: tpFont, fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white)),
-                        ),
-                      ]),
+                                  fontFamily: tpFont, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.1, color: Colors.white)),
+                        ]),
+                      ),
                     ),
-                  ),
-                ),
-              ],
+            ),
+          ),
+          // Affiche de l'événement en entier (jamais rognée) ; seul le titre est posé dessus
+          Expanded(
+            child: _EventPoster(
+              url: img,
+              title: title.toUpperCase(),
+            ),
+          ),
+          // Sous l'affiche : compétition, date · lieu, boutons
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 20), // 20 px sous les boutons
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+              if (comp.isNotEmpty || meta.isNotEmpty)
+                Text([comp, meta].where((s) => s.isNotEmpty).join(' · '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontFamily: tpFont, fontSize: 13, color: Colors.white.withOpacity(0.9))),
+              const SizedBox(height: 12),
+              // Terminé : place des boutons conservée
+              if (ended) const SizedBox(height: 42),
+              if (!ended)
+                Row(children: [
+                  // « Réserver » animé : reflet qui traverse le bouton + flèche qui avance, effet d'appui
+                  Expanded(
+                      child: _BookButton(
+                    label: e == null ? l10n.homeSeeAll : l10n.hmBook,
+                    onTap: () => e == null ? widget.onAll() : widget.onOpen(e),
+                  )),
+                  if (e != null && widget.showMyTickets) ...[
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => widget.onMyTickets(e),
+                        child: Container(
+                          height: 42,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: Colors.white.withOpacity(0.06),
+                            border: Border.all(color: Colors.white.withOpacity(0.45)),
+                          ),
+                          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                            const Icon(Icons.confirmation_num_outlined, color: Colors.white, size: 18),
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Text(l10n.myTickets,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                      fontFamily: tpFont, fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white)),
+                            ),
+                          ]),
+                        ),
+                      ),
+                    ),
+                  ],
+                ]),
             ]),
-          ]),
-        ),
-      ]),
+          ),
+        ]),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final n = widget.events.length;
-    return Stack(children: [
+    final posterH = MediaQuery.of(context).size.width / _minRatio;
+    return SizedBox(
+      height: widget.topInset + _topZone + posterH + _bottomZone,
+      child: Stack(children: [
       Positioned.fill(
         child: n == 0
             ? _slide(null)
@@ -2497,7 +2512,8 @@ class _HomeHeroState extends State<_HomeHero> {
             }),
           ),
         ),
-    ]);
+    ]),
+    );
   }
 }
 
@@ -3038,5 +3054,123 @@ class _BookButtonState extends State<_BookButton> with SingleTickerProviderState
         ),
       ),
     );
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// Affiche d'un événement affichée EN ENTIER (proportions réelles de l'image, sans rognage),
+// le plus grand possible dans la place disponible. Dégradés noirs en haut et en bas de l'affiche
+// pour la fondre dans le fond noir ; seul le titre de l'événement est posé dessus.
+// ═══════════════════════════════════════════════════════════
+class _EventPoster extends StatefulWidget {
+  final String? url;
+  final String title;
+  const _EventPoster({required this.url, required this.title});
+  @override
+  State<_EventPoster> createState() => _EventPosterState();
+}
+
+class _EventPosterState extends State<_EventPoster> {
+  static const _fallback = AssetImage('assets/home_hero.jpg');
+  late ImageProvider _img = widget.url != null ? NetworkImage(widget.url!) : _fallback;
+  double? _ratio;
+  ImageStream? _stream;
+  ImageStreamListener? _listener;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _resolve();
+  }
+
+  void _resolve() {
+    _stop();
+    final s = _img.resolve(createLocalImageConfiguration(context));
+    _listener = ImageStreamListener((info, _) {
+      if (!mounted) return;
+      final r = info.image.width / info.image.height;
+      if (_ratio != r) setState(() => _ratio = r);
+    }, onError: (_, __) {
+      // Image introuvable → visuel par défaut du club
+      if (!mounted || _img == _fallback) return;
+      setState(() {
+        _img = _fallback;
+        _ratio = null;
+      });
+      _resolve();
+    });
+    s.addListener(_listener!);
+    _stream = s;
+  }
+
+  void _stop() {
+    if (_stream != null && _listener != null) _stream!.removeListener(_listener!);
+  }
+
+  @override
+  void dispose() {
+    _stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ratio = _ratio;
+    if (ratio == null) {
+      // Chargement : bloc sombre aux proportions d'une affiche paysage
+      return const Center(
+        child: Padding(padding: EdgeInsets.symmetric(horizontal: 20), child: _SkeletonBox(width: double.infinity, height: 190, radius: 12)),
+      );
+    }
+    return LayoutBuilder(builder: (_, c) {
+      // Toujours 100 % de la largeur ; hauteur selon les proportions de l'image
+      var w = c.maxWidth;
+      var h = w / ratio;
+      if (h > c.maxHeight + 0.5) {
+        // garde-fou (texte agrandi…) : on réduit plutôt que de rogner
+        h = c.maxHeight;
+        w = h * ratio;
+      }
+      return Center(
+        child: SizedBox(
+          width: w,
+          height: h,
+          child: Stack(fit: StackFit.expand, children: [
+            Image(image: _img, fit: BoxFit.fill, gaplessPlayback: true),
+            // Dégradé noir en haut (transition avec la zone des boutons)
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFF000000), Color(0x00000000), Color(0x00000000), Color(0xB3000000), Color(0xFF000000)],
+                  stops: [0, .18, .55, .85, 1],
+                ),
+              ),
+            ),
+            // Affiche plus étroite que l'écran : bords fondus dans le noir
+            if (w < c.maxWidth - 1)
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [Color(0xFF000000), Color(0x00000000), Color(0x00000000), Color(0xFF000000)],
+                    stops: [0, .12, .88, 1],
+                  ),
+                ),
+              ),
+            // Seul le titre est sur l'image
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 10,
+              child: Text(widget.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: _dStyle(36).copyWith(shadows: const [Shadow(color: Color(0x99000000), blurRadius: 14, offset: Offset(0, 2))])),
+            ),
+          ]),
+        ),
+      );
+    });
   }
 }

@@ -1660,38 +1660,8 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
         borderRadius: BorderRadius.circular(16),
         child: AspectRatio(
           aspectRatio: 686 / 386,
-          child: Stack(fit: StackFit.expand, children: [
-            Image.asset('assets/banniereWinners.jpg', fit: BoxFit.cover, semanticLabel: l10n.wnBanner),
-            // Bandeau bas : titre + bouton lecture
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(14, 24, 14, 12),
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0x00000000), Color(0xCC000000)],
-                  ),
-                ),
-                child: Row(children: [
-                  Expanded(
-                    child: Text(l10n.wnBanner,
-                        style: const TextStyle(
-                            fontFamily: tpTitleFont, fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white)),
-                  ),
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: const BoxDecoration(color: Color(0xFF1DB954), shape: BoxShape.circle),
-                    child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 24),
-                  ),
-                ]),
-              ),
-            ),
-          ]),
+          // Image seule, sans texte ni bouton
+          child: Image.asset('assets/banniereWinners.jpg', fit: BoxFit.cover, semanticLabel: l10n.wnBanner),
         ),
       ),
     );

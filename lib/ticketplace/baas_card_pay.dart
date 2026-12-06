@@ -66,6 +66,7 @@ class TpBaasCardPage extends StatefulWidget {
 class _TpBaasCardPageState extends State<TpBaasCardPage> {
   final _fn = TextEditingController(), _ln = TextEditingController(), _num = TextEditingController();
   final _exp = TextEditingController(), _cvv = TextEditingController();
+  List<Map<String, dynamic>> _cards = [];
   int? _cardId; // carte enregistrée choisie (null = nouvelle carte)
   bool _busy = false;
   String _error = '';
@@ -73,7 +74,15 @@ class _TpBaasCardPageState extends State<TpBaasCardPage> {
   @override
   void initState() {
     super.initState();
-    // Paiement Chari : uniquement par saisie d'une nouvelle carte (pas de cartes enregistrées)
+    // Cartes enregistrées (GET /wallet/cards) → payer avec customerTokenizedCardId + CVV
+    WpApi.cards(widget.token).then((r) {
+      if (!mounted || !r.ok) return;
+      final list = WpApi.listOf(r.data).where((c) => tpInt(c['customerTokenizedCardId']) > 0).toList();
+      setState(() {
+        _cards = list;
+        if (list.isNotEmpty) _cardId = tpInt(list.first['customerTokenizedCardId']); // 1re carte présélectionnée
+      });
+    });
   }
 
   @override
@@ -189,6 +198,27 @@ class _TpBaasCardPageState extends State<TpBaasCardPage> {
             TpRecap(rows: [
               if (widget.title != null && widget.title!.isNotEmpty) TpKv(l10n.tpOrder, widget.title!),
             ], total: TpKv(l10n.wpAmountToPay, tpMad(widget.amount))),
+            if (_cards.isNotEmpty) ...[
+              TpSh2(l10n.wpMyCards),
+              for (final c in _cards)
+                WpPm(
+                  icon: WpI.card,
+                  title: '${c['scheme'] ?? l10n.wpCard} ${c['maskedPan'] ?? ''}',
+                  sub: l10n.wpExpiresOn('${c['cardExpiryDate'] ?? '—'}'),
+                  on: _cardId == tpInt(c['customerTokenizedCardId']),
+                  trailing: TpRadio(_cardId == tpInt(c['customerTokenizedCardId'])),
+                  onTap: () => setState(() => _cardId = tpInt(c['customerTokenizedCardId'])),
+                ),
+              WpPm(
+                icon: WpI.plus,
+                title: l10n.wpNewCard,
+                sub: l10n.wpEnterAnotherCard,
+                on: n,
+                trailing: TpRadio(n),
+                onTap: () => setState(() => _cardId = null),
+              ),
+              const SizedBox(height: 6),
+            ],
             if (n) ...[
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Expanded(

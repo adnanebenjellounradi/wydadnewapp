@@ -5,6 +5,7 @@ import 'secure/secure_store.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'pmg_footer.dart';
+import 'app_gate.dart';
 import 'package:video_player/video_player.dart';
 import 'launch_audio.dart';
 import 'l10n/l10n_global.dart';
@@ -21,9 +22,25 @@ class _LoadingPageState extends State<LoadingPage> {
   bool _videoReady = false;
 
 
+  /// false tant que « mise à jour requise » n'est pas vérifiée : écran vide (ni vidéo ni musique)
+  bool _gateOk = false;
+
   @override
   void initState() {
     super.initState();
+    _start();
+  }
+
+  Future<void> _start() async {
+    // Mise à jour requise → uniquement l'écran plein écran, rien d'autre
+    if (await AppGate.updateRequired()) {
+      if (!mounted) return;
+      Navigator.pushAndRemoveUntil(
+          context, MaterialPageRoute(builder: (_) => const AppUpdateRequiredPage()), (_) => false);
+      return;
+    }
+    if (!mounted) return;
+    setState(() => _gateOk = true);
     LaunchAudio.start();
     _initVideo();
     _waitThenOpen();
@@ -141,6 +158,8 @@ class _LoadingPageState extends State<LoadingPage> {
 
   @override
   Widget build(BuildContext context) {
+    // Vérification « mise à jour requise » en cours : écran vide (fond uni), aucun contenu
+    if (!_gateOk) return const Scaffold(backgroundColor: Color(0xFF120104));
     final v = _video;
     return Scaffold(
       backgroundColor: const Color(0xFF120104),

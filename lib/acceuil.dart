@@ -195,7 +195,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     _loadTotal = 3 + (logged ? 3 : 0);
     // Sécurité : on n'attend jamais plus de 15 s, quoi qu'il arrive
     Timer(const Duration(seconds: 15), () {
-      if (mounted && !_homeReady) {
+      if (mounted && (!_homeReady || !_initialOrgCheckDone)) {
         setState(() {
           _initialOrgCheckDone = true;
           _homeReady = true;
@@ -215,11 +215,16 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     // L'accueil s'affiche tout de suite ; événements et solde ont leur propre squelette
     if (mounted) setState(() => _homeReady = true);
 
-    await _step(() async => await _fetchOrganizationData(useCache: true));
+    // Maintenance / mise à jour : on décide sur les réglages FRAIS du serveur (pas sur un cache
+    // qui peut dater de 45 min), sinon l'écran « Mise à jour requise » pouvait s'afficher puis
+    // laisser place à l'accueil. Cache seulement si le serveur ne répond pas (6 s).
+    Map<String, dynamic>? org;
+    await _step(() async {
+      org = await _fetchOrganizationData().timeout(const Duration(seconds: 6), onTimeout: () => null);
+    });
+    if (org == null) await _step(() async => await _fetchOrganizationData(useCache: true));
     if (!mounted) return;
     setState(() => _initialOrgCheckDone = true);
-    // Le cache sert l'affichage immédiat ; on recharge ensuite les actus fraîches de l'API
-    unawaited(_fetchOrganizationData().catchError((_) => null));
 
     if (_isBlocked) {
       setState(() {
@@ -273,11 +278,23 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
 
   bool get _isBlocked => _isUnderMaintenance || _isUpdateRequired;
 
+  /// Mise à jour requise : activée dans les réglages ET version installée plus ancienne que versionrequired
   bool get _isUpdateRequired {
     if (!_shouldUpdateVersion) return false;
     if (_versionRequired == null || _versionRequired!.trim().isEmpty) return true;
-    return _normalizeVersion(_currentAppVersion) !=
-        _normalizeVersion(_versionRequired!);
+    if (_currentAppVersion.trim().isEmpty) return false; // version inconnue : on ne bloque pas
+    return _compareVersions(_normalizeVersion(_currentAppVersion), _normalizeVersion(_versionRequired!)) < 0;
+  }
+
+  /// Compare « 28.0.0 » / « 28.1 » numériquement (−1, 0, 1)
+  static int _compareVersions(String a, String b) {
+    List<int> parts(String v) => v.split(RegExp(r'[.+-]')).map((x) => int.tryParse(x) ?? 0).toList();
+    final x = parts(a), y = parts(b);
+    for (var i = 0; i < 3; i++) {
+      final d = (i < x.length ? x[i] : 0) - (i < y.length ? y[i] : 0);
+      if (d != 0) return d < 0 ? -1 : 1;
+    }
+    return 0;
   }
 
   String _normalizeVersion(String v) =>
@@ -502,8 +519,8 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
             setState(() {
               organizationData = orgData;
 
-              _isUnderMaintenance = orgData['isUndermaintenance'] == true;
-              _shouldUpdateVersion = orgData['shouldUpdateVersion'] == true;
+              _isUnderMaintenance = _truthy(orgData['isUndermaintenance']);
+              _shouldUpdateVersion = _truthy(orgData['shouldUpdateVersion']);
               _versionRequired = orgData['versionrequired']?.toString();
               _isSupportActivated = orgData['isactivatedsupport'] == true;
 
@@ -518,6 +535,9 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
             });
           }
   }
+
+  /// true / 1 / "true" / "1" → true ; tout le reste (absent compris) → false
+  static bool _truthy(dynamic v) => v == true || v == 1 || ['true', '1'].contains(v?.toString().trim().toLowerCase());
 
   /// Booléen de l'API (true/false, 1/0, "true"/"0"…) ; absent → true
   static bool _flagOn(dynamic v) {
@@ -1105,6 +1125,13 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     // L'accueil s'affiche directement (squelettes sur les événements et le solde)
+    // Rien n'est affiché tant que maintenance / mise à jour n'ont pas été vérifiées
+    if (!_initialOrgCheckDone) {
+      return const Scaffold(
+        backgroundColor: _bgBot,
+        body: Center(child: SizedBox(width: 26, height: 26, child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white))),
+      );
+    }
     if (_isUnderMaintenance) return _buildMaintenanceFullScreen();
     if (_isUpdateRequired) return _buildUpdateFullScreen();
     return _buildHome();

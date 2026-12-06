@@ -318,8 +318,8 @@ class _PresentationPageState extends State<PresentationPage> {
                         ),
                       ),
                     ],
-                    // Pied de page : « WYDAD TICKETING / By PMG »
-                    const SizedBox(height: 14),
+                    // Pied de page : « Powered By PMG » (espace au-dessus, sur toutes les slides)
+                    const SizedBox(height: 32),
                     const PmgFooter(),
                   ],
                 ),

@@ -1,7 +1,6 @@
 // Chants des Winners 2005 : liste lue directement dans l'appli
 //   • liste : flux RSS de la chaîne YouTube @winners2005 (sans clé d'API) — ~15 dernières vidéos
 //   • lecture : lecteur YouTube officiel intégré (iframe) en haut de la page
-//   • autres plateformes (Spotify, Apple Music, Deezer) en bas
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -28,12 +27,6 @@ class WinnersPage extends StatefulWidget {
 class _WinnersPageState extends State<WinnersPage> {
   static const _channelId = 'UCbyWrAbUv7dxGcZ1nDvjpQw'; // youtube.com/@winners2005
   static const _channelUrl = 'https://www.youtube.com/@winners2005';
-
-  static const _others = <(String, IconData, Color, String)>[
-    ('Spotify', Icons.music_note_rounded, Color(0xFF1DB954), 'https://open.spotify.com/search/Winners%202005'),
-    ('Apple Music', Icons.library_music_rounded, Color(0xFFFA2D48), 'https://music.apple.com/ma/search?term=Winners%202005'),
-    ('Deezer', Icons.graphic_eq_rounded, Color(0xFFA238FF), 'https://www.deezer.com/search/Winners%202005'),
-  ];
 
   List<_Chant> _list = [];
   bool _loading = true;
@@ -217,27 +210,8 @@ class _WinnersPageState extends State<WinnersPage> {
                       ]),
                     ),
                   ),
-              // Autres plateformes
-              TpSh2(l10n.wnAlsoOn),
-              Wrap(spacing: 8, runSpacing: 8, children: [
-                for (final (name, icon, color, url) in _others)
-                  GestureDetector(
-                    onTap: () => _openExternal(url),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-                      decoration: BoxDecoration(
-                        color: const Color(0x0DFFFFFF),
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: const Color(0x24FFFFFF)),
-                      ),
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        Icon(icon, color: color, size: 18),
-                        const SizedBox(width: 6),
-                        Text(name, style: tpText(size: 13, w: FontWeight.w700)),
-                      ]),
-                    ),
-                  ),
-              ]),
+              // Espace en bas de page
+              const SizedBox(height: 60),
             ]),
           ),
         ]),

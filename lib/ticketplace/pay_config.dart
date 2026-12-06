@@ -22,6 +22,7 @@ class TpPayConfig {
   final double sellerFeePct; // resale_seller_fee_percentage : frais déduits au vendeur (Ticketplace)
   final bool walletTopupEnabled; // is_wallet_alimentation_enabled
   final double? walletTopupLeft; // total_amount_left_authorised : montant encore autorisé à l'alimentation
+  final bool resaleEnabled; // enable_resale_ticket : Ticketplace (revente) ouverte
 
   /// Alimentation du wallet possible (activée et reste > 0)
   bool get walletTopupOpen => walletTopupEnabled && (walletTopupLeft == null || walletTopupLeft! > 0);
@@ -35,6 +36,7 @@ class TpPayConfig {
     this.sellerFeePct = 5,
     this.walletTopupEnabled = true,
     this.walletTopupLeft,
+    this.resaleEnabled = true,
   });
 
   static TpPayConfig cached = const TpPayConfig();
@@ -143,6 +145,7 @@ class TpPayConfig {
       sellerFeePct: num('resale_seller_fee_percentage') ?? 5,
       walletTopupEnabled: _bool(d['is_wallet_alimentation_enabled']) ?? true,
       walletTopupLeft: num('total_amount_left_authorised'),
+      resaleEnabled: _bool(d['enable_resale_ticket']) ?? true,
     );
   }
 

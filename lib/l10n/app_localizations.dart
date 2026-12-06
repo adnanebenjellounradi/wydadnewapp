@@ -13026,6 +13026,10 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aussi sur'**
   String get wnAlsoOn;
+
+  /// In fr, this message translates to:
+  /// **'Confirmer l'opération'**
+  String get wpAuthTitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

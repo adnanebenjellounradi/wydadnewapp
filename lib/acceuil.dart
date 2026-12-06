@@ -85,6 +85,8 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
   bool get isLoggedIn => widget.token.isNotEmpty;
 
   double _walletBalance = 0;
+  /// Wallet existant (téléphone vérifié ou PIN défini) — sinon « Créer mon Wydad Pay » au lieu de 0,00 MAD
+  bool _hasWallet = false;
   bool _walletLoading = true; // squelette sur le solde tant qu'il n'est pas chargé
   bool _eventsLoading = true; // squelette sur la partie événements
   /// true si l'API wallet n'a pas répondu à temps → carte Wydad Pay masquée
@@ -307,6 +309,8 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
       if (!mounted) return;
       setState(() {
         _walletBalance = (wallet?['balance'] as num?)?.toDouble() ?? 0;
+        // même règle que Wydad Pay (WpCtx.hasWallet)
+        _hasWallet = wallet != null && (wallet['is_verified'] == true || wallet['pin_set'] == true);
         _walletLoading = false;
         _walletUnavailable = false;
       });
@@ -624,9 +628,10 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     if (!isLoggedIn) { Navigator.pushNamed(context, '/login'); return; }
     setState(() => isLoading = true);
     try {
-      await _fetchOrganizationData();
-      final prefs = await SharedPreferences.getInstance();
-      final activated = prefs.getBool('ticketplaceactivated') ?? false;
+      // Revente pilotée par enable_resale_ticket (organization-setting, ticketing.ma) — plus par quizzbackoff.ma.
+      // Réglage introuvable (réseau) → dernière valeur connue, ouverte par défaut.
+      final cfg = await TpPayConfig.load();
+      final activated = cfg.resaleEnabled;
       if (activated) {
         // Redirige vers TicketplaceEventsScreen (même route que l'onglet Ticketplace de EventsPage)
         Navigator.pushNamed(context, '/ticketplace', arguments: {
@@ -1588,13 +1593,17 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                         children: [
                           if (_walletLoading)
                             const _SkeletonBox(width: 110, height: 32, radius: 6)
-                          else
+                          else if (!_hasWallet)
+                            // Pas encore de portefeuille : invitation à le créer plutôt qu'un solde à 0
+                            Text(l10n.wpCreateMyWallet, style: _dStyle(17).copyWith(height: 1))
+                          else ...[
                             Text(
                               _walletBalance.toStringAsFixed(2).replaceAll('.', ','),
                               style: _dStyle(36).copyWith(height: 1),
                             ),
-                          const SizedBox(width: 5),
-                          Text('MAD', style: _dStyle(17).copyWith(height: 1)),
+                            const SizedBox(width: 5),
+                            Text('MAD', style: _dStyle(17).copyWith(height: 1)),
+                          ],
                           const SizedBox(width: 4),
                           const Icon(Icons.chevron_right_rounded, color: Colors.white, size: 18),
                         ],

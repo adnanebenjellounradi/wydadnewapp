@@ -3475,5 +3475,6 @@
   "wnNowPlaying": "قيد التشغيل",
   "wnLoadError": "تعذّر تحميل الأهازيج حالياً.",
   "wnOpenYoutube": "فتح في YouTube",
-  "wnAlsoOn": "متوفر أيضاً على"
+  "wnAlsoOn": "متوفر أيضاً على",
+  "wpAuthTitle": "تأكيد العملية"
 }

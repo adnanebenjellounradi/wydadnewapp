@@ -8,6 +8,7 @@ import 'wp_api.dart';
 import 'wp_ui.dart';
 import '../l10n/l10n_global.dart';
 import '../ticketplace/pay_config.dart';
+import '../secure/secure_store.dart';
 
 /// Contexte partagé par tous les écrans du Wallet
 class WpCtx {
@@ -367,6 +368,12 @@ class _WpConfirmPageState extends State<WpConfirmPage> {
   String _error = '';
 
   Future<void> _go({String? pinError}) async {
+    // Envoi / retrait d'argent : empreinte, Face ID ou code du téléphone avant le PIN Wydad Pay
+    // (à chaque opération, sans délai de grâce ; ignoré si le téléphone n'a aucun verrouillage).
+    if (pinError == null && await DeviceAuth.available()) {
+      final ok = await DeviceAuth.authenticate(title: l10n.wpAuthTitle, subtitle: l10n.wlPromptSub);
+      if (!ok || !mounted) return;
+    }
     final pin = await wpPinSheet(context,
         amount: widget.amount,
         error: pinError,

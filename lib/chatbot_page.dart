@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'tp_dialog.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -8,6 +9,9 @@ import 'package:uuid/uuid.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/l10n_global.dart';
 import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
+
+/// Délai max des appels à quizzbackoff.ma : au-delà, « Service momentanément indisponible »
+const Duration kQuizzBackoffTimeout = Duration(seconds: 13);
 
 class ChatbotPage extends StatefulWidget {
   final String? organizationId;
@@ -144,7 +148,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
           'conversationId': _conversationId,
           'userInfo': _userInfo,
         }),
-      );
+      ).timeout(kQuizzBackoffTimeout);
 
       if (response.statusCode != 200) {
         setState(() {
@@ -195,7 +199,8 @@ class _ChatbotPageState extends State<ChatbotPage> {
       }
     } catch (e) {
       setState(() {
-        _errorMessage = l10n.cbConnectionError;
+        // Serveur du chatbot trop lent / injoignable : « Service momentanément indisponible »
+        _errorMessage = e is TimeoutException ? l10n.cbServiceUnavailable : l10n.cbConnectionError;
         _isLoading = false;
         _isTyping = false;
       });
@@ -238,7 +243,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
               '&channel_name=$channelName'
               '&unique_id=$UNIQUE_ID'
               '&organisation_id=$_orgId',
-        );
+        ).timeout(kQuizzBackoffTimeout);
         return jsonDecode(res.body) as Map<String, dynamic>;
       },
       onEvent: (event) {
@@ -291,7 +296,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
           'conversationId': _conversationId,
           'message': text,
         }),
-      );
+      ).timeout(kQuizzBackoffTimeout);
     } catch (e) {
       setState(() => _errorMessage = l10n.cbSendFailed);
     }

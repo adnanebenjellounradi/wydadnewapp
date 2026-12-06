@@ -3488,5 +3488,6 @@
   "wnNowPlaying": "En lecture",
   "wnLoadError": "Impossible de charger les chants pour le moment.",
   "wnOpenYoutube": "Ouvrir dans YouTube",
-  "wnAlsoOn": "Aussi sur"
+  "wnAlsoOn": "Aussi sur",
+  "wpAuthTitle": "Confirmer l'opération"
 }

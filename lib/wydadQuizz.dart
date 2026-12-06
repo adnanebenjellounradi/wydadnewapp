@@ -9,6 +9,9 @@ import 'l10n/app_localizations.dart';
 import 'l10n/l10n_global.dart';
 import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
 
+/// Délai max des appels à quizzbackoff.ma : au-delà, « Service momentanément indisponible »
+const Duration kQuizApiTimeout = Duration(seconds: 13);
+
 // ═══════════════════════════════════════════════════════════
 // MODÈLES (inchangés)
 // ═══════════════════════════════════════════════════════════
@@ -86,11 +89,13 @@ class QuizApiService {
       final response = await http.get(
         Uri.parse('$baseUrl/organisation/5/quizzs'),
         headers: {'Content-Type': 'application/json'},
-      );
+      ).timeout(kQuizApiTimeout);
       if (response.statusCode == 200) {
         return json.decode(response.body);
       }
       return null;
+    } on TimeoutException {
+      rethrow; // serveur du quiz trop lent → « Service momentanément indisponible »
     } catch (e) {
       debugPrint('Exception: $e');
       return null;
@@ -139,7 +144,7 @@ class ParticipationService {
           'phone': phone,
           'score': score.toString(),
         }),
-      );
+      ).timeout(kQuizApiTimeout);
       if (response.statusCode == 200) return json.decode(response.body);
       final errorData = json.decode(response.body);
       throw Exception(errorData['error'] ?? 'Failed to submit participation');
@@ -161,7 +166,7 @@ class ParticipationService {
           'Content-Type': 'application/json',
           if (token != null) 'Authorization': 'Bearer $token',
         },
-      );
+      ).timeout(kQuizApiTimeout);
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
         final participants = data['participants'] as List;
@@ -331,7 +336,8 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
     } catch (e) {
       setState(() {
         _isLoading = false;
-        _errorMessage = '${l10n.error}: $e';
+        // Délai dépassé / serveur injoignable : message clair plutôt que l'erreur technique
+        _errorMessage = l10n.cbServiceUnavailable;
       });
     }
   }
@@ -568,7 +574,7 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
         });
         _showAlreadyParticipatedDialog();
       } else {
-        _showParticipationError();
+        _showParticipationError(timeout: e is TimeoutException);
         setState(() => _participationSubmitted = false);
       }
     } finally {
@@ -601,11 +607,11 @@ class _WydadQuizPageState extends State<WydadQuizPage> {
     ));
   }
 
-  void _showParticipationError() {
+  void _showParticipationError({bool timeout = false}) {
     final l10n = AppLocalizations.of(context)!;
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(l10n.scoreNotSaved),
+      content: Text(timeout ? '${l10n.cbServiceUnavailable} ${l10n.scoreNotSaved}' : l10n.scoreNotSaved),
       backgroundColor: Colors.red,
       behavior: SnackBarBehavior.floating,
     ));

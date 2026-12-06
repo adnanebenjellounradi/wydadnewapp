@@ -3475,5 +3475,6 @@
   "wnNowPlaying": "Now playing",
   "wnLoadError": "Couldn't load the chants right now.",
   "wnOpenYoutube": "Open in YouTube",
-  "wnAlsoOn": "Also on"
+  "wnAlsoOn": "Also on",
+  "wpAuthTitle": "Confirm the operation"
 }

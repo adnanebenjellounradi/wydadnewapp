@@ -6934,4 +6934,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wnAlsoOn => 'Also on';
+
+  @override
+  String get wpAuthTitle => 'Confirm the operation';
 }

@@ -3476,5 +3476,7 @@
   "wnLoadError": "تعذّر تحميل الأهازيج حالياً.",
   "wnOpenYoutube": "فتح في YouTube",
   "wnAlsoOn": "متوفر أيضاً على",
-  "wpAuthTitle": "تأكيد العملية"
+  "wpAuthTitle": "تأكيد العملية",
+  "ytLatestVideos": "أحدث الفيديوهات",
+  "homeCreateWallet": "إنشاء محفظتي"
 }

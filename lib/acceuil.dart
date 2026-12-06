@@ -1595,7 +1595,7 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                             const _SkeletonBox(width: 110, height: 32, radius: 6)
                           else if (!_hasWallet)
                             // Pas encore de portefeuille : invitation à le créer plutôt qu'un solde à 0
-                            Text(l10n.wpCreateMyWallet, style: _dStyle(17).copyWith(height: 1))
+                            Text(l10n.homeCreateWallet, style: _dStyle(17).copyWith(height: 1))
                           else ...[
                             Text(
                               _walletBalance.toStringAsFixed(2).replaceAll('.', ','),
@@ -1696,25 +1696,10 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     );
   }
 
-  /// Bannière « WAC Highlights » → chaîne YouTube officielle du WAC
-  static const _wacYoutube = 'https://www.youtube.com/@WACofficiel';
-
-  /// Toujours dans la WebView de l'app (jamais l'application YouTube)
-  /// Chaîne YouTube du WAC (ID de @WACofficiel) — flux RSS : vidéos de la plus récente à la plus ancienne
-  static const _wacYoutubeChannelId = 'UCf65dQ8syRzRPpALKZQUcOQ';
-
-  /// Ouvre directement la dernière vidéo publiée ; à défaut, la chaîne
-  Future<void> _openHighlights() async {
-    String url = _wacYoutube;
-    try {
-      final r = await http
-          .get(Uri.parse('https://www.youtube.com/feeds/videos.xml?channel_id=$_wacYoutubeChannelId'))
-          .timeout(const Duration(seconds: 6));
-      final id = RegExp(r'<yt:videoId>([\w-]{11})</yt:videoId>').firstMatch(r.body)?.group(1);
-      if (r.statusCode == 200 && id != null) url = 'https://m.youtube.com/watch?v=$id';
-    } catch (_) {}
-    if (!mounted) return;
-    AppUrlWebViewPage.open(context, url, title: l10n.hmHighlightsTitle);
+  /// Vidéos du WAC dans l'app : lecteur intégré (sans commentaires ni suggestions YouTube),
+  /// la dernière vidéo publiée démarre tout de suite, la liste des récentes en dessous
+  void _openHighlights() {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => WinnersPage.wac(title: l10n.hmHighlightsTitle)));
   }
 
   Widget _buildHighlightsBanner() {

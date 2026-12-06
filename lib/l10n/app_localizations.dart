@@ -13030,6 +13030,14 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Confirmer l'opération'**
   String get wpAuthTitle;
+
+  /// In fr, this message translates to:
+  /// **'Dernières vidéos'**
+  String get ytLatestVideos;
+
+  /// In fr, this message translates to:
+  /// **'Créer mon wallet'**
+  String get homeCreateWallet;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

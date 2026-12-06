@@ -19,14 +19,35 @@ class _Chant {
 }
 
 class WinnersPage extends StatefulWidget {
-  const WinnersPage({Key? key}) : super(key: key);
+  const WinnersPage({Key? key})
+      : channelId = 'UCbyWrAbUv7dxGcZ1nDvjpQw', // youtube.com/@winners2005
+        channelUrl = 'https://www.youtube.com/@winners2005',
+        title = 'Winners 2005',
+        banner = 'assets/banniereWinners.jpg',
+        bannerRatio = 686 / 386,
+        playLatest = false,
+        super(key: key);
+
+  /// Vidéos de la chaîne du WAC : lecteur intégré (sans commentaires), la plus récente lancée d'office
+  const WinnersPage.wac({Key? key, required this.title})
+      : channelId = 'UCf65dQ8syRzRPpALKZQUcOQ', // youtube.com/@WACofficiel
+        channelUrl = 'https://www.youtube.com/@WACofficiel',
+        banner = 'assets/banneryoutube.png',
+        bannerRatio = 1670 / 941,
+        playLatest = true,
+        super(key: key);
+
+  final String channelId, channelUrl, title, banner;
+  final double bannerRatio;
+  final bool playLatest;
+  bool get isWinners => !playLatest;
   @override
   State<WinnersPage> createState() => _WinnersPageState();
 }
 
 class _WinnersPageState extends State<WinnersPage> {
-  static const _channelId = 'UCbyWrAbUv7dxGcZ1nDvjpQw'; // youtube.com/@winners2005
-  static const _channelUrl = 'https://www.youtube.com/@winners2005';
+  String get _channelId => widget.channelId;
+  String get _channelUrl => widget.channelUrl;
 
   List<_Chant> _list = [];
   bool _loading = true;
@@ -64,6 +85,7 @@ class _WinnersPageState extends State<WinnersPage> {
         _loading = false;
         _error = r.statusCode != 200 || out.isEmpty;
       });
+      if (widget.playLatest && !_error && _current == null) _play(out.first);
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -82,7 +104,8 @@ class _WinnersPageState extends State<WinnersPage> {
       .replaceAll('&gt;', '>');
 
   /// Titre lisible : « WINNERS 2005 - LASCIATEMI TIFARE - ديما موراها » → « LASCIATEMI TIFARE - ديما موراها »
-  static String _short(String t) => t.replaceFirst(RegExp(r'^\s*WINNERS\s*2005\s*[-–:]\s*', caseSensitive: false), '');
+  String _short(String t) => !widget.isWinners ? t : _shortW(t);
+  static String _shortW(String t) => t.replaceFirst(RegExp(r'^\s*WINNERS\s*2005\s*[-–:]\s*', caseSensitive: false), '');
 
   /// Lecteur YouTube intégré (iframe officielle) ; page servie avec une origine https (exigée par YouTube)
   void _play(_Chant c) {
@@ -106,7 +129,7 @@ class _WinnersPageState extends State<WinnersPage> {
 
   Future<void> _openExternal(String url) async {
     if (!await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication) && mounted) {
-      AppUrlWebViewPage.open(context, url, title: 'Winners 2005');
+      AppUrlWebViewPage.open(context, url, title: widget.title);
     }
   }
 
@@ -119,7 +142,7 @@ class _WinnersPageState extends State<WinnersPage> {
   @override
   Widget build(BuildContext context) => TpScaffold(
         body: ListView(padding: const EdgeInsets.only(bottom: 60), children: [
-          const TpHeader(title: 'Winners 2005'),
+          TpHeader(title: widget.title),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -127,10 +150,10 @@ class _WinnersPageState extends State<WinnersPage> {
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: AspectRatio(
-                  aspectRatio: _current != null ? 16 / 9 : 686 / 386,
+                  aspectRatio: _current != null ? 16 / 9 : widget.bannerRatio,
                   child: _current != null && _player != null
                       ? WebViewWidget(controller: _player!)
-                      : Image.asset('assets/banniereWinners.jpg', fit: BoxFit.cover),
+                      : Image.asset(widget.banner, fit: BoxFit.cover),
                 ),
               ),
               if (_current != null) ...[
@@ -147,13 +170,13 @@ class _WinnersPageState extends State<WinnersPage> {
                 ]),
                 const SizedBox(height: 4),
                 Text(_short(_current!.title), style: tpText(size: 15, w: FontWeight.w800)),
-              ] else ...[
+              ] else if (widget.isWinners) ...[
                 const SizedBox(height: 16),
                 TpTitle(l10n.wnTitle, size: 20),
                 const SizedBox(height: 6),
                 Text(l10n.wnSub, style: tpText(size: 13.5, color: tpMuted, h: 1.45)),
               ],
-              TpSh2(l10n.wnPlaylist),
+              TpSh2(widget.isWinners ? l10n.wnPlaylist : l10n.ytLatestVideos),
               if (_loading)
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 30),

@@ -3489,5 +3489,7 @@
   "wnLoadError": "Impossible de charger les chants pour le moment.",
   "wnOpenYoutube": "Ouvrir dans YouTube",
   "wnAlsoOn": "Aussi sur",
-  "wpAuthTitle": "Confirmer l'opération"
+  "wpAuthTitle": "Confirmer l'opération",
+  "ytLatestVideos": "Dernières vidéos",
+  "homeCreateWallet": "Créer mon wallet"
 }

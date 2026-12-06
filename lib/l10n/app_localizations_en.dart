@@ -6937,4 +6937,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wpAuthTitle => 'Confirm the operation';
+
+  @override
+  String get ytLatestVideos => 'Latest videos';
+
+  @override
+  String get homeCreateWallet => 'Create my wallet';
 }

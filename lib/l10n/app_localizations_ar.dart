@@ -6937,4 +6937,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wpAuthTitle => 'تأكيد العملية';
+
+  @override
+  String get ytLatestVideos => 'أحدث الفيديوهات';
+
+  @override
+  String get homeCreateWallet => 'إنشاء محفظتي';
 }

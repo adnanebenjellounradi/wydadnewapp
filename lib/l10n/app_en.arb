@@ -3476,5 +3476,7 @@
   "wnLoadError": "Couldn't load the chants right now.",
   "wnOpenYoutube": "Open in YouTube",
   "wnAlsoOn": "Also on",
-  "wpAuthTitle": "Confirm the operation"
+  "wpAuthTitle": "Confirm the operation",
+  "ytLatestVideos": "Latest videos",
+  "homeCreateWallet": "Create my wallet"
 }

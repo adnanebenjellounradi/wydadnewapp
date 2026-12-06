@@ -273,10 +273,14 @@ class _WalletPageState extends State<WalletPage> {
 
   // .acts4
   Widget _acts4() {
-    Widget a(IconData i, String l, Widget page, {bool first = false}) => Expanded(
+    // Solde à 0 : Transférer et Retirer grisés et inactifs
+    final empty = c.balance <= 0;
+    Widget a(IconData i, String l, Widget page, {bool first = false, bool off = false}) => Expanded(
           child: GestureDetector(
-            onTap: () => _open(page),
-            child: Column(children: [
+            onTap: off ? null : () => _open(page),
+            child: Opacity(
+              opacity: off ? 0.35 : 1,
+              child: Column(children: [
               Container(
                 width: 56,
                 height: 56,
@@ -290,14 +294,15 @@ class _WalletPageState extends State<WalletPage> {
               const SizedBox(height: 8),
               Text(l, style: tpText(size: 12, w: FontWeight.w700)),
             ]),
+            ),
           ),
         );
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 4),
       child: Row(children: [
         a(WpI.plus, l10n.wpTopUp, WpTopupPage(c: c), first: true),
-        a(WpI.send, l10n.wpTransferVerb, WpSendPage(c: c)),
-        a(WpI.wd, l10n.wpWithdrawVerb, WpWithdrawPage(c: c)),
+        a(WpI.send, l10n.wpTransferVerb, WpSendPage(c: c), off: empty),
+        a(WpI.wd, l10n.wpWithdrawVerb, WpWithdrawPage(c: c), off: empty),
         a(WpI.grid, l10n.wpMore, WpMorePage(c: c)),
       ]),
     );
@@ -718,11 +723,12 @@ class _WpMorePageState extends State<WpMorePage> {
   Widget build(BuildContext context) {
     final c = widget.c;
     void go(Widget p) => Navigator.push(context, MaterialPageRoute(builder: (_) => p));
-    final groups = <String, List<List<Object>>>{
+    final empty = c.balance <= 0; // solde à 0 : Transférer / Retirer grisés
+    final groups = <String, List<List<Object?>>>{
       'ARGENT': [
         [WpI.plus, l10n.wpTopUp, l10n.wpCardTransferCash, () => go(WpTopupPage(c: c))],
-        [WpI.send, l10n.wpTransferVerb, l10n.wpToNumberOrRib, () => go(WpSendPage(c: c))],
-        [WpI.wd, l10n.wpWithdrawVerb, l10n.wpToBankOrAgent, () => go(WpWithdrawPage(c: c))],
+        [WpI.send, l10n.wpTransferVerb, l10n.wpToNumberOrRib, empty ? null : () => go(WpSendPage(c: c))],
+        [WpI.wd, l10n.wpWithdrawVerb, l10n.wpToBankOrAgent, empty ? null : () => go(WpWithdrawPage(c: c))],
         [WpI.dlIn, l10n.wpReceive, l10n.wpByPhoneOrRib, () => go(WpReceivePage(c: c))],
       ],
       'MON COMPTE': [
@@ -788,16 +794,22 @@ class _WpMorePageState extends State<WpMorePage> {
               const SizedBox(height: 14),
               const TpLab('DISPONIBLES'),
               const SizedBox(height: 12),
-              gridOf([for (final s in all) gridBtn(s[0] as IconData, s[1] as String, s[3] as VoidCallback)]),
+              gridOf([for (final s in all) gridBtn(s[0] as IconData, s[1] as String, s[3] as VoidCallback?, dim: s[3] == null)]),
             ] else
               for (final g in groups.entries) ...[
                 Padding(padding: const EdgeInsets.only(top: 18), child: TpLab(g.key)),
                 for (final s in g.value)
-                  WpRow(
-                    leading: Icon(s[0] as IconData, size: 22, color: Colors.white),
-                    title: s[0] == WpI.dlIn ? l10n.wpReceivePayment : s[0] == WpI.gear ? l10n.wpAccountManagement : s[1] as String,
-                    sub: s[2] as String,
-                    onTap: s[3] as VoidCallback,
+                  IgnorePointer(
+                    ignoring: s[3] == null,
+                    child: Opacity(
+                      opacity: s[3] == null ? 0.35 : 1,
+                      child: WpRow(
+                        leading: Icon(s[0] as IconData, size: 22, color: Colors.white),
+                        title: s[0] == WpI.dlIn ? l10n.wpReceivePayment : s[0] == WpI.gear ? l10n.wpAccountManagement : s[1] as String,
+                        sub: s[2] as String,
+                        onTap: (s[3] as VoidCallback?) ?? () {},
+                      ),
+                    ),
                   ),
               ],
             const SizedBox(height: 24),

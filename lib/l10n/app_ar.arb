@@ -3478,5 +3478,8 @@
   "wnAlsoOn": "متوفر أيضاً على",
   "wpAuthTitle": "تأكيد العملية",
   "ytLatestVideos": "أحدث الفيديوهات",
-  "homeCreateWallet": "إنشاء محفظتي"
+  "homeCreateWallet": "إنشاء محفظتي",
+  "netOffTitle": "لا يوجد اتصال بالإنترنت",
+  "netOffMsg": "يرجى تفعيل اتصالك بالإنترنت (Wi-Fi أو بيانات الجوال) ثم المحاولة مرة أخرى.",
+  "netOffHome": "العودة إلى الرئيسية"
 }

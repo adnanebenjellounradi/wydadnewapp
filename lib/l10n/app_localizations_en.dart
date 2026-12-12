@@ -6943,4 +6943,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeCreateWallet => 'Create my wallet';
+
+  @override
+  String get netOffTitle => 'No internet connection';
+
+  @override
+  String get netOffMsg => 'Please turn on your internet connection (Wi-Fi or mobile data), then try again.';
+
+  @override
+  String get netOffHome => 'Back to home';
 }

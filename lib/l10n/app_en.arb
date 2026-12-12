@@ -3478,5 +3478,8 @@
   "wnAlsoOn": "Also on",
   "wpAuthTitle": "Confirm the operation",
   "ytLatestVideos": "Latest videos",
-  "homeCreateWallet": "Create my wallet"
+  "homeCreateWallet": "Create my wallet",
+  "netOffTitle": "No internet connection",
+  "netOffMsg": "Please turn on your internet connection (Wi-Fi or mobile data), then try again.",
+  "netOffHome": "Back to home"
 }

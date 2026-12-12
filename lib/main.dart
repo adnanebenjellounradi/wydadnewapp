@@ -1,5 +1,6 @@
 import 'wallet/wallet_lock.dart';
 import 'push/push_service.dart';
+import 'net_guard.dart';
 import 'nav_home.dart';
 import 'dart:io';
 
@@ -220,7 +221,8 @@ class _MyAppState extends State<MyApp> {
           final mq = MediaQuery.of(context);
           final scale = (mq.textScaler.scale(10) / 10).clamp(0.9, 1.1);
           final base = mq.copyWith(textScaler: TextScaler.linear(scale));
-          final app = child ?? const SizedBox.shrink();
+          // Sans connexion internet : modal après un clic puis retour à l'accueil (net_guard.dart)
+          final app = NetGuard.wrap(child ?? const SizedBox.shrink());
           if (kUiScale == 1.0) return MediaQuery(data: base, child: app);
 
           // Échelle globale : l'app est dessinée comme sur un écran plus large

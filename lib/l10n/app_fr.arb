@@ -3491,5 +3491,8 @@
   "wnAlsoOn": "Aussi sur",
   "wpAuthTitle": "Confirmer l'opération",
   "ytLatestVideos": "Dernières vidéos",
-  "homeCreateWallet": "Créer mon wallet"
+  "homeCreateWallet": "Créer mon wallet",
+  "netOffTitle": "Pas de connexion internet",
+  "netOffMsg": "Veuillez activer votre connexion internet (Wi-Fi ou données mobiles), puis réessayer.",
+  "netOffHome": "Retour à l'accueil"
 }

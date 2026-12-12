@@ -13038,6 +13038,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Créer mon wallet'**
   String get homeCreateWallet;
+
+  /// In fr, this message translates to:
+  /// **'Pas de connexion internet'**
+  String get netOffTitle;
+
+  /// In fr, this message translates to:
+  /// **'Veuillez activer votre connexion internet (Wi-Fi ou données mobiles), puis réessayer.'**
+  String get netOffMsg;
+
+  /// In fr, this message translates to:
+  /// **'Retour à l'accueil'**
+  String get netOffHome;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

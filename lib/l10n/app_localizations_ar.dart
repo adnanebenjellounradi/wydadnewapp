@@ -6943,4 +6943,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeCreateWallet => 'إنشاء محفظتي';
+
+  @override
+  String get netOffTitle => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get netOffMsg => 'يرجى تفعيل اتصالك بالإنترنت (Wi-Fi أو بيانات الجوال) ثم المحاولة مرة أخرى.';
+
+  @override
+  String get netOffHome => 'العودة إلى الرئيسية';
 }

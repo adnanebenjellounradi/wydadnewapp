@@ -60,6 +60,12 @@ class TpPayConfig {
   }
 
   bool get wallet => on('baas_wallet');
+
+  /// Section Wallet ouverte : enable_baas_wallet (organization-setting)
+  bool get walletSectionOpen => wallet;
+
+  /// Ticketplace ouverte : enable_resale_ticket ET wallet actif (les ventes sont versées sur le wallet)
+  bool get ticketplaceOpen => resaleEnabled && wallet;
   bool get cmi => on('cmi');
   bool get chari => on('baas_card');
   bool get agency => on('baas_agency');
@@ -169,6 +175,12 @@ class TpPayConfig {
     } catch (_) {}
     return cached;
   }
+
+  /// Pour un clic (Wallet / Ticketplace) : API si elle répond en 5 s, sinon dernière valeur enregistrée
+  static Future<TpPayConfig> quick() => load().timeout(const Duration(seconds: 5), onTimeout: () async {
+        cached = await _fromPrefs();
+        return cached;
+      });
 
   /// Config à jour depuis l'API ; sinon dernière valeur enregistrée.
   static Future<TpPayConfig> load() async {

@@ -10,6 +10,8 @@ import 'ticketplace/tp_ui.dart';
 import 'l10n/l10n_global.dart';
 import 'wallet/wallet_page.dart' show wpPager;
 import 'sale_closed_dialog.dart';
+import 'ticketplace/pay_config.dart';
+import 'tp_dialog.dart';
 
 // ─── Palette (maquette Ticketplace) ───────────────────────────
 const _bg1 = Color(0xFF4A0710);
@@ -192,7 +194,14 @@ class _EventsPageState extends State<EventsPage> {
     });
   });
 
-  void _openTicketplace() => _requireLogin(() {
+  void _openTicketplace() => _requireLogin(() async {
+    // Ticketplace fermée si la revente OU le wallet est désactivé (organization-setting)
+    final cfg = await TpPayConfig.quick();
+    if (!mounted) return;
+    if (!cfg.ticketplaceOpen) {
+      showComingSoonDialog(context, l10n.ticketplaceLabel);
+      return;
+    }
     Navigator.pushNamed(context, '/ticketplace', arguments: {'token': widget.token});
   });
 

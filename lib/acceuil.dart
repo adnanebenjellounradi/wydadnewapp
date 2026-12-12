@@ -21,6 +21,7 @@ import 'l10n/l10n_global.dart';
 import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs, tpEventImage, tpEventDate;
 import 'ordersofoneevent.dart';
 import 'url_webview.dart';
+import 'tp_dialog.dart';
 import 'ticket_rules.dart';
 import 'api_cache.dart'; // ⚠️ adapte au nom réel du fichier qui contient OrdersOfOneEventPage
 import 'sale_closed_dialog.dart';
@@ -650,8 +651,9 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     try {
       // Revente pilotée par enable_resale_ticket (organization-setting, ticketing.ma) — plus par quizzbackoff.ma.
       // Réglage introuvable (réseau) → dernière valeur connue, ouverte par défaut.
-      final cfg = await TpPayConfig.load();
-      final activated = cfg.resaleEnabled;
+      // + Wallet désactivé (enable_baas_wallet = false) → Ticketplace fermée aussi
+      final cfg = await TpPayConfig.quick();
+      final activated = cfg.ticketplaceOpen;
       if (activated) {
         // Redirige vers TicketplaceEventsScreen (même route que l'onglet Ticketplace de EventsPage)
         Navigator.pushNamed(context, '/ticketplace', arguments: {
@@ -1667,6 +1669,12 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
 
   Future<void> _handleWalletTap(BuildContext context) async {
     if (!isLoggedIn) { Navigator.pushNamed(context, '/login'); return; }
+    // Section Wallet désactivée (enable_baas_wallet = false) → « Bientôt disponible »
+    if (!(await TpPayConfig.quick()).walletSectionOpen) {
+      if (mounted) showComingSoonDialog(context, l10n.wallet);
+      return;
+    }
+    if (!mounted) return;
     await Navigator.pushNamed(context, '/wallet', arguments: {
       'token': widget.token, 'organizationId': widget.organizationId,
     });

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'l10n/app_localizations.dart';
 import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs;
+import 'ticketplace/pay_config.dart';
+import 'tp_dialog.dart';
 
 class CustomBottomNavigation extends StatefulWidget {
   final int currentIndex;
@@ -51,9 +53,14 @@ class _CustomBottomNavigationState extends State<CustomBottomNavigation> {
       return;
     }
     setState(() => isLoadingWallet = true);
-    await Future.delayed(const Duration(milliseconds: 150));
+    // Section Wallet désactivée (enable_baas_wallet = false) → « Bientôt disponible »
+    final cfg = await TpPayConfig.quick();
     if (!mounted) return;
     setState(() => isLoadingWallet = false);
+    if (!cfg.walletSectionOpen) {
+      showComingSoonDialog(context, l10n.wallet);
+      return;
+    }
     Navigator.pushNamed(
       context,
       '/wallet',

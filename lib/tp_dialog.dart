@@ -6,6 +6,15 @@ import 'l10n/l10n_global.dart';
 
 enum TpDialogKind { error, success, warning, info }
 
+/// Modal « Bientôt disponible » (section désactivée : Wallet, Ticketplace…)
+Future<void> showComingSoonDialog(BuildContext context, String title) => showTpDialog<void>(
+      context,
+      title: title,
+      message: l10n.featureComingSoon,
+      kind: TpDialogKind.info,
+      icon: Icons.schedule_rounded,
+    );
+
 Future<T?> showTpDialog<T>(
   BuildContext context, {
   required String title,

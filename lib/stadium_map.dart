@@ -1261,6 +1261,7 @@ Future<SeatMapData> fetchSeatMap(String token, int ticketId, double fallbackPric
     final p = s['price'] == null ? 0.0 : _n(s['price']);
     final price = p > 0 ? p : fallbackPrice;
     final seatCat = _norm((s['category'] ?? '').toString());
+    // Seuls les sièges de la catégorie du billet (ex. « VVIP ») sont réservables
     final ok = (s['status'] ?? '').toString() == 'available' &&
         label.isNotEmpty &&
         count[label] == 1 &&

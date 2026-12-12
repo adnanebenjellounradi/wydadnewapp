@@ -11,6 +11,7 @@ import '/wallet/wallet_service.dart';
 import '/wallet/wallet_create_page.dart';
 import '../l10n/l10n_global.dart';
 import 'pay_config.dart';
+import '../app_gate.dart';
 
 // ─── Palette ──────────────────────────────────────────────────
 const tpBg1 = Color(0xFF4A0710);
@@ -167,7 +168,7 @@ Future<TpListingTickets> tpResolveListingTickets(String token, Map l) async {
   if (eventId > 0) {
     try {
       final uri = Uri.parse('https://ticketing.ma/api/customer/orders')
-          .replace(queryParameters: {'event_id': '$eventId', 'offset': '0', 'limit': '50', 'appversion': '27'});
+          .replace(queryParameters: {'event_id': '$eventId', 'offset': '0', 'limit': '50', 'appversion': await AppGate.installedVersion()});
       final res = await http.get(uri, headers: {
         'Authorization': 'Bearer $token',
         'Accept': 'application/json',

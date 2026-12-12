@@ -3321,12 +3321,27 @@
   "hmEventEndedCaps": "ÉVÉNEMENT TERMINÉ",
   "obSelectHint": "Cochez des billets pour les transférer ou les revendre",
   "obSelectedCount": "{n} billet(s) sélectionné(s)",
-  "@obSelectedCount": {"placeholders": {"n": {"type": "String"}}},
+  "@obSelectedCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "obNotTransferable": "Certains billets sélectionnés ne peuvent pas être transférés.",
   "obNotResellable": "Certains billets sélectionnés ne peuvent pas être revendus.",
   "obResellSameCategory": "Sélectionnez des billets d'une même catégorie pour les revendre.",
   "obCannotResellX": "{ticket} ne peut pas être revendu : {reason}",
-  "@obCannotResellX": {"placeholders": {"ticket": {"type": "String"}, "reason": {"type": "String"}}},
+  "@obCannotResellX": {
+    "placeholders": {
+      "ticket": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "obReasonEnded": "l'événement est terminé.",
   "obReasonClosed": "la revente est fermée (moins de 2 h avant le match).",
   "obReasonTicketplace": "il a été acheté sur la Ticketplace.",
@@ -3338,12 +3353,33 @@
   "obReasonTransferRejected": "son transfert a été refusé.",
   "obReasonInvalid": "ce billet n'est pas valide.",
   "wpTransferShareMsg": "Salut 👋\nJe viens de t'envoyer {amount} sur ton wallet Wydad Pay.\nLe montant est déjà disponible sur ton compte.\n📅 {date} à {time}\n— {sender}\nOuvre Wydad Pay sur l’application Wydad Ticketing.",
-  "@wpTransferShareMsg": {"placeholders": {"amount": {"type": "String"}, "date": {"type": "String"}, "time": {"type": "String"}, "sender": {"type": "String"}}},
+  "@wpTransferShareMsg": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
   "hmHighlightsTitle": "WAC HIGHLIGHTS",
   "hmBook": "Réserver",
   "smPlacementNumbered": "PLACEMENT NUMÉROTÉ",
   "smChooseSeatsTitle": "Choisir mes sièges : {name}",
-  "@smChooseSeatsTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@smChooseSeatsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "smTapBlockToZoom": "Touchez un bloc pour zoomer",
   "smTapAvailableSeats": "Touchez les sièges disponibles",
   "smSeatsChosen": "Sièges choisis",
@@ -3351,9 +3387,21 @@
   "smYourSelection": "Votre sélection",
   "smAlreadyReserved": "Déjà réservé",
   "smSelectUpTo": "Sélectionnez jusqu’à {n} sièges.",
-  "@smSelectUpTo": {"placeholders": {"n": {"type": "String"}}},
+  "@smSelectUpTo": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "smMaxSeats": "Maximum {n} sièges par achat. Retirez-en un pour changer.",
-  "@smMaxSeats": {"placeholders": {"n": {"type": "String"}}},
+  "@smMaxSeats": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "smValidateSeats": "Valider mes sièges →",
   "smChooseSeatsOnMap": "Choisir mes sièges sur le plan",
   "smEditSeats": "Modifier mes sièges",
@@ -3370,7 +3418,13 @@
   "smValidateSelection": "Valider ma sélection →",
   "smNoSeats": "Aucun siège disponible sur ce plan.",
   "smRemoveSeat": "Retirer le siège {label}",
-  "@smRemoveSeat": {"placeholders": {"label": {"type": "String"}}},
+  "@smRemoveSeat": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "smStadiumMap": "PLAN DU STADE",
   "smTapZone": "Touchez une zone pour la choisir",
   "wpSortBy": "Trier par",
@@ -3423,24 +3477,102 @@
   "kySubmitted": "Demande de mise à niveau soumise avec succès.",
   "kyErrPrepare": "Erreur lors de la préparation de la vérification",
   "kyRetry": "Réessayer",
-  "@kyCurrentLimit": {"placeholders": {"limit": {"type": "String"}}},
-  "@kyLevelTitle": {"placeholders": {"level": {"type": "String"}, "limit": {"type": "String"}}},
-  "@kyUpTo": {"placeholders": {"limit": {"type": "String"}}},
+  "@kyCurrentLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "@kyLevelTitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "@kyUpTo": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "wpTopupOverCap": "Montant trop élevé : avec votre solde actuel, vous pouvez alimenter au maximum {room} (plafond niveau {level} : {cap}).",
   "wpTopupRoomHelper": "Vous pouvez alimenter jusqu'à {room} · plafond niveau {level} : {cap}",
   "wpTopupCapReached": "Plafond du niveau {level} atteint ({cap}). Mettez à niveau votre compte pour alimenter davantage.",
-  "@wpTopupOverCap": {"placeholders": {"room": {"type": "String"}, "level": {"type": "String"}, "cap": {"type": "String"}}},
-  "@wpTopupRoomHelper": {"placeholders": {"room": {"type": "String"}, "level": {"type": "String"}, "cap": {"type": "String"}}},
-  "@wpTopupCapReached": {"placeholders": {"level": {"type": "String"}, "cap": {"type": "String"}}},
+  "@wpTopupOverCap": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "@wpTopupRoomHelper": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "@wpTopupCapReached": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
   "kyTryLater": "Service indisponible. Veuillez réessayer plus tard.",
   "tpCashplusSub": "Espèces en agence CashPlus · frais {fee} %",
   "btCashplusNote": "Le code CashPlus et les instructions sont envoyés à l'adresse e-mail de votre compte. Réglez le montant en agence sous 16 heures ; les billets seront émis après encaissement.",
-  "@tpCashplusSub": {"placeholders": {"fee": {"type": "String"}}},
+  "@tpCashplusSub": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
   "btCashplusShare": "Référence de paiement CashPlus : {ref}\nMontant à régler : {amount}",
   "btAgencyShare": "Référence de paiement en agence : {ref}\nMontant à régler : {amount}",
   "btRefCopied": "Référence copiée",
-  "@btCashplusShare": {"placeholders": {"ref": {"type": "String"}, "amount": {"type": "String"}}},
-  "@btAgencyShare": {"placeholders": {"ref": {"type": "String"}, "amount": {"type": "String"}}},
+  "@btCashplusShare": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@btAgencyShare": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "wpChariRefCaps": "RÉFÉRENCE CHARI",
   "wpChariRefCopied": "Référence Chari copiée",
   "wpChariWithdrawCode": "Code de retrait Chari",
@@ -3448,13 +3580,31 @@
   "obReasonReceivedTransfer": "il a été reçu par transfert : les billets issus d'un transfert ne peuvent pas être revendus.",
   "swTransferNoResell": "Les billets issus d'un transfert ne peuvent pas être revendus.",
   "wpResaleNoteX": "Prix de vente moins les frais de revente ({pct}). Le détail est dans « Mes annonces » de la Ticketplace.",
-  "@wpResaleNoteX": {"placeholders": {"pct": {"type": "String"}}},
+  "@wpResaleNoteX": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
   "homeHelloX": "Bonjour {name}",
-  "@homeHelloX": {"placeholders": {"name": {"type": "String"}}},
+  "@homeHelloX": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "homeHello": "Bonjour,",
   "wpTopupClosed": "On ne peut plus alimenter son compte pour le moment.",
   "wpTopupOrgLeft": "Plus que {left} disponibles pour alimenter votre wallet.",
-  "@wpTopupOrgLeft": {"placeholders": {"left": {"type": "String"}}},
+  "@wpTopupOrgLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "wlLockedTitle": "Wydad Pay verrouillé",
   "wlLockedText": "Confirmez votre identité avec votre empreinte, Face ID ou le code de votre téléphone pour accéder à votre wallet.",
   "wlUnlock": "Déverrouiller",
@@ -3483,7 +3633,13 @@
   "wnSub": "Écoutez les chants du virage sur votre plateforme préférée.",
   "wnListenOn": "Écouter sur {app}",
   "wnBanner": "Les chants des Winners",
-  "@wnListenOn": {"placeholders": {"app": {"type": "String"}}},
+  "@wnListenOn": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "wnPlaylist": "Les chants",
   "wnNowPlaying": "En lecture",
   "wnLoadError": "Impossible de charger les chants pour le moment.",

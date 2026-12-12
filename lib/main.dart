@@ -1,6 +1,7 @@
 import 'wallet/wallet_lock.dart';
 import 'push/push_service.dart';
 import 'net_guard.dart';
+import 'ticketplace/pay_config.dart';
 import 'nav_home.dart';
 import 'dart:io';
 
@@ -77,6 +78,8 @@ void main() async {
   await initializeDateFormatting('fr_FR', null);
   // Notifications push (FCM) : jeton, écouteurs, liste des notifs ; ignoré si Firebase n'est pas configuré
   await PushService.init();
+  // Réglages de paiement / Wallet (enable_baas_wallet) : prêts avant le premier écran
+  await TpPayConfig.init();
   runApp(MyApp());
 }
 

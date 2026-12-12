@@ -25,6 +25,23 @@ class CustomBottomNavigation extends StatefulWidget {
 class _CustomBottomNavigationState extends State<CustomBottomNavigation> {
   bool isLoadingWallet = false;
 
+  // Wallet désactivé (enable_baas_wallet = false) → onglet « Portefeuille » retiré
+  void _onWalletSetting() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    TpPayConfig.walletSection.addListener(_onWalletSetting);
+  }
+
+  @override
+  void dispose() {
+    TpPayConfig.walletSection.removeListener(_onWalletSetting);
+    super.dispose();
+  }
+
   final Color primary = const Color(0xFFA8161F);
 
   /// l10n helper
@@ -77,11 +94,12 @@ class _CustomBottomNavigationState extends State<CustomBottomNavigation> {
       {'index': 2, 'icon': Icons.home_outlined, 'label': l10n.home},
       {'index': 0, 'icon': Icons.event_outlined, 'label': l10n.events},
       {'index': 1, 'icon': Icons.shopping_bag_outlined, 'label': l10n.store},
-      {
-        'index': -1,
-        'icon': Icons.account_balance_wallet_outlined,
-        'label': l10n.wallet,
-      },
+      if (TpPayConfig.walletSection.value)
+        {
+          'index': -1,
+          'icon': Icons.account_balance_wallet_outlined,
+          'label': l10n.wallet,
+        },
       {'index': 3, 'icon': Icons.person_outline, 'label': l10n.profile},
     ];
 

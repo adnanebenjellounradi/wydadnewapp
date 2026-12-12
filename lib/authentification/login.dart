@@ -16,6 +16,7 @@ import 'forgotPassword.dart';
 import 'inscription.dart';
 import '../ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpFs, tpTitleFs;
 import 'profile_pages.dart' show PfAlreadyConnectedPage;
+import '../app_gate.dart';
 
 class LoginPage extends StatefulWidget {
   @override
@@ -157,7 +158,7 @@ class _LoginPageState extends State<LoginPage> {
           "fcmtoken": await PushService.enabled() ? await PushService.currentToken() : '',
           "fcm_token": await PushService.enabled() ? await PushService.currentToken() : '',
           "fcm_platform": PushService.platform,
-          "appversion": "27",
+          "appversion": await AppGate.installedVersion(), // version installée sur le téléphone
         }),
       );
 
@@ -209,8 +210,8 @@ class _LoginPageState extends State<LoginPage> {
             PushService.registerToken(); // jeton FCM rattaché au compte
             NotifStore.load();
             await prefs.setString('deviceIdPrefrences', deviceId);
-            await prefs.setString('appversion', '27');
-            await prefs.setString('organizationId', "20");
+            await prefs.setString('appversion', await AppGate.installedVersion());
+            await prefs.setString('organizationId', '20');
             await prefs.setString('login_at', DateTime.now().toIso8601String());
 
             // Connecté : on vide la pile (présentation, accueil visiteur…) et on ouvre l'accueil

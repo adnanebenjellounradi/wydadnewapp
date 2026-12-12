@@ -1,6 +1,6 @@
 // Mise à jour requise : vérifiée AVANT tout écran (même avant la vidéo de lancement).
-//   Réglages : quizzbackoff.ma/api/public/organisation/5 → shouldUpdateVersion + versionrequired
-//   Bloquant si shouldUpdateVersion est actif ET version installée < versionrequired.
+//   Réglage : app_version de GET ticketing.ma/api/customer/organization-setting?organization_id=20
+//   Bloquant si la version installée est différente de app_version (comparaison directe des textes).
 //   Serveur injoignable (4 s) → dernière valeur connue (préférences).
 import 'dart:convert';
 import 'dart:io';
@@ -13,11 +13,27 @@ import 'ticketplace/tp_ui.dart';
 import 'l10n/l10n_global.dart';
 
 class AppGate {
+  static String _installed = '';
+
+  /// Version de l'appli installée sur le téléphone (pubspec : version), ex. « 28.0.0 »
+  static Future<String> installedVersion() async {
+    if (_installed.isEmpty) {
+      try {
+        _installed = (await PackageInfo.fromPlatform()).version;
+      } catch (_) {}
+    }
+    return _installed;
+  }
+
   static String currentVersion = '';
   static String requiredVersion = '';
+
+  /// Maintenance : isOnMaintenance (booléen) de organization-setting (ticketing.ma). Absent → false
+  static bool maintenance = false;
+
+  static bool _bool(dynamic v) => v == true || v == 1 || ['true', '1'].contains(v?.toString().trim().toLowerCase());
   static String packageName = '';
 
-  static bool _truthy(dynamic v) => v == true || v == 1 || ['true', '1'].contains(v?.toString().trim().toLowerCase());
 
   /// « 28.0.0 » vs « 28.1 » → −1 / 0 / 1
   static int compareVersions(String a, String b) {
@@ -39,28 +55,33 @@ class AppGate {
       packageName = info.packageName;
     } catch (_) {}
     final prefs = await SharedPreferences.getInstance();
-    bool should = prefs.getBool('shouldUpdateVersion') ?? false;
-    String req = prefs.getString('versionrequired') ?? '';
+    String req = prefs.getString('app_version_required') ?? '';
+    maintenance = prefs.getBool('is_on_maintenance') ?? false;
     try {
-      final uri = Uri.parse('https://quizzbackoff.ma/api/public/organisation/5')
-          .replace(queryParameters: {'mobileApp': 'true', 'unique_id': 'dsqqqqqlkkkkljlkwwwwwww'});
-      final r = await http.get(uri).timeout(const Duration(seconds: 4));
+      final r = await http
+          .get(Uri.parse('https://ticketing.ma/api/customer/organization-setting?organization_id=20'),
+              headers: {'Accept': 'application/json'})
+          .timeout(const Duration(seconds: 4));
       if (r.statusCode == 200) {
         final b = jsonDecode(r.body);
         final d = b is Map ? b['data'] : null;
         if (b is Map && b['success'] == true && d is Map) {
-          should = _truthy(d['shouldUpdateVersion']);
-          req = (d['versionrequired'] ?? '').toString();
-          await prefs.setBool('shouldUpdateVersion', should);
-          await prefs.setString('versionrequired', req);
+          req = (d['app_version'] ?? '').toString().trim();
+          await prefs.setString('app_version_required', req);
+          maintenance = _bool(d['isOnMaintenance']);
+          await prefs.setBool('is_on_maintenance', maintenance);
         }
       }
     } catch (_) {} // réseau : on garde la dernière valeur connue
     requiredVersion = req;
-    if (!should) return false;
-    if (req.trim().isEmpty) return true;
-    if (currentVersion.isEmpty) return false;
-    return compareVersions(currentVersion, req) < 0;
+    return isOlder(currentVersion, req);
+  }
+
+  /// Mise à jour obligatoire si la version installée est DIFFÉRENTE de app_version
+  /// (comparaison directe des textes, ex. « 28.0.0 » ≠ « 27 »). app_version vide ou version inconnue → non
+  static bool isOlder(String current, String required) {
+    if (required.trim().isEmpty || current.trim().isEmpty) return false;
+    return current.trim() != required.trim();
   }
 }
 

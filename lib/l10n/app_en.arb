@@ -2,7 +2,7 @@
   "@@locale": "en",
   "editProfileTitle": "Edit Profile",
   "firstNameLabel": "First Name",
-  "alreadyscannedinotherdevice" : "In an other Mobile device",
+  "alreadyscannedinotherdevice": "In an other Mobile device",
   "firstNameRequired": "First name is required",
   "firstNameLettersOnly": "First name must contain only letters",
   "firstNameMinLength": "First name must be at least 2 characters",
@@ -38,6 +38,13 @@
   "english": "English",
   "logout": "Logout",
   "enterYour": "Enter your {label}",
+  "@enterYour": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "allCategories": "All Categories",
   "allSizes": "All Sizes",
   "seeMyOrders": "See my orders",
@@ -504,6 +511,13 @@
   "scanToGetContact": "Scan this code to get my contact information",
   "shareProfile": "Share",
   "shareProfileMessage": "Hello, to transfer tickets to me, here is my profile on the Wydad Ticketing app : {email}",
+  "@shareProfileMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "whatsappNotInstalled": "WhatsApp is not installed on your device",
   "user": "User",
   "phone": "Phone",
@@ -3321,12 +3335,27 @@
   "hmEventEndedCaps": "EVENT OVER",
   "obSelectHint": "Tick tickets to transfer or resell them",
   "obSelectedCount": "{n} ticket(s) selected",
-  "@obSelectedCount": {"placeholders": {"n": {"type": "String"}}},
+  "@obSelectedCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "obNotTransferable": "Some selected tickets cannot be transferred.",
   "obNotResellable": "Some selected tickets cannot be resold.",
   "obResellSameCategory": "Select tickets from the same category to resell them.",
   "obCannotResellX": "{ticket} cannot be resold: {reason}",
-  "@obCannotResellX": {"placeholders": {"ticket": {"type": "String"}, "reason": {"type": "String"}}},
+  "@obCannotResellX": {
+    "placeholders": {
+      "ticket": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "obReasonEnded": "the event is over.",
   "obReasonClosed": "resale is closed (less than 2 h before the match).",
   "obReasonTicketplace": "it was bought on the Ticketplace.",
@@ -3338,12 +3367,33 @@
   "obReasonTransferRejected": "its transfer was rejected.",
   "obReasonInvalid": "this ticket is not valid.",
   "wpTransferShareMsg": "Hi 👋\nI just sent you {amount} to your Wydad Pay wallet.\nThe amount is already available in your account.\n📅 {date} at {time}\n— {sender}\nOpen Wydad Pay in the Wydad Ticketing app.",
-  "@wpTransferShareMsg": {"placeholders": {"amount": {"type": "String"}, "date": {"type": "String"}, "time": {"type": "String"}, "sender": {"type": "String"}}},
+  "@wpTransferShareMsg": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
   "hmHighlightsTitle": "WAC HIGHLIGHTS",
   "hmBook": "Book",
   "smPlacementNumbered": "NUMBERED SEATING",
   "smChooseSeatsTitle": "Choose my seats: {name}",
-  "@smChooseSeatsTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@smChooseSeatsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "smTapBlockToZoom": "Tap a block to zoom in",
   "smTapAvailableSeats": "Tap the available seats",
   "smSeatsChosen": "Seats chosen",
@@ -3351,9 +3401,21 @@
   "smYourSelection": "Your selection",
   "smAlreadyReserved": "Already booked",
   "smSelectUpTo": "Select up to {n} seats.",
-  "@smSelectUpTo": {"placeholders": {"n": {"type": "String"}}},
+  "@smSelectUpTo": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "smMaxSeats": "Maximum {n} seats per purchase. Remove one to change.",
-  "@smMaxSeats": {"placeholders": {"n": {"type": "String"}}},
+  "@smMaxSeats": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "smValidateSeats": "Confirm my seats →",
   "smChooseSeatsOnMap": "Choose my seats on the map",
   "smEditSeats": "Change my seats",
@@ -3370,7 +3432,13 @@
   "smValidateSelection": "Confirm my selection →",
   "smNoSeats": "No seats available on this map.",
   "smRemoveSeat": "Remove seat {label}",
-  "@smRemoveSeat": {"placeholders": {"label": {"type": "String"}}},
+  "@smRemoveSeat": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "smStadiumMap": "STADIUM MAP",
   "smTapZone": "Tap a zone to choose it",
   "wpSortBy": "Sort by",
@@ -3393,9 +3461,33 @@
   "btVisitStore": "Visit the Store",
   "btSeeMyTickets": "See my tickets",
   "kyCurrentLimit": "Your current limit: {limit}",
+  "@kyCurrentLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "kyChooseLevel": "To raise your account limit, choose the level you want",
   "kyLevelTitle": "Level {level}: {limit}",
+  "@kyLevelTitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "kyUpTo": "You'll be able to hold up to {limit} in your account",
+  "@kyUpTo": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "kyReq2": "ID card + biometric selfie (ShareID)",
   "kyReq3": "ID card + proof of address",
   "kyReq4": "Full file + proof of income",
@@ -3424,13 +3516,76 @@
   "kyErrPrepare": "Error while preparing the verification",
   "kyRetry": "Try again",
   "wpTopupOverCap": "Amount too high: with your current balance, you can top up at most {room} (level {level} limit: {cap}).",
+  "@wpTopupOverCap": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
   "wpTopupRoomHelper": "You can top up to {room} · level {level} limit: {cap}",
+  "@wpTopupRoomHelper": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
   "wpTopupCapReached": "Level {level} limit reached ({cap}). Upgrade your account to top up more.",
+  "@wpTopupCapReached": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
   "kyTryLater": "Service unavailable. Please try again later.",
   "tpCashplusSub": "Cash at a CashPlus agency · {fee}% fee",
+  "@tpCashplusSub": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
   "btCashplusNote": "The CashPlus code and instructions are sent to your account email. Pay the amount at an agency within 16 hours; tickets are issued once payment is received.",
   "btCashplusShare": "CashPlus payment reference: {ref}\nAmount to pay: {amount}",
+  "@btCashplusShare": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "btAgencyShare": "Agency payment reference: {ref}\nAmount to pay: {amount}",
+  "@btAgencyShare": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "btRefCopied": "Reference copied",
   "wpChariRefCaps": "CHARI REFERENCE",
   "wpChariRefCopied": "Chari reference copied",
@@ -3439,10 +3594,31 @@
   "obReasonReceivedTransfer": "it was received by transfer: transferred tickets cannot be resold.",
   "swTransferNoResell": "Tickets received by transfer cannot be resold.",
   "wpResaleNoteX": "Sale price minus resale fees ({pct}). Details are in “My listings” on the Ticketplace.",
+  "@wpResaleNoteX": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
   "homeHelloX": "Hello {name}",
+  "@homeHelloX": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "homeHello": "Hello,",
   "wpTopupClosed": "Top-ups are not available for the moment.",
   "wpTopupOrgLeft": "Only {left} left available to top up your wallet.",
+  "@wpTopupOrgLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "wlLockedTitle": "Wydad Pay locked",
   "wlLockedText": "Confirm it's you with your fingerprint, Face ID or phone passcode to open your wallet.",
   "wlUnlock": "Unlock",
@@ -3470,6 +3646,13 @@
   "wnTitle": "Winners 2005 chants",
   "wnSub": "Listen to the stands' chants on your favourite platform.",
   "wnListenOn": "Listen on {app}",
+  "@wnListenOn": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "wnBanner": "The Winners' chants",
   "wnPlaylist": "Chants",
   "wnNowPlaying": "Now playing",

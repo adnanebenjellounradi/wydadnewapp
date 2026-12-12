@@ -3321,12 +3321,27 @@
   "hmEventEndedCaps": "انتهى الحدث",
   "obSelectHint": "حدد التذاكر لتحويلها أو إعادة بيعها",
   "obSelectedCount": "{n} تذكرة محددة",
-  "@obSelectedCount": {"placeholders": {"n": {"type": "String"}}},
+  "@obSelectedCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "obNotTransferable": "بعض التذاكر المحددة لا يمكن تحويلها.",
   "obNotResellable": "بعض التذاكر المحددة لا يمكن إعادة بيعها.",
   "obResellSameCategory": "اختر تذاكر من نفس الفئة لإعادة بيعها.",
   "obCannotResellX": "لا يمكن إعادة بيع {ticket}: {reason}",
-  "@obCannotResellX": {"placeholders": {"ticket": {"type": "String"}, "reason": {"type": "String"}}},
+  "@obCannotResellX": {
+    "placeholders": {
+      "ticket": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "obReasonEnded": "انتهى الحدث.",
   "obReasonClosed": "إعادة البيع مغلقة (أقل من ساعتين قبل المباراة).",
   "obReasonTicketplace": "تم شراؤه من Ticketplace.",
@@ -3338,12 +3353,33 @@
   "obReasonTransferRejected": "تم رفض تحويلها.",
   "obReasonInvalid": "هذه التذكرة غير صالحة.",
   "wpTransferShareMsg": "مرحبا 👋\nلقد أرسلت لك للتو {amount} إلى محفظتك Wydad Pay.\nالمبلغ متوفر الآن في حسابك.\n📅 {date} على الساعة {time}\n— {sender}\nافتح Wydad Pay في تطبيق Wydad Ticketing.",
-  "@wpTransferShareMsg": {"placeholders": {"amount": {"type": "String"}, "date": {"type": "String"}, "time": {"type": "String"}, "sender": {"type": "String"}}},
+  "@wpTransferShareMsg": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
   "hmHighlightsTitle": "WAC HIGHLIGHTS",
   "hmBook": "احجز",
   "smPlacementNumbered": "مقاعد مرقمة",
   "smChooseSeatsTitle": "اختيار مقاعدي: {name}",
-  "@smChooseSeatsTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@smChooseSeatsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "smTapBlockToZoom": "المس كتلة للتكبير",
   "smTapAvailableSeats": "المس المقاعد المتاحة",
   "smSeatsChosen": "المقاعد المختارة",
@@ -3351,9 +3387,21 @@
   "smYourSelection": "اختيارك",
   "smAlreadyReserved": "محجوز",
   "smSelectUpTo": "اختر حتى {n} مقاعد.",
-  "@smSelectUpTo": {"placeholders": {"n": {"type": "String"}}},
+  "@smSelectUpTo": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "smMaxSeats": "الحد الأقصى {n} مقاعد لكل عملية شراء. أزل مقعدا للتغيير.",
-  "@smMaxSeats": {"placeholders": {"n": {"type": "String"}}},
+  "@smMaxSeats": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "smValidateSeats": "تأكيد مقاعدي ←",
   "smChooseSeatsOnMap": "اختيار مقاعدي على المخطط",
   "smEditSeats": "تعديل مقاعدي",
@@ -3370,7 +3418,13 @@
   "smValidateSelection": "تأكيد اختياري ←",
   "smNoSeats": "لا توجد مقاعد متاحة في هذا المخطط.",
   "smRemoveSeat": "إزالة المقعد {label}",
-  "@smRemoveSeat": {"placeholders": {"label": {"type": "String"}}},
+  "@smRemoveSeat": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "smStadiumMap": "مخطط الملعب",
   "smTapZone": "المس منطقة لاختيارها",
   "wpSortBy": "ترتيب حسب",

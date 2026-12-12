@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -39,7 +40,21 @@ class TpPayConfig {
     this.resaleEnabled = true,
   });
 
-  static TpPayConfig cached = const TpPayConfig();
+  static TpPayConfig _cached = const TpPayConfig();
+  static TpPayConfig get cached => _cached;
+  static set cached(TpPayConfig c) {
+    _cached = c;
+    walletSection.value = c.walletSectionOpen;
+  }
+
+  /// Section Wallet ouverte (enable_baas_wallet) — écoutée par l'accueil et la barre du bas
+  static final ValueNotifier<bool> walletSection = ValueNotifier<bool>(true);
+
+  /// Au démarrage : dernière valeur enregistrée tout de suite, puis valeur fraîche de l'API
+  static Future<void> init() async {
+    cached = await _fromPrefs();
+    load().catchError((_) => cached);
+  }
 
   static const _url = 'https://ticketing.ma/api/customer/organization-setting?organization_id=20';
   static const _prefKey = 'org_payment_settings';

@@ -14,6 +14,7 @@ import 'transfer_api.dart';
 import 'l10n/l10n_global.dart';
 import 'ticket_rules.dart';
 import 'net_log.dart';
+import 'app_gate.dart';
 
 const Duration kTpTimeout = Duration(seconds: 13);
 
@@ -286,7 +287,7 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
         "event_id": "${widget.eventId}",
         "offset": "0",
         "limit": "10",
-        "appversion": "27",
+        "appversion": await AppGate.installedVersion(),
       });
       final response = await http.get(uri, headers: {
         "Authorization": "Bearer ${widget.token}",

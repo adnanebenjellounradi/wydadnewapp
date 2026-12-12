@@ -22,6 +22,7 @@ import 'ticketplace/tp_ui.dart' show tpFont, tpTitleFont, tpTitleFs, tpEventImag
 import 'ordersofoneevent.dart';
 import 'url_webview.dart';
 import 'tp_dialog.dart';
+import 'app_gate.dart';
 import 'ticket_rules.dart';
 import 'api_cache.dart'; // ⚠️ adapte au nom réel du fichier qui contient OrdersOfOneEventPage
 import 'sale_closed_dialog.dart';
@@ -224,6 +225,14 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
       org = await _fetchOrganizationData().timeout(const Duration(seconds: 6), onTimeout: () => null);
     });
     if (org == null) await _step(() async => await _fetchOrganizationData(useCache: true));
+    // Mise à jour requise : app_version de organization-setting (ticketing.ma), plus quizzbackoff.ma
+    await _step(() async {
+      _shouldUpdateVersion = await AppGate.updateRequired();
+      // Maintenance : isOnMaintenance de organization-setting (ticketing.ma), plus quizzbackoff.ma
+      _isUnderMaintenance = AppGate.maintenance;
+      _versionRequired = AppGate.requiredVersion;
+      if (AppGate.currentVersion.isNotEmpty) _currentAppVersion = AppGate.currentVersion;
+    });
     if (!mounted) return;
     setState(() => _initialOrgCheckDone = true);
 
@@ -279,27 +288,10 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
 
   bool get _isBlocked => _isUnderMaintenance || _isUpdateRequired;
 
-  /// Mise à jour requise : activée dans les réglages ET version installée plus ancienne que versionrequired
-  bool get _isUpdateRequired {
-    if (!_shouldUpdateVersion) return false;
-    if (_versionRequired == null || _versionRequired!.trim().isEmpty) return true;
-    if (_currentAppVersion.trim().isEmpty) return false; // version inconnue : on ne bloque pas
-    return _compareVersions(_normalizeVersion(_currentAppVersion), _normalizeVersion(_versionRequired!)) < 0;
-  }
+  /// Mise à jour requise : version installée différente de app_version (organization-setting, ticketing.ma)
+  bool get _isUpdateRequired => _shouldUpdateVersion;
 
-  /// Compare « 28.0.0 » / « 28.1 » numériquement (−1, 0, 1)
-  static int _compareVersions(String a, String b) {
-    List<int> parts(String v) => v.split(RegExp(r'[.+-]')).map((x) => int.tryParse(x) ?? 0).toList();
-    final x = parts(a), y = parts(b);
-    for (var i = 0; i < 3; i++) {
-      final d = (i < x.length ? x[i] : 0) - (i < y.length ? y[i] : 0);
-      if (d != 0) return d < 0 ? -1 : 1;
-    }
-    return 0;
-  }
 
-  String _normalizeVersion(String v) =>
-      v.trim().toLowerCase().replaceFirst(RegExp(r'^v'), '');
 
   @override
   void didUpdateWidget(AcceuilPage oldWidget) {
@@ -520,9 +512,6 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
             setState(() {
               organizationData = orgData;
 
-              _isUnderMaintenance = _truthy(orgData['isUndermaintenance']);
-              _shouldUpdateVersion = _truthy(orgData['shouldUpdateVersion']);
-              _versionRequired = orgData['versionrequired']?.toString();
               _isSupportActivated = orgData['isactivatedsupport'] == true;
 
               _actuAvailable = _flagOn(orgData['availabilityactualite']);
@@ -537,8 +526,6 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
           }
   }
 
-  /// true / 1 / "true" / "1" → true ; tout le reste (absent compris) → false
-  static bool _truthy(dynamic v) => v == true || v == 1 || ['true', '1'].contains(v?.toString().trim().toLowerCase());
 
   /// Booléen de l'API (true/false, 1/0, "true"/"0"…) ; absent → true
   static bool _flagOn(dynamic v) {
@@ -559,11 +546,6 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
     await prefs.setBool('isactiveboutiquekappa', orgData['isactiveboutiquekappa'] == true);
     await prefs.setString('lienKappaStore', (orgData['lienKappaStore'] ?? '').toString().trim());
     await prefs.setBool('ticketplaceactivated', orgData['ticketplaceactivated'] == true);
-    await prefs.setBool('isUndermaintenance', orgData['isUndermaintenance'] == true);
-    await prefs.setBool('shouldUpdateVersion', orgData['shouldUpdateVersion'] == true);
-    if (orgData['versionrequired'] != null) {
-      await prefs.setString('versionrequired', orgData['versionrequired'].toString());
-    }
   }
 
   Future<bool> _isUserLoggedIn() async {
@@ -1277,10 +1259,16 @@ class _AcceuilPageState extends State<AcceuilPage> with WidgetsBindingObserver {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      if (!_walletUnavailable) ...[
-                        _buildWalletCard(context),
-                        const SizedBox(height: _kSectionGap),
-                      ],
+                      // Wallet désactivé (enable_baas_wallet = false) → pas de bannière Wydad Pay
+                      ValueListenableBuilder<bool>(
+                        valueListenable: TpPayConfig.walletSection,
+                        builder: (context, walletOn, _) => walletOn && !_walletUnavailable
+                            ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                                _buildWalletCard(context),
+                                const SizedBox(height: _kSectionGap),
+                              ])
+                            : const SizedBox.shrink(),
+                      ),
                       if (_hasAnyActu && !_actusOnTop) ...[
                         _buildActuSwiper(),
                         const SizedBox(height: _kSectionGap),

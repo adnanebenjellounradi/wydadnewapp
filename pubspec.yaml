@@ -57,7 +57,7 @@ dependencies:
   share_plus: ^7.2.1
   video_player: ^2.9.2
   chewie: ^1.8.5
-  mobile_scanner: ^4.0.0
+  mobile_scanner: ^7.3.0 # 4.x : bibliothèques natives non compatibles pages mémoire 16 Ko (Play Store)
   screen_brightness: ^2.1.0
   video_player_win: ^3.3.1
   # Notifications push (Firebase Cloud Messaging) — versions à figer après « flutter pub get »

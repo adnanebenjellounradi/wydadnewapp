@@ -3650,5 +3650,6 @@
   "homeCreateWallet": "Créer mon wallet",
   "netOffTitle": "Pas de connexion internet",
   "netOffMsg": "Veuillez activer votre connexion internet (Wi-Fi ou données mobiles), puis réessayer.",
-  "netOffHome": "Retour à l'accueil"
+  "netOffHome": "Retour à l'accueil",
+  "netOffWaiting": "L'application reprendra automatiquement dès le retour d'internet."
 }

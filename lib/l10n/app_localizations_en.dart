@@ -6952,4 +6952,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get netOffHome => 'Back to home';
+
+  @override
+  String get netOffWaiting => 'The app will resume automatically once you\'re back online.';
 }

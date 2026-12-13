@@ -13050,6 +13050,10 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Retour à l'accueil'**
   String get netOffHome;
+
+  /// In fr, this message translates to:
+  /// **'L'application reprendra automatiquement dès le retour d'internet.'**
+  String get netOffWaiting;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -6952,4 +6952,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get netOffHome => 'العودة إلى الرئيسية';
+
+  @override
+  String get netOffWaiting => 'سيعود التطبيق للعمل تلقائيًا فور عودة الاتصال بالإنترنت.';
 }

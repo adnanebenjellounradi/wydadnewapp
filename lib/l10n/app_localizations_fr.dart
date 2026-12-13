@@ -6952,4 +6952,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get netOffHome => 'Retour à l\'accueil';
+
+  @override
+  String get netOffWaiting => 'L\'application reprendra automatiquement dès le retour d\'internet.';
 }

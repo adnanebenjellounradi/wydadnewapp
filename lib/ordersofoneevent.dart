@@ -15,6 +15,7 @@ import 'l10n/l10n_global.dart';
 import 'ticket_rules.dart';
 import 'net_log.dart';
 import 'app_gate.dart';
+import 'ticketplace/pay_config.dart';
 
 const Duration kTpTimeout = Duration(seconds: 13);
 
@@ -211,6 +212,7 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
   String eventName = '';
   String eventDate = '';
   dynamic _eventRawDate; // date brute de l'événement (règles transfert / revente)
+  dynamic _eventQrDate; // date d'affichage du QR code (date_qr_code)
   final Set<int> _sel = {}; // billets cochés (transfert / revente groupés)
   // Détail des commandes (GET /orders/{id}) : la liste ne contient pas les billets
   final Map<String, Map<String, dynamic>> _details = {};
@@ -234,6 +236,7 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
       eventName = event?["name"]?.toString() ?? '';
       eventDate = _formatDate(event?["date"]?.toString(), pattern: 'dd/MM/yyyy · HH:mm');
       _eventRawDate = event?["date"];
+      _eventQrDate = event?["date_qr_code"];
       _openOrders = {_orderKey(widget.order)};
     }
     fetchOrders();
@@ -310,6 +313,7 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
               eventName = event?["name"]?.toString() ?? '';
               eventDate = _formatDate(event?["date"]?.toString(), pattern: 'dd/MM/yyyy · HH:mm');
               _eventRawDate = event?["date"];
+      _eventQrDate = event?["date_qr_code"];
             }
           });
         }
@@ -542,14 +546,20 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
                       Expanded(
                         child: _WhiteButton(
                           label: '${l10n.wpTransferVerb}${_sel.isEmpty ? '' : ' (${_sel.length})'}',
-                          onTap: _transferSelected,
+                          // QR code affiché → « Transférer » grisé
+                          onTap: _qrShown ? null : _transferSelected,
                         ),
                       ),
                       const SizedBox(width: 10),
+                      // Wallet désactivé (enable_baas_wallet) ou revente fermée → « Revendre » grisé
                       Expanded(
-                        child: _YellowButton(
-                          label: '${l10n.swResell}${_sel.isEmpty ? '' : ' (${_sel.length})'}',
-                          onTap: _resellSelected,
+                        child: ValueListenableBuilder<bool>(
+                          valueListenable: TpPayConfig.walletSection,
+                          builder: (_, __, ___) => _YellowButton(
+                            label: '${l10n.swResell}${_sel.isEmpty ? '' : ' (${_sel.length})'}',
+                            // Revente fermée 2 h avant le coup d'envoi → grisé aussi
+                            onTap: TpPayConfig.cached.ticketplaceOpen && _resaleWindowOpen && !_qrShown ? _resellSelected : null,
+                          ),
                         ),
                       ),
                     ]),
@@ -840,12 +850,24 @@ class _OrdersOfOneEventPageState extends State<OrdersOfOneEventPage> {
         isTransferable: order["ticket"]?["is_transferable"] ?? order["is_transferable"],
         transferStatus: c?["transfer_status"],
         orderTransferStatus: order["transfer_status"],
+        // Règles avec QR code : plus de transfert dès que le QR code est affiché
+        event: {'date_qr_code': order["event"]?["date_qr_code"] ?? _eventQrDate},
       );
+
+  /// QR code affiché (date_qr_code atteinte, ou 5 h avant le coup d'envoi) : ni revente ni transfert
+  bool get _qrShown => tkShouldShowQr(_eventRawDate, _eventQrDate);
+
+  /// Revente encore possible : jusqu'à 2 h avant le coup d'envoi
+  bool get _resaleWindowOpen {
+    final close = tpCloseDate(_eventRawDate);
+    return close == null || DateTime.now().isBefore(close);
+  }
 
   /// Pourquoi le billet ne peut pas être revendu (null = revendable)
   String? _resellBlockReason(dynamic order, dynamic c) {
     final d = order["event"]?["date"] ?? _eventRawDate;
     if (tkEventEnded(d)) return l10n.obReasonEnded;
+    if (tkShouldShowQr(d, order["event"]?["date_qr_code"] ?? _eventQrDate)) return l10n.obReasonQrShown;
     final close = tpCloseDate(d);
     if (close != null && !DateTime.now().isBefore(close)) return l10n.obReasonClosed;
     if (_fromTicketplace(order)) return l10n.obReasonTicketplace;
@@ -1390,19 +1412,29 @@ class _SelBox extends StatelessWidget {
 /// Bouton blanc compact (.wbtn)
 class _WhiteButton extends StatelessWidget {
   final String label;
-  final VoidCallback onTap;
+  /// null : bouton grisé et inactif
+  final VoidCallback? onTap;
   const _WhiteButton({required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
+    final off = onTap == null;
     return GestureDetector(
       onTap: onTap,
       child: Container(
         height: 42,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+        decoration: BoxDecoration(
+          color: off ? Colors.white.withOpacity(0.08) : Colors.white,
+          borderRadius: BorderRadius.circular(10),
+          border: off ? Border.all(color: Colors.white.withOpacity(0.18)) : null,
+        ),
         child: Text(label,
-            style: const TextStyle(fontFamily: _font, fontSize: 14 * tpFs, fontWeight: FontWeight.w800, color: _brand)),
+            style: TextStyle(
+                fontFamily: _font,
+                fontSize: 14 * tpFs,
+                fontWeight: FontWeight.w800,
+                color: off ? Colors.white.withOpacity(0.45) : _brand)),
       ),
     );
   }
@@ -1411,19 +1443,29 @@ class _WhiteButton extends StatelessWidget {
 /// Bouton jaune (Revendre) : fond jaune, texte noir
 class _YellowButton extends StatelessWidget {
   final String label;
-  final VoidCallback onTap;
+  /// null : bouton grisé et inactif
+  final VoidCallback? onTap;
   const _YellowButton({required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
+    final off = onTap == null;
     return GestureDetector(
       onTap: onTap,
       child: Container(
         height: 42,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: const Color(0xFFFEE15A), borderRadius: BorderRadius.circular(10)),
+        decoration: BoxDecoration(
+          color: off ? Colors.white.withOpacity(0.08) : const Color(0xFFFEE15A),
+          borderRadius: BorderRadius.circular(10),
+          border: off ? Border.all(color: Colors.white.withOpacity(0.18)) : null,
+        ),
         child: Text(label,
-            style: const TextStyle(fontFamily: _font, fontSize: 14 * tpFs, fontWeight: FontWeight.w800, color: Colors.black)),
+            style: TextStyle(
+                fontFamily: _font,
+                fontSize: 14 * tpFs,
+                fontWeight: FontWeight.w800,
+                color: off ? Colors.white.withOpacity(0.45) : Colors.black)),
       ),
     );
   }

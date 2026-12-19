@@ -120,7 +120,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get logout => 'Déconnexion';
 
   @override
-  String enterYour(Object label) {
+  String enterYour(String label) {
     return 'Entrez votre $label';
   }
 
@@ -1520,7 +1520,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shareProfile => 'Partager';
 
   @override
-  String shareProfileMessage(Object email) {
+  String shareProfileMessage(String email) {
     return 'Bonjour, pour me transférer des tickets, voici mon profil sur l\'application Wydad Ticketing : $email';
   }
 
@@ -6927,7 +6927,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wnNowPlaying => 'En lecture';
 
   @override
-  String get wnLoadError => 'Impossible de charger les chants pour le moment.';
+  String get wnLoadError => 'Impossible de charger le contenu pour le moment.';
 
   @override
   String get wnOpenYoutube => 'Ouvrir dans YouTube';
@@ -6955,4 +6955,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get netOffWaiting => 'L\'application reprendra automatiquement dès le retour d\'internet.';
+
+  @override
+  String get tpEditKeptOldPrice => 'Le nouveau prix n’a pas pu être enregistré : votre annonce a été remise en vente à l’ancien prix.';
+
+  @override
+  String get tpRepublishFailed2 => 'Le prix n’a pas pu être modifié et l’annonce n’a pas pu être remise en vente. Vos billets sont de nouveau disponibles dans « Mes billets ».';
+
+  @override
+  String get btCashplusRefCaps => 'RÉFÉRENCE CASHPLUS';
+
+  @override
+  String get btCashplusRefCopied => 'Référence CashPlus copiée';
+
+  @override
+  String get wpTransferReceived => 'Transfert reçu';
+
+  @override
+  String wpTransferReceivedFrom(String name) {
+    return 'Transfert reçu de $name';
+  }
+
+  @override
+  String get obReasonQrShown => 'Le QR code est affiché : la revente et le transfert ne sont plus possibles.';
 }

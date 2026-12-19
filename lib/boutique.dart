@@ -12,7 +12,8 @@ import 'ticketplace/tp_ui.dart'; // ← pour tpFont / tpTitleFont / tpText / tpT
 
 // ─── Config ───────────────────────────────────────────────────
 const String _kMediaBase = 'https://quizzbackoff.ma';
-const String _kPartenairesUrl = 'https://quizzbackoff.ma/api/public/partenaires';
+// Partenaires de l'organisation (quizzbackoff.ma) : seuls ceux rattachés à cette organisation
+const String _kPartenairesUrl = 'https://quizzbackoff.ma/api/public/partenaires?organisation=5';
 const Duration _kApiTimeout = Duration(seconds: 13);
 const String _kViewPrefKey = 'store_view_mode';
 

@@ -573,9 +573,10 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
 
   // ─── B2 : catégorie et quantité ───
   Widget _catView() {
-    // Catégories disponibles en premier (ordre d'origine conservé), puis les épuisées
+    // Seules les catégories en vente sont listées : une zone complète ou indisponible
+    // n'apparaît pas (elle reste grisée sur le plan du stade)
     final all = _tickets;
-    final tickets = [...all.where((t) => !_out(t)), ...all.where(_out)];
+    final tickets = all.where((t) => !_out(t)).toList();
     return ListView(padding: const EdgeInsets.only(bottom: 20), children: [
       TpHeader(title: l10n.btBuyTickets, onBack: _back),
       Padding(
@@ -953,6 +954,19 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
     final ref = (o['agency_reference'] ?? '').toString();
     final exp = tpParseDate(o['expiration_date']);
     final instructions = (o['instructions'] ?? '').toString();
+    // Copie : « RÉFÉRENCE CHARI : XXX (200,00 MAD) » (bouton Copier, appui ou appui long sur la référence)
+    Future<void> copyRef() async {
+      final amount = tpMad(tpNum(o['amount'] ?? _total));
+      // « RÉFÉRENCE CHARI : XXX (50,00 MAD) » / « RÉFÉRENCE CASHPLUS : XXX (50,00 MAD) »
+      final lab = _pay == 'cashplus' ? l10n.btCashplusRefCaps : l10n.wpChariRefCaps;
+      await Clipboard.setData(ClipboardData(text: '$lab : $ref ($amount)'));
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(
+            content: Text(_pay == 'cashplus' ? l10n.btCashplusRefCopied : l10n.wpChariRefCopied),
+            duration: const Duration(seconds: 2)));
+    }
     return ListView(padding: const EdgeInsets.only(bottom: 20), children: [
       TpHeader(title: l10n.btCashPayment, onBack: () => Navigator.pop(context)),
       Padding(
@@ -960,24 +974,17 @@ class _AcheterTicketInEventPageState extends State<AcheterTicketInEventPage> {
         child: Column(children: [
           TpLab(_pay == 'cash' ? l10n.wpChariRefCaps : l10n.btYourPaymentRefCaps),
           const SizedBox(height: 10),
-          SelectableText(ref.isNotEmpty ? ref : '—',
-              textAlign: TextAlign.center, style: tpTitleText(size: 30).copyWith(letterSpacing: 2)),
+          GestureDetector(
+            onTap: ref.isNotEmpty ? copyRef : null,
+            onLongPress: ref.isNotEmpty ? copyRef : null,
+            child: Text(ref.isNotEmpty ? ref : '—',
+                textAlign: TextAlign.center, style: tpTitleText(size: 30).copyWith(letterSpacing: 2)),
+          ),
           // Copier / Partager la référence (texte : référence + CashPlus)
           if (ref.isNotEmpty) ...[
             const SizedBox(height: 12),
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              _refBtn(Icons.copy_rounded, l10n.wpCopy, () async {
-                final amount = tpMad(tpNum(o['amount'] ?? _total));
-                // Agence (Chari) : « RÉFÉRENCE CHARI : XXX (50,00 MAD) » ; CashPlus : la référence seule
-                await Clipboard.setData(ClipboardData(
-                    text: _pay == 'cashplus' ? ref : '${l10n.wpChariRefCaps} : $ref ($amount)'));
-                if (!mounted) return;
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(SnackBar(
-                      content: Text(_pay == 'cashplus' ? l10n.btRefCopied : l10n.wpChariRefCopied),
-                      duration: const Duration(seconds: 2)));
-              }),
+              _refBtn(Icons.copy_rounded, l10n.wpCopy, copyRef),
               const SizedBox(width: 10),
               _refBtn(Icons.ios_share_rounded, l10n.wpShare, () {
                 final amount = tpMad(tpNum(o['amount'] ?? _total));

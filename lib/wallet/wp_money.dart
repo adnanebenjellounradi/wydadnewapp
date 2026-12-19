@@ -208,10 +208,7 @@ class _WpTopupCardEntryPageState extends State<WpTopupCardEntryPage> {
   @override
   void initState() {
     super.initState();
-    WpApi.cards(widget.c.token).then((r) {
-      if (!mounted || !r.ok) return;
-      setState(() => _cards = WpApi.listOf(r.data));
-    });
+    // Cartes enregistrées retirées : recharge toujours avec une carte saisie
     WpApi.rechargePreview(widget.c.token, widget.amount).then((r) {
       if (!mounted || !r.ok) return;
       final f = r.map['fees'];
@@ -621,8 +618,13 @@ class WpCodePage extends StatelessWidget {
               child: Column(children: [
                 TpLab(label),
                 const SizedBox(height: 10),
-                SelectableText(code.isEmpty ? '—' : code,
-                    textAlign: TextAlign.center, style: tpTitleText(size: 30).copyWith(letterSpacing: 2)),
+                GestureDetector(
+                  // appui / appui long : copie le message complet, pas seulement les chiffres
+                  onTap: code.isNotEmpty ? () => wpCopy(context, _shareText, copiedToast ?? l10n.wpRefCopied) : null,
+                  onLongPress: code.isNotEmpty ? () => wpCopy(context, _shareText, copiedToast ?? l10n.wpRefCopied) : null,
+                  child: Text(code.isEmpty ? '—' : code,
+                      textAlign: TextAlign.center, style: tpTitleText(size: 30).copyWith(letterSpacing: 2)),
+                ),
                 const SizedBox(height: 10),
                 Text.rich(
                   TextSpan(children: [

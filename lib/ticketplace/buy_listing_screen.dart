@@ -37,7 +37,7 @@ class _BuyListingScreenState extends State<BuyListingScreen> {
   bool _processing = false;
 
   // Paiement
-  String _pay = 'wallet'; // wallet | card (CMI) | baas (carte Chari)
+  String _pay = 'wallet'; // wallet | baas (carte de crédit)
   bool _cgv = false;
   double? _walletBalance; // null = pas de Wydad Pay
   bool _walletLoading = true;
@@ -77,7 +77,8 @@ class _BuyListingScreenState extends State<BuyListingScreen> {
   String get _cmiLabel => _cfg.label('cmi', l10n.wpBankCard);
   String get _walletLabel => _cfg.label('baas_wallet', 'Wydad Pay');
   String get _baasLabel => _cfg.label('baas_card', l10n.tpBaasCard);
-  List<String> get _payIds => _cfg.ordered(const ['wallet', 'card', 'baas']);
+  // Revente (Ticketplace) : paiement par wallet ou carte de crédit (baas_card) uniquement — pas de CMI
+  List<String> get _payIds => _cfg.ordered(const ['wallet', 'baas']);
   bool _allowed(String id) => _payIds.contains(id) && (id != 'wallet' || _walletBalance != null);
   bool get _anyPay => _payIds.isNotEmpty;
   String _defaultPay() {

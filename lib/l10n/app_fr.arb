@@ -3642,7 +3642,7 @@
   },
   "wnPlaylist": "Les chants",
   "wnNowPlaying": "En lecture",
-  "wnLoadError": "Impossible de charger les chants pour le moment.",
+  "wnLoadError": "Impossible de charger le contenu pour le moment.",
   "wnOpenYoutube": "Ouvrir dans YouTube",
   "wnAlsoOn": "Aussi sur",
   "wpAuthTitle": "Confirmer l'opération",
@@ -3651,5 +3651,13 @@
   "netOffTitle": "Pas de connexion internet",
   "netOffMsg": "Veuillez activer votre connexion internet (Wi-Fi ou données mobiles), puis réessayer.",
   "netOffHome": "Retour à l'accueil",
-  "netOffWaiting": "L'application reprendra automatiquement dès le retour d'internet."
+  "netOffWaiting": "L'application reprendra automatiquement dès le retour d'internet.",
+  "tpEditKeptOldPrice": "Le nouveau prix n’a pas pu être enregistré : votre annonce a été remise en vente à l’ancien prix.",
+  "tpRepublishFailed2": "Le prix n’a pas pu être modifié et l’annonce n’a pas pu être remise en vente. Vos billets sont de nouveau disponibles dans « Mes billets ».",
+  "btCashplusRefCaps": "RÉFÉRENCE CASHPLUS",
+  "btCashplusRefCopied": "Référence CashPlus copiée",
+  "wpTransferReceived": "Transfert reçu",
+  "wpTransferReceivedFrom": "Transfert reçu de {name}",
+  "@wpTransferReceivedFrom": {"placeholders": {"name": {"type": "String"}}},
+  "obReasonQrShown": "Le QR code est affiché : la revente et le transfert ne sont plus possibles."
 }

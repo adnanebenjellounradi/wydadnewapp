@@ -17,6 +17,7 @@ import 'ticketplace/tp_ui.dart' show tpEnsureWallet, tpCloseDate, tpNum;
 import 'select_tickets_to_transfer_page.dart';
 import 'l10n/l10n_global.dart';
 import 'ticket_rules.dart';
+import 'ticketplace/pay_config.dart';
 
 class SwipeTicketsPage extends StatefulWidget {
   final String token;
@@ -1490,8 +1491,16 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
   }
 
   Widget _buildActionButtons() {
-    final canTransfer = widget.tickets.isNotEmpty;
-    final canResell = widget.tickets.isNotEmpty;
+    // QR code affiché → ni transfert ni revente
+    final qrShown = shouldShowQRCode(widget.event["date"]?.toString() ?? '');
+    final canTransfer = widget.tickets.isNotEmpty && !qrShown;
+    // Wallet désactivé (enable_baas_wallet) ou revente fermée → « Revendre » grisé
+    // Revente fermée 2 h avant le coup d'envoi → grisé aussi
+    final close = tpCloseDate(widget.event["date"]);
+    final canResell = widget.tickets.isNotEmpty &&
+        TpPayConfig.cached.ticketplaceOpen &&
+        !qrShown &&
+        (close == null || DateTime.now().isBefore(close));
 
     return Row(
       children: [
@@ -1502,7 +1511,10 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
               height: 54,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(27),
-                color: canTransfer ? Colors.white : Colors.white.withOpacity(0.85),
+                color: canTransfer ? Colors.white : Colors.white.withOpacity(0.08),
+                border: Border.all(
+                  color: canTransfer ? Colors.transparent : Colors.white.withOpacity(0.18),
+                ),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -1511,7 +1523,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
                       size: 17,
                       color: canTransfer
                           ? primary
-                          : primary.withOpacity(0.6)),
+                          : Colors.white.withOpacity(0.45)),
                   const SizedBox(width: 8),
                   Text(
                     l10n.wpTransferVerb,
@@ -1521,7 +1533,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
                       fontWeight: FontWeight.w700,
                       color: canTransfer
                           ? primary
-                          : primary.withOpacity(0.6),
+                          : Colors.white.withOpacity(0.45),
                     ),
                   ),
                 ],
@@ -1862,7 +1874,8 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
                   borderColor = Colors.blue;
                   scanMessage = l10n.scannedAtBarrier;
                 } else if (scanStatus == 1) {
-                  borderColor = amber;
+                  // Scanné à la porte : texte et contour animé en bleu
+                  borderColor = const Color(0xFF2F8CFF);
                   scanMessage = l10n.scannedAtDoor;
                 }
               }

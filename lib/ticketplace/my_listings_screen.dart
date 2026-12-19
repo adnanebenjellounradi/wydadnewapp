@@ -94,15 +94,6 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
   /// « Vendue le 28/11/2026 », ou juste le statut seul si l'API ne donne aucune date
   String _withDate(String Function(String) fmt, String d) => d.isEmpty ? '' : fmt(d);
 
-  Future<void> _edit(Map<String, dynamic> l) async {
-    final v = await tpEditListingPrice(context,
-        token: widget.token, listing: l, title: l['event']?['name']?.toString() ?? '');
-    if (v != null && mounted) {
-      setState(() => _toast = l10n.tpNewPriceSaved('${tpMad(v)}'));
-      _load();
-    }
-  }
-
   Future<void> _cancel(Map<String, dynamic> l) async {
     final ok = await tpCancelListing(context, token: widget.token, listing: l);
     if (ok && mounted) {
@@ -306,7 +297,6 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
             padding: const EdgeInsets.only(top: 4),
             decoration: const BoxDecoration(border: Border(top: BorderSide(color: Color(0x14FFFFFF)))),
             child: Wrap(spacing: 16, children: [
-              TpLink(label: l10n.tpEditPrice, onTap: () => _edit(l)),
               TpLink(label: l10n.tpRemove, color: tpErr, onTap: () => _cancel(l)),
               TpLink(label: l10n.tpSeeOrder, onTap: tpListingEventId(l) > 0 ? () => _openOrder(l) : null),
             ]),

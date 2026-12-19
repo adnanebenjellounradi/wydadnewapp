@@ -323,7 +323,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Enter your {label}'**
-  String enterYour(Object label);
+  String enterYour(String label);
 
   /// No description provided for @allCategories.
   ///
@@ -3119,7 +3119,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Hello, to transfer tickets to me, here is my profile on the Wydad Ticketing app : {email}'**
-  String shareProfileMessage(Object email);
+  String shareProfileMessage(String email);
 
   /// No description provided for @whatsappNotInstalled.
   ///
@@ -6213,8 +6213,8 @@ abstract class AppLocalizations {
 
   /// No description provided for @wpErrNumberNotFound.
   ///
-  /// In fr, this message translates to:
-  /// **'Ce numéro n'existe pas.'**
+  /// In en, this message translates to:
+  /// **'This number does not exist.'**
   String get wpErrNumberNotFound;
 
   /// No description provided for @wpErrSend.
@@ -11284,7 +11284,7 @@ abstract class AppLocalizations {
   /// No description provided for @pfShareIdText.
   ///
   /// In en, this message translates to:
-  /// **'My WAC ID to receive a ticket: {mail}'**
+  /// **'Hello, to send me tickets through the Wydad Ticketing app, please use the following email address: {mail}'**
   String pfShareIdText(String mail);
 
   /// No description provided for @pfShareId.
@@ -12691,369 +12691,591 @@ abstract class AppLocalizations {
   /// **'See my tickets'**
   String get btSeeMyTickets;
 
-  /// In fr, this message translates to:
-  /// **'Ton plafond actuel : {limit}'**
+  /// No description provided for @kyCurrentLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current limit: {limit}'**
   String kyCurrentLimit(String limit);
 
-  /// In fr, this message translates to:
-  /// **'Pour augmenter le plafond de ton compte, choisis le niveau que tu souhaites'**
+  /// No description provided for @kyChooseLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'To raise your account limit, choose the level you want'**
   String get kyChooseLevel;
 
-  /// In fr, this message translates to:
-  /// **'Niveau {level} : {limit}'**
+  /// No description provided for @kyLevelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}: {limit}'**
   String kyLevelTitle(String level, String limit);
 
-  /// In fr, this message translates to:
-  /// **'Tu pourras avoir jusqu'à {limit} dans ton compte'**
+  /// No description provided for @kyUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll be able to hold up to {limit} in your account'**
   String kyUpTo(String limit);
 
-  /// In fr, this message translates to:
-  /// **'CIN + Selfie biométrique (ShareID)'**
+  /// No description provided for @kyReq2.
+  ///
+  /// In en, this message translates to:
+  /// **'ID card + biometric selfie (ShareID)'**
   String get kyReq2;
 
-  /// In fr, this message translates to:
-  /// **'CIN + Justificatif de domicile'**
+  /// No description provided for @kyReq3.
+  ///
+  /// In en, this message translates to:
+  /// **'ID card + proof of address'**
   String get kyReq3;
 
-  /// In fr, this message translates to:
-  /// **'Dossier complet + Revenus'**
+  /// No description provided for @kyReq4.
+  ///
+  /// In en, this message translates to:
+  /// **'Full file + proof of income'**
   String get kyReq4;
 
-  /// In fr, this message translates to:
+  /// No description provided for @kyTime2.
+  ///
+  /// In en, this message translates to:
   /// **'~2 min'**
   String get kyTime2;
 
-  /// In fr, this message translates to:
+  /// No description provided for @kyTime3.
+  ///
+  /// In en, this message translates to:
   /// **'~24h'**
   String get kyTime3;
 
-  /// In fr, this message translates to:
-  /// **'Sur dossier'**
+  /// No description provided for @kyTime4.
+  ///
+  /// In en, this message translates to:
+  /// **'On file review'**
   String get kyTime4;
 
-  /// In fr, this message translates to:
-  /// **'Niveau actuel'**
+  /// No description provided for @kyCurrentBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Current level'**
   String get kyCurrentBadge;
 
-  /// In fr, this message translates to:
-  /// **'Validé'**
+  /// No description provided for @kyValidated.
+  ///
+  /// In en, this message translates to:
+  /// **'Validated'**
   String get kyValidated;
 
-  /// In fr, this message translates to:
-  /// **'Niveau 3 requis'**
+  /// No description provided for @kyNeedL3.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 3 required'**
   String get kyNeedL3;
 
-  /// In fr, this message translates to:
-  /// **'Comment upgrader mon compte ?'**
+  /// No description provided for @kyHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I upgrade my account?'**
   String get kyHowTo;
 
-  /// In fr, this message translates to:
-  /// **'Guide des niveaux et justificatifs :'**
+  /// No description provided for @kyGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels and documents guide:'**
   String get kyGuideTitle;
 
-  /// In fr, this message translates to:
-  /// **'Niveau 2 (4 000 DH) : vérification biométrique automatisée via ShareID (scan de la CIN recto/verso et selfie en direct en moins de 2 minutes).'**
+  /// No description provided for @kyGuide2.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 2 (4,000 DH): automated biometric check via ShareID (front/back ID scan and live selfie in under 2 minutes).'**
   String get kyGuide2;
 
-  /// In fr, this message translates to:
-  /// **'Niveau 3 (20 000 DH) : vérification biométrique accompagnée d'un justificatif de domicile de moins de 3 mois (facture eau, électricité, téléphone ou certificat).'**
+  /// No description provided for @kyGuide3.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 3 (20,000 DH): biometric check plus a proof of address less than 3 months old (water, electricity or phone bill, or certificate).'**
   String get kyGuide3;
 
-  /// In fr, this message translates to:
-  /// **'Niveau 4 (100 000 DH) : plafond maximal légal Bank Al-Maghrib. Requiert un compte Niveau 3 préalable et des justificatifs de revenus (bulletin de paie, avis d'imposition ou bilan).'**
+  /// No description provided for @kyGuide4.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 4 (100,000 DH): Bank Al-Maghrib legal maximum. Requires a Level 3 account and proof of income (payslip, tax notice or balance sheet).'**
   String get kyGuide4;
 
-  /// In fr, this message translates to:
-  /// **'Commencer'**
+  /// No description provided for @kyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
   String get kyStart;
 
-  /// In fr, this message translates to:
-  /// **'Connexion ShareID…'**
+  /// No description provided for @kyConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to ShareID…'**
   String get kyConnecting;
 
-  /// In fr, this message translates to:
-  /// **'Examen en cours'**
+  /// No description provided for @kyInReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
   String get kyInReviewTitle;
 
-  /// In fr, this message translates to:
-  /// **'Une demande de mise à niveau est déjà en cours d'examen par nos équipes. Vous serez notifié dès sa validation.'**
+  /// No description provided for @kyInReviewText.
+  ///
+  /// In en, this message translates to:
+  /// **'An upgrade request is already being reviewed by our team. You\'ll be notified once it\'s approved.'**
   String get kyInReviewText;
 
-  /// In fr, this message translates to:
-  /// **'Niveau maximal atteint'**
+  /// No description provided for @kyMaxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum level reached'**
   String get kyMaxTitle;
 
-  /// In fr, this message translates to:
-  /// **'Félicitations ! Votre compte bénéficie déjà du plafond maximal (Niveau 4 : 100 000 DH).'**
+  /// No description provided for @kyMaxText.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations! Your account already has the maximum limit (Level 4: 100,000 DH).'**
   String get kyMaxText;
 
-  /// In fr, this message translates to:
-  /// **'Le Niveau 4 nécessite que votre compte soit d'abord validé au Niveau 3.'**
+  /// No description provided for @kyL4NeedsL3.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 4 requires your account to be validated at Level 3 first.'**
   String get kyL4NeedsL3;
 
-  /// In fr, this message translates to:
-  /// **'Vérification réussie !'**
+  /// No description provided for @kySuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification successful!'**
   String get kySuccessTitle;
 
-  /// In fr, this message translates to:
-  /// **'Application de la mise à niveau de votre compte…'**
+  /// No description provided for @kyApplying.
+  ///
+  /// In en, this message translates to:
+  /// **'Applying your account upgrade…'**
   String get kyApplying;
 
-  /// In fr, this message translates to:
-  /// **'Vérification en cours… Gardez cette page ouverte.'**
+  /// No description provided for @kyInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification in progress… Keep this page open.'**
   String get kyInProgress;
 
-  /// In fr, this message translates to:
-  /// **'Demande de mise à niveau soumise avec succès.'**
+  /// No description provided for @kySubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade request submitted successfully.'**
   String get kySubmitted;
 
-  /// In fr, this message translates to:
-  /// **'Erreur lors de la préparation de la vérification'**
+  /// No description provided for @kyErrPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Error while preparing the verification'**
   String get kyErrPrepare;
 
-  /// In fr, this message translates to:
-  /// **'Réessayer'**
+  /// No description provided for @kyRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
   String get kyRetry;
 
-  /// In fr, this message translates to:
-  /// **'Montant trop élevé : avec votre solde actuel, vous pouvez alimenter au maximum {room} (plafond niveau {level} : {cap}).'**
+  /// No description provided for @wpTopupOverCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount too high: with your current balance, you can top up at most {room} (level {level} limit: {cap}).'**
   String wpTopupOverCap(String room, String level, String cap);
 
-  /// In fr, this message translates to:
-  /// **'Vous pouvez alimenter jusqu'à {room} · plafond niveau {level} : {cap}'**
+  /// No description provided for @wpTopupRoomHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'You can top up to {room} · level {level} limit: {cap}'**
   String wpTopupRoomHelper(String room, String level, String cap);
 
-  /// In fr, this message translates to:
-  /// **'Plafond du niveau {level} atteint ({cap}). Mettez à niveau votre compte pour alimenter davantage.'**
+  /// No description provided for @wpTopupCapReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} limit reached ({cap}). Upgrade your account to top up more.'**
   String wpTopupCapReached(String level, String cap);
 
-  /// In fr, this message translates to:
-  /// **'Service indisponible. Veuillez réessayer plus tard.'**
+  /// No description provided for @kyTryLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Service unavailable. Please try again later.'**
   String get kyTryLater;
 
-  /// In fr, this message translates to:
-  /// **'Espèces en agence CashPlus · frais {fee} %'**
+  /// No description provided for @tpCashplusSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash at a CashPlus agency · {fee}% fee'**
   String tpCashplusSub(String fee);
 
-  /// In fr, this message translates to:
-  /// **'Le code CashPlus et les instructions sont envoyés à l'adresse e-mail de votre compte. Réglez le montant en agence sous 16 heures ; les billets seront émis après encaissement.'**
+  /// No description provided for @btCashplusNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The CashPlus code and instructions are sent to your account email. Pay the amount at an agency within 16 hours; tickets are issued once payment is received.'**
   String get btCashplusNote;
 
-  /// In fr, this message translates to:
-  /// **'Référence de paiement CashPlus : {ref} · Montant à régler : {amount}'**
+  /// No description provided for @btCashplusShare.
+  ///
+  /// In en, this message translates to:
+  /// **'CashPlus payment reference: {ref}\nAmount to pay: {amount}'**
   String btCashplusShare(String ref, String amount);
 
-  /// In fr, this message translates to:
-  /// **'Référence de paiement en agence : {ref} · Montant à régler : {amount}'**
+  /// No description provided for @btAgencyShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Agency payment reference: {ref}\nAmount to pay: {amount}'**
   String btAgencyShare(String ref, String amount);
 
-  /// In fr, this message translates to:
-  /// **'Référence copiée'**
+  /// No description provided for @btRefCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference copied'**
   String get btRefCopied;
 
-  /// In fr, this message translates to:
-  /// **'RÉFÉRENCE CHARI'**
+  /// No description provided for @wpChariRefCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'CHARI REFERENCE'**
   String get wpChariRefCaps;
 
-  /// In fr, this message translates to:
-  /// **'Référence Chari copiée'**
+  /// No description provided for @wpChariRefCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Chari reference copied'**
   String get wpChariRefCopied;
 
-  /// In fr, this message translates to:
-  /// **'Code de retrait Chari'**
+  /// No description provided for @wpChariWithdrawCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Chari withdrawal code'**
   String get wpChariWithdrawCode;
 
-  /// In fr, this message translates to:
-  /// **'Code de retrait copié'**
+  /// No description provided for @wpWithdrawCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal code copied'**
   String get wpWithdrawCodeCopied;
 
-  /// In fr, this message translates to:
-  /// **'il a été reçu par transfert : les billets issus d'un transfert ne peuvent pas être revendus.'**
+  /// No description provided for @obReasonReceivedTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'it was received by transfer: transferred tickets cannot be resold.'**
   String get obReasonReceivedTransfer;
 
-  /// In fr, this message translates to:
-  /// **'Les billets issus d'un transfert ne peuvent pas être revendus.'**
+  /// No description provided for @swTransferNoResell.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets received by transfer cannot be resold.'**
   String get swTransferNoResell;
 
-  /// In fr, this message translates to:
-  /// **'Prix de vente moins les frais de revente ({pct}). Le détail est dans « Mes annonces » de la Ticketplace.'**
+  /// No description provided for @wpResaleNoteX.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale price minus resale fees ({pct}). Details are in “My listings” on the Ticketplace.'**
   String wpResaleNoteX(String pct);
 
-  /// In fr, this message translates to:
-  /// **'Bonjour {name}'**
+  /// No description provided for @homeHelloX.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name}'**
   String homeHelloX(String name);
 
-  /// In fr, this message translates to:
-  /// **'Bonjour,'**
+  /// No description provided for @homeHello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello,'**
   String get homeHello;
 
-  /// In fr, this message translates to:
-  /// **'On ne peut plus alimenter son compte pour le moment.'**
+  /// No description provided for @wpTopupClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Top-ups are not available for the moment.'**
   String get wpTopupClosed;
 
-  /// In fr, this message translates to:
-  /// **'Plus que {left} disponibles pour alimenter votre wallet.'**
+  /// No description provided for @wpTopupOrgLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {left} left available to top up your wallet.'**
   String wpTopupOrgLeft(String left);
 
-  /// In fr, this message translates to:
-  /// **'Wydad Pay verrouillé'**
+  /// No description provided for @wlLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wydad Pay locked'**
   String get wlLockedTitle;
 
-  /// In fr, this message translates to:
-  /// **'Confirmez votre identité avec votre empreinte, Face ID ou le code de votre téléphone pour accéder à votre wallet.'**
+  /// No description provided for @wlLockedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you with your fingerprint, Face ID or phone passcode to open your wallet.'**
   String get wlLockedText;
 
-  /// In fr, this message translates to:
-  /// **'Déverrouiller'**
+  /// No description provided for @wlUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
   String get wlUnlock;
 
-  /// In fr, this message translates to:
-  /// **'Accéder à Wydad Pay'**
+  /// No description provided for @wlPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Wydad Pay'**
   String get wlPromptTitle;
 
-  /// In fr, this message translates to:
-  /// **'Confirmez votre identité'**
+  /// No description provided for @wlPromptSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your identity'**
   String get wlPromptSub;
 
-  /// In fr, this message translates to:
-  /// **'Verrouillage du wallet'**
+  /// No description provided for @wlSettingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet lock'**
   String get wlSettingTitle;
 
-  /// In fr, this message translates to:
-  /// **'Empreinte, Face ID ou code du téléphone demandé à chaque ouverture du wallet.'**
+  /// No description provided for @wlSettingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint, Face ID or phone passcode required each time you open the wallet.'**
   String get wlSettingText;
 
-  /// In fr, this message translates to:
-  /// **'Ajoutez une empreinte, Face ID ou un code de verrouillage sur votre téléphone pour utiliser cette option.'**
+  /// No description provided for @wlUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a fingerprint, Face ID or screen lock on your phone to use this option.'**
   String get wlUnavailable;
 
-  /// In fr, this message translates to:
-  /// **'Verrouillage du wallet activé'**
+  /// No description provided for @wlEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet lock turned on'**
   String get wlEnabled;
 
-  /// In fr, this message translates to:
-  /// **'Verrouillage du wallet désactivé'**
+  /// No description provided for @wlDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet lock turned off'**
   String get wlDisabled;
 
-  /// In fr, this message translates to:
-  /// **'Sécurité du wallet'**
+  /// No description provided for @wlSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet security'**
   String get wlSection;
 
-  /// In fr, this message translates to:
-  /// **'Transférer des billets'**
+  /// No description provided for @trAuthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer tickets'**
   String get trAuthTitle;
 
-  /// In fr, this message translates to:
+  /// No description provided for @ntTitle.
+  ///
+  /// In en, this message translates to:
   /// **'Notifications'**
   String get ntTitle;
 
-  /// In fr, this message translates to:
-  /// **'Aucune notification pour le moment'**
+  /// No description provided for @ntEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
   String get ntEmpty;
 
-  /// In fr, this message translates to:
-  /// **'Les annonces de matchs, billets et Wydad Pay apparaîtront ici.'**
+  /// No description provided for @ntEmptySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Match, ticket and Wydad Pay updates will appear here.'**
   String get ntEmptySub;
 
-  /// In fr, this message translates to:
-  /// **'Tout marquer comme lu'**
+  /// No description provided for @ntMarkAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
   String get ntMarkAllRead;
 
-  /// In fr, this message translates to:
-  /// **'Tout effacer'**
+  /// No description provided for @ntClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
   String get ntClear;
 
-  /// In fr, this message translates to:
-  /// **'Effacer toutes les notifications ?'**
+  /// No description provided for @ntClearQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all notifications?'**
   String get ntClearQ;
 
-  /// In fr, this message translates to:
-  /// **'Annuler'**
+  /// No description provided for @ntCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
   String get ntCancel;
 
-  /// In fr, this message translates to:
+  /// No description provided for @hmMenu.
+  ///
+  /// In en, this message translates to:
   /// **'Menu'**
   String get hmMenu;
 
-  /// In fr, this message translates to:
-  /// **'Assistance'**
+  /// No description provided for @hmAssistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
   String get hmAssistance;
 
-  /// In fr, this message translates to:
-  /// **'Changer de langue'**
+  /// No description provided for @hmChangeLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Change language'**
   String get hmChangeLanguage;
 
-  /// In fr, this message translates to:
-  /// **'Ouvrir'**
+  /// No description provided for @ntOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
   String get ntOpen;
 
-  /// In fr, this message translates to:
-  /// **'Notifications refusées par le téléphone. Autorisez-les dans les paramètres de l'appli.'**
+  /// No description provided for @ntPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked on this phone. Allow them in the app settings.'**
   String get ntPermissionDenied;
 
-  /// In fr, this message translates to:
-  /// **'Chants des Winners 2005'**
+  /// No description provided for @wnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Winners 2005 chants'**
   String get wnTitle;
 
-  /// In fr, this message translates to:
-  /// **'Écoutez les chants du virage sur votre plateforme préférée.'**
+  /// No description provided for @wnSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the stands\' chants on your favourite platform.'**
   String get wnSub;
 
-  /// In fr, this message translates to:
-  /// **'Écouter sur {app}'**
+  /// No description provided for @wnListenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen on {app}'**
   String wnListenOn(String app);
 
-  /// In fr, this message translates to:
-  /// **'Les chants des Winners'**
+  /// No description provided for @wnBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'The Winners\' chants'**
   String get wnBanner;
 
-  /// In fr, this message translates to:
-  /// **'Les chants'**
+  /// No description provided for @wnPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Chants'**
   String get wnPlaylist;
 
-  /// In fr, this message translates to:
-  /// **'En lecture'**
+  /// No description provided for @wnNowPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Now playing'**
   String get wnNowPlaying;
 
-  /// In fr, this message translates to:
-  /// **'Impossible de charger les chants pour le moment.'**
+  /// No description provided for @wnLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the content right now.'**
   String get wnLoadError;
 
-  /// In fr, this message translates to:
-  /// **'Ouvrir dans YouTube'**
+  /// No description provided for @wnOpenYoutube.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in YouTube'**
   String get wnOpenYoutube;
 
-  /// In fr, this message translates to:
-  /// **'Aussi sur'**
+  /// No description provided for @wnAlsoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Also on'**
   String get wnAlsoOn;
 
-  /// In fr, this message translates to:
-  /// **'Confirmer l'opération'**
+  /// No description provided for @wpAuthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the operation'**
   String get wpAuthTitle;
 
-  /// In fr, this message translates to:
-  /// **'Dernières vidéos'**
+  /// No description provided for @ytLatestVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest videos'**
   String get ytLatestVideos;
 
-  /// In fr, this message translates to:
-  /// **'Créer mon wallet'**
+  /// No description provided for @homeCreateWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Create my wallet'**
   String get homeCreateWallet;
 
-  /// In fr, this message translates to:
-  /// **'Pas de connexion internet'**
+  /// No description provided for @netOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
   String get netOffTitle;
 
-  /// In fr, this message translates to:
-  /// **'Veuillez activer votre connexion internet (Wi-Fi ou données mobiles), puis réessayer.'**
+  /// No description provided for @netOffMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Please turn on your internet connection (Wi-Fi or mobile data), then try again.'**
   String get netOffMsg;
 
-  /// In fr, this message translates to:
-  /// **'Retour à l'accueil'**
+  /// No description provided for @netOffHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
   String get netOffHome;
 
-  /// In fr, this message translates to:
-  /// **'L'application reprendra automatiquement dès le retour d'internet.'**
+  /// No description provided for @netOffWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'The app will resume automatically once you\'re back online.'**
   String get netOffWaiting;
+
+  /// No description provided for @tpEditKeptOldPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'The new price couldn’t be saved: your listing is back on sale at the previous price.'**
+  String get tpEditKeptOldPrice;
+
+  /// No description provided for @tpRepublishFailed2.
+  ///
+  /// In en, this message translates to:
+  /// **'The price couldn’t be changed and the listing couldn’t be put back on sale. Your tickets are available again in “My tickets”.'**
+  String get tpRepublishFailed2;
+
+  /// No description provided for @btCashplusRefCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'CASHPLUS REFERENCE'**
+  String get btCashplusRefCaps;
+
+  /// No description provided for @btCashplusRefCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'CashPlus reference copied'**
+  String get btCashplusRefCopied;
+
+  /// No description provided for @wpTransferReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer received'**
+  String get wpTransferReceived;
+
+  /// No description provided for @wpTransferReceivedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer received from {name}'**
+  String wpTransferReceivedFrom(String name);
+
+  /// In fr, this message translates to:
+  /// **'Le QR code est affiché : la revente et le transfert ne sont plus possibles.'**
+  String get obReasonQrShown;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

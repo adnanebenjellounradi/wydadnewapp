@@ -222,8 +222,7 @@ class _WpManagePageState extends State<WpManagePage> {
               final ok = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => WpChangePinPage(c: c)));
               if (ok == true) _toastMsg(l10n.wpPinChanged);
             }),
-            _card(WpI.card, l10n.wpSavedCards, l10n.wpSavedCardsText,
-                l10n.wpManageCards, () => _go(WpCardsPage(c: c))),
+            // « Cartes enregistrées » retiré
             _card(WpI.sw, l10n.wpSwitchWallet, l10n.wpSwitchWalletText,
                 l10n.wpSwitchWallet, _switchSheet),
             _card(WpI.alert, l10n.wpWalletClosure,

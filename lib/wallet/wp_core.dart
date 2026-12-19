@@ -194,8 +194,26 @@ class WpOp {
     credit ??= amt >= 0;
     final a = credit ? amt.abs() : -amt.abs();
     if (k == 'other') k = credit ? 'recv' : 'send';
+    // Le sens (+ / −) fait foi : l'API donne le même libellé « Transfert vers … » à l'envoyeur et au destinataire
+    if (k == 'send' && credit) k = 'recv';
+    if (k == 'recv' && !credit && (lbl.contains('transfert') || lbl.contains('transfer'))) k = 'send';
     final label = (t['description'] ?? t['label'] ?? t['title'] ?? '').toString();
-    final title = label.isNotEmpty
+    final isTransferLbl = lbl.contains('transfert') || lbl.contains('transfer') || lbl.contains('envoi');
+    // Montant reçu (+) : « Transfert reçu » (de l'envoyeur si l'API le donne), jamais « Transfert vers … »
+    String? received;
+    if (credit && isTransferLbl && k == 'recv') {
+      var from = '';
+      for (final key in ['sender_name', 'senderName', 'sender', 'from_name', 'fromName', 'donneurOrdre', 'payerName']) {
+        final v = '${t[key] ?? ''}'.trim();
+        if (v.isNotEmpty && v.toUpperCase() != 'N/A' && v != 'null') {
+          from = v;
+          break;
+        }
+      }
+      received = from.isEmpty ? l10n.wpTransferReceived : l10n.wpTransferReceivedFrom(from);
+    }
+    final title = received ??
+        (label.isNotEmpty
         ? label
         : {
               'resale': l10n.wpOpResale,
@@ -207,7 +225,7 @@ class WpOp {
               'cash': l10n.wpCashWithdrawal,
               'mob': l10n.wpMobileTopup,
             }[k] ??
-            l10n.wpOperation;
+            l10n.wpOperation);
     var sub = '';
     final cin = t['cashInDetails'];
     if (cin is Map) {

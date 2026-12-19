@@ -120,7 +120,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logout => 'تسجيل الخروج';
 
   @override
-  String enterYour(Object label) {
+  String enterYour(String label) {
     return 'أدخل $label الخاص بك';
   }
 
@@ -1520,7 +1520,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareProfile => 'مشاركة';
 
   @override
-  String shareProfileMessage(Object email) {
+  String shareProfileMessage(String email) {
     return 'مرحبًا، لتحويل التذاكر إليّ، هذا هو ملفي الشخصي على تطبيق Wydad Ticketing : $email';
   }
 
@@ -6927,7 +6927,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wnNowPlaying => 'قيد التشغيل';
 
   @override
-  String get wnLoadError => 'تعذّر تحميل الأهازيج حالياً.';
+  String get wnLoadError => 'تعذّر تحميل المحتوى حالياً.';
 
   @override
   String get wnOpenYoutube => 'فتح في YouTube';
@@ -6955,4 +6955,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get netOffWaiting => 'سيعود التطبيق للعمل تلقائيًا فور عودة الاتصال بالإنترنت.';
+
+  @override
+  String get tpEditKeptOldPrice => 'تعذّر حفظ السعر الجديد: أُعيد عرض إعلانك للبيع بالسعر السابق.';
+
+  @override
+  String get tpRepublishFailed2 => 'تعذّر تعديل السعر وإعادة عرض الإعلان. أصبحت تذاكرك متاحة من جديد في «تذاكري».';
+
+  @override
+  String get btCashplusRefCaps => 'مرجع كاش بلوس';
+
+  @override
+  String get btCashplusRefCopied => 'تم نسخ مرجع كاش بلوس';
+
+  @override
+  String get wpTransferReceived => 'تحويل مستلم';
+
+  @override
+  String wpTransferReceivedFrom(String name) {
+    return 'تحويل مستلم من $name';
+  }
+
+  @override
+  String get obReasonQrShown => 'رمز QR معروض: لم يعد البيع أو التحويل ممكناً.';
 }

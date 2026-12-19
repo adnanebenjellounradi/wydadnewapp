@@ -3656,7 +3656,7 @@
   "wnBanner": "The Winners' chants",
   "wnPlaylist": "Chants",
   "wnNowPlaying": "Now playing",
-  "wnLoadError": "Couldn't load the chants right now.",
+  "wnLoadError": "Couldn't load the content right now.",
   "wnOpenYoutube": "Open in YouTube",
   "wnAlsoOn": "Also on",
   "wpAuthTitle": "Confirm the operation",
@@ -3665,5 +3665,19 @@
   "netOffTitle": "No internet connection",
   "netOffMsg": "Please turn on your internet connection (Wi-Fi or mobile data), then try again.",
   "netOffHome": "Back to home",
-  "netOffWaiting": "The app will resume automatically once you're back online."
+  "netOffWaiting": "The app will resume automatically once you're back online.",
+  "tpEditKeptOldPrice": "The new price couldn’t be saved: your listing is back on sale at the previous price.",
+  "tpRepublishFailed2": "The price couldn’t be changed and the listing couldn’t be put back on sale. Your tickets are available again in “My tickets”.",
+  "btCashplusRefCaps": "CASHPLUS REFERENCE",
+  "btCashplusRefCopied": "CashPlus reference copied",
+  "wpTransferReceived": "Transfer received",
+  "wpTransferReceivedFrom": "Transfer received from {name}",
+  "@wpTransferReceivedFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "obReasonQrShown": "The QR code is shown: resale and transfer are no longer possible."
 }

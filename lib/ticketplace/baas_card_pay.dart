@@ -74,15 +74,7 @@ class _TpBaasCardPageState extends State<TpBaasCardPage> {
   @override
   void initState() {
     super.initState();
-    // Cartes enregistrées (GET /wallet/cards) → payer avec customerTokenizedCardId + CVV
-    WpApi.cards(widget.token).then((r) {
-      if (!mounted || !r.ok) return;
-      final list = WpApi.listOf(r.data).where((c) => tpInt(c['customerTokenizedCardId']) > 0).toList();
-      setState(() {
-        _cards = list;
-        if (list.isNotEmpty) _cardId = tpInt(list.first['customerTokenizedCardId']); // 1re carte présélectionnée
-      });
-    });
+    // Cartes enregistrées retirées : on saisit toujours une carte (pas de GET /wallet/cards)
   }
 
   @override

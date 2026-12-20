@@ -3679,5 +3679,7 @@
       }
     }
   },
-  "obReasonQrShown": "The QR code is shown: resale and transfer are no longer possible."
+  "obReasonQrShown": "The QR code is shown: resale and transfer are no longer possible.",
+  "scanOtherTicketDevice": "To access the remaining tickets, use the phone that was used for the first scan.",
+  "scanOtherTicketTitle": "Order linked to another phone"
 }

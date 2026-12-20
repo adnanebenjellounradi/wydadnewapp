@@ -3543,5 +3543,7 @@
   "btCashplusRefCopied": "تم نسخ مرجع كاش بلوس",
   "wpTransferReceived": "تحويل مستلم",
   "wpTransferReceivedFrom": "تحويل مستلم من {name}",
-  "obReasonQrShown": "رمز QR معروض: لم يعد البيع أو التحويل ممكناً."
+  "obReasonQrShown": "رمز QR معروض: لم يعد البيع أو التحويل ممكناً.",
+  "scanOtherTicketDevice": "للوصول إلى التذاكر المتبقية، استخدم الهاتف الذي تم به المسح الأول.",
+  "scanOtherTicketTitle": "الطلب مرتبط بهاتف آخر"
 }

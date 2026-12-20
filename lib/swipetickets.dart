@@ -1846,8 +1846,21 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
         scanHistory != null && scanHistory["device_id"] != null;
     final scanStatus = scanHistory != null ? scanHistory["status"] : null;
 
+    // Un autre ticket de la même commande a été scanné avec un autre téléphone :
+    // aucun QR code sur ce téléphone, même pour les tickets pas encore scannés
+    // Téléphone pas encore identifié et un ticket de la commande déjà scanné : on attend (pas de QR qui clignote)
+    if (!_deviceIdLoaded &&
+        widget.tickets.any((t) => t is Map && t["scan_history"] is Map && t["scan_history"]["device_id"] != null)) {
+      return const SizedBox(
+        height: 176,
+        child: Center(child: CircularProgressIndicator(color: Color(0xFFF5CD52))),
+      );
+    }
+    final otherScan = _otherDeviceScanInOrder();
     Widget result;
-    if (hasBeenScanned) {
+    if (otherScan != null && !(hasBeenScanned && scanHistory["device_id"].toString() != _cachedDeviceId)) {
+      result = _buildScannedFromOtherDeviceMessage(Map<String, dynamic>.from(otherScan), sibling: true);
+    } else if (hasBeenScanned) {
       // Id de l'appareil lu une seule fois (initState) : rendu stable, sans FutureBuilder
       // recréé à chaque seconde par le minuteur
       result = Builder(
@@ -2007,8 +2020,19 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
     );
   }
 
+  /// Scan d'un ticket de cette commande fait avec un AUTRE téléphone (null sinon)
+  Map? _otherDeviceScanInOrder() {
+    final me = _cachedDeviceId;
+    if (!_deviceIdLoaded || me == null) return null;
+    for (final t in widget.tickets) {
+      final sh = t is Map ? t["scan_history"] : null;
+      if (sh is Map && sh["device_id"] != null && sh["device_id"].toString() != me) return sh;
+    }
+    return null;
+  }
+
   Widget _buildScannedFromOtherDeviceMessage(
-      Map<String, dynamic> scanHistory) {
+      Map<String, dynamic> scanHistory, {bool sibling = false}) {
     final scanDate = scanHistory["enter_at"] != null
         ? _formatDateTime(scanHistory["enter_at"])
         : l10n.unknownDate;
@@ -2029,7 +2053,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
               size: 40, color: Color(0xFFE5484D)),
           const SizedBox(height: 10),
           Text(
-            l10n.ticketAlreadyScanned,
+            sibling ? l10n.scanOtherTicketTitle : l10n.ticketAlreadyScanned,
             style: const TextStyle(
               fontFamily: 'Inter',
               fontWeight: FontWeight.w800,
@@ -2040,7 +2064,7 @@ class _SwipeTicketsPageState extends State<SwipeTicketsPage>
           ),
           const SizedBox(height: 6),
           Text(
-            "${l10n.alreadyscannedinotherdevice}",
+            sibling ? l10n.scanOtherTicketDevice : "${l10n.alreadyscannedinotherdevice}",
             style: TextStyle(
               fontFamily: 'Inter',
               fontSize: 11,

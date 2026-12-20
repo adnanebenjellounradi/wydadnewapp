@@ -6978,4 +6978,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get obReasonQrShown => 'رمز QR معروض: لم يعد البيع أو التحويل ممكناً.';
+
+  @override
+  String get scanOtherTicketDevice => 'للوصول إلى التذاكر المتبقية، استخدم الهاتف الذي تم به المسح الأول.';
+
+  @override
+  String get scanOtherTicketTitle => 'الطلب مرتبط بهاتف آخر';
 }

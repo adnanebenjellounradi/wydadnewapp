@@ -6978,4 +6978,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get obReasonQrShown => 'The QR code is shown: resale and transfer are no longer possible.';
+
+  @override
+  String get scanOtherTicketDevice => 'To access the remaining tickets, use the phone that was used for the first scan.';
+
+  @override
+  String get scanOtherTicketTitle => 'Order linked to another phone';
 }

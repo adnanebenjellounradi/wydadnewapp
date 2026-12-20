@@ -13273,9 +13273,23 @@ abstract class AppLocalizations {
   /// **'Transfer received from {name}'**
   String wpTransferReceivedFrom(String name);
 
-  /// In fr, this message translates to:
-  /// **'Le QR code est affiché : la revente et le transfert ne sont plus possibles.'**
+  /// No description provided for @obReasonQrShown.
+  ///
+  /// In en, this message translates to:
+  /// **'The QR code is shown: resale and transfer are no longer possible.'**
   String get obReasonQrShown;
+
+  /// No description provided for @scanOtherTicketDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'To access the remaining tickets, use the phone that was used for the first scan.'**
+  String get scanOtherTicketDevice;
+
+  /// No description provided for @scanOtherTicketTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order linked to another phone'**
+  String get scanOtherTicketTitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

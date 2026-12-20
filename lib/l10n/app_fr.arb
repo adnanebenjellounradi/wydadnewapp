@@ -3658,6 +3658,14 @@
   "btCashplusRefCopied": "Référence CashPlus copiée",
   "wpTransferReceived": "Transfert reçu",
   "wpTransferReceivedFrom": "Transfert reçu de {name}",
-  "@wpTransferReceivedFrom": {"placeholders": {"name": {"type": "String"}}},
-  "obReasonQrShown": "Le QR code est affiché : la revente et le transfert ne sont plus possibles."
+  "@wpTransferReceivedFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "obReasonQrShown": "Le QR code est affiché : la revente et le transfert ne sont plus possibles.",
+  "scanOtherTicketDevice": "Pour accéder aux billets restants, utilisez le téléphone ayant servi au premier scan.",
+  "scanOtherTicketTitle": "Commande associée à un autre téléphone"
 }

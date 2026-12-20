@@ -51,7 +51,8 @@ class AppGate {
   static Future<bool> updateRequired() async {
     try {
       final info = await PackageInfo.fromPlatform();
-      currentVersion = info.version;
+      // Version complète « 1.0.0+27 » (version + numéro de build du pubspec)
+      currentVersion = info.buildNumber.trim().isEmpty ? info.version : '${info.version}+${info.buildNumber.trim()}';
       packageName = info.packageName;
     } catch (_) {}
     final prefs = await SharedPreferences.getInstance();
@@ -80,8 +81,11 @@ class AppGate {
   /// Mise à jour obligatoire si la version installée est DIFFÉRENTE de app_version
   /// (comparaison directe des textes, ex. « 28.0.0 » ≠ « 27 »). app_version vide ou version inconnue → non
   static bool isOlder(String current, String required) {
-    if (required.trim().isEmpty || current.trim().isEmpty) return false;
-    return current.trim() != required.trim();
+    final req = required.trim(), cur = current.trim();
+    if (req.isEmpty || cur.isEmpty) return false;
+    // app_version avec « + » (ex. 1.0.0+27) → on compare version + build ;
+    // sans « + » (ex. 1.0.0) → on compare seulement la version
+    return req.contains('+') ? cur != req : cur.split('+').first != req;
   }
 }
 
